@@ -1,0 +1,1 @@
+<?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/informations/donation.blade.php ENDPATH**/ ?>

@@ -1,0 +1,1 @@
+<?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/gallery.blade.php ENDPATH**/ ?>
