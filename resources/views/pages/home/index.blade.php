@@ -6,13 +6,14 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h1 class="hero-title">Selamat Datang di GKI Betlehem</h1>
+            <h1 class="hero-title">Selamat Datang di Website Resmi GKI Betlehem</h1>
             <p class="hero-subtitle">
                 Menjadi Jemaat yang Bertumbuh dalam Iman, Berakar dalam Kasih, dan Berbuah dalam Pelayanan.
             </p>
             <div style="display: flex; gap: 1rem; justify-content: center;">
                 <a href="{{ route('about.history') }}" class="btn btn-primary">Tentang Kami</a>
-                <a href="{{ route('informations.schedule') }}" class="btn btn-primary" style="background-color: transparent; border: 1px solid white;">Jadwal Ibadah</a>
+                <a href="{{ route('informations.schedule') }}" class="btn btn-primary"
+                    style="background-color: transparent; border: 1px solid white;">Jadwal Ibadah</a>
             </div>
         </div>
     </section>
@@ -24,18 +25,22 @@
                 <div>
                     <h2 class="section-title" style="text-align: left; margin-bottom: 1rem;">Salam Sejahtera</h2>
                     <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                        Kami menyambut Anda dengan sukacita di website resmi GKI Betlehem. 
+                        Kami menyambut Anda dengan sukacita di website resmi GKI Betlehem.
                         Website ini memuat berbagai informasi mengenai pelayanan, kegiatan, dan jadwal ibadah gereja kami.
                         Kiranya melalui media ini, kita dapat semakin tumbuh bersama dalam persekutuan yang indah.
                     </p>
                     <p>
-                        "Sebab di mana dua atau tiga orang berkumpul dalam Nama-Ku, di situ Aku ada di tengah-tengah mereka." (Matius 18:20)
+                        "Sebab di mana dua atau tiga orang berkumpul dalam Nama-Ku, di situ Aku ada di tengah-tengah
+                        mereka." (Matius 18:20)
                     </p>
-                    <a href="{{ route('about.mission') }}" class="btn btn-secondary" style="margin-top: 1rem;">Visi & Misi Kami</a>
+                    <a href="{{ route('about.mission') }}" class="btn btn-secondary" style="margin-top: 1rem;">Visi & Misi
+                        Kami</a>
                 </div>
                 <div>
                     <!-- Placeholder for Church Image -->
-                     <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop" alt="GKI Betlehem Building" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; height: 400px; object-fit: cover;">
+                    <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop"
+                        alt="GKI Betlehem Building"
+                        style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; height: 400px; object-fit: cover;">
                 </div>
             </div>
         </div>
@@ -80,7 +85,8 @@
                             <span class="date-month">Jan</span>
                         </div>
                         <div class="event-details">
-                            <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--primary-color); font-weight: bold; letter-spacing: 1px;">Kegiatan</span>
+                            <span
+                                style="font-size: 0.8rem; text-transform: uppercase; color: var(--primary-color); font-weight: bold; letter-spacing: 1px;">Kegiatan</span>
                             <h3 style="margin: 0.5rem 0;">Persekutuan Doa Pelayan</h3>
                             <p style="margin-bottom: 0;">Pukul 19:00 WIB di Ruang Konsistori.</p>
                         </div>
@@ -91,20 +97,24 @@
                             <span class="date-month">Jan</span>
                         </div>
                         <div class="event-details">
-                            <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--primary-color); font-weight: bold; letter-spacing: 1px;">Pemuda</span>
+                            <span
+                                style="font-size: 0.8rem; text-transform: uppercase; color: var(--primary-color); font-weight: bold; letter-spacing: 1px;">Pemuda</span>
                             <h3 style="margin: 0.5rem 0;">Ibadah Komisi Pemuda</h3>
                             <p style="margin-bottom: 0;">Tema: "New Beginning". Pukul 18:00 WIB.</p>
                         </div>
                     </div>
                 </div>
                 <div class="card" style="background-color: var(--primary-color); color: white;">
-                    <div class="card-body" style="display: flex; flex-direction: column; justify-content: center; height: 100%; text-align: center;">
+                    <div class="card-body"
+                        style="display: flex; flex-direction: column; justify-content: center; height: 100%; text-align: center;">
                         <h3 style="color: white; margin-bottom: 1rem;">Warta Jemaat Terbaru</h3>
                         <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem;">
-                            Unduh warta jemaat minggu ini untuk mendapatkan informasi selengkapnya mengenai pelayanan dan laporan keuangan.
+                            Unduh warta jemaat minggu ini untuk mendapatkan informasi selengkapnya mengenai pelayanan dan
+                            laporan keuangan.
                         </p>
                         <div>
-                            <a href="{{ route('downloads.news') }}" class="btn" style="background-color: white; color: var(--primary-color);">Download Warta</a>
+                            <a href="{{ route('downloads.news') }}" class="btn"
+                                style="background-color: white; color: var(--primary-color);">Download Warta</a>
                         </div>
                     </div>
                 </div>
@@ -115,10 +125,14 @@
     <!-- Verse of the Day (Optional) -->
     <section class="section section-light" style="padding: 3rem 0; text-align: center;">
         <div class="container">
-            <blockquote style="font-size: 1.25rem; font-style: italic; max-width: 800px; margin: 0 auto; color: var(--text-dark);">
-                "Segala tulisan yang diilhamkan Allah memang bermanfaat untuk mengajar, untuk menyatakan kesalahan, untuk memperbaiki kelakuan dan untuk mendidik orang dalam kebenaran."
+            <blockquote
+                style="font-size: 1.25rem; font-style: italic; max-width: 800px; margin: 0 auto; color: var(--text-dark);">
+                "Segala tulisan yang diilhamkan Allah memang bermanfaat untuk mengajar, untuk menyatakan kesalahan, untuk
+                memperbaiki kelakuan dan untuk mendidik orang dalam kebenaran."
             </blockquote>
-            <cite style="display: block; margin-top: 1rem; font-weight: bold; color: var(--primary-color); font-style: normal;">2 Timotius 3:16</cite>
+            <cite
+                style="display: block; margin-top: 1rem; font-weight: bold; color: var(--primary-color); font-style: normal;">2
+                Timotius 3:16</cite>
         </div>
     </section>
 @endsection

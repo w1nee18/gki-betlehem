@@ -12,56 +12,74 @@
 
     <section class="section">
         <div class="container">
-            <div class="grid-cols-2">
-                <!-- PAR -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Persekutuan Anak & Remaja (PAR)</h3>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text">
-                            Membina iman anak-anak mulai dari usia balita hingga remaja (kelas Alkitab).
-                            Kegiatan meliputi Sekolah Minggu Ceria, Panggung Boneka, dan Ibadah Padang.
-                        </p>
-                    </div>
-                </div>
+            <div class="categorical-grid">
 
-                <!-- PAM -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Persekutuan Anggota Muda (PAM)</h3>
+                <!-- PKB -->
+                <div class="categorical-card">
+                    <div class="categorical-img-wrapper">
+                        <img src="<?php echo e(asset('images/categorical/logo PKB.png')); ?>" alt="Logo PKB" class="categorical-img">
                     </div>
-                    <div class="card-body">
-                        <p class="card-text">
-                            Wadah bagi pemuda dan pemudi gereja untuk bertumbuh, berekspresi, dan melayani.
-                            Program mencakup Ibadah Kreatif, Retreat, Olahraga, dan Seni Musik.
-                        </p>
+                    <div class="categorical-content">
+                        <div>
+                            <h3 class="categorical-title">Persekutuan Kaum Bapak (PKB)</h3>
+                            <p class="categorical-desc">
+                                Kepala keluarga yang menjadi imam di tengah keluarga dan masyarakat.
+                                Aktif dalam Ibadah Sektor, Vocal Group, dan Kerja Bakti Gereja.
+                            </p>
+                        </div>
+                        <span class="categorical-badge">Pria</span>
                     </div>
                 </div>
 
                 <!-- PW -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Persekutuan Wanita (PW)</h3>
+                <div class="categorical-card">
+                    <div class="categorical-img-wrapper">
+                        <img src="<?php echo e(asset('images/categorical/logo PW.png')); ?>" alt="Logo PW" class="categorical-img">
                     </div>
-                    <div class="card-body">
-                        <p class="card-text">
-                            Kaum ibu yang setia berdoa dan melayani. Fokus pada pembinaan keluarga kristen, keterampilan,
-                            dan diakonia.
-                        </p>
+                    <div class="categorical-content">
+                        <div>
+                            <h3 class="categorical-title">Persekutuan Wanita (PW)</h3>
+                            <p class="categorical-desc">
+                                Kaum ibu yang setia berdoa dan melayani. Fokus pada pembinaan keluarga kristen,
+                                keterampilan,
+                                dan diakonia.
+                            </p>
+                        </div>
+                        <span class="categorical-badge">Wanita</span>
                     </div>
                 </div>
 
-                <!-- PKB -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Persekutuan Kaum Bapak (PKB)</h3>
+                <!-- PAM -->
+                <div class="categorical-card">
+                    <div class="categorical-img-wrapper">
+                        <img src="<?php echo e(asset('images/categorical/logo PAM.png')); ?>" alt="Logo PAM" class="categorical-img">
                     </div>
-                    <div class="card-body">
-                        <p class="card-text">
-                            Kepala keluarga yang menjadi imam di tengah keluarga dan masyarakat.
-                            Aktif dalam Ibadah Sektor, Vocal Group, dan Kerja Bakti Gereja.
-                        </p>
+                    <div class="categorical-content">
+                        <div>
+                            <h3 class="categorical-title">Persekutuan Anggota Muda (PAM)</h3>
+                            <p class="categorical-desc">
+                                Wadah bagi pemuda dan pemudi gereja untuk bertumbuh, berekspresi, dan melayani.
+                                Program mencakup Ibadah Kreatif, Retreat, Olahraga, dan Seni Musik.
+                            </p>
+                        </div>
+                        <span class="categorical-badge">Pemuda</span>
+                    </div>
+                </div>
+
+                <!-- PAR -->
+                <div class="categorical-card">
+                    <div class="categorical-img-wrapper">
+                        <img src="<?php echo e(asset('images/categorical/logo PAR.png')); ?>" alt="Logo PAR" class="categorical-img">
+                    </div>
+                    <div class="categorical-content">
+                        <div>
+                            <h3 class="categorical-title">Persekutuan Anak & Remaja (PAR)</h3>
+                            <p class="categorical-desc">
+                                Membina iman anak-anak mulai dari usia balita hingga remaja (kelas Alkitab).
+                                Kegiatan meliputi Sekolah Minggu Ceria, Panggung Boneka, dan Ibadah Padang.
+                            </p>
+                        </div>
+                        <span class="categorical-badge">Anak & Remaja</span>
                     </div>
                 </div>
 

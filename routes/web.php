@@ -22,6 +22,11 @@ use App\Http\Controllers\GalleryController;
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Login
+Route::get('/login', function () {
+    return view('auth.login');
+})->name('login');
+
 // About
 Route::prefix('about')->name('about.')->group(function () {
     Route::get('/history', [AboutController::class, 'history'])->name('history');
@@ -53,4 +58,3 @@ Route::prefix('downloads')->name('downloads.')->group(function () {
 
 // Gallery
 Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
-

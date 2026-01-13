@@ -44,9 +44,11 @@
                 </button>
                 <ul class="dropdown-menu" id="functionaries">
                     <li><a href="<?php echo e(route('functionaries.phmj')); ?>" class="dropdown-link">PHMJ</a></li>
-                    <li><a href="<?php echo e(route('functionaries.coordinator')); ?>" class="dropdown-link">Koordinator Sektor</a></li>
+                    <li><a href="<?php echo e(route('functionaries.coordinator')); ?>" class="dropdown-link">Koordinator Sektor</a>
+                    </li>
                     <li><a href="<?php echo e(route('functionaries.missionary')); ?>" class="dropdown-link">Unit Misioner</a></li>
-                    <li><a href="<?php echo e(route('functionaries.categorical')); ?>" class="dropdown-link">Pelayanan Kategorial</a></li>
+                    <li><a href="<?php echo e(route('functionaries.categorical')); ?>" class="dropdown-link">Pelayanan
+                            Kategorial</a></li>
                 </ul>
             </li>
 
@@ -60,7 +62,8 @@
                     </svg>
                 </button>
                 <ul class="dropdown-menu" id="information">
-                    <li><a href="<?php echo e(route('informations.donation')); ?>" class="dropdown-link">Persembahan & Donasi</a></li>
+                    <li><a href="<?php echo e(route('informations.donation')); ?>" class="dropdown-link">Persembahan & Donasi</a>
+                    </li>
                     <li><a href="<?php echo e(route('informations.catechism')); ?>" class="dropdown-link">Katekisasi</a></li>
                     <li><a href="<?php echo e(route('informations.service')); ?>" class="dropdown-link">Pelayanan</a></li>
                     <li><a href="<?php echo e(route('informations.schedule')); ?>" class="dropdown-link">Jadwal Ibadah</a></li>
@@ -88,8 +91,8 @@
             </li>
 
             <li class="nav-item">
-                <a href="#" class="btn-login">
-                    Login
+                <a href="<?php echo e(route('login')); ?>" class="btn-login">
+                    Masuk
                 </a>
             </li>
         </ul>
