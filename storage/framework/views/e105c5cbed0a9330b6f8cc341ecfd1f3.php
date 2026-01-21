@@ -1,54 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GKI Betlehem</title>
+    <link rel="icon" type="image/png" href="<?php echo e(asset('images/gkiLogo.png')); ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo e(asset('css/style.css')); ?>?v=<?php echo e(time()); ?>">
+</head>
 
-<?php $__env->startSection('title', 'Login - GKI Betlehem'); ?>
+<body class="login-page">
+    <div class="login-container">
+        <!-- Left Side - Logo (Now White Background) -->
+        <div class="login-left">
+            <div class="logo-container">
+                <a href="<?php echo e(url('/')); ?>" title="Kembali ke Beranda">
+                    <img src="<?php echo e(asset('images/logo.png')); ?>" alt="GKI Betlehem Logo">
+                </a>
+            </div>
+        </div>
 
-<?php $__env->startSection('content'); ?>
-    <section class="section section-light"
-        style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
-        <div class="container" style="width: 100%; max-width: 400px;">
-            <div class="card"
-                style="padding: 2.5rem; background-color: var(--bg-white); box-shadow: var(--shadow-lg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
-                <div style="text-align: center; margin-bottom: 2rem;">
-                    <h1 class="section-title"
-                        style="margin-bottom: 0.5rem; font-size: 2rem; border-bottom: none; padding-bottom: 0;">Login</h1>
-                    <style>
-                        .section-title::after {
-                            display: none;
-                        }
-                    </style> <!-- Quick override to remove the underline from section-title -->
-                    <p style="color: var(--text-muted);">Masuk ke area jemaat</p>
+        <!-- Right Side - Login Form (Now Gradient Background) -->
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>Halo!</h1>
+                    <p>Masuk ke Area Jemaat</p>
                 </div>
+
+                <?php if(session('error')): ?>
+                    <div class="alert alert-danger">
+                        <?php echo e(session('error')); ?>
+
+                    </div>
+                <?php endif; ?>
+
+                <?php if(session('success')): ?>
+                    <div class="alert alert-success">
+                        <?php echo e(session('success')); ?>
+
+                    </div>
+                <?php endif; ?>
 
                 <form action="#" method="POST">
                     <?php echo csrf_field(); ?>
-                    <div style="margin-bottom: 1.5rem;">
-                        <label for="email"
-                            style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-dark);">Email</label>
-                        <input type="email" id="email" name="email" required
-                            style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.3s;"
-                            onfocus="this.style.borderColor='var(--primary-color)'"
-                            onblur="this.style.borderColor='var(--border-color)'">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect width="20" height="16" x="2" y="4" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            <input type="email" name="email" class="form-input" placeholder="Email Address" required
+                                value="<?php echo e(old('email')); ?>">
+                        </div>
                     </div>
 
-                    <div style="margin-bottom: 2rem;">
-                        <label for="password"
-                            style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-dark);">Password</label>
-                        <input type="password" id="password" name="password" required
-                            style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.3s;"
-                            onfocus="this.style.borderColor='var(--primary-color)'"
-                            onblur="this.style.borderColor='var(--border-color)'">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <input type="password" name="password" class="form-input" placeholder="Password" required>
+                        </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary"
-                        style="width: 100%; padding: 0.8rem; font-size: 1rem; cursor: pointer;">Masuk</button>
+                    <button type="submit" class="btn-login-submit">Login</button>
                 </form>
 
-                <div style="text-align: center; margin-top: 1.5rem;">
-                    <a href="#" style="font-size: 0.9rem; color: var(--text-muted); text-decoration: underline;">Lupa
-                        Password?</a>
+                <div class="forgot-password">
+                    <a href="#">Lupa Password?</a>
                 </div>
             </div>
         </div>
-    </section>
-<?php $__env->stopSection(); ?>
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/auth/login.blade.php ENDPATH**/ ?>
+    </div>
+</body>
+
+</html><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/auth/login.blade.php ENDPATH**/ ?>
