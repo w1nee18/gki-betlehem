@@ -3,18 +3,26 @@
    ============================== */
 
 :root {
-    /* Colors */
-    --primary-color: #8b6f47;
-    --primary-light: #d4a574;
-    --primary-dark: #6b5639;
+    /* Colors - Custom Palette */
+    --primary-color: #1D3557;
+    /* Navy Blue */
+    --primary-light: #457B9D;
+    /* Steel Blue */
+    --primary-dark: #162842;
+    /* Darker Navy */
+    --accent-color: #457B9D;
+    /* Steel Blue */
 
     --bg-white: #ffffff;
-    --bg-light: #f8f9fa;
+    --bg-light: #F1FAEE;
+    /* Soft White */
     --bg-medium: #e9ecef;
 
-    --text-dark: #2c3e50;
-    --text-medium: #495057;
-    --text-muted: #6c757d;
+    --text-dark: #1D3557;
+    /* Navy for clear text */
+    --text-medium: #6D6875;
+    /* Muted Gray */
+    --text-muted: #6D6875;
 
     --border-color: #dee2e6;
 
@@ -53,6 +61,8 @@
     /* Transitions */
     --transition: all 0.3s ease;
 }
+
+
 
 /* ==============================
    BASE & RESET
@@ -154,7 +164,7 @@ p {
 }
 
 .section-light {
-    background-color: var(--bg-light);
+    background-color: var(--bg-white);
 }
 
 .section-title {
@@ -452,8 +462,8 @@ p {
 }
 
 .dropdown-link:hover {
-    background-color: #f7f3ed;
-    /* Light gold tint */
+    background-color: rgba(29, 53, 87, 0.08);
+    /* Light Navy tint */
     color: var(--primary-color);
     transform: translateX(4px);
 }
@@ -584,7 +594,10 @@ p {
    ============================== */
 
 .hero {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    background: linear-gradient(rgba(19, 15, 10, 0.7), rgba(19, 15, 10, 0.5)), url('../images/church-altar.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: var(--bg-white);
     padding: clamp(4rem, 10vh, var(--spacing-xxl)*2) var(--spacing-md);
     text-align: center;
@@ -637,12 +650,12 @@ p {
 }
 
 .btn-primary {
-    background-color: var(--primary-light);
+    background-color: var(--primary-color);
     color: var(--bg-white);
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-color);
+    background-color: var(--primary-dark);
     color: var(--bg-white);
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
@@ -950,7 +963,7 @@ p {
 .form-textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+    box-shadow: 0 0 0 3px rgba(29, 53, 87, 0.1);
 }
 
 .form-textarea {
@@ -1211,7 +1224,7 @@ p {
    ============================== */
 
 .footer {
-    background-color: var(--text-dark);
+    background-color: var(--primary-dark);
     color: var(--bg-white);
     padding: var(--spacing-xxl) var(--spacing-md) var(--spacing-md);
 }
@@ -1641,8 +1654,8 @@ p {
 
 .categorical-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(139, 111, 71, 0.15);
-    border-color: rgba(139, 111, 71, 0.2);
+    box-shadow: 0 20px 40px rgba(29, 53, 87, 0.15);
+    border-color: rgba(29, 53, 87, 0.2);
 }
 
 .categorical-img-wrapper {
@@ -1664,7 +1677,7 @@ p {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: radial-gradient(circle at center, rgba(139, 111, 71, 0.05) 1px, transparent 1px);
+    background-image: radial-gradient(circle at center, rgba(29, 53, 87, 0.05) 1px, transparent 1px);
     background-size: 20px 20px;
     opacity: 0.5;
 }
@@ -1727,7 +1740,7 @@ p {
     align-self: flex-start;
     display: inline-block;
     padding: 6px 16px;
-    background-color: rgba(139, 111, 71, 0.1);
+    background-color: rgba(29, 53, 87, 0.1);
     color: var(--primary-color);
     border-radius: 50px;
     font-size: 0.85rem;
@@ -1799,14 +1812,12 @@ body.login-page {
     transition: transform 0.3s ease;
 }
 
-.logo-container img:hover {
-    transform: scale(1.03);
-}
+
 
 /* Right Side - Form Section (Now Primary Gradient) */
 .login-right {
     flex: 1;
-    background: linear-gradient(135deg, #8b6f47 0%, #6b5639 50%, #5a4830 100%);
+    background: linear-gradient(135deg, #1D3557 0%, #162842 50%, #0F1E32 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1822,7 +1833,7 @@ body.login-page {
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 60%);
+    background: radial-gradient(circle, rgba(69, 123, 157, 0.15) 0%, transparent 60%);
     animation: pulse 8s ease-in-out infinite;
 }
 
@@ -1893,7 +1904,7 @@ body.login-page {
 }
 
 .login-header h1 {
-    color: #8b6f47;
+    color: #1D3557;
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
@@ -1939,15 +1950,15 @@ body.login-page {
 }
 
 .form-input:focus {
-    border-color: #8b6f47;
+    border-color: #1D3557;
     background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(139, 111, 71, 0.1);
+    box-shadow: 0 0 0 4px rgba(29, 53, 87, 0.1);
 }
 
 .btn-login-submit {
     width: 100%;
     padding: 0.9rem;
-    background: linear-gradient(135deg, #8b6f47 0%, #6b5639 100%);
+    background: linear-gradient(135deg, #1D3557 0%, #162842 100%);
     color: #ffffff;
     border: none;
     border-radius: 50px;
@@ -1960,9 +1971,10 @@ body.login-page {
 }
 
 .btn-login-submit:hover {
-    background: linear-gradient(135deg, #6b5639 0%, #5a4830 100%);
+    background: linear-gradient(135deg, #3a6ea5 0%, #1D3557 100%);
+    color: #ffffff;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(139, 111, 71, 0.35);
+    box-shadow: 0 8px 25px rgba(58, 110, 165, 0.35);
 }
 
 .btn-login-submit:active {
@@ -1982,7 +1994,7 @@ body.login-page {
 }
 
 .forgot-password a:hover {
-    color: #8b6f47;
+    color: #457B9D;
 }
 
 /* Alert Messages */
@@ -2081,7 +2093,7 @@ body.login-page {
 /* Responsive Design - Mobile Small */
 @media (max-width: 480px) {
     body.login-page {
-        background: linear-gradient(135deg, #6b5639 0%, #5a4830 100%);
+        background: linear-gradient(135deg, #1D3557 0%, #162842 100%);
     }
 
     .login-container {

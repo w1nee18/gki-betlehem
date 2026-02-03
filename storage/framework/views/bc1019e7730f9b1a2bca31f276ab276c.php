@@ -1,1 +1,0 @@
-<?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/pages/home.blade.php ENDPATH**/ ?>

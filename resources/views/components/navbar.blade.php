@@ -92,7 +92,7 @@
 
             <li class="nav-item">
                 <a href="{{ route('login') }}" class="btn-login">
-                    Masuk
+                    Login
                 </a>
             </li>
         </ul>

@@ -92,7 +92,7 @@
 
             <li class="nav-item">
                 <a href="<?php echo e(route('login')); ?>" class="btn-login">
-                    Masuk
+                    Login
                 </a>
             </li>
         </ul>

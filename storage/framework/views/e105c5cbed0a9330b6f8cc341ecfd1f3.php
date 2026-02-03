@@ -14,21 +14,17 @@
 
 <body class="login-page">
     <div class="login-container">
-        <!-- Left Side - Logo (Now White Background) -->
         <div class="login-left">
             <div class="logo-container">
-                <a href="<?php echo e(url('/')); ?>" title="Kembali ke Beranda">
-                    <img src="<?php echo e(asset('images/logo.png')); ?>" alt="GKI Betlehem Logo">
-                </a>
+                <img src="<?php echo e(asset('images/logo.png')); ?>" alt="GKI Betlehem Logo">
             </div>
         </div>
 
-        <!-- Right Side - Login Form (Now Gradient Background) -->
         <div class="login-right">
             <div class="login-card">
                 <div class="login-header">
-                    <h1>Halo!</h1>
-                    <p>Masuk ke Area Jemaat</p>
+                    <h1>Selamat Datang !</h1>
+                    <p>Silahkan login untuk melanjutkan</p>
                 </div>
 
                 <?php if(session('error')): ?>
