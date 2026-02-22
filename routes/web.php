@@ -22,10 +22,12 @@ use App\Http\Controllers\GalleryController;
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Login
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+use App\Http\Controllers\AuthController;
+
+// Authentication
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // About
 Route::prefix('about')->name('about.')->group(function () {
@@ -54,6 +56,36 @@ Route::prefix('downloads')->name('downloads.')->group(function () {
     Route::get('/form', [DownloadController::class, 'form'])->name('form');
     Route::get('/news', [DownloadController::class, 'news'])->name('news');
     Route::get('/worship', [DownloadController::class, 'worship'])->name('worship');
+});
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\KontenController;
+use App\Http\Controllers\Admin\KategorialController;
+use App\Http\Controllers\Admin\PhmjController;
+use App\Http\Controllers\Admin\PhmjJabatanController;
+use App\Http\Controllers\Admin\KebaktianController;
+use App\Http\Controllers\Admin\RoleController;
+
+// Admin Panel (Dilindungi sistem login)
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    // Dashboard — bisa diakses semua role
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Khusus Admin — Manajemen User
+    Route::middleware('role:Admin')->group(function () {
+        Route::resource('user', UserController::class)->except(['show']);
+    });
+
+    // Khusus Sekretaris — CRUD Data Operasional
+    Route::middleware('role:Sekretaris')->group(function () {
+        Route::resource('konten', KontenController::class)->except(['show']);
+        Route::resource('kategorial', KategorialController::class)->except(['show']);
+        Route::resource('phmj', PhmjController::class)->except(['show']);
+        Route::resource('phmj-jabatan', PhmjJabatanController::class)->except(['show']);
+        Route::resource('kebaktian', KebaktianController::class)->except(['show']);
+        Route::resource('role', RoleController::class)->except(['show']);
+    });
 });
 
 // Gallery

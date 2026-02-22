@@ -27,8 +27,18 @@
                     <p>Silahkan login untuk melanjutkan</p>
                 </div>
 
+                @if($errors->any())
+                    <div class="alert alert-danger"
+                        style="background-color: #f8dbdb; color: #d00; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+                        @foreach($errors->all() as $error)
+                            {{ $error }}
+                        @endforeach
+                    </div>
+                @endif
+
                 @if(session('error'))
-                    <div class="alert alert-danger">
+                    <div class="alert alert-danger"
+                        style="background-color: #f8dbdb; color: #d00; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
                         {{ session('error') }}
                     </div>
                 @endif
@@ -39,7 +49,7 @@
                     </div>
                 @endif
 
-                <form action="#" method="POST">
+                <form action="{{ route('login.post') }}" method="POST">
                     @csrf
                     <div class="form-group">
                         <div class="input-wrapper">
