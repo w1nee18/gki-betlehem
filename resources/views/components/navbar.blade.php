@@ -1,8 +1,11 @@
-<nav class="navbar">
+<nav class="navbar {{ Route::is('home') ? '' : 'scrolled force-scrolled' }}">
     <div class="navbar-container">
         <div class="navbar-brand">
             <a href="{{ route('home') }}" class="brand-link">
-                <img src="{{ asset('images/logo.png') }}" alt="GKI Betlehem Logo" class="brand-logo">
+                {{-- Logo putih: tampil saat navbar transparan (homepage awal) --}}
+                <img src="{{ asset('images/1.png') }}" alt="GKI Betlehem Logo" class="brand-logo brand-logo-white">
+                {{-- Logo hitam: tampil saat navbar sudah di-scroll --}}
+                <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem Logo" class="brand-logo brand-logo-dark">
             </a>
         </div>
 
@@ -62,11 +65,14 @@
                     </svg>
                 </button>
                 <ul class="dropdown-menu" id="information">
+                    <li><a href="{{ route('informations.news') }}" class="dropdown-link">Berita</a></li>
+                    <li><a href="{{ route('informations.schedule') }}" class="dropdown-link">Jadwal Ibadah</a></li>
+                    <li><a href="{{ route('informations.catechism') }}" class="dropdown-link">Katekisasi</a></li>
                     <li><a href="{{ route('informations.donation') }}" class="dropdown-link">Persembahan & Donasi</a>
                     </li>
-                    <li><a href="{{ route('informations.catechism') }}" class="dropdown-link">Katekisasi</a></li>
-                    <li><a href="{{ route('informations.service') }}" class="dropdown-link">Pelayanan</a></li>
-                    <li><a href="{{ route('informations.schedule') }}" class="dropdown-link">Jadwal Ibadah</a></li>
+
+
+
                 </ul>
             </li>
 
@@ -86,15 +92,29 @@
                 </ul>
             </li>
 
-            <li class="nav-item">
-                <a href="{{ route('gallery') }}" class="nav-link">Galeri</a>
-            </li>
-
-            <li class="nav-item">
+            <li class="nav-item mobile-login-only">
                 <a href="{{ route('login') }}" class="btn-login">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                        <polyline points="10 17 15 12 10 7" />
+                        <line x1="15" y1="12" x2="3" y2="12" />
+                    </svg>
                     Login
                 </a>
             </li>
         </ul>
+
+        <div class="nav-login desktop-login-only">
+            <a href="{{ route('login') }}" class="btn-login">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                    <polyline points="10 17 15 12 10 7" />
+                    <line x1="15" y1="12" x2="3" y2="12" />
+                </svg>
+                Login
+            </a>
+        </div>
     </div>
 </nav>

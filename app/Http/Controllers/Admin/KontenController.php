@@ -6,73 +6,146 @@ use App\Http\Controllers\Controller;
 use App\Models\Konten;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class KontenController extends Controller
 {
-    public function index()
+    const JENIS_KONTEN = [
+        'Warta Jemaat',
+        'Tata Ibadah',
+        'Formulir Lainnya',
+        'Berita',
+        'Event',
+    ];
+
+    public function index(Request $request)
     {
-        $konten = Konten::with('user')->orderBy('created_at', 'desc')->paginate(10);
-        return view('admin.konten.index', compact('konten'));
+        $jenis = $request->query('jenis');
+        $query = Konten::with('user')->orderBy('created_at', 'desc');
+
+        if ($jenis && in_array($jenis, self::JENIS_KONTEN)) {
+            $query->where('jenis_konten', $jenis);
+        }
+
+        $konten = $query->paginate(10)->withQueryString();
+
+        return view('admin.konten.index', compact('konten', 'jenis'));
     }
 
     public function create()
     {
-        return view('admin.konten.create');
+        $jenisKonten = self::JENIS_KONTEN;
+        return view('admin.konten.create', compact('jenisKonten'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'jenis_konten' => 'required|string|max:50',
-            'judul_konten' => 'required|string|max:50',
-            'deskripsi' => 'nullable|string',
-            'tanggal_konten' => 'required|date',
-            'dokumen' => 'nullable|file|max:2048',
-            'status' => 'required|string|max:50',
-        ]);
+        $request->validate(
+            [
+                'jenis_konten' => 'required|in:' . implode(',', self::JENIS_KONTEN),
+                'status' => 'required|in:draft,publish',
+                'judul_konten' => 'required|string|max:255',
+                'deskripsi' => 'nullable|string',
+                'tanggal_konten' => 'required|date',
+                'dokumen' => [
+                    'nullable',
+                    'file',
+                    'max:10240', // 10 MB
+                    'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png,mp4,mp3',
+                ],
+            ],
+            [
+                'required' => ':attribute wajib diisi.',
+                'judul_konten.max' => 'Judul maksimal 255 karakter.',
+                'dokumen.mimes' => 'File harus berupa pdf, doc, docx, xls, xlsx, jpg, png, mp4, mp3.',
+                'dokumen.max' => 'Ukuran file maksimal 10MB.',
+            ]
+        );
 
         $data = $request->only(['jenis_konten', 'judul_konten', 'deskripsi', 'tanggal_konten', 'status']);
         $data['id_user'] = Auth::id();
 
         if ($request->hasFile('dokumen')) {
-            $data['dokumen'] = $request->file('dokumen')->store('dokumen', 'public');
+            $folder = $this->getDokumenFolder($request->jenis_konten);
+            $data['dokumen'] = $request->file('dokumen')->store($folder, 'public');
         }
 
         Konten::create($data);
 
-        return redirect()->route('admin.konten.index')->with('success', 'Konten berhasil ditambahkan.');
+        return redirect()->route('admin.konten.index', ['jenis' => $request->jenis_konten])
+            ->with('success', 'Konten berhasil ditambahkan.');
     }
 
     public function edit(Konten $konten)
     {
-        return view('admin.konten.edit', compact('konten'));
+        $jenisKonten = self::JENIS_KONTEN;
+        return view('admin.konten.edit', compact('konten', 'jenisKonten'));
     }
 
     public function update(Request $request, Konten $konten)
     {
         $request->validate([
-            'jenis_konten' => 'required|string|max:50',
-            'judul_konten' => 'required|string|max:50',
+            'jenis_konten' => 'required|in:' . implode(',', self::JENIS_KONTEN),
+            'judul_konten' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
             'tanggal_konten' => 'required|date',
-            'dokumen' => 'nullable|file|max:2048',
-            'status' => 'required|string|max:50',
+            'dokumen' => [
+                'nullable',
+                'file',
+                'max:10240', // 10 MB
+                'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png,mp4,mp3',
+            ],
+            'status' => 'required|in:draft,publish',
         ]);
 
         $data = $request->only(['jenis_konten', 'judul_konten', 'deskripsi', 'tanggal_konten', 'status']);
 
         if ($request->hasFile('dokumen')) {
-            $data['dokumen'] = $request->file('dokumen')->store('dokumen', 'public');
+            // Hapus file lama jika ada
+            if ($konten->dokumen && Storage::disk('public')->exists($konten->dokumen)) {
+                Storage::disk('public')->delete($konten->dokumen);
+            }
+
+            $folder = $this->getDokumenFolder($request->jenis_konten);
+            $data['dokumen'] = $request->file('dokumen')->store($folder, 'public');
         }
 
         $konten->update($data);
 
-        return redirect()->route('admin.konten.index')->with('success', 'Konten berhasil diperbarui.');
+        return redirect()->route('admin.konten.index', ['jenis' => $konten->jenis_konten])
+            ->with('success', 'Konten berhasil diperbarui.');
     }
 
     public function destroy(Konten $konten)
     {
+        $jenis = $konten->jenis_konten;
+
+        // Hapus file dokumen dari storage sebelum menghapus record
+        if ($konten->dokumen && Storage::disk('public')->exists($konten->dokumen)) {
+            Storage::disk('public')->delete($konten->dokumen);
+        }
+
         $konten->delete();
-        return redirect()->route('admin.konten.index')->with('success', 'Konten berhasil dihapus.');
+        return redirect()->route('admin.konten.index', ['jenis' => $jenis])
+            ->with('success', 'Konten berhasil dihapus.');
+    }
+
+    /**
+     * Menentukan subfolder penyimpanan dokumen berdasarkan jenis konten.
+     *
+     * @param  string  $jenisKonten
+     * @return string
+     */
+    private function getDokumenFolder(string $jenisKonten): string
+    {
+        return match ($jenisKonten) {
+            'Warta Jemaat'    => 'konten/warta-jemaat',
+            'Tata Ibadah'     => 'konten/tata-ibadah',
+            'Formulir Lainnya' => 'konten/formulir',
+            'Berita'          => 'konten/berita',
+            'Event'           => 'konten/event',
+            default           => 'konten/lainnya',
+        };
     }
 }
+

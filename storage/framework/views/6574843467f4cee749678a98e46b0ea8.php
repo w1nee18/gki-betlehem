@@ -1,8 +1,6 @@
-@extends('layouts.app')
+<?php $__env->startSection('title', 'Jenis Pelayanan - GKI Betlehem'); ?>
 
-@section('title', 'Jenis Pelayanan - GKI Betlehem')
-
-@section('content')
+<?php $__env->startSection('content'); ?>
     <section class="hero hero-small">
         <div class="hero-content">
             <h1 class="hero-title">Pelayanan Gereja</h1>
@@ -47,4 +45,6 @@
             </div>
         </div>
     </section>
-@endsection
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/pages/informations/service.blade.php ENDPATH**/ ?>

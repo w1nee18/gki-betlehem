@@ -14,7 +14,7 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-sidebar-header">
-            <h2><i class="fas fa-church"></i> Admin Panel</h2>
+            <img src="{{ asset('images/2.png') }}" alt="Admin Logo" style="max-height: 75px; max-width: 100%; object-fit: contain;">
             <button class="mobile-close-btn" id="closeSidebarBtn"><i class="fas fa-times"></i></button>
         </div>
 
@@ -35,10 +35,10 @@
 
             {{-- Menu khusus Sekretaris --}}
             @if(Auth::user()->role->nama_role === 'Sekretaris')
-                <div class="nav-label">Manajemen Data</div>
+                <div class="nav-label">Manajemen Utama</div>
                 <a href="{{ route('admin.konten.index') }}"
                     class="admin-menu-link {{ request()->routeIs('admin.konten.*') ? 'active' : '' }}">
-                    <i class="fas fa-file-alt"></i> Konten Publikasi
+                    <i class="fas fa-newspaper"></i> Publikasi Konten
                 </a>
                 <a href="{{ route('admin.kebaktian.index') }}"
                     class="admin-menu-link {{ request()->routeIs('admin.kebaktian.*') ? 'active' : '' }}">

@@ -21,8 +21,26 @@ class InformationController extends Controller
         return view('pages.informations.schedule');
     }
 
-    public function service()
+
+    public function news()
     {
-        return view('pages.informations.service');
+        $newsList = \App\Models\Konten::where('jenis_konten', 'Berita')
+            ->where('status', 'publish')
+            ->orderBy('tanggal_konten', 'desc')
+            ->paginate(6);
+
+        return view('pages.informations.news', compact('newsList'));
+    }
+
+    public function showNews($id)
+    {
+        $news = \App\Models\Konten::findOrFail($id);
+        
+        // Ensure it's a published news article
+        if ($news->jenis_konten !== 'Berita' || $news->status !== 'publish') {
+            abort(404);
+        }
+
+        return view('pages.informations.news_show', compact('news'));
     }
 }

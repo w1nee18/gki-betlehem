@@ -6,7 +6,6 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\FunctionaryController;
 use App\Http\Controllers\InformationController;
 use App\Http\Controllers\DownloadController;
-use App\Http\Controllers\GalleryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -48,7 +47,9 @@ Route::prefix('informations')->name('informations.')->group(function () {
     Route::get('/catechism', [InformationController::class, 'catechism'])->name('catechism');
     Route::get('/donation', [InformationController::class, 'donation'])->name('donation');
     Route::get('/schedule', [InformationController::class, 'schedule'])->name('schedule');
-    Route::get('/service', [InformationController::class, 'service'])->name('service');
+
+    Route::get('/news', [InformationController::class, 'news'])->name('news');
+    Route::get('/news/{id}', [InformationController::class, 'showNews'])->name('news.show');
 });
 
 // Downloads
@@ -88,5 +89,3 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     });
 });
 
-// Gallery
-Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');

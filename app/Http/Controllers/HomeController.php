@@ -11,6 +11,12 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('pages.home.index');
+        $latestNews = \App\Models\Konten::where('jenis_konten', 'Berita')
+            ->where('status', 'publish')
+            ->orderBy('tanggal_konten', 'desc')
+            ->take(3)
+            ->get();
+
+        return view('pages.home.index', compact('latestNews'));
     }
 }

@@ -10,7 +10,6 @@
             <ul class="footer-links">
                 <li><a href="{{ route('home') }}" class="footer-link">Beranda</a></li>
                 <li><a href="{{ route('about.history') }}" class="footer-link">Tentang Kami</a></li>
-                <li><a href="{{ route('gallery') }}" class="footer-link">Galeri</a></li>
                 <li><a href="{{ route('informations.donation') }}" class="footer-link">Kontak & Donasi</a></li>
             </ul>
         </div>

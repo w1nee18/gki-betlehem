@@ -18,33 +18,99 @@
         </div>
     </section>
 
-    <!-- Welcome Message Section -->
+    <!-- Berita & Event Terkini Section -->
     <section class="section">
         <div class="container">
-            <div class="grid-cols-2" style="align-items: center;">
-                <div>
-                    <h2 class="section-title" style="text-align: left; margin-bottom: 1rem;">Salam Sejahtera</h2>
-                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                        Kami menyambut Anda dengan sukacita di website resmi GKI Betlehem.
-                        Website ini memuat berbagai informasi mengenai pelayanan, kegiatan, dan jadwal ibadah gereja kami.
-                        Kiranya melalui media ini, kita dapat semakin tumbuh bersama dalam persekutuan yang indah.
-                    </p>
-                    <p>
-                        "Sebab di mana dua atau tiga orang berkumpul dalam Nama-Ku, di situ Aku ada di tengah-tengah
-                        mereka." (Matius 18:20)
-                    </p>
-                    <a href="{{ route('about.mission') }}" class="btn btn-secondary" style="margin-top: 1rem;">Visi & Misi
-                        Kami</a>
-                </div>
-                <div>
-                    <!-- Placeholder for Church Image -->
-                    <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop"
-                        alt="GKI Betlehem Building"
-                        style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; height: 400px; object-fit: cover;">
-                </div>
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title" style="margin-top: 0.5rem; margin-bottom: 0;">Berita</h2>
             </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+
+                @forelse($latestNews as $news)
+                    <div class="event-card-hover"
+                        style="background: var(--bg-white); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column;">
+                        <div class="event-image-wrapper" style="position: relative; height: 220px; overflow: hidden;">
+                            @php
+                                $isImage = false;
+                                if ($news->dokumen) {
+                                    $ext = strtolower(pathinfo($news->dokumen, PATHINFO_EXTENSION));
+                                    if (in_array($ext, ['jpg', 'jpeg', 'png'])) {
+                                        $isImage = true;
+                                    }
+                                }
+                            @endphp
+
+                            @if($isImage)
+                                <img src="{{ asset('storage/' . $news->dokumen) }}"
+                                    alt="{{ $news->judul_konten }}"
+                                    style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                            @else
+                                <div style="width: 100%; height: 100%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; transition: transform 0.5s ease;">
+                                    <i class="fas fa-newspaper" style="font-size: 4rem; color: #94a3b8;"></i>
+                                </div>
+                            @endif
+                            
+                        </div>
+                        <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
+                            <h3 style="font-size: 1.25rem; color: var(--text-dark); margin-bottom: 0.5rem; line-height: 1.4;">
+                                {{ $news->judul_konten }}</h3>
+
+                            <div style="color: var(--primary-color); font-size: 0.85rem; margin-bottom: 1rem; font-weight: 500;">
+                                by {{ $news->user->nama ?? 'Admin' }} | {{ \Carbon\Carbon::parse($news->tanggal_konten)->translatedFormat('M d, Y') }} | {{ $news->jenis_konten }}
+                            </div>
+                                
+                            <p
+                                style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1;">
+                                {{ Str::limit(strip_tags($news->deskripsi), 120) }}
+                            </p>
+                            
+                            @if($news->dokumen && !$isImage)
+                                <a href="{{ asset('storage/' . $news->dokumen) }}" target="_blank" class="read-more-btn"
+                                    style="color: var(--primary-color); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: gap 0.3s ease, color 0.3s ease; margin-bottom: 1rem;">
+                                    Unduh Dokumen
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            @endif
+                            
+                            <a href="{{ route('informations.news.show', $news->id) }}" class="read-more-btn"
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: gap 0.3s ease, color 0.3s ease;">
+                                Selengkapnya
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                @empty
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--bg-white); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                        <i class="fas fa-inbox" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 1rem;"></i>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Belum ada berita terbaru saat ini.</p>
+                    </div>
+                @endforelse
+
+            </div>
+
         </div>
     </section>
+
+    <style>
+        .event-card-hover:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .event-card-hover:hover .event-image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .event-card-hover .read-more-btn:hover {
+            gap: 1rem !important;
+            color: var(--primary-light) !important;
+        }
+    </style>
 
     <!-- Service Schedule Section -->
     <section class="section section-light">

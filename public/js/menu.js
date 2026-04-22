@@ -8,6 +8,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const navMenu = document.getElementById("navMenu");
     const dropdownToggles = document.querySelectorAll(".dropdown-toggle");
     const navDropdowns = document.querySelectorAll(".nav-dropdown");
+    const navbar = document.querySelector(".navbar");
+
+    // ======================================
+    // NAVBAR SCROLL EFFECT
+    // ======================================
+    if (navbar) {
+        const handleScroll = () => {
+            // Jika ada class force-scrolled (seperti di submenu), jangan ubah-ubah class
+            if (navbar.classList.contains("force-scrolled")) return;
+
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        };
+
+        // Initial check
+        handleScroll();
+
+        // Listen for scroll
+        window.addEventListener("scroll", handleScroll);
+    }
 
     // ======================================
     // HAMBURGER MENU TOGGLE (Mobile)

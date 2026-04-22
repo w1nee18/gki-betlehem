@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $__env->yieldContent('title', 'Admin Dashboard'); ?> - GKI Betlehem</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo e(asset('css/admin.css')); ?>?v=<?php echo e(time()); ?>">
+</head>
+
+<body class="admin-body">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="admin-sidebar-header">
+            <img src="<?php echo e(asset('images/2.png')); ?>" alt="Admin Logo" style="max-height: 75px; max-width: 100%; object-fit: contain;">
+            <button class="mobile-close-btn" id="closeSidebarBtn"><i class="fas fa-times"></i></button>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="<?php echo e(route('admin.dashboard')); ?>"
+                class="admin-menu-link <?php echo e(request()->routeIs('admin.dashboard') ? 'active' : ''); ?>">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+
+            
+            <?php if(Auth::user()->role->nama_role === 'Admin'): ?>
+                <div class="nav-label">Manajemen Akun</div>
+                <a href="<?php echo e(route('admin.user.index')); ?>"
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.user.*') ? 'active' : ''); ?>">
+                    <i class="fas fa-user-cog"></i> Manajemen User
+                </a>
+            <?php endif; ?>
+
+            
+            <?php if(Auth::user()->role->nama_role === 'Sekretaris'): ?>
+                <div class="nav-label">Manajemen Utama</div>
+                <a href="<?php echo e(route('admin.konten.index')); ?>"
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.konten.*') ? 'active' : ''); ?>">
+                    <i class="fas fa-newspaper"></i> Publikasi Konten
+                </a>
+                <a href="<?php echo e(route('admin.kebaktian.index')); ?>"
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.kebaktian.*') ? 'active' : ''); ?>">
+                    <i class="fas fa-pray"></i> Jadwal Kebaktian
+                </a>
+                <a href="<?php echo e(route('admin.kategorial.index')); ?>"
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.kategorial.*') ? 'active' : ''); ?>">
+                    <i class="fas fa-layer-group"></i> Kategorial
+                </a>
+                <a href="<?php echo e(route('admin.phmj.index')); ?>"
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.phmj.*') ? 'active' : ''); ?>">
+                    <i class="fas fa-id-badge"></i> Data PHMJ
+                </a>
+                <a href="<?php echo e(route('admin.phmj-jabatan.index')); ?>"
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.phmj-jabatan.*') ? 'active' : ''); ?>">
+                    <i class="fas fa-briefcase"></i> Jabatan PHMJ
+                </a>
+
+                <div class="nav-label">Pengaturan</div>
+                <a href="<?php echo e(route('admin.role.index')); ?>"
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.role.*') ? 'active' : ''); ?>">
+                    <i class="fas fa-user-shield"></i> Role Akses
+                </a>
+            <?php endif; ?>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" id="adminMain">
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="sidebar-toggle-btn" id="toggleSidebarBtn"><i class="fas fa-bars"></i></button>
+                <h1 class="header-title"><?php echo $__env->yieldContent('title'); ?></h1>
+            </div>
+
+            <div class="profile-menu">
+                <button class="profile-btn" id="profileBtn">
+                    <img src="https://ui-avatars.com/api/?name=<?php echo e(urlencode(Auth::user()->nama)); ?>&background=1D3557&color=fff"
+                        alt="Profile" class="profile-img">
+                    <span class="profile-name"><?php echo e(Auth::user()->nama); ?></span>
+                    <i class="fas fa-chevron-down" style="font-size:0.7rem;color:#94a3b8;"></i>
+                </button>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <span class="dropdown-item" style="color:#94a3b8;font-size:0.8rem;">
+                        <i class="fas fa-circle" style="font-size:0.5rem;color:#22c55e;"></i>
+                        <?php echo e(Auth::user()->role->nama_role); ?>
+
+                    </span>
+                    <a href="<?php echo e(route('home')); ?>" class="dropdown-item"><i class="fas fa-external-link-alt"></i> Ke
+                        Beranda</a>
+                    <hr style="border:0;border-top:1px solid var(--admin-border);margin:5px 0;">
+                    <form method="POST" action="<?php echo e(route('logout')); ?>" class="logout-form">
+                        <?php echo csrf_field(); ?>
+                        <button type="submit" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </form>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <div class="admin-content-inner">
+                <?php if(session('success')): ?>
+                    <div class="admin-alert alert-success">
+                        <p><?php echo e(session('success')); ?></p>
+                    </div>
+                <?php endif; ?>
+                <?php if(session('error')): ?>
+                    <div class="admin-alert"
+                        style="background:#fef2f2;border-color:#ef4444;color:#991b1b;border-left:4px solid #ef4444;">
+                        <p><?php echo e(session('error')); ?></p>
+                    </div>
+                <?php endif; ?>
+                <?php echo $__env->yieldContent('content'); ?>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const sidebar = document.getElementById('adminSidebar');
+        const main = document.getElementById('adminMain');
+        const toggleBtn = document.getElementById('toggleSidebarBtn');
+        const closeBtn = document.getElementById('closeSidebarBtn');
+        const profileBtn = document.getElementById('profileBtn');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        function toggleSidebar() {
+            if (window.innerWidth <= 768) {
+                sidebar.classList.toggle('show');
+            } else {
+                sidebar.classList.toggle('collapsed');
+                main.classList.toggle('expanded');
+            }
+        }
+        toggleBtn.addEventListener('click', toggleSidebar);
+        closeBtn.addEventListener('click', toggleSidebar);
+
+        profileBtn.addEventListener('click', (e) => { e.stopPropagation(); profileDropdown.classList.toggle('show'); });
+        window.addEventListener('click', () => { profileDropdown.classList.remove('show'); });
+    </script>
+</body>
+
+</html><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/layouts/admin.blade.php ENDPATH**/ ?>
