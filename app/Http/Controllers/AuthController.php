@@ -33,8 +33,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('admin.dashboard'))
-                ->with('success', 'Selamat datang kembali, ' . Auth::user()->nama);
+            return redirect()->intended(route('admin.dashboard'));
         }
 
         return back()->withErrors([
@@ -52,7 +51,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')
-            ->with('success', 'Anda telah berhasil logout.');
+        return redirect()->route('login');
     }
 }

@@ -11,8 +11,9 @@ class PhmjController extends Controller
 {
     public function index()
     {
-        $phmj = Phmj::with('jabatan')->orderBy('created_at', 'desc')->paginate(10);
-        return view('admin.phmj.index', compact('phmj'));
+        $phmj   = Phmj::with('jabatan')->orderBy('created_at', 'desc')->paginate(10);
+        $jabatan = PhmjJabatan::all();
+        return view('admin.phmj.index', compact('phmj', 'jabatan'));
     }
 
     public function create()

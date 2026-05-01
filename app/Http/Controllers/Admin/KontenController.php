@@ -28,9 +28,11 @@ class KontenController extends Controller
         }
 
         $konten = $query->paginate(10)->withQueryString();
+        $jenisKonten = self::JENIS_KONTEN;
 
-        return view('admin.konten.index', compact('konten', 'jenis'));
+        return view('admin.konten.index', compact('konten', 'jenis', 'jenisKonten'));
     }
+
 
     public function create()
     {
@@ -40,7 +42,7 @@ class KontenController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate(
+        $validated = $request->validate(
             [
                 'jenis_konten' => 'required|in:' . implode(',', self::JENIS_KONTEN),
                 'status' => 'required|in:draft,publish',
@@ -75,6 +77,7 @@ class KontenController extends Controller
         return redirect()->route('admin.konten.index', ['jenis' => $request->jenis_konten])
             ->with('success', 'Konten berhasil ditambahkan.');
     }
+
 
     public function edit(Konten $konten)
     {

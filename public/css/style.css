@@ -2693,3 +2693,351 @@ body.login-page * {
         font-size: 0.9rem;
     }
 }
+
+/* ==============================
+   SCHEDULE PAGE (JADWAL IBADAH)
+   ============================== */
+
+/* Section Titles */
+.schedule-section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.schedule-section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.schedule-section-desc {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    max-width: 600px;
+    margin: 0.5rem auto 0;
+}
+
+.schedule-section-header.large {
+    margin-top: 5rem;
+    margin-bottom: 3rem;
+}
+
+/* Grid for 3 items (Ibadah Minggu) */
+.schedule-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+/* Schedule Card */
+.schedule-card {
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.schedule-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.schedule-card-icon {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.schedule-card-badge {
+    background-color: #f1f5f9;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.schedule-card-badge.utama {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.schedule-card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.schedule-card-time {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.schedule-card-location {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.schedule-card-location i {
+    color: #cbd5e1;
+}
+
+/* Sector List Container */
+.sector-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* Sector Card */
+.sector-card {
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    overflow: hidden;
+}
+
+.sector-header {
+    padding: 2rem 2.5rem 0 2.5rem;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sector-header-left {
+    display: flex;
+    align-items: center;
+}
+
+.sector-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.sector-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sector-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.sector-header-right {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: none;
+}
+
+@media(min-width: 640px) {
+    .sector-header-right {
+        display: block;
+    }
+}
+
+.sector-content {
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+}
+
+/* Unsur (PKB, PW, PAM) List */
+.sector-unsur-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.sector-unsur-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.sector-unsur-indicator {
+    width: 4px;
+    height: 24px;
+    background-color: var(--primary-color);
+    margin-right: 1rem;
+    border-radius: 4px;
+}
+
+.sector-unsur-title {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--text-dark);
+    flex-grow: 1;
+    font-weight: 700;
+}
+
+.sector-unsur-badge {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: #f1f5f9;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.sector-unsur-body {
+    padding-left: 1.25rem;
+    border-left: 2px solid #f1f5f9;
+    margin-left: 1px;
+}
+
+.sector-unsur-grid {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.sector-unsur-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.sector-unsur-value {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.sector-unsur-value.light {
+    font-weight: 500;
+}
+
+/* KSP Section */
+.sector-ksp-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sector-ksp-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.sector-ksp-number {
+    background-color: var(--primary-light);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.sector-ksp-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.sector-ksp-family {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.sector-ksp-firman {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.sector-ksp-firman span:first-child {
+    font-weight: 500;
+}
+
+.sector-ksp-firman span:last-child {
+    color: var(--text-dark);
+}
+
+/* Action Area */
+.schedule-action {
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.schedule-action p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.schedule-action .btn {
+    padding: 0.875rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 15px rgba(29, 53, 87, 0.2);
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    .schedule-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .sector-header {
+        padding: 1.5rem 1.5rem 0 1.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .sector-content {
+        padding: 1.5rem;
+        grid-template-columns: 1fr;
+    }
+    
+    .sector-unsur-grid {
+        grid-template-columns: 75px 1fr;
+        font-size: 0.9rem;
+    }
+    
+    .sector-unsur-badge {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+    
+    .sector-unsur-title {
+        font-size: 1rem;
+    }
+    
+    .sector-ksp-family {
+        font-size: 0.95rem;
+    }
+}

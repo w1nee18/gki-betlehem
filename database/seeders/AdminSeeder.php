@@ -12,7 +12,7 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         $admin = Role::create(['nama_role' => 'Admin']);
-        Role::create(['nama_role' => 'Sekretaris']);
+        $sekretaris = Role::create(['nama_role' => 'Sekretaris']);
 
         User::create([
             'id_role' => $admin->id,
@@ -23,6 +23,17 @@ class AdminSeeder extends Seeder
             'no_hp' => '081234567890',
             'alamat' => 'GKI Betlehem',
             'jenis_kelamin' => 'Laki-laki',
+        ]);
+
+        User::create([
+            'id_role' => $sekretaris->id,
+            'nama' => 'Sekretaris',
+            'username' => 'sekretaris',
+            'email' => 'sekretaris@gkibetlehem.com',
+            'password' => Hash::make('sekretaris123'),
+            'no_hp' => '089876543210',
+            'alamat' => 'GKI Betlehem',
+            'jenis_kelamin' => 'Perempuan',
         ]);
     }
 }

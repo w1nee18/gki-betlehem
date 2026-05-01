@@ -18,7 +18,9 @@ class KebaktianController extends Controller
         $kebaktian = Kebaktian::with(['user', 'kategorial', 'detail'])
             ->orderBy('tanggal_kebaktian', 'desc')
             ->paginate(10);
-        return view('admin.kebaktian.index', compact('kebaktian'));
+        $kategorial = Kategorial::all();
+        $phmjList   = Phmj::where('status', 'Aktif')->get();
+        return view('admin.kebaktian.index', compact('kebaktian', 'kategorial', 'phmjList'));
     }
 
     public function create()

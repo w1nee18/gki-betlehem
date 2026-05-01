@@ -49,7 +49,6 @@
                     <li><a href="<?php echo e(route('functionaries.phmj')); ?>" class="dropdown-link">PHMJ</a></li>
                     <li><a href="<?php echo e(route('functionaries.coordinator')); ?>" class="dropdown-link">Koordinator Sektor</a>
                     </li>
-                    <li><a href="<?php echo e(route('functionaries.missionary')); ?>" class="dropdown-link">Unit Misioner</a></li>
                     <li><a href="<?php echo e(route('functionaries.categorical')); ?>" class="dropdown-link">Pelayanan
                             Kategorial</a></li>
                 </ul>

@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Dashboard') - GKI Betlehem</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/gkiLogo.png') }}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 </head>
 
 <body class="admin-body">
@@ -14,7 +16,7 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-sidebar-header">
-            <img src="{{ asset('images/2.png') }}" alt="Admin Logo" style="max-height: 75px; max-width: 100%; object-fit: contain;">
+            <img src="{{ asset('images/gkiLogo.png') }}" alt="GKI Betlehem" style="max-height: 75px; max-width: 100%; object-fit: contain;">
             <button class="mobile-close-btn" id="closeSidebarBtn"><i class="fas fa-times"></i></button>
         </div>
 
@@ -99,22 +101,12 @@
 
         <div class="admin-content">
             <div class="admin-content-inner">
-                @if (session('success'))
-                    <div class="admin-alert alert-success">
-                        <p>{{ session('success') }}</p>
-                    </div>
-                @endif
-                @if (session('error'))
-                    <div class="admin-alert"
-                        style="background:#fef2f2;border-color:#ef4444;color:#991b1b;border-left:4px solid #ef4444;">
-                        <p>{{ session('error') }}</p>
-                    </div>
-                @endif
                 @yield('content')
             </div>
         </div>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         const sidebar = document.getElementById('adminSidebar');
         const main = document.getElementById('adminMain');
@@ -136,6 +128,46 @@
 
         profileBtn.addEventListener('click', (e) => { e.stopPropagation(); profileDropdown.classList.toggle('show'); });
         window.addEventListener('click', () => { profileDropdown.classList.remove('show'); });
+
+        // ===== SweetAlert Flash Messages =====
+        @if(session('success'))
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: '{{ session('success') }}',
+                confirmButtonColor: '#1D3557',
+                confirmButtonText: 'OK',
+                timer: 3000,
+                timerProgressBar: true,
+            });
+        @endif
+        @if(session('error'))
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: '{{ session('error') }}',
+                confirmButtonColor: '#1D3557',
+            });
+        @endif
+
+        // ===== Global Delete Confirmation =====
+        function confirmDelete(form) {
+            Swal.fire({
+                title: 'Yakin ingin menghapus?',
+                text: 'Data yang dihapus tidak dapat dikembalikan.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: '<i class="fas fa-trash"></i> Ya, Hapus!',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        }
     </script>
 </body>
 

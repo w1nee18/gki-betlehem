@@ -20,9 +20,4 @@ class FunctionaryController extends Controller
     {
         return view('pages.functionaries.coordinator');
     }
-
-    public function missionary()
-    {
-        return view('pages.functionaries.missionary');
-    }
 }

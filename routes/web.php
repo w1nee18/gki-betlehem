@@ -7,16 +7,15 @@ use App\Http\Controllers\FunctionaryController;
 use App\Http\Controllers\InformationController;
 use App\Http\Controllers\DownloadController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\KontenController;
+use App\Http\Controllers\Admin\KategorialController;
+use App\Http\Controllers\Admin\PhmjController;
+use App\Http\Controllers\Admin\PhmjJabatanController;
+use App\Http\Controllers\Admin\KebaktianController;
+use App\Http\Controllers\Admin\RoleController;
 
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -39,7 +38,6 @@ Route::prefix('functionaries')->name('functionaries.')->group(function () {
     Route::get('/phmj', [FunctionaryController::class, 'phmj'])->name('phmj');
     Route::get('/categorical', [FunctionaryController::class, 'categorical'])->name('categorical');
     Route::get('/coordinator', [FunctionaryController::class, 'coordinator'])->name('coordinator');
-    Route::get('/missionary', [FunctionaryController::class, 'missionary'])->name('missionary');
 });
 
 // Informations
@@ -59,14 +57,6 @@ Route::prefix('downloads')->name('downloads.')->group(function () {
     Route::get('/worship', [DownloadController::class, 'worship'])->name('worship');
 });
 
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\KontenController;
-use App\Http\Controllers\Admin\KategorialController;
-use App\Http\Controllers\Admin\PhmjController;
-use App\Http\Controllers\Admin\PhmjJabatanController;
-use App\Http\Controllers\Admin\KebaktianController;
-use App\Http\Controllers\Admin\RoleController;
 
 // Admin Panel (Dilindungi sistem login)
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {

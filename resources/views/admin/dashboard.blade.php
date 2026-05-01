@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="dashboard-header">
-        <h2 class="page-greeting">Selamat Datang, Administrator 👋</h2>
+        <h2 class="page-greeting">Selamat Datang, {{ auth()->user()->username }} 👋</h2>
         <p class="page-subtitle">Ini adalah ringkasan data sistem GKI Betlehem saat ini.</p>
     </div>
 

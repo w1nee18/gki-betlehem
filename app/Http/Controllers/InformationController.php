@@ -29,18 +29,17 @@ class InformationController extends Controller
             ->orderBy('tanggal_konten', 'desc')
             ->paginate(6);
 
-        return view('pages.informations.news', compact('newsList'));
+        return view('pages.informations.news.index', compact('newsList'));
     }
 
     public function showNews($id)
     {
         $news = \App\Models\Konten::findOrFail($id);
-        
-        // Ensure it's a published news article
+
         if ($news->jenis_konten !== 'Berita' || $news->status !== 'publish') {
             abort(404);
         }
 
-        return view('pages.informations.news_show', compact('news'));
+        return view('pages.informations.news.show', compact('news'));
     }
 }

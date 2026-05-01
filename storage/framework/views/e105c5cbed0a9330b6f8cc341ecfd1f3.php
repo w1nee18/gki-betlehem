@@ -16,7 +16,7 @@
     <div>
         <div class="login-wrapper">
             <div class="login-header">
-                <img src="<?php echo e(asset('images/2.png')); ?>" alt="GKI Betlehem" style="max-height: 80px; object-fit: contain;">
+                <img src="<?php echo e(asset('images/gkiLogo.png')); ?>" alt="GKI Betlehem" style="max-height: 80px; object-fit: contain;">
                 <h1>Selamat Datang</h1>
                 <p>Silakan masuk untuk melanjutkan</p>
             </div>

@@ -104,7 +104,6 @@
             color: var(--primary-light) !important;
         }
         
-        /* Pagination custom styles if needed, usually Laravel provides default classes or we can override slightly */
         .pagination { display: flex; padding-left: 0; list-style: none; border-radius: 0.25rem; }
         .page-link { position: relative; display: block; padding: 0.5rem 0.75rem; margin-left: -1px; line-height: 1.25; color: var(--primary-color); background-color: #fff; border: 1px solid #dee2e6; }
         .page-item.active .page-link { z-index: 3; color: #fff; background-color: var(--primary-color); border-color: var(--primary-color); }
