@@ -11,41 +11,39 @@
                 PHMJ PERIODE 2025-2026
             </h1>
 
-            <div class="doc-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <div class="doc-content phmj-content-wrapper">
 
-                <div class="doc-item" style="margin-bottom: 2rem;">
-                    <h3 class="doc-heading" style="color: var(--primary-color); margin-bottom: 0.5rem;">KETUA MAJELIS JEMAAT
-                    </h3>
-                    <p class="doc-text" style="font-size: 1.2rem; font-weight: 600;">
+                <div class="doc-item phmj-item">
+                    <h3 class="doc-heading phmj-heading">KETUA MAJELIS JEMAAT</h3>
+                    <p class="doc-text phmj-name">
                         Pdt. JEVVI T. PANTOW, S. Th
                     </p>
                 </div>
 
-                <div class="doc-item" style="margin-bottom: 2rem;">
-                    <h3 class="doc-heading" style="color: var(--primary-color); margin-bottom: 0.5rem;">WAKIL KETUA</h3>
-                    <p class="doc-text" style="font-size: 1.2rem; font-weight: 600;">
+                <div class="doc-item phmj-item">
+                    <h3 class="doc-heading phmj-heading">WAKIL KETUA</h3>
+                    <p class="doc-text phmj-name">
                         Pnt. HANS HIMBER (PHMJ)
                     </p>
                 </div>
 
-                <div class="doc-item" style="margin-bottom: 2rem;">
-                    <h3 class="doc-heading" style="color: var(--primary-color); margin-bottom: 0.5rem;">SEKRETARIS</h3>
-                    <p class="doc-text" style="font-size: 1.2rem; font-weight: 600;">
+                <div class="doc-item phmj-item">
+                    <h3 class="doc-heading phmj-heading">SEKRETARIS</h3>
+                    <p class="doc-text phmj-name">
                         Pnt. YORGEN NUMBERI (PHMJ)
                     </p>
                 </div>
 
-                <div class="doc-item" style="margin-bottom: 2rem;">
-                    <h3 class="doc-heading" style="color: var(--primary-color); margin-bottom: 0.5rem;">WAKIL SEKRETARIS
-                    </h3>
-                    <p class="doc-text" style="font-size: 1.2rem; font-weight: 600;">
+                <div class="doc-item phmj-item">
+                    <h3 class="doc-heading phmj-heading">WAKIL SEKRETARIS</h3>
+                    <p class="doc-text phmj-name">
                         Pnt. MAKLON BOSEREN (PHMJ)
                     </p>
                 </div>
 
-                <div class="doc-item" style="margin-bottom: 2rem;">
-                    <h3 class="doc-heading" style="color: var(--primary-color); margin-bottom: 0.5rem;">BENDAHARA</h3>
-                    <p class="doc-text" style="font-size: 1.2rem; font-weight: 600;">
+                <div class="doc-item phmj-item">
+                    <h3 class="doc-heading phmj-heading">BENDAHARA</h3>
+                    <p class="doc-text phmj-name">
                         Sym. LILIANE IMBENAI/MATUI (PHMJ)
                     </p>
                 </div>

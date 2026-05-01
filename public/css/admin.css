@@ -248,9 +248,7 @@ ul {
     background-color: #f1f5f9;
 }
 
-.text-danger {
-    color: #ef4444 !important;
-}
+
 
 .logout-form {
     margin: 0;
@@ -515,10 +513,7 @@ ul {
     margin: 0;
 }
 
-.admin-alert .alert-title {
-    font-weight: bold;
-    margin-bottom: 4px;
-}
+
 
 /* Empty State */
 .empty-state {
@@ -931,4 +926,45 @@ select.form-control {
     position: sticky;
     bottom: 0;
     z-index: 2;
+}
+
+/* ==============================
+   LAYOUT & COMPONENT UTILITIES
+   ============================== */
+
+/* Logo sidebar admin */
+.admin-sidebar-logo {
+    max-height: 75px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Icon dropdown pada tombol profile */
+.profile-dropdown-icon {
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+/* Teks role pengguna di dropdown profile */
+.profile-role-text {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+/* Indikator status (lingkaran) di dropdown profile */
+.profile-role-indicator {
+    font-size: 0.5rem;
+    color: #22c55e;
+}
+
+/* Divider dalam dropdown profile */
+.profile-divider {
+    border: 0;
+    border-top: 1px solid var(--admin-border);
+    margin: 5px 0;
+}
+
+/* Utility flex grow */
+.flex-1 {
+    flex: 1;
 }

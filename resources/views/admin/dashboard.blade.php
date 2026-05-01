@@ -109,7 +109,7 @@
                                 <span class="day">{{ \Carbon\Carbon::parse($ibadah->tanggal_kebaktian)->format('d') }}</span>
                                 <span class="month">{{ \Carbon\Carbon::parse($ibadah->tanggal_kebaktian)->format('M') }}</span>
                             </div>
-                            <div class="item-content" style="flex:1;">
+                            <div class="item-content flex-1">
                                 <h4>{{ $ibadah->kategorial->nama_kategorial ?? 'Umum' }}</h4>
                                 <p class="item-meta">
                                     <i class="fas fa-map-marker-alt"></i>

@@ -23,7 +23,7 @@
                             Silahkan unduh warta jemaat edisi minggu ini untuk mengetahui jadwal pelayanan sepekan, laporan
                             keuangan, dan berita keluarga jemaat.
                         </p>
-                        <a href="#" class="btn btn-primary" style="margin-top: 1rem;">Download PDF</a>
+                        <a href="#" class="btn btn-primary btn-with-mt">Download PDF</a>
                     </div>
                 </div>
 
@@ -36,7 +36,7 @@
                         <p class="card-text">
                             Warta jemaat edisi awal tahun baru. Program kerja tahunan dan rencana anggaran.
                         </p>
-                        <a href="#" class="btn btn-secondary" style="margin-top: 1rem;">Download PDF</a>
+                        <a href="#" class="btn btn-secondary btn-with-mt">Download PDF</a>
                     </div>
                 </div>
             </div>

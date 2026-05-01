@@ -12,28 +12,25 @@
 
     <section class="section">
         <div class="container">
-            <ul style="list-style: none; padding: 0;">
-                <li
-                    style="background: white; padding: 1.5rem; margin-bottom: 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center;">
+            <ul class="worship-list">
+                <li class="worship-item">
                     <div>
-                        <h3 style="margin-bottom: 0.5rem; color: var(--primary-color);">Tata Ibadah Minggu Ini</h3>
-                        <p style="margin-bottom: 0; color: var(--text-muted);">Liturgi Minggu, 12 Januari 2025</p>
+                        <h3 class="worship-item-title">Tata Ibadah Minggu Ini</h3>
+                        <p class="worship-item-subtitle">Liturgi Minggu, 12 Januari 2025</p>
                     </div>
                     <a href="#" class="btn btn-primary">Unduh</a>
                 </li>
-                <li
-                    style="background: white; padding: 1.5rem; margin-bottom: 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center;">
+                <li class="worship-item">
                     <div>
-                        <h3 style="margin-bottom: 0.5rem; color: var(--text-dark);">Tata Ibadah Rumah Tangga</h3>
-                        <p style="margin-bottom: 0; color: var(--text-muted);">Panduan Ibadah Keluarga Sektor</p>
+                        <h3 class="worship-item-title text-dark-title">Tata Ibadah Rumah Tangga</h3>
+                        <p class="worship-item-subtitle">Panduan Ibadah Keluarga Sektor</p>
                     </div>
                     <a href="#" class="btn btn-secondary">Unduh</a>
                 </li>
-                <li
-                    style="background: white; padding: 1.5rem; margin-bottom: 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center;">
+                <li class="worship-item">
                     <div>
-                        <h3 style="margin-bottom: 0.5rem; color: var(--text-dark);">Tata Ibadah Pemuda</h3>
-                        <p style="margin-bottom: 0; color: var(--text-muted);">Liturgi Ibadah Kreatif Pemuda</p>
+                        <h3 class="worship-item-title text-dark-title">Tata Ibadah Pemuda</h3>
+                        <p class="worship-item-subtitle">Liturgi Ibadah Kreatif Pemuda</p>
                     </div>
                     <a href="#" class="btn btn-secondary">Unduh</a>
                 </li>

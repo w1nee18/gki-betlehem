@@ -16,7 +16,7 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-sidebar-header">
-            <img src="{{ asset('images/gkiLogo.png') }}" alt="GKI Betlehem" style="max-height: 75px; max-width: 100%; object-fit: contain;">
+            <img src="{{ asset('images/gkiLogo.png') }}" alt="GKI Betlehem" class="admin-sidebar-logo">
             <button class="mobile-close-btn" id="closeSidebarBtn"><i class="fas fa-times"></i></button>
         </div>
 
@@ -81,16 +81,16 @@
                     <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama) }}&background=1D3557&color=fff"
                         alt="Profile" class="profile-img">
                     <span class="profile-name">{{ Auth::user()->nama }}</span>
-                    <i class="fas fa-chevron-down" style="font-size:0.7rem;color:#94a3b8;"></i>
+                    <i class="fas fa-chevron-down profile-dropdown-icon"></i>
                 </button>
                 <div class="profile-dropdown" id="profileDropdown">
-                    <span class="dropdown-item" style="color:#94a3b8;font-size:0.8rem;">
-                        <i class="fas fa-circle" style="font-size:0.5rem;color:#22c55e;"></i>
+                    <span class="dropdown-item profile-role-text">
+                        <i class="fas fa-circle profile-role-indicator"></i>
                         {{ Auth::user()->role->nama_role }}
                     </span>
                     <a href="{{ route('home') }}" class="dropdown-item"><i class="fas fa-external-link-alt"></i> Ke
                         Beranda</a>
-                    <hr style="border:0;border-top:1px solid var(--admin-border);margin:5px 0;">
+                    <hr class="profile-divider">
                     <form method="POST" action="{{ route('logout') }}" class="logout-form">
                         @csrf
                         <button type="submit" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>

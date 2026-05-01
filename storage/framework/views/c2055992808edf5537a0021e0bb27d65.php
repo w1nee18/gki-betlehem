@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Koordinator Sektor - GKI Betlehem'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -19,7 +17,7 @@
                     Majelis Sektor.
                 </p>
 
-                <div class="grid-cols-2" style="margin-top: 2rem;">
+                <div class="grid-cols-2 coordinator-grid">
                     <div class="card">
                         <h3 class="card-title">Sektor I (Satu)</h3>
                         <p class="card-text"><strong>Koordinator:</strong> Pnt. [Nama Koordinator]</p>
