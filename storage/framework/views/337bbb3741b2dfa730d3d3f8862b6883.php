@@ -129,7 +129,7 @@ $sectors = [
 
             <!-- Pelayanan Kategorial Per Sektor -->
             <div class="schedule-section-header large">
-                <h2 class="schedule-section-title">Pelayanan Kategorial Per Sektor</h2>
+                <h2 class="schedule-section-title">Ibadah Pelayanan Kategorial Per Sektor</h2>
                 <p class="schedule-section-desc">Jadwal persekutuan kategorial tingkat sektor yang diadakan secara rutin. Pastikan untuk mencatat jadwal pelayanan Anda.</p>
             </div>
 

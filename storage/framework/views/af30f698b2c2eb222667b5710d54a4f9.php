@@ -2,9 +2,7 @@
     <div class="navbar-container">
         <div class="navbar-brand">
             <a href="<?php echo e(route('home')); ?>" class="brand-link">
-                
                 <img src="<?php echo e(asset('images/1.png')); ?>" alt="GKI Betlehem Logo" class="brand-logo brand-logo-white">
-                
                 <img src="<?php echo e(asset('images/2.png')); ?>" alt="GKI Betlehem Logo" class="brand-logo brand-logo-dark">
             </a>
         </div>
@@ -20,7 +18,6 @@
                 <a href="<?php echo e(route('home')); ?>" class="nav-link">Beranda</a>
             </li>
 
-            <!-- Updated About Us dropdown with new pages -->
             <li class="nav-item nav-dropdown">
                 <button class="nav-link dropdown-toggle" data-dropdown="about">
                     Tentang Kami
@@ -35,8 +32,6 @@
                 </ul>
             </li>
 
-            <!-- Updated About Us dropdown with new pages -->
-            <!-- Fungsionaris Dropdown -->
             <li class="nav-item nav-dropdown">
                 <button class="nav-link dropdown-toggle" data-dropdown="functionaries">
                     Fungsionaris
@@ -54,7 +49,6 @@
                 </ul>
             </li>
 
-            <!-- Updated Information dropdown -->
             <li class="nav-item nav-dropdown">
                 <button class="nav-link dropdown-toggle" data-dropdown="information">
                     Informasi
@@ -74,8 +68,7 @@
 
                 </ul>
             </li>
-
-            <!-- Updated Downloads dropdown -->
+            
             <li class="nav-item nav-dropdown">
                 <button class="nav-link dropdown-toggle" data-dropdown="downloads">
                     Unduhan
