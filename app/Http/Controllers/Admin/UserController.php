@@ -13,14 +13,10 @@ class UserController extends Controller
     public function index()
     {
         $users = User::with('role')->orderBy('created_at', 'desc')->paginate(10);
-        return view('admin.user.index', compact('users'));
+        $roles = Role::all();
+        return view('admin.user.index', compact('users', 'roles'));
     }
 
-    public function create()
-    {
-        $roles = Role::all();
-        return view('admin.user.create', compact('roles'));
-    }
 
     public function store(Request $request)
     {

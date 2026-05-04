@@ -16,7 +16,7 @@
     <div>
         <div class="login-wrapper">
             <div class="login-header">
-                <img src="{{ asset('images/gkiLogo.png') }}" alt="GKI Betlehem">
+                <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem">
                 <h1>Selamat Datang</h1>
                 <p>Silakan masuk untuk melanjutkan</p>
             </div>
@@ -73,7 +73,7 @@
                 </div>
 
                 <button type="submit" class="btn-submit">
-                    Login
+                    MASUK
                     <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 12h14" />

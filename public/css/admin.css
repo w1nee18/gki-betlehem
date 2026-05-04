@@ -4,17 +4,17 @@
 
 /* Base Variables & Reset taken from main style or custom for Admin */
 :root {
-    --admin-primary: #1D3557;
-    --admin-primary-light: #457B9D;
-    --admin-bg: #F8FAFC;
+    --admin-primary: #966838;
+    --admin-primary-light: #AF8151;
+    --admin-bg: #f8fafc;
     --admin-sidebar-bg: #ffffff;
-    --admin-sidebar-hover: #f1f5f9;
+    --admin-sidebar-hover: #F4EFE6;
     --admin-border: #e2e8f0;
-    --admin-text-dark: #334155;
-    --admin-text-muted: #64748b;
+    --admin-text-dark: #000000;
+    --admin-text-muted: #4b5563;
     --admin-white: #ffffff;
-    --admin-active-bg: #eff6ff;
-    --admin-active-text: #1d4ed8;
+    --admin-active-bg: #D3C3AD;
+    --admin-active-text: #000000;
     --admin-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     --transition-fast: 0.2s ease;
 }
@@ -103,7 +103,7 @@ ul {
     padding: 12px 24px 6px 24px;
     font-size: 0.70rem;
     text-transform: uppercase;
-    color: #94a3b8;
+    color: var(--admin-text-muted);
     font-weight: 600;
     letter-spacing: 0.05em;
     margin-top: 8px;
@@ -117,7 +117,7 @@ ul {
     border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 500;
-    color: #475569;
+    color: var(--admin-text-dark);
     transition: var(--transition-fast);
 }
 
@@ -131,7 +131,7 @@ ul {
 
 .admin-menu-link:hover {
     background-color: var(--admin-sidebar-hover);
-    color: #0f172a;
+    color: var(--admin-primary);
 }
 
 .admin-menu-link.active {
@@ -245,7 +245,7 @@ ul {
 }
 
 .dropdown-item:hover {
-    background-color: #f1f5f9;
+    background-color: var(--admin-sidebar-hover);
 }
 
 
@@ -271,7 +271,7 @@ ul {
 }
 
 .logout-btn:hover {
-    background-color: #f1f5f9;
+    background-color: var(--admin-sidebar-hover);
 }
 
 /* ==============================
@@ -659,7 +659,7 @@ ul {
 }
 
 .btn-admin-primary:hover {
-    background: #162842;
+    background: #734A23;
     transform: translateY(-1px);
     box-shadow: var(--admin-shadow);
     color: var(--admin-white);
@@ -682,7 +682,7 @@ ul {
 }
 
 .btn-admin-secondary:hover {
-    background: #f1f5f9;
+    background: var(--admin-sidebar-hover);
     color: var(--admin-primary);
 }
 

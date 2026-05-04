@@ -4,25 +4,25 @@
 
 :root {
     /* Colors - Custom Palette */
-    --primary-color: #1D3557;
-    /* Navy Blue */
-    --primary-light: #457B9D;
-    /* Steel Blue */
-    --primary-dark: #162842;
-    /* Darker Navy */
-    --accent-color: #457B9D;
-    /* Steel Blue */
+    --primary-color: #966838;
+    /* Medium Golden Brown */
+    --primary-light: #AF8151;
+    /* Soft Golden Brown */
+    --primary-dark: #734A23;
+    /* Darker Golden Brown */
+    --accent-color: #D3C3AD;
+    /* Light Beige/Sand Accent */
 
     --bg-white: #ffffff;
-    --bg-light: #F1FAEE;
-    /* Soft White */
-    --bg-medium: #e9ecef;
+    --bg-light: #F8F5F0;
+    /* Very Light Beige */
+    --bg-medium: #D3C3AD;
 
-    --text-dark: #1D3557;
-    /* Navy for clear text */
-    --text-medium: #6D6875;
+    --text-dark: #000000;
+    /* Very Dark text */
+    --text-medium: #4b5563;
     /* Muted Gray */
-    --text-muted: #6D6875;
+    --text-muted: #4b5563;
 
     --border-color: #dee2e6;
 
@@ -333,6 +333,7 @@ p {
     opacity: 1;
     display: block;
 }
+
 .brand-logo-dark {
     display: none;
     opacity: 0;
@@ -343,6 +344,7 @@ p {
     display: none;
     opacity: 0;
 }
+
 .navbar.scrolled .brand-logo-dark {
     display: block;
     opacity: 1;
@@ -607,21 +609,26 @@ p {
         align-items: center;
         gap: 2rem;
     }
+
     .navbar-brand {
         margin-right: 0;
         flex-shrink: 0;
     }
+
     .nav-menu {
         flex: 1;
         justify-content: center;
     }
+
     .nav-login.desktop-login-only {
         display: block;
         flex-shrink: 0;
     }
+
     .mobile-login-only {
         display: none !important;
     }
+
     .nav-login .btn-login {
         margin-left: 0;
     }
@@ -784,7 +791,7 @@ p {
    ============================== */
 
 .hero {
-    background: linear-gradient(rgba(19, 15, 10, 0.55), rgba(19, 15, 10, 0.4)), url('../images/church-altar.jpg');
+    background: linear-gradient(rgba(19, 15, 10, 0.55), rgba(19, 15, 10, 0.4)), url('../images/dalamBetlehem.png');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -1069,14 +1076,15 @@ p {
    ============================== */
 
 .footer {
-    background-color: var(--primary-dark);
-    color: var(--bg-white);
-    padding: var(--spacing-xxl) var(--spacing-md) var(--spacing-md);
+    background-color: var(--bg-medium);
+    color: var(--text-dark);
+    padding: var(--spacing-xxl) 0 0;
 }
 
 .footer-container {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 var(--spacing-md);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: var(--spacing-xl);
@@ -1092,18 +1100,18 @@ p {
     font-size: var(--font-size-lg);
     font-weight: 700;
     margin-bottom: var(--spacing-md);
-    color: var(--bg-white);
+    color: var(--text-dark);
 }
 
 .footer-heading {
     font-size: var(--font-size-base);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: var(--spacing-md);
-    color: var(--primary-light);
+    color: var(--text-dark);
 }
 
 .footer-text {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--text-dark);
     line-height: var(--line-height-relaxed);
     margin-bottom: var(--spacing-sm);
     font-size: var(--font-size-sm);
@@ -1118,21 +1126,25 @@ p {
 }
 
 .footer-link {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--text-dark);
     transition: var(--transition);
     display: block;
     font-size: var(--font-size-sm);
 }
 
 .footer-link:hover {
-    color: var(--primary-light);
+    color: var(--primary-color);
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: var(--spacing-lg);
+    background-color: var(--primary-color);
+    padding: 12px 24px;
     text-align: center;
-    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: var(--bg-white);
     font-size: var(--font-size-sm);
 }
 
@@ -1725,8 +1737,8 @@ body.login-page * {
 
 .login-page .form-input:focus {
     outline: none;
-    border-color: #457B9D;
-    box-shadow: 0 0 0 3px rgba(29, 53, 87, 0.15);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(150, 104, 56, 0.15);
 }
 
 .login-page .form-input::placeholder {
@@ -1736,7 +1748,7 @@ body.login-page * {
 .login-page .btn-submit {
     width: 100%;
     padding: 0.875rem;
-    background-color: #1D3557;
+    background-color: var(--primary-color);
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -1752,7 +1764,7 @@ body.login-page * {
 }
 
 .login-page .btn-submit:hover {
-    background-color: #457B9D;
+    background-color: var(--primary-dark);
     transform: translateY(-1px);
 }
 
@@ -1771,7 +1783,7 @@ body.login-page * {
 }
 
 .login-page .footer-links a {
-    color: #457B9D;
+    color: var(--primary-color);
     text-decoration: none;
     font-size: 0.875rem;
     font-weight: 500;
@@ -1779,7 +1791,7 @@ body.login-page * {
 }
 
 .login-page .footer-links a:hover {
-    color: #1D3557;
+    color: var(--primary-dark);
     text-decoration: underline;
 }
 
@@ -1802,7 +1814,7 @@ body.login-page * {
 }
 
 .login-page .back-to-home a:hover {
-    color: #1D3557;
+    color: var(--primary-dark);
 }
 
 /* Responsive adjustments for Login Page on Mobile */
@@ -1950,7 +1962,7 @@ body.login-page * {
     border-radius: 16px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
     overflow: hidden;
 }
 
@@ -2154,32 +2166,32 @@ body.login-page * {
     .schedule-grid-3 {
         grid-template-columns: 1fr;
     }
-    
+
     .sector-header {
         padding: 1.5rem 1.5rem 0 1.5rem;
         flex-direction: column;
         align-items: flex-start;
     }
-    
+
     .sector-content {
         padding: 1.5rem;
         grid-template-columns: 1fr;
     }
-    
+
     .sector-unsur-grid {
         grid-template-columns: 75px 1fr;
         font-size: 0.9rem;
     }
-    
+
     .sector-unsur-badge {
         font-size: 0.75rem;
         padding: 4px 10px;
     }
-    
+
     .sector-unsur-title {
         font-size: 1rem;
     }
-    
+
     .sector-ksp-family {
         font-size: 0.95rem;
     }
@@ -2215,20 +2227,23 @@ body.login-page * {
 /* Image wrapper di dalam news card */
 .news-image-wrapper {
     position: relative;
-    height: 220px;
+    height: 250px;
     overflow: hidden;
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border-color);
 }
 
 /* Gambar dalam news card */
 .news-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     transition: transform 0.5s ease;
 }
 
 .news-card:hover .news-image {
-    transform: scale(1.08);
+    transform: scale(1.05);
 }
 
 /* Placeholder jika bukan gambar */

@@ -16,7 +16,7 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="admin-sidebar-header">
-            <img src="{{ asset('images/gkiLogo.png') }}" alt="GKI Betlehem" class="admin-sidebar-logo">
+            <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem" class="admin-sidebar-logo">
             <button class="mobile-close-btn" id="closeSidebarBtn"><i class="fas fa-times"></i></button>
         </div>
 
@@ -78,7 +78,7 @@
 
             <div class="profile-menu">
                 <button class="profile-btn" id="profileBtn">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama) }}&background=1D3557&color=fff"
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama) }}&background=966838&color=fff"
                         alt="Profile" class="profile-img">
                     <span class="profile-name">{{ Auth::user()->nama }}</span>
                     <i class="fas fa-chevron-down profile-dropdown-icon"></i>
@@ -135,7 +135,7 @@
                 icon: 'success',
                 title: 'Berhasil!',
                 text: '{{ session('success') }}',
-                confirmButtonColor: '#1D3557',
+                confirmButtonColor: '#966838',
                 confirmButtonText: 'OK',
                 timer: 3000,
                 timerProgressBar: true,
@@ -146,7 +146,7 @@
                 icon: 'error',
                 title: 'Gagal!',
                 text: '{{ session('error') }}',
-                confirmButtonColor: '#1D3557',
+                confirmButtonColor: '#966838',
             });
         @endif
 

@@ -65,7 +65,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     // Khusus Admin — Manajemen User
     Route::middleware('role:Admin')->group(function () {
-        Route::resource('user', UserController::class)->except(['show']);
+        Route::resource('user', UserController::class)->except(['show', 'create']);
     });
 
     // Khusus Sekretaris — CRUD Data Operasional

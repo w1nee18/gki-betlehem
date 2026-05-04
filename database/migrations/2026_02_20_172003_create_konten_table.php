@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->unsignedBigInteger('id_user');
             $table->string('jenis_konten', 50);
-            $table->string('judul_konten', 50);
+            $table->string('judul_konten', 255);
             $table->longText('deskripsi')->nullable();
             $table->dateTime('tanggal_konten');
             $table->string('dokumen', 255)->nullable();
