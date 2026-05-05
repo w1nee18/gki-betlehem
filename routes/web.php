@@ -42,7 +42,6 @@ Route::prefix('functionaries')->name('functionaries.')->group(function () {
 
 // Informations
 Route::prefix('informations')->name('informations.')->group(function () {
-    Route::get('/catechism', [InformationController::class, 'catechism'])->name('catechism');
     Route::get('/donation', [InformationController::class, 'donation'])->name('donation');
     Route::get('/schedule', [InformationController::class, 'schedule'])->name('schedule');
 
@@ -78,4 +77,3 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::resource('role', RoleController::class)->except(['show']);
     });
 });
-

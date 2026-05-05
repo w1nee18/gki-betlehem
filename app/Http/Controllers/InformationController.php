@@ -6,11 +6,6 @@ use Illuminate\Http\Request;
 
 class InformationController extends Controller
 {
-    public function catechism()
-    {
-        return view('pages.informations.catechism');
-    }
-
     public function donation()
     {
         return view('pages.informations.donation');

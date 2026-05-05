@@ -17,6 +17,17 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        return view('pages.home.index', compact('latestNews'));
+        $latestKegiatan = \App\Models\Konten::where('jenis_konten', 'Kegiatan')
+            ->where('status', 'publish')
+            ->orderBy('tanggal_konten', 'desc')
+            ->take(2)
+            ->get();
+
+        $latestWarta = \App\Models\Konten::where('jenis_konten', 'Warta Jemaat')
+            ->where('status', 'publish')
+            ->orderBy('tanggal_konten', 'desc')
+            ->first();
+
+        return view('pages.home.index', compact('latestNews', 'latestKegiatan', 'latestWarta'));
     }
 }

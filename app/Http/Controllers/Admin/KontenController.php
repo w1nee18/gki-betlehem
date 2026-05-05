@@ -13,9 +13,9 @@ class KontenController extends Controller
     const JENIS_KONTEN = [
         'Warta Jemaat',
         'Tata Ibadah',
+        'Kegiatan',
         'Formulir Lainnya',
         'Berita',
-        'Event',
     ];
 
     public function index(Request $request)
@@ -144,9 +144,9 @@ class KontenController extends Controller
         return match ($jenisKonten) {
             'Warta Jemaat'    => 'konten/warta-jemaat',
             'Tata Ibadah'     => 'konten/tata-ibadah',
+            'Kegiatan'        => 'konten/kegiatan',
             'Formulir Lainnya' => 'konten/formulir',
             'Berita'          => 'konten/berita',
-            'Event'           => 'konten/event',
             default           => 'konten/lainnya',
         };
     }

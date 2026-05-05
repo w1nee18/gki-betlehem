@@ -12,38 +12,84 @@
 
     <section class="section">
         <div class="container">
-            <div class="doc-content">
-                <p class="doc-text">
-                    Untuk menjangkau pelayanan yang lebih dekat dengan warga jemaat, GKI Betlehem membagi wilayah pelayanan
-                    menjadi beberapa Sektor (Rayon). Setiap sektor dipimpin oleh seorang Koordinator yang dibantu oleh
-                    Majelis Sektor.
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 4rem;">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-medium);">
+                    GKI Betlehem membagi wilayah pelayanan menjadi 5 Sektor untuk memastikan setiap warga jemaat mendapatkan
+                    pelayanan pastoral yang maksimal dan terjangkau di lingkungan tempat tinggal masing-masing.
                 </p>
+            </div>
 
-                <div class="grid-cols-2 coordinator-grid">
-                    <div class="card">
-                        <h3 class="card-title">Sektor I (Satu)</h3>
-                        <p class="card-text"><strong>Koordinator:</strong> Pnt. [Nama Koordinator]</p>
-                        <p class="card-text">Wilayah Pelayanan: [Area/Kompleks]</p>
+            <div class="phmj-premium-grid-flex">
+                <!-- Sektor Sikhem -->
+                <div class="phmj-premium-card">
+                    <div class="member-avatar-circle">
+                        <i class="fas fa-church"></i>
                     </div>
-
-                    <div class="card">
-                        <h3 class="card-title">Sektor II (Dua)</h3>
-                        <p class="card-text"><strong>Koordinator:</strong> Pnt. [Nama Koordinator]</p>
-                        <p class="card-text">Wilayah Pelayanan: [Area/Kompleks]</p>
-                    </div>
-
-                    <div class="card">
-                        <h3 class="card-title">Sektor III (Tiga)</h3>
-                        <p class="card-text"><strong>Koordinator:</strong> Pnt. [Nama Koordinator]</p>
-                        <p class="card-text">Wilayah Pelayanan: [Area/Kompleks]</p>
-                    </div>
-
-                    <div class="card">
-                        <h3 class="card-title">Sektor IV (Empat)</h3>
-                        <p class="card-text"><strong>Koordinator:</strong> Pnt. [Nama Koordinator]</p>
-                        <p class="card-text">Wilayah Pelayanan: [Area/Kompleks]</p>
+                    <div class="phmj-premium-label">Sektor I</div>
+                    <div class="phmj-premium-name">Sikhem</div>
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
+                        </p>
+                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
                     </div>
                 </div>
+
+                <!-- Sektor Moria -->
+                <div class="phmj-premium-card">
+                    <div class="member-avatar-circle">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <div class="phmj-premium-label">Sektor II</div>
+                    <div class="phmj-premium-name">Moria</div>
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
+                        </p>
+                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
+                    </div>
+                </div>
+
+                <!-- Sektor Galilea -->
+                <div class="phmj-premium-card">
+                    <div class="member-avatar-circle">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <div class="phmj-premium-label">Sektor III</div>
+                    <div class="phmj-premium-name">Galilea</div>
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
+                        </p>
+                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
+                    </div>
+                </div>
+
+                <!-- Sektor Kalvari -->
+                <div class="phmj-premium-card">
+                    <div class="member-avatar-circle">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <div class="phmj-premium-label">Sektor IV</div>
+                    <div class="phmj-premium-name">Kalvari</div>
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
+                        </p>
+                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
+                    </div>
+                </div>
+
+                <!-- Sektor Betania -->
+                <div class="phmj-premium-card">
+                    <div class="member-avatar-circle">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <div class="phmj-premium-label">Sektor V</div>
+                    <div class="phmj-premium-name">Betania</div>
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
+                        </p>
+                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>

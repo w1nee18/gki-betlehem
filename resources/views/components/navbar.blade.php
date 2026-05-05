@@ -60,7 +60,6 @@
                 <ul class="dropdown-menu" id="information">
                     <li><a href="{{ route('informations.news') }}" class="dropdown-link">Berita</a></li>
                     <li><a href="{{ route('informations.schedule') }}" class="dropdown-link">Jadwal Ibadah</a></li>
-                    <li><a href="{{ route('informations.catechism') }}" class="dropdown-link">Katekisasi</a></li>
                     <li><a href="{{ route('informations.donation') }}" class="dropdown-link">Persembahan & Donasi</a>
                     </li>
 

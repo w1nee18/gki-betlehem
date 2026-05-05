@@ -83,47 +83,23 @@ $sectors = [
             <div class="schedule-grid-3">
                 <!-- Ibadah Sekolah Minggu -->
                 <div class="schedule-card">
-                    <div class="schedule-card-header">
-                        <i class="fas fa-child schedule-card-icon"></i>
-                        <span class="schedule-card-badge">Pagi</span>
-                    </div>
                     <h3 class="schedule-card-title">Ibadah Sekolah Minggu</h3>
-                    <div class="schedule-card-time">
-                        <i class="far fa-clock"></i> 07:00 WIT
-                    </div>
-                    <div class="schedule-card-location">
-                        <i class="fas fa-map-marker-alt"></i> Ruang Utama Lantai 2
-                    </div>
+                    <div class="schedule-card-time">07:00 WIT</div>
+                    <div class="schedule-card-location">Ruang Utama Lantai 2</div>
                 </div>
 
                 <!-- Ibadah Minggu Gabungan Pagi -->
                 <div class="schedule-card">
-                    <div class="schedule-card-header">
-                        <i class="fas fa-church schedule-card-icon"></i>
-                        <span class="schedule-card-badge utama">UTAMA</span>
-                    </div>
                     <h3 class="schedule-card-title">Ibadah Minggu Gabungan</h3>
-                    <div class="schedule-card-time">
-                        <i class="far fa-clock"></i> 09:00 WIT
-                    </div>
-                    <div class="schedule-card-location">
-                        <i class="fas fa-map-marker-alt"></i> Ruang Utama Gereja
-                    </div>
+                    <div class="schedule-card-time">09:00 WIT</div>
+                    <div class="schedule-card-location">Ruang Utama Gereja</div>
                 </div>
 
                 <!-- Ibadah Minggu Gabungan Sore -->
                 <div class="schedule-card">
-                    <div class="schedule-card-header">
-                        <i class="fas fa-sun schedule-card-icon"></i>
-                        <span class="schedule-card-badge">Sore</span>
-                    </div>
                     <h3 class="schedule-card-title">Ibadah Minggu Gabungan</h3>
-                    <div class="schedule-card-time">
-                        <i class="far fa-clock"></i> 16:00 WIT
-                    </div>
-                    <div class="schedule-card-location">
-                        <i class="fas fa-map-marker-alt"></i> Ruang Utama Gereja
-                    </div>
+                    <div class="schedule-card-time">16:00 WIT</div>
+                    <div class="schedule-card-location">Ruang Utama Gereja</div>
                 </div>
             </div>
 

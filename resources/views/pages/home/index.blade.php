@@ -17,12 +17,105 @@
         </div>
     </section>
 
-    <!-- Berita & Event Terkini Section -->
+    <!-- Verse of the Day -->
+    <section class="section section-verse">
+        <div class="container">
+            <blockquote class="verse-blockquote">
+                "Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal,
+                supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal."
+            </blockquote>
+            <cite class="verse-cite">Yohanes 3:16</cite>
+        </div>
+    </section>
+
+    <!-- Service Schedule Section -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Jadwal Ibadah</h2>
+            <div class="schedule-grid-3">
+                <div class="schedule-card">
+                    <h3 class="schedule-card-title">Ibadah Sekolah Minggu</h3>
+                    <div class="schedule-card-time">07:00 WIT</div>
+                    <div class="schedule-card-location">Ruang Utama Lantai 2</div>
+                </div>
+                <div class="schedule-card">
+                    <h3 class="schedule-card-title">Ibadah Minggu Gabungan</h3>
+                    <div class="schedule-card-time">09:00 WIT</div>
+                    <div class="schedule-card-location">Ruang Utama Gereja</div>
+                </div>
+                <div class="schedule-card">
+                    <h3 class="schedule-card-title">Ibadah Minggu Gabungan</h3>
+                    <div class="schedule-card-time">16:00 WIT</div>
+                    <div class="schedule-card-location">Ruang Utama Gereja</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="{{ route('informations.schedule') }}" class="btn btn-secondary">Lihat Jadwal Lengkap</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warta & Kegiatan Section -->
     <section class="section">
         <div class="container">
-            <div class="section-header-centered">
-                <h2 class="section-title">Berita</h2>
+            <h2 class="section-title">Warta &amp; Kegiatan</h2>
+            <div class="grid-cols-2">
+                <div class="event-list">
+                    @forelse($latestKegiatan as $kegiatan)
+                        <div class="event-item">
+                            <div class="event-date">
+                                <span
+                                    class="date-day">{{ \Carbon\Carbon::parse($kegiatan->tanggal_konten)->format('d') }}</span>
+                                <span
+                                    class="date-month">{{ \Carbon\Carbon::parse($kegiatan->tanggal_konten)->translatedFormat('M') }}</span>
+                            </div>
+                            <div class="event-details">
+                                <span class="event-category-label">Kegiatan</span>
+                                <h3 class="event-title-sm">{{ $kegiatan->judul_konten }}</h3>
+                                <p class="event-text-no-margin">{{ Str::limit(strip_tags($kegiatan->deskripsi), 100) }}</p>
+                                @if($kegiatan->dokumen)
+                                    <a href="{{ asset('storage/' . $kegiatan->dokumen) }}" target="_blank"
+                                        style="font-size: 0.85rem; color: var(--primary-color); font-weight: 600; text-decoration: underline; margin-top: 0.5rem; display: inline-block;">Lihat
+                                        Detail / Lampiran</a>
+                                @endif
+                            </div>
+                        </div>
+                    @empty
+                        <div
+                            style="padding: 2rem; text-align: center; background: var(--bg-light); border-radius: 12px; height: 100%; display: flex; align-items: center; justify-content: center;">
+                            <p style="color: var(--text-muted);">Belum ada kegiatan terbaru.</p>
+                        </div>
+                    @endforelse
+                </div>
+
+                <div class="card warta-card">
+                    <div class="card-body warta-card-body">
+                        <h3 class="warta-card-title">Warta Jemaat Terbaru</h3>
+                        @if($latestWarta)
+                            <p class="warta-card-text" style="margin-bottom: 1.5rem;">
+                                {{ $latestWarta->judul_konten }} <br>
+                                <small>Dipublikasikan pada:
+                                    {{ \Carbon\Carbon::parse($latestWarta->tanggal_konten)->translatedFormat('d M Y') }}</small>
+                            </p>
+                            <div>
+                                <a href="{{ asset('storage/' . $latestWarta->dokumen) }}" target="_blank"
+                                    class="btn btn-warta">Download Warta</a>
+                            </div>
+                        @else
+                            <p class="warta-card-text">
+                                Belum ada warta jemaat terbaru untuk diunduh.
+                            </p>
+                        @endif
+                    </div>
+                </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Berita Terkini Section -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Berita Terbaru</h2>
 
             <div class="news-grid">
 
@@ -40,8 +133,7 @@
                             @endphp
 
                             @if($isImage)
-                                <img src="{{ asset('storage/' . $news->dokumen) }}"
-                                    alt="{{ $news->judul_konten }}"
+                                <img src="{{ asset('storage/' . $news->dokumen) }}" alt="{{ $news->judul_konten }}"
                                     class="news-image">
                             @else
                                 <div class="news-image-placeholder">
@@ -54,7 +146,9 @@
                             <h3 class="news-title">{{ $news->judul_konten }}</h3>
 
                             <div class="news-meta">
-                                by {{ $news->user->nama ?? 'Admin' }} | {{ \Carbon\Carbon::parse($news->tanggal_konten)->translatedFormat('M d, Y') }} | {{ $news->jenis_konten }}
+                                by {{ $news->user->nama ?? 'Admin' }} |
+                                {{ \Carbon\Carbon::parse($news->tanggal_konten)->translatedFormat('M d, Y') }} |
+                                {{ $news->jenis_konten }}
                             </div>
 
                             <p class="news-excerpt">
@@ -87,89 +181,6 @@
 
             </div>
 
-        </div>
-    </section>
-
-    <!-- Service Schedule Section -->
-    <section class="section section-light">
-        <div class="container">
-            <h2 class="section-title">Jadwal Ibadah</h2>
-            <div class="grid-cols-3">
-                <div class="service-card">
-                    <h3 class="service-title">Ibadah Umum 1</h3>
-                    <p class="service-text">Minggu, 07:00 WIB</p>
-                    <p class="service-text-sm">Di Gereja &amp; Live Stream</p>
-                </div>
-                <div class="service-card">
-                    <h3 class="service-title">Ibadah Umum 2</h3>
-                    <p class="service-text">Minggu, 09:30 WIB</p>
-                    <p class="service-text-sm">Di Gereja &amp; Live Stream</p>
-                </div>
-                <div class="service-card">
-                    <h3 class="service-title">Ibadah Umum 3</h3>
-                    <p class="service-text">Minggu, 17:00 WIB</p>
-                    <p class="service-text-sm">Di Gereja</p>
-                </div>
-            </div>
-            <div style="text-align: center; margin-top: 2rem;">
-                <a href="{{ route('informations.schedule') }}" class="btn btn-secondary">Lihat Jadwal Lengkap</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- News & Events Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Warta &amp; Kegiatan</h2>
-            <div class="grid-cols-2">
-                <div class="event-list">
-                    <div class="event-item">
-                        <div class="event-date">
-                            <span class="date-day">12</span>
-                            <span class="date-month">Jan</span>
-                        </div>
-                        <div class="event-details">
-                            <span class="event-category-label">Kegiatan</span>
-                            <h3 class="event-title-sm">Persekutuan Doa Pelayan</h3>
-                            <p class="event-text-no-margin">Pukul 19:00 WIB di Ruang Konsistori.</p>
-                        </div>
-                    </div>
-                    <div class="event-item">
-                        <div class="event-date">
-                            <span class="date-day">15</span>
-                            <span class="date-month">Jan</span>
-                        </div>
-                        <div class="event-details">
-                            <span class="event-category-label">Pemuda</span>
-                            <h3 class="event-title-sm">Ibadah Komisi Pemuda</h3>
-                            <p class="event-text-no-margin">Tema: "New Beginning". Pukul 18:00 WIB.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="card warta-card">
-                    <div class="card-body warta-card-body">
-                        <h3 class="warta-card-title">Warta Jemaat Terbaru</h3>
-                        <p class="warta-card-text">
-                            Unduh warta jemaat minggu ini untuk mendapatkan informasi selengkapnya mengenai pelayanan dan
-                            laporan keuangan.
-                        </p>
-                        <div>
-                            <a href="{{ route('downloads.news') }}" class="btn btn-warta">Download Warta</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Verse of the Day -->
-    <section class="section section-light section-verse">
-        <div class="container">
-            <blockquote class="verse-blockquote">
-                "Segala tulisan yang diilhamkan Allah memang bermanfaat untuk mengajar, untuk menyatakan kesalahan, untuk
-                memperbaiki kelakuan dan untuk mendidik orang dalam kebenaran."
-            </blockquote>
-            <cite class="verse-cite">2 Timotius 3:16</cite>
         </div>
     </section>
 @endsection

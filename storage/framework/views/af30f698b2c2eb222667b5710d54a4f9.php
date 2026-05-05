@@ -60,7 +60,6 @@
                 <ul class="dropdown-menu" id="information">
                     <li><a href="<?php echo e(route('informations.news')); ?>" class="dropdown-link">Berita</a></li>
                     <li><a href="<?php echo e(route('informations.schedule')); ?>" class="dropdown-link">Jadwal Ibadah</a></li>
-                    <li><a href="<?php echo e(route('informations.catechism')); ?>" class="dropdown-link">Katekisasi</a></li>
                     <li><a href="<?php echo e(route('informations.donation')); ?>" class="dropdown-link">Persembahan & Donasi</a>
                     </li>
 

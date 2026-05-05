@@ -1,8 +1,8 @@
-@extends('layouts.app')
 
-@section('title', 'Katekisasi - GKI Betlehem')
 
-@section('content')
+<?php $__env->startSection('title', 'Katekisasi - GKI Betlehem'); ?>
+
+<?php $__env->startSection('content'); ?>
     <section class="hero hero-small">
         <div class="hero-content">
             <h1 class="hero-title">Katekisasi</h1>
@@ -28,7 +28,7 @@
                         <li>Membawa fotokopi Surat Baptis Anak.</li>
                         <li>Membawa surat pengantar dari koordinator sektor/rayon.</li>
                         <li>Mengisi formulir pendaftaran yang tersedia di kantor gereja atau <a
-                                href="{{ route('downloads.form') }}">unduh disini</a>.</li>
+                                href="<?php echo e(route('downloads.form')); ?>">unduh disini</a>.</li>
                     </ul>
                 </div>
 
@@ -43,4 +43,5 @@
             </div>
         </div>
     </section>
-@endsection
+<?php $__env->stopSection(); ?>
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/pages/informations/catechism.blade.php ENDPATH**/ ?>
