@@ -13,6 +13,8 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     protected $table = 'users';
+    
+    protected $with = ['role'];
 
     protected $fillable = [
         'id_role',

@@ -168,6 +168,28 @@
                 }
             });
         }
+
+        // ===== Global Modal Functions =====
+        function openModal(id) {
+            const el = typeof id === 'string' ? document.getElementById(id) : id;
+            if (el) { el.classList.add('active'); document.body.style.overflow = 'hidden'; }
+        }
+        function closeModal(overlay) {
+            const el = typeof overlay === 'string' ? document.getElementById(overlay) : overlay;
+            if (el) { el.classList.remove('active'); document.body.style.overflow = ''; }
+        }
+
+        // Close modal when clicking outside (on overlay)
+        document.addEventListener('click', e => {
+            if (e.target.classList.contains('modal-overlay')) closeModal(e.target);
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(o => closeModal(o));
+            }
+        });
     </script>
 </body>
 

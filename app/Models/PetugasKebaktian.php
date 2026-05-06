@@ -15,6 +15,7 @@ class PetugasKebaktian extends Model
     protected $fillable = [
         'id_kebaktian',
         'id_phmj',
+        'nama_petugas',
         'pelayanan',
     ];
 

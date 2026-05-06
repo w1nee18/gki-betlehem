@@ -35,14 +35,18 @@
                             <td>{{ \Carbon\Carbon::parse($item->periode_mulai)->format('Y') }} -
                                 {{ $item->periode_selesai ? \Carbon\Carbon::parse($item->periode_selesai)->format('Y') : 'Sekarang' }}
                             </td>
-                            <td><span class="badge {{ $item->status == 'Aktif' ? 'green' : 'yellow' }}">{{ $item->status }}</span>
+                            <td><span
+                                    class="badge {{ $item->status == 'Aktif' ? 'green' : 'yellow' }}">{{ $item->status }}</span>
                             </td>
                             <td class="action-cell">
-                                <a href="{{ route('admin.phmj.edit', $item) }}" class="btn-sm btn-edit"><i
-                                        class="fas fa-edit"></i></a>
+                                <button type="button" class="btn-sm btn-edit"
+                                    onclick="openModal('modalEditPhmj{{ $item->id }}')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
                                 <form action="{{ route('admin.phmj.destroy', $item) }}" method="POST" style="display:inline;">
                                     @csrf @method('DELETE')
-                                    <button type="button" class="btn-sm btn-delete" onclick="confirmDelete(this.closest('form'))"><i class="fas fa-trash"></i></button>
+                                    <button type="button" class="btn-sm btn-delete"
+                                        onclick="confirmDelete(this.closest('form'))"><i class="fas fa-trash"></i></button>
                                 </form>
                             </td>
                         </tr>
@@ -58,98 +62,143 @@
     </div>
 
     {{-- MODAL TAMBAH PHMJ --}}
-    <div class="modal-overlay" id="modalTambahPhmj" role="dialog" aria-modal="true" aria-labelledby="modalPhmjTitle">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="modalPhmjTitle"><i class="fas fa-plus-circle"></i> Tambah Data PHMJ</h3>
-                <button type="button" class="modal-close-btn" id="btnClosePhmj" aria-label="Tutup">
-                    <i class="fas fa-times"></i>
+    <x-modal id="modalTambahPhmj" title="Tambah Data PHMJ" icon="fas fa-plus-circle">
+        <form action="{{ route('admin.phmj.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nama <span class="required">*</span></label>
+                    <input type="text" name="nama" class="form-control" value="{{ old('nama') }}"
+                        placeholder="Nama lengkap...">
+                    @error('nama') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jabatan <span class="required">*</span></label>
+                        <select name="id_phmj_jabatan" class="form-control">
+                            <option value="">-- Pilih --</option>
+                            @foreach($jabatan as $jbt)
+                                <option value="{{ $jbt->id }}" {{ old('id_phmj_jabatan') == $jbt->id ? 'selected' : '' }}>
+                                    {{ $jbt->nama_jabatan }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('id_phmj_jabatan') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="form-group">
+                        <label>Status <span class="required">*</span></label>
+                        <select name="status" class="form-control">
+                            <option value="Aktif" {{ old('status', 'Aktif') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
+                            <option value="Nonaktif" {{ old('status') == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+                        </select>
+                        @error('status') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Periode Mulai <span class="required">*</span></label>
+                        <input type="date" name="periode_mulai" class="form-control" value="{{ old('periode_mulai') }}">
+                        @error('periode_mulai') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="form-group">
+                        <label>Periode Selesai</label>
+                        <input type="date" name="periode_selesai" class="form-control" value="{{ old('periode_selesai') }}">
+                        @error('periode_selesai') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea name="deskripsi" class="form-control" rows="3"
+                        placeholder="Deskripsi (opsional)...">{{ old('deskripsi') }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Foto</label>
+                    <input type="file" name="foto" class="form-control" accept="image/*">
+                    <small style="color:#64748b;">Format: JPG, PNG. Maks 2MB.</small>
+                    @error('foto') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="submit" class="btn-admin-primary">
+                    <i class="fas fa-save"></i> Simpan
                 </button>
             </div>
-            <form action="{{ route('admin.phmj.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
+        </form>
+    </x-modal>
+
+    {{-- MODAL EDIT PHMJ --}}
+    @foreach($phmj as $item)
+        <x-modal id="modalEditPhmj{{ $item->id }}" title="Edit Data PHMJ" icon="fas fa-edit">
+            <form action="{{ route('admin.phmj.update', $item) }}" method="POST" enctype="multipart/form-data">
+                @csrf @method('PUT')
                 <div class="modal-body">
                     <div class="form-group">
                         <label>Nama <span class="required">*</span></label>
-                        <input type="text" name="nama" class="form-control" value="{{ old('nama') }}"
-                            placeholder="Nama lengkap...">
-                        @error('nama') <span class="form-error">{{ $message }}</span> @enderror
+                        <input type="text" name="nama" class="form-control" value="{{ old('nama', $item->nama) }}" required>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Jabatan <span class="required">*</span></label>
-                            <select name="id_phmj_jabatan" class="form-control">
-                                <option value="">-- Pilih --</option>
+                            <select name="id_phmj_jabatan" class="form-control" required>
                                 @foreach($jabatan as $jbt)
-                                    <option value="{{ $jbt->id }}" {{ old('id_phmj_jabatan') == $jbt->id ? 'selected' : '' }}>
+                                    <option value="{{ $jbt->id }}" {{ old('id_phmj_jabatan', $item->id_phmj_jabatan) == $jbt->id ? 'selected' : '' }}>
                                         {{ $jbt->nama_jabatan }}
                                     </option>
                                 @endforeach
                             </select>
-                            @error('id_phmj_jabatan') <span class="form-error">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
                             <label>Status <span class="required">*</span></label>
-                            <select name="status" class="form-control">
-                                <option value="Aktif" {{ old('status', 'Aktif') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
-                                <option value="Nonaktif" {{ old('status') == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+                            <select name="status" class="form-control" required>
+                                <option value="Aktif" {{ old('status', $item->status) == 'Aktif' ? 'selected' : '' }}>Aktif
+                                </option>
+                                <option value="Nonaktif" {{ old('status', $item->status) == 'Nonaktif' ? 'selected' : '' }}>
+                                    Nonaktif</option>
                             </select>
-                            @error('status') <span class="form-error">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Periode Mulai <span class="required">*</span></label>
-                            <input type="date" name="periode_mulai" class="form-control" value="{{ old('periode_mulai') }}">
-                            @error('periode_mulai') <span class="form-error">{{ $message }}</span> @enderror
+                            <input type="date" name="periode_mulai" class="form-control"
+                                value="{{ old('periode_mulai', $item->periode_mulai ? \Carbon\Carbon::parse($item->periode_mulai)->format('Y-m-d') : '') }}"
+                                required>
                         </div>
                         <div class="form-group">
                             <label>Periode Selesai</label>
-                            <input type="date" name="periode_selesai" class="form-control" value="{{ old('periode_selesai') }}">
-                            @error('periode_selesai') <span class="form-error">{{ $message }}</span> @enderror
+                            <input type="date" name="periode_selesai" class="form-control"
+                                value="{{ old('periode_selesai', $item->periode_selesai ? \Carbon\Carbon::parse($item->periode_selesai)->format('Y-m-d') : '') }}">
                         </div>
                     </div>
                     <div class="form-group">
                         <label>Deskripsi</label>
-                        <textarea name="deskripsi" class="form-control" rows="3"
-                            placeholder="Deskripsi (opsional)...">{{ old('deskripsi') }}</textarea>
+                        <textarea name="deskripsi" class="form-control"
+                            rows="3">{{ old('deskripsi', $item->deskripsi) }}</textarea>
                     </div>
                     <div class="form-group">
                         <label>Foto</label>
                         <input type="file" name="foto" class="form-control" accept="image/*">
-                        <small style="color:#64748b;">Format: JPG, PNG. Maks 2MB.</small>
-                        @error('foto') <span class="form-error">{{ $message }}</span> @enderror
+                        @if($item->foto) <small style="display:block; margin-top:6px; color:#64748b;">File saat ini:
+                        {{ basename($item->foto) }}</small> @endif
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-admin-secondary" id="btnCancelPhmj">
+                    <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
                         <i class="fas fa-times"></i> Batal
                     </button>
                     <button type="submit" class="btn-admin-primary">
-                        <i class="fas fa-save"></i> Simpan
+                        <i class="fas fa-save"></i> Perbarui
                     </button>
                 </div>
             </form>
-        </div>
-    </div>
+        </x-modal>
+    @endforeach
 
     <script>
-        (function () {
-            const overlay   = document.getElementById('modalTambahPhmj');
-            const btnOpen   = document.getElementById('btnTambahPhmj');
-            const btnClose  = document.getElementById('btnClosePhmj');
-            const btnCancel = document.getElementById('btnCancelPhmj');
-
-            function openModal()  { overlay.classList.add('active');    document.body.style.overflow = 'hidden'; }
-            function closeModal() { overlay.classList.remove('active'); document.body.style.overflow = ''; }
-
-            btnOpen.addEventListener('click', openModal);
-            btnClose.addEventListener('click', closeModal);
-            btnCancel.addEventListener('click', closeModal);
-            overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
-
-            @if($errors->any()) openModal(); @endif
-        })();
+        document.getElementById('btnTambahPhmj').addEventListener('click', () => openModal('modalTambahPhmj'));
+                @if($errors->any()) openModal('modalTambahPhmj'); @endif
     </script>
 @endsection

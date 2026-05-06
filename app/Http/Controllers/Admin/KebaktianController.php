@@ -5,139 +5,150 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Kebaktian;
 use App\Models\Kategorial;
-use App\Models\KebaktianDetail;
-use App\Models\PetugasKebaktian;
 use App\Models\Phmj;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class KebaktianController extends Controller
 {
     public function index()
     {
-        $kebaktian = Kebaktian::with(['user', 'kategorial', 'detail'])
-            ->orderBy('tanggal_kebaktian', 'desc')
+        $kebaktian = Kebaktian::with(['user', 'kategorial', 'detail', 'petugasKebaktian'])
+            ->latest('tanggal_kebaktian')
             ->paginate(10);
-        $kategorial = Kategorial::all();
-        $phmjList   = Phmj::where('status', 'Aktif')->get();
-        return view('admin.kebaktian.index', compact('kebaktian', 'kategorial', 'phmjList'));
+
+        return view('admin.kebaktian.index', [
+            'kebaktian' => $kebaktian,
+            'kategorial' => Kategorial::all(),
+            'phmjList' => Phmj::where('status', 'Aktif')->get()
+        ]);
     }
 
     public function create()
     {
-        $kategorial = Kategorial::all();
-        $phmjList = Phmj::where('status', 'Aktif')->get();
-        return view('admin.kebaktian.create', compact('kategorial', 'phmjList'));
+        return view('admin.kebaktian.create', [
+            'kategorial' => Kategorial::all(),
+            'phmjList' => Phmj::where('status', 'Aktif')->get()
+        ]);
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'tanggal_kebaktian' => 'required|date',
-            'tempat_kebaktian' => 'required|string|max:50',
-            'sektor' => 'nullable|string|max:50',
-            'id_kategorial' => 'required|exists:kategorial,id',
-            'deskripsi' => 'nullable|string|max:255',
-            'total_jemaat' => 'nullable|integer|min:0',
-            'jumlah_pria' => 'nullable|integer|min:0',
-            'jumlah_wanita' => 'nullable|integer|min:0',
-            'jumlah_anak' => 'nullable|integer|min:0',
-            'persembahan' => 'nullable|integer|min:0',
-        ]);
+        $data = $this->validateData($request);
 
-        $kebaktian = Kebaktian::create([
-            'id_user' => Auth::id(),
-            'tanggal_kebaktian' => $request->tanggal_kebaktian,
-            'tempat_kebaktian' => $request->tempat_kebaktian,
-            'sektor' => $request->sektor,
-            'id_kategorial' => $request->id_kategorial,
-            'deskripsi' => $request->deskripsi,
-        ]);
+        DB::transaction(function () use ($data, $request) {
+            $kebaktian = Kebaktian::create([
+                ...$data,
+                'id_user' => Auth::id(),
+            ]);
 
-        $kebaktian->detail()->create([
-            'total_jemaat' => $request->total_jemaat ?? 0,
-            'jumlah_pria' => $request->jumlah_pria ?? 0,
-            'jumlah_wanita' => $request->jumlah_wanita ?? 0,
-            'jumlah_anak' => $request->jumlah_anak ?? 0,
-            'persembahan' => $request->persembahan ?? 0,
-        ]);
+            $this->saveDetail($kebaktian, $data);
+            $this->syncPetugas($kebaktian, $request->petugas ?? []);
+        });
 
-        // Petugas
-        if ($request->has('petugas')) {
-            foreach ($request->petugas as $petugas) {
-                if (!empty($petugas['id_phmj']) && !empty($petugas['pelayanan'])) {
-                    $kebaktian->petugasKebaktian()->create([
-                        'id_phmj' => $petugas['id_phmj'],
-                        'pelayanan' => $petugas['pelayanan'],
-                    ]);
-                }
-            }
-        }
-
-        return redirect()->route('admin.kebaktian.index')->with('success', 'Data kebaktian berhasil ditambahkan.');
+        return redirect()->route('admin.kebaktian.index')
+            ->with('success', 'Data kebaktian berhasil ditambahkan.');
     }
 
     public function edit(Kebaktian $kebaktian)
     {
         $kebaktian->load(['detail', 'petugasKebaktian.phmj']);
-        $kategorial = Kategorial::all();
-        $phmjList = Phmj::where('status', 'Aktif')->get();
-        return view('admin.kebaktian.edit', compact('kebaktian', 'kategorial', 'phmjList'));
+
+        return view('admin.kebaktian.edit', [
+            'kebaktian' => $kebaktian,
+            'kategorial' => Kategorial::all(),
+            'phmjList' => Phmj::where('status', 'Aktif')->get()
+        ]);
     }
 
     public function update(Request $request, Kebaktian $kebaktian)
     {
-        $request->validate([
-            'tanggal_kebaktian' => 'required|date',
-            'tempat_kebaktian' => 'required|string|max:50',
-            'sektor' => 'nullable|string|max:50',
-            'id_kategorial' => 'required|exists:kategorial,id',
-            'deskripsi' => 'nullable|string|max:255',
-            'total_jemaat' => 'nullable|integer|min:0',
-            'jumlah_pria' => 'nullable|integer|min:0',
-            'jumlah_wanita' => 'nullable|integer|min:0',
-            'jumlah_anak' => 'nullable|integer|min:0',
-            'persembahan' => 'nullable|integer|min:0',
-        ]);
+        $data = $this->validateData($request);
 
-        $kebaktian->update($request->only([
-            'tanggal_kebaktian',
-            'tempat_kebaktian',
-            'sektor',
-            'id_kategorial',
-            'deskripsi'
-        ]));
+        DB::transaction(function () use ($kebaktian, $data, $request) {
+            $kebaktian->update($data);
 
-        $kebaktian->detail()->updateOrCreate(
-            ['id_kebaktian' => $kebaktian->id],
-            [
-                'total_jemaat' => $request->total_jemaat ?? 0,
-                'jumlah_pria' => $request->jumlah_pria ?? 0,
-                'jumlah_wanita' => $request->jumlah_wanita ?? 0,
-                'jumlah_anak' => $request->jumlah_anak ?? 0,
-                'persembahan' => $request->persembahan ?? 0,
-            ]
-        );
+            $this->saveDetail($kebaktian, $data, true);
+            $this->syncPetugas($kebaktian, $request->petugas ?? []);
+        });
 
-        // Sync petugas
-        $kebaktian->petugasKebaktian()->delete();
-        if ($request->has('petugas')) {
-            foreach ($request->petugas as $petugas) {
-                if (!empty($petugas['id_phmj']) && !empty($petugas['pelayanan'])) {
-                    $kebaktian->petugasKebaktian()->create([
-                        'id_phmj' => $petugas['id_phmj'],
-                        'pelayanan' => $petugas['pelayanan'],
-                    ]);
-                }
-            }
-        }
-
-        return redirect()->route('admin.kebaktian.index')->with('success', 'Data kebaktian berhasil diperbarui.');
+        return redirect()->route('admin.kebaktian.index')
+            ->with('success', 'Data kebaktian berhasil diperbarui.');
     }
 
     public function destroy(Kebaktian $kebaktian)
     {
         $kebaktian->delete();
-        return redirect()->route('admin.kebaktian.index')->with('success', 'Data kebaktian berhasil dihapus.');
+
+        return back()->with('success', 'Data kebaktian berhasil dihapus.');
+    }
+
+    // =========================
+    // 🔥 PRIVATE METHODS
+    // =========================
+
+    private function validateData(Request $request)
+    {
+        $request->merge([
+            'persembahan' => str_replace('.', '', $request->persembahan ?? '0')
+        ]);
+
+        return $request->validate([
+            'tanggal_kebaktian' => 'required|date',
+            'tempat_kebaktian' => 'required|string|max:50',
+            'sektor' => 'nullable|string|max:50',
+            'id_kategorial' => 'required|exists:kategorial,id',
+            'deskripsi' => 'nullable|string|max:255',
+            'jumlah_pria' => 'nullable|integer|min:0',
+            'jumlah_wanita' => 'nullable|integer|min:0',
+            'jumlah_anak' => 'nullable|integer|min:0',
+            'persembahan' => 'nullable|integer|min:0',
+        ]);
+    }
+
+    private function saveDetail($kebaktian, $data, $update = false)
+    {
+        $detailData = [
+            'jumlah_pria' => $data['jumlah_pria'] ?? 0,
+            'jumlah_wanita' => $data['jumlah_wanita'] ?? 0,
+            'jumlah_anak' => $data['jumlah_anak'] ?? 0,
+            'total_jemaat' => ($data['jumlah_pria'] ?? 0)
+                + ($data['jumlah_wanita'] ?? 0)
+                + ($data['jumlah_anak'] ?? 0),
+            'persembahan' => $data['persembahan'] ?? 0,
+        ];
+
+        if ($update) {
+            $kebaktian->detail()->updateOrCreate(
+                ['id_kebaktian' => $kebaktian->id],
+                $detailData
+            );
+        } else {
+            $kebaktian->detail()->create($detailData);
+        }
+    }
+
+    private function syncPetugas($kebaktian, $petugasList)
+    {
+        $kebaktian->petugasKebaktian()->delete();
+
+        foreach ($petugasList as $petugas) {
+            if (!empty($petugas['id_phmj']) && !empty($petugas['pelayanan_phmj'])) {
+                $kebaktian->petugasKebaktian()->create([
+                    'id_phmj' => $petugas['id_phmj'],
+                    'nama_petugas' => null,
+                    'pelayanan' => $petugas['pelayanan_phmj'],
+                ]);
+            }
+
+            if (!empty($petugas['nama_petugas']) && !empty($petugas['pelayanan_nama'])) {
+                $kebaktian->petugasKebaktian()->create([
+                    'id_phmj' => null,
+                    'nama_petugas' => $petugas['nama_petugas'],
+                    'pelayanan' => $petugas['pelayanan_nama'],
+                ]);
+            }
+        }
     }
 }

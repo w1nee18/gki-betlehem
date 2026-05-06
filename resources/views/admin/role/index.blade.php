@@ -8,91 +8,93 @@
         </button>
     </div>
 
-        <div class="table-responsive">
-            <table class="admin-table">
-                <thead>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Role</th>
+                    <th>Jumlah User</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($roles as $i => $role)
                     <tr>
-                        <th>No</th>
-                        <th>Nama Role</th>
-                        <th>Jumlah User</th>
-                        <th>Aksi</th>
+                        <td>{{ $roles->firstItem() + $i }}</td>
+                        <td>{{ $role->nama_role }}</td>
+                        <td>{{ $role->users_count }}</td>
+                        <td class="action-cell">
+                            <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditRole{{ $role->id }}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <form action="{{ route('admin.role.destroy', $role) }}" method="POST" style="display:inline;">
+                                @csrf @method('DELETE')
+                                <button type="button" class="btn-sm btn-delete" onclick="confirmDelete(this.closest('form'))"><i
+                                        class="fas fa-trash"></i></button>
+                            </form>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    @forelse($roles as $i => $role)
-                        <tr>
-                            <td>{{ $roles->firstItem() + $i }}</td>
-                            <td>{{ $role->nama_role }}</td>
-                            <td>{{ $role->users_count }}</td>
-                            <td class="action-cell">
-                                <a href="{{ route('admin.role.edit', $role) }}" class="btn-sm btn-edit"><i
-                                        class="fas fa-edit"></i></a>
-                                <form action="{{ route('admin.role.destroy', $role) }}" method="POST" style="display:inline;">
-                                    @csrf @method('DELETE')
-                                    <button type="button" class="btn-sm btn-delete" onclick="confirmDelete(this.closest('form'))"><i class="fas fa-trash"></i></button>
-                                </form>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="text-center">Belum ada data.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-        <div class="pagination-wrapper">{{ $roles->links() }}</div>
+                @empty
+                    <tr>
+                        <td colspan="4" class="text-center">Belum ada data.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination-wrapper">{{ $roles->links() }}</div>
     </div>
 
     {{-- MODAL TAMBAH ROLE --}}
-    <div class="modal-overlay" id="modalTambahRole" role="dialog" aria-modal="true" aria-labelledby="modalRoleTitle">
-        <div class="modal-box" style="max-width:480px;">
-            <div class="modal-header">
-                <h3 id="modalRoleTitle"><i class="fas fa-shield-alt"></i> Tambah Role Akses</h3>
-                <button type="button" class="modal-close-btn" id="btnCloseRole" aria-label="Tutup">
-                    <i class="fas fa-times"></i>
+    <x-modal id="modalTambahRole" title="Tambah Role Akses" icon="fas fa-shield-alt" maxWidth="480px">
+        <form action="{{ route('admin.role.store') }}" method="POST">
+            @csrf
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nama Role <span class="required">*</span></label>
+                    <input type="text" name="nama_role" class="form-control" value="{{ old('nama_role') }}"
+                        placeholder="cth: Admin, Sekretaris, Bendahara...">
+                    @error('nama_role') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="submit" class="btn-admin-primary">
+                    <i class="fas fa-save"></i> Simpan
                 </button>
             </div>
-            <form action="{{ route('admin.role.store') }}" method="POST">
-                @csrf
+        </form>
+    </x-modal>
+
+    {{-- MODAL EDIT ROLE --}}
+    @foreach($roles as $role)
+        <x-modal id="modalEditRole{{ $role->id }}" title="Edit Role Akses" icon="fas fa-shield-alt" maxWidth="480px">
+            <form action="{{ route('admin.role.update', $role) }}" method="POST">
+                @csrf @method('PUT')
                 <div class="modal-body">
                     <div class="form-group">
                         <label>Nama Role <span class="required">*</span></label>
                         <input type="text" name="nama_role" class="form-control"
-                            value="{{ old('nama_role') }}"
-                            placeholder="cth: Admin, Sekretaris, Bendahara...">
-                        @error('nama_role') <span class="form-error">{{ $message }}</span> @enderror
+                            value="{{ old('nama_role', $role->nama_role) }}" required>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-admin-secondary" id="btnCancelRole">
+                    <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
                         <i class="fas fa-times"></i> Batal
                     </button>
                     <button type="submit" class="btn-admin-primary">
-                        <i class="fas fa-save"></i> Simpan
+                        <i class="fas fa-save"></i> Perbarui
                     </button>
                 </div>
             </form>
-        </div>
-    </div>
+        </x-modal>
+    @endforeach
 
     <script>
-        (function () {
-            const overlay   = document.getElementById('modalTambahRole');
-            const btnOpen   = document.getElementById('btnTambahRole');
-            const btnClose  = document.getElementById('btnCloseRole');
-            const btnCancel = document.getElementById('btnCancelRole');
-
-            function openModal()  { overlay.classList.add('active');    document.body.style.overflow = 'hidden'; }
-            function closeModal() { overlay.classList.remove('active'); document.body.style.overflow = ''; }
-
-            btnOpen.addEventListener('click', openModal);
-            btnClose.addEventListener('click', closeModal);
-            btnCancel.addEventListener('click', closeModal);
-            overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
-
-            @if($errors->any()) openModal(); @endif
-        })();
+        document.getElementById('btnTambahRole').addEventListener('click', () => openModal('modalTambahRole'));
+                        @if($errors->any()) openModal('modalTambahRole'); @endif
     </script>
 @endsection

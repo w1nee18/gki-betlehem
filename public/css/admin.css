@@ -634,9 +634,13 @@ ul {
 }
 
 .action-cell {
-    display: flex;
-    gap: 6px;
-    align-items: center;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.action-cell > * {
+    display: inline-flex !important;
+    margin: 0 2px;
 }
 
 /* ==============================
@@ -786,44 +790,101 @@ select.form-control {
 }
 
 /* ==============================
-   PAGINATION
+   PAGINATION (SIMPLE STYLE)
    ============================== */
 .pagination-wrapper {
-    padding: 16px 20px;
+    padding: 20px 24px;
     border-top: 1px solid var(--admin-border);
-}
-
-.pagination-wrapper nav {
     display: flex;
     justify-content: center;
 }
 
-.pagination-wrapper nav span,
-.pagination-wrapper nav a {
+.pagination-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+}
+
+/* Previous & Next Buttons */
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    background: transparent;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.page-btn:hover {
+    background-color: #f9fafb;
+    border-color: #9ca3af;
+    color: #111827;
+}
+
+.page-btn.disabled {
+    color: #9ca3af;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.page-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Page Number Container */
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 8px;
+}
+
+/* Individual Page Numbers */
+.page-number {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 36px;
-    height: 36px;
-    padding: 0 10px;
-    margin: 0 2px;
-    border: 1px solid var(--admin-border);
-    border-radius: 6px;
-    font-size: 0.85rem;
-    color: var(--admin-text-dark);
+    width: 34px;
+    height: 34px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
     text-decoration: none;
-    transition: var(--transition-fast);
+    border-radius: 7px;
+    transition: all 0.15s ease;
 }
 
-.pagination-wrapper nav span[aria-current="page"] span {
-    background: var(--admin-primary);
-    color: var(--admin-white);
-    border-color: var(--admin-primary);
+.page-number:hover {
+    background-color: #f3f4f6;
+    color: #111827;
 }
 
-.pagination-wrapper nav a:hover {
-    background: #f1f5f9;
+/* Active / Current Page */
+.page-number.active {
+    background-color: #f3f4f6;
+    color: #111827;
+    font-weight: 700;
+    cursor: default;
 }
+
+/* Dots separator */
+.page-number.dots {
+    color: #9ca3af;
+    cursor: default;
+    letter-spacing: 1px;
+}
+
 
 /* ==============================
    MODAL
@@ -913,6 +974,8 @@ select.form-control {
 
 .modal-body {
     padding: 24px;
+    max-height: 70vh;
+    overflow-y: auto;
 }
 
 .modal-footer {

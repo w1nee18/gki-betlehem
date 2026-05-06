@@ -3,7 +3,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
         <h2 class="page-greeting">Daftar Kebaktian</h2>
         <button type="button" class="btn-admin-primary" id="btnTambahKebaktian">
-            <i class="fas fa-plus"></i> Tambah
+            <i class="fas fa-plus"></i> Tambah Kebaktian
         </button>
     </div>
 
@@ -16,6 +16,7 @@
                         <th>Tanggal</th>
                         <th>Kategorial</th>
                         <th>Tempat</th>
+                        <th>Sektor</th>
                         <th>Jemaat</th>
                         <th>Aksi</th>
                     </tr>
@@ -27,10 +28,13 @@
                             <td><?php echo e(\Carbon\Carbon::parse($item->tanggal_kebaktian)->format('d M Y H:i')); ?></td>
                             <td><?php echo e($item->kategorial->nama_kategorial ?? '-'); ?></td>
                             <td><?php echo e($item->tempat_kebaktian); ?></td>
+                            <td><?php echo e($item->sektor ?? '-'); ?></td>
                             <td><?php echo e($item->detail->total_jemaat ?? 0); ?></td>
                             <td class="action-cell">
-                                <a href="<?php echo e(route('admin.kebaktian.edit', $item)); ?>" class="btn-sm btn-edit"><i
-                                        class="fas fa-edit"></i></a>
+                                <button type="button" class="btn-sm btn-edit"
+                                    onclick="openModal('modalEditKebaktian<?php echo e($item->id); ?>')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
                                 <form action="<?php echo e(route('admin.kebaktian.destroy', $item)); ?>" method="POST"
                                     style="display:inline;">
                                     <?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?>
@@ -41,7 +45,7 @@
                         </tr>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
                         <tr>
-                            <td colspan="6" class="text-center">Belum ada data.</td>
+                            <td colspan="7" class="text-center">Belum ada data.</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
@@ -51,26 +55,26 @@
     </div>
 
     
-    <div class="modal-overlay" id="modalTambahKebaktian" role="dialog" aria-modal="true"
-        aria-labelledby="modalKebaktianTitle">
-        <div class="modal-box" style="max-width:720px;">
-            <div class="modal-header">
-                <h3 id="modalKebaktianTitle"><i class="fas fa-plus-circle"></i> Tambah Jadwal Kebaktian</h3>
-                <button type="button" class="modal-close-btn" id="btnCloseKebaktian" aria-label="Tutup">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <form action="<?php echo e(route('admin.kebaktian.store')); ?>" method="POST">
-                <?php echo csrf_field(); ?>
-                <div class="modal-body">
-
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Tanggal Kebaktian <span class="required">*</span></label>
-                            <input type="datetime-local" name="tanggal_kebaktian" class="form-control"
-                                value="<?php echo e(old('tanggal_kebaktian')); ?>">
-                            <?php $__errorArgs = ['tanggal_kebaktian'];
+    <?php if (isset($component)) { $__componentOriginal9f64f32e90b9102968f2bc548315018c = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal9f64f32e90b9102968f2bc548315018c = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.modal','data' => ['id' => 'modalTambahKebaktian','title' => 'Tambah Jadwal Kebaktian','icon' => 'fas fa-plus-circle','maxWidth' => '720px']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('modal'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['id' => 'modalTambahKebaktian','title' => 'Tambah Jadwal Kebaktian','icon' => 'fas fa-plus-circle','maxWidth' => '720px']); ?>
+        <form action="<?php echo e(route('admin.kebaktian.store')); ?>" method="POST">
+            <?php echo csrf_field(); ?>
+            <div class="modal-body">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tanggal Kebaktian <span class="required">*</span></label>
+                        <input type="datetime-local" name="tanggal_kebaktian" class="form-control"
+                            value="<?php echo e(old('tanggal_kebaktian')); ?>">
+                        <?php $__errorArgs = ['tanggal_kebaktian'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
@@ -78,97 +82,99 @@ $message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php ech
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>
-                        </div>
-                        <div class="form-group">
-                            <label>Kategorial <span class="required">*</span></label>
-                            <select name="id_kategorial" class="form-control">
-                                <option value="">-- Pilih --</option>
-                                <?php $__currentLoopData = $kategorial; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kat): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                    <option value="<?php echo e($kat->id); ?>" <?php echo e(old('id_kategorial') == $kat->id ? 'selected' : ''); ?>>
-                                        <?php echo e($kat->nama_kategorial); ?>
-
-                                    </option>
-                                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                            </select>
-                            <?php $__errorArgs = ['id_kategorial'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Tempat Kebaktian <span class="required">*</span></label>
-                            <input type="text" name="tempat_kebaktian" class="form-control"
-                                value="<?php echo e(old('tempat_kebaktian')); ?>" placeholder="cth: Gedung Utama">
-                            <?php $__errorArgs = ['tempat_kebaktian'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                        </div>
-                        <div class="form-group">
-                            <label>Sektor</label>
-                            <input type="text" name="sektor" class="form-control" value="<?php echo e(old('sektor')); ?>"
-                                placeholder="cth: Sektor A">
-                        </div>
                     </div>
                     <div class="form-group">
-                        <label>Deskripsi</label>
-                        <textarea name="deskripsi" class="form-control" rows="2"
-                            placeholder="Keterangan tambahan (opsional)..."><?php echo e(old('deskripsi')); ?></textarea>
-                    </div>
+                        <label>Kategorial <span class="required">*</span></label>
+                        <select name="id_kategorial" class="form-control">
+                            <option value="">-- Pilih --</option>
+                            <?php $__currentLoopData = $kategorial; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kat): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                <option value="<?php echo e($kat->id); ?>" <?php echo e(old('id_kategorial') == $kat->id ? 'selected' : ''); ?>>
+                                    <?php echo e($kat->nama_kategorial); ?>
 
-                    
-                    <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
-                    <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Detail Kehadiran &amp; Persembahan
-                    </h4>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Total Jemaat</label>
-                            <input type="number" name="total_jemaat" class="form-control"
-                                value="<?php echo e(old('total_jemaat', 0)); ?>" min="0">
-                        </div>
-                        <div class="form-group">
-                            <label>Jumlah Pria</label>
-                            <input type="number" name="jumlah_pria" class="form-control" value="<?php echo e(old('jumlah_pria', 0)); ?>"
-                                min="0">
-                        </div>
+                                </option>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </select>
+                        <?php $__errorArgs = ['id_kategorial'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
                     </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Jumlah Wanita</label>
-                            <input type="number" name="jumlah_wanita" class="form-control"
-                                value="<?php echo e(old('jumlah_wanita', 0)); ?>" min="0">
-                        </div>
-                        <div class="form-group">
-                            <label>Jumlah Anak</label>
-                            <input type="number" name="jumlah_anak" class="form-control" value="<?php echo e(old('jumlah_anak', 0)); ?>"
-                                min="0">
-                        </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tempat Kebaktian <span class="required">*</span></label>
+                        <input type="text" name="tempat_kebaktian" class="form-control"
+                            value="<?php echo e(old('tempat_kebaktian')); ?>" placeholder="cth: Gedung Utama">
+                        <?php $__errorArgs = ['tempat_kebaktian'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
                     </div>
-                    <div class="form-group" style="max-width:50%;">
-                        <label>Persembahan (Rp)</label>
-                        <input type="number" name="persembahan" class="form-control" value="<?php echo e(old('persembahan', 0)); ?>"
+                    <div class="form-group">
+                        <label>Sektor</label>
+                        <input type="text" name="sektor" class="form-control" value="<?php echo e(old('sektor')); ?>"
+                            placeholder="cth: Sektor A">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea name="deskripsi" class="form-control" rows="2"
+                        placeholder="Keterangan tambahan (opsional)..."><?php echo e(old('deskripsi')); ?></textarea>
+                </div>
+
+                
+                <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
+                <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Detail Kehadiran &amp; Persembahan
+                </h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jumlah Pria</label>
+                        <input type="number" name="jumlah_pria" class="form-control" value="<?php echo e(old('jumlah_pria', 0)); ?>"
                             min="0">
                     </div>
+                    <div class="form-group">
+                        <label>Jumlah Wanita</label>
+                        <input type="number" name="jumlah_wanita" class="form-control" value="<?php echo e(old('jumlah_wanita', 0)); ?>"
+                            min="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jumlah Anak</label>
+                        <input type="number" name="jumlah_anak" class="form-control" value="<?php echo e(old('jumlah_anak', 0)); ?>"
+                            min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Persembahan</label>
+                        <div style="display:flex; align-items:center;">
+                            <span
+                                style="background:#f1f5f9; padding:8px 12px; border:1px solid #cbd5e1; border-right:none; border-radius:6px 0 0 6px; color:#64748b;">Rp</span>
+                            <input type="text" name="persembahan" class="form-control mask-money"
+                                style="border-radius:0 6px 6px 0;"
+                                value="<?php echo e(number_format(old('persembahan', 0), 0, ',', '.')); ?>" placeholder="0">
+                        </div>
+                    </div>
+                </div>
 
-                    
-                    <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
-                    <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Petugas Pelayanan</h4>
-                    <div id="petugasContainer">
-                        <div class="form-row petugas-row">
+                
+                <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
+                <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Petugas Pelayanan</h4>
+                <div id="petugasContainer">
+                    <div class="petugas-row"
+                        style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
+                        <div class="form-row">
                             <div class="form-group">
                                 <label>PHMJ</label>
                                 <select name="petugas[0][id_phmj]" class="form-control">
-                                    <option value="">-- Pilih --</option>
+                                    <option value="">-- Pilih PHMJ --</option>
                                     <?php $__currentLoopData = $phmjList; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                         <option value="<?php echo e($p->id); ?>"><?php echo e($p->nama); ?></option>
                                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
@@ -176,69 +182,326 @@ unset($__errorArgs, $__bag); ?>
                             </div>
                             <div class="form-group">
                                 <label>Pelayanan</label>
-                                <input type="text" name="petugas[0][pelayanan]" class="form-control"
-                                    placeholder="cth: Pengkhotbah">
+                                <input type="text" name="petugas[0][pelayanan_phmj]" class="form-control"
+                                    placeholder="cth: Liturgi">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Atau Nama Petugas (Non-PHMJ)</label>
+                                <input type="text" name="petugas[0][nama_petugas]" class="form-control"
+                                    placeholder="cth: Pdt. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan</label>
+                                <input type="text" name="petugas[0][pelayanan_nama]" class="form-control"
+                                    placeholder="cth: Firman">
                             </div>
                         </div>
                     </div>
+                </div>
+                <button type="button" class="btn-admin-secondary" style="margin-bottom:8px;" onclick="tambahPetugasModal()">
+                    <i class="fas fa-plus"></i> Tambah Petugas
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="submit" class="btn-admin-primary">
+                    <i class="fas fa-save"></i> Simpan
+                </button>
+            </div>
+        </form>
+     <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal9f64f32e90b9102968f2bc548315018c)): ?>
+<?php $attributes = $__attributesOriginal9f64f32e90b9102968f2bc548315018c; ?>
+<?php unset($__attributesOriginal9f64f32e90b9102968f2bc548315018c); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal9f64f32e90b9102968f2bc548315018c)): ?>
+<?php $component = $__componentOriginal9f64f32e90b9102968f2bc548315018c; ?>
+<?php unset($__componentOriginal9f64f32e90b9102968f2bc548315018c); ?>
+<?php endif; ?>
+
+    
+    <?php $__currentLoopData = $kebaktian; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+        <?php if (isset($component)) { $__componentOriginal9f64f32e90b9102968f2bc548315018c = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal9f64f32e90b9102968f2bc548315018c = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.modal','data' => ['id' => 'modalEditKebaktian'.e($item->id).'','title' => 'Edit Jadwal Kebaktian','icon' => 'fas fa-edit','maxWidth' => '720px']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('modal'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['id' => 'modalEditKebaktian'.e($item->id).'','title' => 'Edit Jadwal Kebaktian','icon' => 'fas fa-edit','maxWidth' => '720px']); ?>
+            <form action="<?php echo e(route('admin.kebaktian.update', $item)); ?>" method="POST">
+                <?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tanggal Kebaktian <span class="required">*</span></label>
+                            <input type="datetime-local" name="tanggal_kebaktian" class="form-control"
+                                value="<?php echo e(old('tanggal_kebaktian', $item->tanggal_kebaktian ? \Carbon\Carbon::parse($item->tanggal_kebaktian)->format('Y-m-d\TH:i') : '')); ?>"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategorial <span class="required">*</span></label>
+                            <select name="id_kategorial" class="form-control" required>
+                                <?php $__currentLoopData = $kategorial; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kat): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                    <option value="<?php echo e($kat->id); ?>" <?php echo e(old('id_kategorial', $item->id_kategorial) == $kat->id ? 'selected' : ''); ?>>
+                                        <?php echo e($kat->nama_kategorial); ?>
+
+                                    </option>
+                                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tempat Kebaktian <span class="required">*</span></label>
+                            <input type="text" name="tempat_kebaktian" class="form-control"
+                                value="<?php echo e(old('tempat_kebaktian', $item->tempat_kebaktian)); ?>" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sektor</label>
+                            <input type="text" name="sektor" class="form-control" value="<?php echo e(old('sektor', $item->sektor)); ?>">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <textarea name="deskripsi" class="form-control"
+                            rows="2"><?php echo e(old('deskripsi', $item->deskripsi)); ?></textarea>
+                    </div>
+
+                    <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
+                    <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Detail Kehadiran & Persembahan</h4>
+                    <?php $detail = $item->detail; ?>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jumlah Pria</label>
+                            <input type="number" name="jumlah_pria" class="form-control"
+                                value="<?php echo e(old('jumlah_pria', $detail->jumlah_pria ?? 0)); ?>" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Jumlah Wanita</label>
+                            <input type="number" name="jumlah_wanita" class="form-control"
+                                value="<?php echo e(old('jumlah_wanita', $detail->jumlah_wanita ?? 0)); ?>" min="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jumlah Anak</label>
+                            <input type="number" name="jumlah_anak" class="form-control"
+                                value="<?php echo e(old('jumlah_anak', $detail->jumlah_anak ?? 0)); ?>" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Persembahan</label>
+                            <div style="display:flex; align-items:center;">
+                                <span
+                                    style="background:#f1f5f9; padding:8px 12px; border:1px solid #cbd5e1; border-right:none; border-radius:6px 0 0 6px; color:#64748b;">Rp</span>
+                                <input type="text" name="persembahan" class="form-control mask-money"
+                                    style="border-radius:0 6px 6px 0;"
+                                    value="<?php echo e(number_format(old('persembahan', $detail->persembahan ?? 0), 0, ',', '.')); ?>"
+                                    placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
+                    <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Petugas Pelayanan</h4>
+                    <div id="petugasContainerEdit<?php echo e($item->id); ?>">
+                        
+                        <?php $__currentLoopData = $item->petugasKebaktian; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $idx => $pt): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <div class="petugas-row"
+                                style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>PHMJ</label>
+                                        <select name="petugas[<?php echo e($idx); ?>][id_phmj]" class="form-control">
+                                            <option value="">-- Pilih PHMJ --</option>
+                                            <?php $__currentLoopData = $phmjList; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                                <option value="<?php echo e($p->id); ?>" <?php echo e($pt->id_phmj == $p->id ? 'selected' : ''); ?>><?php echo e($p->nama); ?>
+
+                                                </option>
+                                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pelayanan</label>
+                                        <input type="text" name="petugas[<?php echo e($idx); ?>][pelayanan_phmj]" class="form-control"
+                                            value="<?php echo e($pt->id_phmj ? $pt->pelayanan : ''); ?>">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Atau Nama Petugas (Non-PHMJ)</label>
+                                        <input type="text" name="petugas[<?php echo e($idx); ?>][nama_petugas]" class="form-control"
+                                            value="<?php echo e(old('petugas.' . $idx . '.nama_petugas', $pt->nama_petugas)); ?>"
+                                            placeholder="cth: Pdt. John Doe">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pelayanan</label>
+                                        <input type="text" name="petugas[<?php echo e($idx); ?>][pelayanan_nama]" class="form-control"
+                                            value="<?php echo e(!$pt->id_phmj ? $pt->pelayanan : ''); ?>">
+                                    </div>
+                                    <?php if($idx > 0): ?>
+                                        <button type="button" onclick="this.closest('.petugas-row').remove()"
+                                            style="position:absolute; right:0; bottom:22px; margin:0; color:#ef4444; background:none; border:none; cursor:pointer; font-size:1.2rem;">
+                                            <i class="fas fa-times-circle"></i>
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        <?php if($item->petugasKebaktian->count() == 0): ?>
+                            <div class="petugas-row"
+                                style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>PHMJ</label>
+                                        <select name="petugas[0][id_phmj]" class="form-control">
+                                            <option value="">-- Pilih PHMJ --</option>
+                                            <?php $__currentLoopData = $phmjList; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                                <option value="<?php echo e($p->id); ?>"><?php echo e($p->nama); ?></option>
+                                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pelayanan</label>
+                                        <input type="text" name="petugas[0][pelayanan_phmj]" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Atau Nama Petugas (Non-PHMJ)</label>
+                                        <input type="text" name="petugas[0][nama_petugas]" class="form-control"
+                                            placeholder="cth: Pdt. John Doe">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pelayanan</label>
+                                        <input type="text" name="petugas[0][pelayanan_nama]" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </div>
                     <button type="button" class="btn-admin-secondary" style="margin-bottom:8px;"
-                        onclick="tambahPetugasModal()">
+                        onclick="tambahPetugasEditModal(<?php echo e($item->id); ?>, <?php echo e($item->petugasKebaktian->count() ?: 1); ?>)">
                         <i class="fas fa-plus"></i> Tambah Petugas
                     </button>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-admin-secondary" id="btnCancelKebaktian">
+                    <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
                         <i class="fas fa-times"></i> Batal
                     </button>
                     <button type="submit" class="btn-admin-primary">
-                        <i class="fas fa-save"></i> Simpan
+                        <i class="fas fa-save"></i> Perbarui
                     </button>
                 </div>
             </form>
-        </div>
-    </div>
+         <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal9f64f32e90b9102968f2bc548315018c)): ?>
+<?php $attributes = $__attributesOriginal9f64f32e90b9102968f2bc548315018c; ?>
+<?php unset($__attributesOriginal9f64f32e90b9102968f2bc548315018c); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal9f64f32e90b9102968f2bc548315018c)): ?>
+<?php $component = $__componentOriginal9f64f32e90b9102968f2bc548315018c; ?>
+<?php unset($__componentOriginal9f64f32e90b9102968f2bc548315018c); ?>
+<?php endif; ?>
+    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 
     <script>
-        (function () {
-            const overlay = document.getElementById('modalTambahKebaktian');
-            const btnOpen = document.getElementById('btnTambahKebaktian');
-            const btnClose = document.getElementById('btnCloseKebaktian');
-            const btnCancel = document.getElementById('btnCancelKebaktian');
-
-            function openModal() { overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
-            function closeModal() { overlay.classList.remove('active'); document.body.style.overflow = ''; }
-
-            btnOpen.addEventListener('click', openModal);
-            btnClose.addEventListener('click', closeModal);
-            btnCancel.addEventListener('click', closeModal);
-            overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
-
-                <?php if($errors->any()): ?> openModal(); <?php endif; ?>
-            })();
+        document.getElementById('btnTambahKebaktian').addEventListener('click', () => openModal('modalTambahKebaktian'));
+            <?php if($errors->any()): ?> openModal('modalTambahKebaktian'); <?php endif; ?>
 
         let petugasIdx = 1;
         function tambahPetugasModal() {
             const container = document.getElementById('petugasContainer');
             const firstSelect = container.querySelector('select');
             const opts = firstSelect ? firstSelect.innerHTML : '';
-            const html = `<div class="form-row petugas-row" style="position:relative;">
-                    <div class="form-group">
-                        <label>PHMJ</label>
-                        <select name="petugas[${petugasIdx}][id_phmj]" class="form-control">${opts}</select>
-                    </div>
-                    <div class="form-group">
-                        <label>Pelayanan</label>
-                        <input type="text" name="petugas[${petugasIdx}][pelayanan]" class="form-control" placeholder="cth: Pengkhotbah">
-                    </div>
-                    <button type="button" onclick="this.closest('.petugas-row').remove()"
-                        style="align-self:flex-end;margin-bottom:16px;color:#ef4444;background:none;border:none;cursor:pointer;font-size:1.2rem;">
-                        <i class="fas fa-times-circle"></i>
-                    </button>
-                </div>`;
+            const i = petugasIdx;
+            const html = `
+                    <div class="petugas-row" style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>PHMJ</label>
+                                <select name="petugas[${i}][id_phmj]" class="form-control">${opts}</select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan</label>
+                                <input type="text" name="petugas[${i}][pelayanan_phmj]" class="form-control" placeholder="cth: Liturgi">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Atau Nama Petugas (Non-PHMJ)</label>
+                                <input type="text" name="petugas[${i}][nama_petugas]" class="form-control" placeholder="cth: Pdt. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan</label>
+                                <input type="text" name="petugas[${i}][pelayanan_nama]" class="form-control" placeholder="cth: Firman">
+                            </div>
+                            <button type="button" onclick="this.closest('.petugas-row').remove()"
+                                style="position:absolute; right:0; bottom:22px; margin:0; color:#ef4444; background:none; border:none; cursor:pointer; font-size:1.2rem;">
+                                <i class="fas fa-times-circle"></i>
+                            </button>
+                        </div>
+                    </div>`;
             container.insertAdjacentHTML('beforeend', html);
             petugasIdx++;
         }
+
+        const petugasEditIndices = {};
+        function tambahPetugasEditModal(itemId, initialCount) {
+            if (petugasEditIndices[itemId] === undefined) {
+                petugasEditIndices[itemId] = initialCount;
+            }
+            const container = document.getElementById('petugasContainerEdit' + itemId);
+            const firstSelect = container.querySelector('select');
+            const opts = firstSelect ? firstSelect.innerHTML : '';
+            const i = petugasEditIndices[itemId];
+            const html = `
+                    <div class="petugas-row" style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>PHMJ</label>
+                                <select name="petugas[${i}][id_phmj]" class="form-control">${opts}</select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan</label>
+                                <input type="text" name="petugas[${i}][pelayanan_phmj]" class="form-control" placeholder="cth: Liturgi">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Atau Nama Petugas (Non-PHMJ)</label>
+                                <input type="text" name="petugas[${i}][nama_petugas]" class="form-control" placeholder="cth: Pdt. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan</label>
+                                <input type="text" name="petugas[${i}][pelayanan_nama]" class="form-control" placeholder="cth: Firman">
+                            </div>
+                            <button type="button" onclick="this.closest('.petugas-row').remove()"
+                                style="position:absolute; right:0; bottom:22px; margin:0; color:#ef4444; background:none; border:none; cursor:pointer; font-size:1.2rem;">
+                                <i class="fas fa-times-circle"></i>
+                            </button>
+                        </div>
+                    </div>`;
+            container.insertAdjacentHTML('beforeend', html);
+            petugasEditIndices[itemId]++;
+        }
+
+        // Rupiah Masking
+        document.addEventListener('input', function (e) {
+            if (e.target.classList.contains('mask-money')) {
+                let value = e.target.value.replace(/[^0-9]/g, '');
+                if (value === '') value = '0';
+                e.target.value = new Intl.NumberFormat('id-ID').format(parseInt(value));
+            }
+        });
     </script>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.admin', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/admin/kebaktian/index.blade.php ENDPATH**/ ?>
