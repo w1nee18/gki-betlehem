@@ -2916,3 +2916,354 @@ body.login-page * {
         grid-column: span 12;
     }
 }
+
+/* ==============================
+   DOWNLOAD PAGES - Calendar & Lists
+   ============================== */
+
+/* Calendar Wrapper */
+.dl-calendar-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.dl-calendar {
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    width: 100%;
+    max-width: 480px;
+}
+
+.dl-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.dl-calendar-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.dl-calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-white);
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dl-calendar-nav:hover {
+    background: var(--bg-light);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.dl-calendar-grid,
+.dl-calendar-body {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.dl-calendar-day-header {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 0;
+}
+
+.dl-calendar-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    border-radius: 8px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.dl-calendar-cell-empty {
+    background: transparent;
+    pointer-events: none;
+}
+
+.dl-calendar-cell:not(.dl-calendar-cell-empty):not(.dl-calendar-selected):hover {
+    background: var(--bg-light);
+    color: var(--primary-color);
+}
+
+.dl-calendar-today {
+    background: var(--bg-light);
+    font-weight: 700;
+    border: 2px solid var(--primary-color);
+}
+
+.dl-calendar-has-dot::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+}
+
+.dl-calendar-selected {
+    background: var(--primary-dark) !important;
+    color: var(--bg-white) !important;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(150, 104, 56, 0.3);
+}
+
+.dl-calendar-selected::after {
+    background-color: var(--bg-white);
+}
+
+/* Results List */
+.dl-results-section {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.dl-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem 1.75rem;
+    margin-bottom: 0.75rem;
+    transition: var(--transition);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.dl-result-item:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+.dl-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dl-result-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.5px;
+}
+
+.dl-result-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.dl-result-date i {
+    color: var(--primary-color);
+    font-size: 0.8rem;
+}
+
+.dl-result-action {
+    flex-shrink: 0;
+}
+
+/* Download Button */
+.btn-dl-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.5rem;
+    background: var(--bg-white);
+    color: var(--text-dark);
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-dl-download:hover {
+    background: var(--primary-color);
+    color: var(--bg-white);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(150, 104, 56, 0.25);
+}
+
+.btn-dl-download:hover svg {
+    stroke: var(--bg-white);
+}
+
+.btn-dl-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--bg-light);
+}
+
+.btn-dl-disabled:hover {
+    background: var(--bg-light);
+    color: var(--text-dark);
+    border-color: var(--border-color);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Empty State */
+.dl-empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--bg-light);
+    border-radius: 16px;
+    border: 1px dashed var(--border-color);
+}
+
+.dl-empty-state p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Formulir List */
+.dl-form-list {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.dl-form-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.dl-form-item:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.dl-form-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dl-form-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0;
+    letter-spacing: 0.5px;
+}
+
+.dl-form-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0.35rem 0 0;
+    line-height: 1.5;
+}
+
+.dl-form-action {
+    flex-shrink: 0;
+}
+
+/* Responsive Download Pages */
+@media (max-width: 768px) {
+    .dl-calendar {
+        padding: 1.25rem;
+        max-width: 100%;
+    }
+
+    .dl-calendar-cell {
+        font-size: 0.8rem;
+    }
+
+    .dl-calendar-title {
+        font-size: 1rem;
+    }
+
+    .dl-result-item,
+    .dl-form-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .dl-result-action,
+    .dl-form-action {
+        width: 100%;
+    }
+
+    .dl-result-action .btn-dl-download,
+    .dl-form-action .btn-dl-download {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .dl-result-title,
+    .dl-form-title {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dl-calendar {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+
+    .dl-calendar-nav {
+        width: 32px;
+        height: 32px;
+    }
+
+    .dl-calendar-title {
+        font-size: 0.9rem;
+    }
+
+    .dl-calendar-cell {
+        font-size: 0.75rem;
+        border-radius: 6px;
+    }
+}

@@ -10,36 +10,37 @@
 
     <section class="section">
         <div class="container">
-            <div class="grid-cols-3">
-
+            <div class="dl-form-list">
                 <?php $__empty_1 = true; $__currentLoopData = $formulir; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $form): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                    <div class="donation-card" style="text-align: center;">
-                        <div class="donation-icon-wrapper" style="margin: 0 auto 1.5rem; background: var(--bg-medium); color: var(--primary-color);">
-                            <i class="fas fa-file-contract"></i>
+                    <div class="dl-form-item">
+                        <div class="dl-form-info">
+                            <h3 class="dl-form-title"><?php echo e(strtoupper($form->judul_konten)); ?></h3>
+                            <?php if($form->deskripsi): ?>
+                                <p class="dl-form-desc"><?php echo e($form->deskripsi); ?></p>
+                            <?php endif; ?>
                         </div>
-                        <h3 class="donation-card-title"><?php echo e($form->judul_konten); ?></h3>
-                        <p class="donation-card-text" style="min-height: 60px;">
-                            <?php echo e($form->deskripsi ?: 'Silakan unduh formulir ini untuk keperluan administrasi dan pelayanan jemaat.'); ?>
-
-                        </p>
-                        <?php if($form->dokumen): ?>
-                            <a href="<?php echo e(asset('storage/' . $form->dokumen)); ?>" target="_blank" class="btn btn-primary">
-                                <i class="fas fa-download"></i> Unduh
-                            </a>
-                        <?php else: ?>
-                            <button class="btn btn-secondary" disabled>File Belum Tersedia</button>
-                        <?php endif; ?>
+                        <div class="dl-form-action">
+                            <?php if($form->dokumen): ?>
+                                <a href="<?php echo e(asset('storage/' . $form->dokumen)); ?>" target="_blank" class="btn-dl-download">
+                                    <span>Unduh</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </a>
+                            <?php else: ?>
+                                <button class="btn-dl-download btn-dl-disabled" disabled>Belum Ada</button>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; background: var(--bg-light); border-radius: 16px;">
-                        <i class="fas fa-file-invoice" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem; display: block;"></i>
-                        <p style="color: var(--text-muted); font-size: 1.1rem;">Belum ada formulir yang dapat diunduh saat ini.</p>
+                    <div class="dl-empty-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-muted); margin-bottom: 1rem;">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        <p>Belum ada formulir yang dapat diunduh saat ini.</p>
                     </div>
                 <?php endif; ?>
-
             </div>
-            
-            <div class="pagination-wrapper" style="margin-top: 3rem;">
+
+            <div class="pagination-wrapper" style="margin-top: 2rem;">
                 <?php echo e($formulir->links()); ?>
 
             </div>

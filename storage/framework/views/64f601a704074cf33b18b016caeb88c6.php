@@ -7,41 +7,42 @@
         </button>
     </div>
 
-        <div class="table-responsive">
-            <table class="admin-table">
-                <thead>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Role</th>
+                    <th>Jumlah User</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php $__empty_1 = true; $__currentLoopData = $roles; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $role): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
                     <tr>
-                        <th>No</th>
-                        <th>Nama Role</th>
-                        <th>Jumlah User</th>
-                        <th>Aksi</th>
+                        <td><?php echo e($roles->firstItem() + $i); ?></td>
+                        <td><?php echo e($role->nama_role); ?></td>
+                        <td><?php echo e($role->users_count); ?></td>
+                        <td class="action-cell">
+                            <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditRole<?php echo e($role->id); ?>')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <form action="<?php echo e(route('admin.role.destroy', $role)); ?>" method="POST" style="display:inline;">
+                                <?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?>
+                                <button type="button" class="btn-sm btn-delete" onclick="confirmDelete(this.closest('form'))"><i
+                                        class="fas fa-trash"></i></button>
+                            </form>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php $__empty_1 = true; $__currentLoopData = $roles; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $role): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                        <tr>
-                            <td><?php echo e($roles->firstItem() + $i); ?></td>
-                            <td><?php echo e($role->nama_role); ?></td>
-                            <td><?php echo e($role->users_count); ?></td>
-                            <td class="action-cell">
-                                <button type="button" class="btn-sm btn-edit" onclick="document.getElementById('modalEditRole<?php echo e($role->id); ?>').classList.add('active'); document.body.style.overflow = 'hidden';">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <form action="<?php echo e(route('admin.role.destroy', $role)); ?>" method="POST" style="display:inline;">
-                                    <?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?>
-                                    <button type="button" class="btn-sm btn-delete" onclick="confirmDelete(this.closest('form'))"><i class="fas fa-trash"></i></button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-                        <tr>
-                            <td colspan="4" class="text-center">Belum ada data.</td>
-                        </tr>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
-        <div class="pagination-wrapper"><?php echo e($roles->links()); ?></div>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                    <tr>
+                        <td colspan="4" class="text-center">Belum ada data.</td>
+                    </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination-wrapper"><?php echo e($roles->links()); ?></div>
     </div>
 
     
@@ -60,8 +61,7 @@
             <div class="modal-body">
                 <div class="form-group">
                     <label>Nama Role <span class="required">*</span></label>
-                    <input type="text" name="nama_role" class="form-control"
-                        value="<?php echo e(old('nama_role')); ?>"
+                    <input type="text" name="nama_role" class="form-control" value="<?php echo e(old('nama_role')); ?>"
                         placeholder="cth: Admin, Sekretaris, Bendahara...">
                     <?php $__errorArgs = ['nama_role'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
@@ -74,7 +74,7 @@ unset($__errorArgs, $__bag); ?>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-admin-secondary" onclick="this.closest('.modal-overlay').classList.remove('active'); document.body.style.overflow = '';">
+                <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
                     <i class="fas fa-times"></i> Batal
                 </button>
                 <button type="submit" class="btn-admin-primary">
@@ -95,7 +95,7 @@ unset($__errorArgs, $__bag); ?>
 
     
     <?php $__currentLoopData = $roles; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $role): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-    <?php if (isset($component)) { $__componentOriginal9f64f32e90b9102968f2bc548315018c = $component; } ?>
+        <?php if (isset($component)) { $__componentOriginal9f64f32e90b9102968f2bc548315018c = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal9f64f32e90b9102968f2bc548315018c = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.modal','data' => ['id' => 'modalEditRole'.e($role->id).'','title' => 'Edit Role Akses','icon' => 'fas fa-shield-alt','maxWidth' => '480px']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('modal'); ?>
@@ -105,24 +105,25 @@ unset($__errorArgs, $__bag); ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
 <?php $component->withAttributes(['id' => 'modalEditRole'.e($role->id).'','title' => 'Edit Role Akses','icon' => 'fas fa-shield-alt','maxWidth' => '480px']); ?>
-        <form action="<?php echo e(route('admin.role.update', $role)); ?>" method="POST">
-            <?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label>Nama Role <span class="required">*</span></label>
-                    <input type="text" name="nama_role" class="form-control" value="<?php echo e(old('nama_role', $role->nama_role)); ?>" required>
+            <form action="<?php echo e(route('admin.role.update', $role)); ?>" method="POST">
+                <?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nama Role <span class="required">*</span></label>
+                        <input type="text" name="nama_role" class="form-control"
+                            value="<?php echo e(old('nama_role', $role->nama_role)); ?>" required>
+                    </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-admin-secondary" onclick="this.closest('.modal-overlay').classList.remove('active'); document.body.style.overflow = '';">
-                    <i class="fas fa-times"></i> Batal
-                </button>
-                <button type="submit" class="btn-admin-primary">
-                    <i class="fas fa-save"></i> Perbarui
-                </button>
-            </div>
-        </form>
-     <?php echo $__env->renderComponent(); ?>
+                <div class="modal-footer">
+                    <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                    <button type="submit" class="btn-admin-primary">
+                        <i class="fas fa-save"></i> Perbarui
+                    </button>
+                </div>
+            </form>
+         <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal9f64f32e90b9102968f2bc548315018c)): ?>
 <?php $attributes = $__attributesOriginal9f64f32e90b9102968f2bc548315018c; ?>
@@ -135,30 +136,8 @@ unset($__errorArgs, $__bag); ?>
     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 
     <script>
-        (function () {
-            const overlayTambah = document.getElementById('modalTambahRole');
-            const btnOpenTambah = document.getElementById('btnTambahRole');
-
-            function openModal(overlay)  { overlay.classList.add('active');    document.body.style.overflow = 'hidden'; }
-            function closeModal(overlay) { overlay.classList.remove('active'); document.body.style.overflow = ''; }
-
-            if(btnOpenTambah) btnOpenTambah.addEventListener('click', () => openModal(overlayTambah));
-            
-            // Close modal when clicking outside
-            document.addEventListener('click', e => { 
-                if (e.target.classList.contains('modal-overlay')) {
-                    closeModal(e.target);
-                } 
-            });
-
-            document.addEventListener('keydown', e => { 
-                if (e.key === 'Escape') {
-                    document.querySelectorAll('.modal-overlay.active').forEach(overlay => closeModal(overlay));
-                }
-            });
-
-            <?php if($errors->any()): ?> openModal(overlayTambah); <?php endif; ?>
-        })();
+        document.getElementById('btnTambahRole').addEventListener('click', () => openModal('modalTambahRole'));
+                        <?php if($errors->any()): ?> openModal('modalTambahRole'); <?php endif; ?>
     </script>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.admin', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/admin/role/index.blade.php ENDPATH**/ ?>

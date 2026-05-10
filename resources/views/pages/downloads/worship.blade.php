@@ -12,41 +12,145 @@
 
     <section class="section">
         <div class="container">
-            <div class="grid-cols-1">
-                <ul class="worship-list" style="list-style: none; padding: 0;">
-                    @forelse($tataIbadah as $item)
-                        <li class="worship-item" style="background: var(--bg-white); padding: 1.5rem 2rem; border-radius: 12px; margin-bottom: 1rem; box-shadow: var(--shadow-soft); display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s ease;">
-                            <div style="display: flex; align-items: center; gap: 1.5rem;">
-                                <div style="width: 50px; height: 50px; background: var(--bg-medium); color: var(--primary-color); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
-                                    <i class="fas fa-book-open"></i>
-                                </div>
-                                <div>
-                                    <h3 class="worship-item-title" style="margin-bottom: 0.25rem; font-size: 1.2rem; color: var(--text-dark);">{{ $item->judul_konten }}</h3>
-                                    <p class="worship-item-subtitle" style="color: var(--text-muted); font-size: 0.9rem;">
-                                        {{ \Carbon\Carbon::parse($item->tanggal_konten)->translatedFormat('l, d F Y') }}
-                                    </p>
-                                </div>
-                            </div>
-                            @if($item->dokumen)
-                                <a href="{{ asset('storage/' . $item->dokumen) }}" target="_blank" class="btn btn-primary">
-                                    <i class="fas fa-download"></i> Unduh
-                                </a>
-                            @else
-                                <button class="btn btn-secondary" disabled>Belum Ada File</button>
-                            @endif
-                        </li>
-                    @empty
-                        <div style="text-align: center; padding: 4rem 2rem; background: var(--bg-light); border-radius: 16px;">
-                            <i class="fas fa-book" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem; display: block;"></i>
-                            <p style="color: var(--text-muted); font-size: 1.1rem;">Belum ada tata ibadah yang tersedia untuk diunduh.</p>
-                        </div>
-                    @endforelse
-                </ul>
+            {{-- Calendar Section --}}
+            <div class="dl-calendar-wrapper">
+                <div class="dl-calendar" id="ibadahCalendar">
+                    <div class="dl-calendar-header">
+                        <button type="button" class="dl-calendar-nav" id="prevMonth" aria-label="Bulan sebelumnya">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <h3 class="dl-calendar-title" id="calendarTitle"></h3>
+                        <button type="button" class="dl-calendar-nav" id="nextMonth" aria-label="Bulan selanjutnya">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                    <div class="dl-calendar-grid">
+                        <div class="dl-calendar-day-header">Min</div>
+                        <div class="dl-calendar-day-header">Sen</div>
+                        <div class="dl-calendar-day-header">Sel</div>
+                        <div class="dl-calendar-day-header">Rab</div>
+                        <div class="dl-calendar-day-header">Kam</div>
+                        <div class="dl-calendar-day-header">Jum</div>
+                        <div class="dl-calendar-day-header">Sab</div>
+                    </div>
+                    <div class="dl-calendar-body" id="calendarBody"></div>
+                </div>
             </div>
 
-            <div class="pagination-wrapper" style="margin-top: 3rem;">
-                {{ $tataIbadah->links() }}
+            {{-- Results Section --}}
+            <div class="dl-results-section">
+                @forelse($tataIbadah as $item)
+                    <div class="dl-result-item">
+                        <div class="dl-result-info">
+                            <h3 class="dl-result-title">{{ strtoupper($item->judul_konten) }}</h3>
+                            <p class="dl-result-date">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary-color);"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                {{ \Carbon\Carbon::parse($item->tanggal_konten)->translatedFormat('d F Y') }}
+                            </p>
+                        </div>
+                        <div class="dl-result-action">
+                            @if($item->dokumen)
+                                <a href="{{ asset('storage/' . $item->dokumen) }}" target="_blank" class="btn-dl-download">
+                                    <span>Unduh</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </a>
+                            @else
+                                <button class="btn-dl-download btn-dl-disabled" disabled>Belum Ada</button>
+                            @endif
+                        </div>
+                    </div>
+                @empty
+                    <div class="dl-empty-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-muted); margin-bottom: 1rem;">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                        <p>Belum ada tata ibadah untuk periode ini.</p>
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="pagination-wrapper" style="margin-top: 2rem;">
+                {{ $tataIbadah->appends(request()->query())->links() }}
             </div>
         </div>
     </section>
+
+    <script>
+        (function() {
+            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            let currentMonth = {{ $currentMonth }} - 1;
+            let currentYear = {{ $currentYear }};
+            const highlightedDates = @json($ibadahDates);
+            const baseUrl = "{{ route('downloads.worship') }}";
+
+            const calendarTitle = document.getElementById('calendarTitle');
+            const calendarBody = document.getElementById('calendarBody');
+            const prevBtn = document.getElementById('prevMonth');
+            const nextBtn = document.getElementById('nextMonth');
+
+            function renderCalendar() {
+                calendarTitle.textContent = monthNames[currentMonth] + ' ' + currentYear;
+                calendarBody.innerHTML = '';
+
+                const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+                const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+                const today = new Date();
+
+                for (let i = 0; i < firstDay; i++) {
+                    const empty = document.createElement('div');
+                    empty.className = 'dl-calendar-cell dl-calendar-cell-empty';
+                    calendarBody.appendChild(empty);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'dl-calendar-cell';
+                    cell.textContent = day;
+
+                    const dateStr = currentYear + '-' +
+                        String(currentMonth + 1).padStart(2, '0') + '-' +
+                        String(day).padStart(2, '0');
+
+                    if (day === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
+                        cell.classList.add('dl-calendar-today');
+                    }
+
+                    // All dates are clickable to allow selection
+                    cell.style.cursor = 'pointer';
+                    cell.addEventListener('click', function() {
+                        window.location.href = baseUrl + '?tanggal=' + dateStr +
+                            '&bulan=' + (currentMonth + 1) + '&tahun=' + currentYear;
+                    });
+
+                    // Highlight dates with tata ibadah using a dot
+                    if (highlightedDates.includes(dateStr)) {
+                        cell.classList.add('dl-calendar-has-dot');
+                    }
+
+                    const urlParams = new URLSearchParams(window.location.search);
+                    if (urlParams.get('tanggal') === dateStr) {
+                        cell.classList.add('dl-calendar-selected');
+                    }
+
+                    calendarBody.appendChild(cell);
+                }
+            }
+
+            prevBtn.addEventListener('click', function() {
+                window.location.href = baseUrl + '?bulan=' +
+                    (currentMonth === 0 ? 12 : currentMonth) +
+                    '&tahun=' + (currentMonth === 0 ? currentYear - 1 : currentYear);
+            });
+
+            nextBtn.addEventListener('click', function() {
+                window.location.href = baseUrl + '?bulan=' +
+                    (currentMonth === 11 ? 1 : currentMonth + 2) +
+                    '&tahun=' + (currentMonth === 11 ? currentYear + 1 : currentYear);
+            });
+
+            renderCalendar();
+        })();
+    </script>
 @endsection

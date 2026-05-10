@@ -36,12 +36,12 @@
                             <td><?php echo e($user->email); ?></td>
                             <td><span class="badge gray"><?php echo e($user->role->nama_role); ?></span></td>
                             <td class="action-cell">
-                                <a href="<?php echo e(route('admin.user.edit', $user)); ?>" class="btn-sm btn-edit"><i
-                                        class="fas fa-edit"></i></a>
-                                <form action="<?php echo e(route('admin.user.destroy', $user)); ?>" method="POST" style="display:inline;"
-                                    onsubmit="return confirm('Yakin ingin menghapus user ini?')">
+                                <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditUser<?php echo e($user->id); ?>')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <form action="<?php echo e(route('admin.user.destroy', $user)); ?>" method="POST" style="display:inline;">
                                     <?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?>
-                                    <button type="submit" class="btn-sm btn-delete"><i class="fas fa-trash"></i></button>
+                                    <button type="button" class="btn-sm btn-delete" onclick="confirmDelete(this.closest('form'))"><i class="fas fa-trash"></i></button>
                                 </form>
                             </td>
                         </tr>
@@ -57,156 +57,228 @@
     </div>
 
     
-    <div class="modal-overlay" id="modalTambahUser" role="dialog" aria-modal="true" aria-labelledby="modalUserTitle">
-        <div class="modal-box" style="max-width:600px;">
-            <div class="modal-header">
-                <h3 id="modalUserTitle"><i class="fas fa-user-plus"></i> Tambah User Baru</h3>
-                <button type="button" class="modal-close-btn" id="btnCloseUser" aria-label="Tutup">
-                    <i class="fas fa-times"></i>
+    <?php if (isset($component)) { $__componentOriginal9f64f32e90b9102968f2bc548315018c = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal9f64f32e90b9102968f2bc548315018c = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.modal','data' => ['id' => 'modalTambahUser','title' => 'Tambah User Baru','icon' => 'fas fa-user-plus','maxWidth' => '600px']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('modal'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['id' => 'modalTambahUser','title' => 'Tambah User Baru','icon' => 'fas fa-user-plus','maxWidth' => '600px']); ?>
+        <form action="<?php echo e(route('admin.user.store')); ?>" method="POST">
+            <?php echo csrf_field(); ?>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" name="nama" class="form-control" value="<?php echo e(old('nama')); ?>" required>
+                    <?php $__errorArgs = ['nama'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                </div>
+                <div class="form-group">
+                    <label>Username <span class="required">*</span></label>
+                    <input type="text" name="username" class="form-control" value="<?php echo e(old('username')); ?>" required>
+                    <?php $__errorArgs = ['username'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                </div>
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" name="email" class="form-control" value="<?php echo e(old('email')); ?>" required>
+                    <?php $__errorArgs = ['email'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                </div>
+                <div class="form-group">
+                    <label>Password <span class="required">*</span></label>
+                    <input type="password" name="password" class="form-control" required>
+                    <?php $__errorArgs = ['password'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                </div>
+                <div class="form-row" style="display:flex; gap:16px;">
+                    <div class="form-group" style="flex:1;">
+                        <label>No HP</label>
+                        <input type="text" name="no_hp" class="form-control" value="<?php echo e(old('no_hp')); ?>">
+                        <?php $__errorArgs = ['no_hp'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Jenis Kelamin <span class="required">*</span></label>
+                        <select name="jenis_kelamin" class="form-control" required>
+                            <option value="">-- Pilih --</option>
+                            <option value="Laki-laki" <?php echo e(old('jenis_kelamin') == 'Laki-laki' ? 'selected' : ''); ?>>Laki-laki</option>
+                            <option value="Perempuan" <?php echo e(old('jenis_kelamin') == 'Perempuan' ? 'selected' : ''); ?>>Perempuan</option>
+                        </select>
+                        <?php $__errorArgs = ['jenis_kelamin'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <input type="text" name="alamat" class="form-control" value="<?php echo e(old('alamat')); ?>">
+                    <?php $__errorArgs = ['alamat'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                </div>
+                <div class="form-group">
+                    <label>Role <span class="required">*</span></label>
+                    <select name="id_role" class="form-control" required>
+                        <option value="">-- Pilih Role --</option>
+                        <?php $__currentLoopData = $roles; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $role): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <option value="<?php echo e($role->id); ?>" <?php echo e(old('id_role') == $role->id ? 'selected' : ''); ?>><?php echo e($role->nama_role); ?></option>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    </select>
+                    <?php $__errorArgs = ['id_role'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="submit" class="btn-admin-primary">
+                    <i class="fas fa-save"></i> Simpan
                 </button>
             </div>
-            <form action="<?php echo e(route('admin.user.store')); ?>" method="POST">
-                <?php echo csrf_field(); ?>
-                <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
-                    <div class="form-group">
-                        <label>Nama Lengkap <span class="required">*</span></label>
-                        <input type="text" name="nama" class="form-control" value="<?php echo e(old('nama')); ?>" required>
-                        <?php $__errorArgs = ['nama'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
+        </form>
+     <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal9f64f32e90b9102968f2bc548315018c)): ?>
+<?php $attributes = $__attributesOriginal9f64f32e90b9102968f2bc548315018c; ?>
+<?php unset($__attributesOriginal9f64f32e90b9102968f2bc548315018c); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal9f64f32e90b9102968f2bc548315018c)): ?>
+<?php $component = $__componentOriginal9f64f32e90b9102968f2bc548315018c; ?>
+<?php unset($__componentOriginal9f64f32e90b9102968f2bc548315018c); ?>
+<?php endif; ?>
+
+    
+    <?php $__currentLoopData = $users; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $userItem): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+    <?php if (isset($component)) { $__componentOriginal9f64f32e90b9102968f2bc548315018c = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal9f64f32e90b9102968f2bc548315018c = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.modal','data' => ['id' => 'modalEditUser'.e($userItem->id).'','title' => 'Edit User','icon' => 'fas fa-user-edit','maxWidth' => '600px']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('modal'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['id' => 'modalEditUser'.e($userItem->id).'','title' => 'Edit User','icon' => 'fas fa-user-edit','maxWidth' => '600px']); ?>
+        <form action="<?php echo e(route('admin.user.update', $userItem)); ?>" method="POST">
+            <?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" name="nama" class="form-control" value="<?php echo e(old('nama', $userItem->nama)); ?>" required>
+                </div>
+                <div class="form-group">
+                    <label>Username <span class="required">*</span></label>
+                    <input type="text" name="username" class="form-control" value="<?php echo e(old('username', $userItem->username)); ?>" required>
+                </div>
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" name="email" class="form-control" value="<?php echo e(old('email', $userItem->email)); ?>" required>
+                </div>
+                <div class="form-group">
+                    <label>Password <small style="color:#64748b;">(Kosongkan jika tidak ingin mengubah password)</small></label>
+                    <input type="password" name="password" class="form-control">
+                </div>
+                <div class="form-row" style="display:flex; gap:16px;">
+                    <div class="form-group" style="flex:1;">
+                        <label>No HP</label>
+                        <input type="text" name="no_hp" class="form-control" value="<?php echo e(old('no_hp', $userItem->no_hp)); ?>">
                     </div>
-                    <div class="form-group">
-                        <label>Username <span class="required">*</span></label>
-                        <input type="text" name="username" class="form-control" value="<?php echo e(old('username')); ?>" required>
-                        <?php $__errorArgs = ['username'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                    </div>
-                    <div class="form-group">
-                        <label>Email <span class="required">*</span></label>
-                        <input type="email" name="email" class="form-control" value="<?php echo e(old('email')); ?>" required>
-                        <?php $__errorArgs = ['email'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                    </div>
-                    <div class="form-group">
-                        <label>Password <span class="required">*</span></label>
-                        <input type="password" name="password" class="form-control" required>
-                        <?php $__errorArgs = ['password'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                    </div>
-                    <div class="form-row" style="display:flex; gap:16px;">
-                        <div class="form-group" style="flex:1;">
-                            <label>No HP</label>
-                            <input type="text" name="no_hp" class="form-control" value="<?php echo e(old('no_hp')); ?>">
-                            <?php $__errorArgs = ['no_hp'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                        </div>
-                        <div class="form-group" style="flex:1;">
-                            <label>Jenis Kelamin <span class="required">*</span></label>
-                            <select name="jenis_kelamin" class="form-control" required>
-                                <option value="">-- Pilih --</option>
-                                <option value="Laki-laki" <?php echo e(old('jenis_kelamin') == 'Laki-laki' ? 'selected' : ''); ?>>Laki-laki</option>
-                                <option value="Perempuan" <?php echo e(old('jenis_kelamin') == 'Perempuan' ? 'selected' : ''); ?>>Perempuan</option>
-                            </select>
-                            <?php $__errorArgs = ['jenis_kelamin'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Alamat</label>
-                        <input type="text" name="alamat" class="form-control" value="<?php echo e(old('alamat')); ?>">
-                        <?php $__errorArgs = ['alamat'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
-                    </div>
-                    <div class="form-group">
-                        <label>Role <span class="required">*</span></label>
-                        <select name="id_role" class="form-control" required>
-                            <option value="">-- Pilih Role --</option>
-                            <?php $__currentLoopData = $roles; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $role): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                <option value="<?php echo e($role->id); ?>" <?php echo e(old('id_role') == $role->id ? 'selected' : ''); ?>><?php echo e($role->nama_role); ?></option>
-                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    <div class="form-group" style="flex:1;">
+                        <label>Jenis Kelamin <span class="required">*</span></label>
+                        <select name="jenis_kelamin" class="form-control" required>
+                            <option value="Laki-laki" <?php echo e(old('jenis_kelamin', $userItem->jenis_kelamin) == 'Laki-laki' ? 'selected' : ''); ?>>Laki-laki</option>
+                            <option value="Perempuan" <?php echo e(old('jenis_kelamin', $userItem->jenis_kelamin) == 'Perempuan' ? 'selected' : ''); ?>>Perempuan</option>
                         </select>
-                        <?php $__errorArgs = ['id_role'];
-$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
-if ($__bag->has($__errorArgs[0])) :
-if (isset($message)) { $__messageOriginal = $message; }
-$message = $__bag->first($__errorArgs[0]); ?> <span class="form-error"><?php echo e($message); ?></span> <?php unset($message);
-if (isset($__messageOriginal)) { $message = $__messageOriginal; }
-endif;
-unset($__errorArgs, $__bag); ?>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-admin-secondary" id="btnCancelUser">
-                        <i class="fas fa-times"></i> Batal
-                    </button>
-                    <button type="submit" class="btn-admin-primary">
-                        <i class="fas fa-save"></i> Simpan
-                    </button>
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <input type="text" name="alamat" class="form-control" value="<?php echo e(old('alamat', $userItem->alamat)); ?>">
                 </div>
-            </form>
-        </div>
-    </div>
+                <div class="form-group">
+                    <label>Role <span class="required">*</span></label>
+                    <select name="id_role" class="form-control" required>
+                        <?php $__currentLoopData = $roles; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $role): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <option value="<?php echo e($role->id); ?>" <?php echo e(old('id_role', $userItem->id_role) == $role->id ? 'selected' : ''); ?>><?php echo e($role->nama_role); ?></option>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="submit" class="btn-admin-primary">
+                    <i class="fas fa-save"></i> Perbarui
+                </button>
+            </div>
+        </form>
+     <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal9f64f32e90b9102968f2bc548315018c)): ?>
+<?php $attributes = $__attributesOriginal9f64f32e90b9102968f2bc548315018c; ?>
+<?php unset($__attributesOriginal9f64f32e90b9102968f2bc548315018c); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal9f64f32e90b9102968f2bc548315018c)): ?>
+<?php $component = $__componentOriginal9f64f32e90b9102968f2bc548315018c; ?>
+<?php unset($__componentOriginal9f64f32e90b9102968f2bc548315018c); ?>
+<?php endif; ?>
+    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 
     <script>
-        (function () {
-            const overlay   = document.getElementById('modalTambahUser');
-            const btnOpen   = document.getElementById('btnTambahUser');
-            const btnClose  = document.getElementById('btnCloseUser');
-            const btnCancel = document.getElementById('btnCancelUser');
-
-            function openModal()  { overlay.classList.add('active');    document.body.style.overflow = 'hidden'; }
-            function closeModal() { overlay.classList.remove('active'); document.body.style.overflow = ''; }
-
-            if(btnOpen) btnOpen.addEventListener('click', openModal);
-            if(btnClose) btnClose.addEventListener('click', closeModal);
-            if(btnCancel) btnCancel.addEventListener('click', closeModal);
-            
-            overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal(); });
-
-            <?php if($errors->any()): ?> openModal(); <?php endif; ?>
-        })();
+        document.getElementById('btnTambahUser').addEventListener('click', () => openModal('modalTambahUser'));
+        <?php if($errors->any()): ?> openModal('modalTambahUser'); <?php endif; ?>
     </script>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.admin', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/admin/user/index.blade.php ENDPATH**/ ?>

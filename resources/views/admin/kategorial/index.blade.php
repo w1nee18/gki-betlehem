@@ -50,7 +50,7 @@
     </div>
 
     {{-- MODAL TAMBAH KATEGORIAL --}}
-    <x-modal id="modalTambahKategorial" title="Tambah Kategorial Baru" icon="fas fa-plus-circle">
+    <x-modal id="modalTambahKategorial" title="Tambah Kategorial" icon="fas fa-plus-circle">
         <form action="{{ route('admin.kategorial.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="modal-body">
