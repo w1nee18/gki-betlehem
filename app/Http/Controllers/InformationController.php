@@ -13,7 +13,33 @@ class InformationController extends Controller
 
     public function schedule()
     {
-        return view('pages.informations.schedule');
+        // Ambil semua kebaktian berikut relasi kategorial, diurutkan berdasarkan tanggal terbaru
+        $kebaktianList = \App\Models\Kebaktian::with(['kategorial', 'petugasKebaktian.phmj'])
+            ->orderBy('tanggal_kebaktian', 'asc')
+            ->get();
+
+        // Kelompokkan berdasarkan nama kategorial
+        $jadwalByKategorial = $kebaktianList->groupBy(function ($item) {
+            return $item->kategorial->nama_kategorial ?? 'Umum';
+        });
+
+        // Kelompokkan berdasarkan sektor
+        $sektorNames = ['Sikhem', 'Moria', 'Galilea', 'Kalvari', 'Betania'];
+        $jadwalBySektor = [];
+
+        foreach ($sektorNames as $sektorName) {
+            $rows = $kebaktianList->filter(function ($item) use ($sektorName) {
+                return $item->sektor === $sektorName;
+            })->values();
+
+            if ($rows->isNotEmpty()) {
+                $jadwalBySektor[$sektorName] = $rows->groupBy(function ($item) {
+                    return $item->kategorial->nama_kategorial ?? 'Umum';
+                });
+            }
+        }
+
+        return view('pages.informations.schedule', compact('jadwalBySektor', 'jadwalByKategorial'));
     }
 
 

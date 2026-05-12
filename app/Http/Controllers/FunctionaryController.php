@@ -8,7 +8,8 @@ class FunctionaryController extends Controller
 {
     public function phmj()
     {
-        return view('pages.functionaries.phmj');
+        $phmjList = \App\Models\Phmj::with('jabatan')->where('status', 'Aktif')->get();
+        return view('pages.functionaries.phmj', compact('phmjList'));
     }
 
     public function categorical()

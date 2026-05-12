@@ -10,104 +10,151 @@
         </div>
     </section>
 
-    <section class="section">
+    @php
+        // Organize PHMJ Data
+        $ketua = $phmjList->first(function ($item) {
+            return $item->jabatan && strtolower($item->jabatan->nama_jabatan) === 'ketua majelis jemaat';
+        });
+
+        $officers = $phmjList->filter(function ($item) {
+            if (!$item->jabatan)
+                return false;
+            $j = strtolower($item->jabatan->nama_jabatan);
+            return in_array($j, [
+                'wakil ketua majelis jemaat',
+                'sekretaris majelis jemaat',
+                'wakil sekretaris majelis jemaat',
+                'bendahara majelis jemaat'
+            ]);
+        })->sortBy(function ($item) {
+            $j = strtolower($item->jabatan->nama_jabatan);
+            if (str_contains($j, 'wakil ketua'))
+                return 1;
+            if ($j === 'sekretaris majelis jemaat')
+                return 2;
+            if (str_contains($j, 'wakil sekretaris'))
+                return 3;
+            if (str_contains($j, 'bendahara'))
+                return 4;
+            return 5;
+        });
+
+        // Map abbreviations to full names
+        $urusanInfo = [
+            'PSDMKP' => 'Pengembangan Sumber Daya Manusia & Kelembagaan Pelayanan',
+            'MPPK' => 'Misi, Pelayanan, Pekabaran Injil & Koinonia',
+            'PPJ' => 'Pembinaan & Pendidikan Jemaat',
+            'PKK' => 'Pelayanan Keluarga & Kategorial',
+            'AEKP' => 'Anggaran, Ekonomi, Kesehatan & Properti',
+        ];
+
+        $urusanMembers = $phmjList->filter(function ($item) {
+            return $item->jabatan && str_contains(strtolower($item->jabatan->nama_jabatan), 'urusan');
+        })->groupBy(function ($item) {
+            // e.g., "Anggota Urusan PSDMKP" -> "PSDMKP"
+            $parts = explode('Urusan', $item->jabatan->nama_jabatan);
+            return trim(end($parts));
+        });
+
+        // Default logo profil
+        $defaultLogo = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d1c4ae"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
+    @endphp
+
+    <section class="section phmj-section">
         <div class="container">
 
-            <div class="phmj-premium-grid">
-                <!-- Ketua -->
-                <div class="phmj-premium-card card-ketua">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-user-tie"></i>
-                    </div>
-                    <div class="phmj-premium-label">Ketua Majelis Jemaat</div>
-                    <div class="phmj-premium-name">Pdt. JEVVI T. PANTOW, S. Th</div>
-                    <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
-                        <i class="fas fa-phone-alt"></i> 0821-9880-3070
-                    </div>
+            <!-- Section intro -->
+            <div class="phmj-intro">
+                <div class="phmj-intro-badge">
+                    <i class="fas fa-cross"></i>
+                    Periode Pelayanan 2024 – 2027
                 </div>
+                <h2 class="phmj-intro-title">Struktur Kepemimpinan</h2>
+                <p class="phmj-intro-desc">
+                    Majelis Jemaat dipilih dan dipercaya untuk memimpin pelayanan gereja demi terwujudnya
+                    visi GKI Betlehem sebagai gereja yang hidup, bertumbuh, dan bermisi.
+                </p>
+            </div>
 
-                <!-- Wakil Ketua -->
-                <div class="phmj-premium-card card-officer">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-user-shield"></i>
+            <!-- Ketua -->
+            @if($ketua)
+                <div class="phmj-leader-wrap">
+                    <div class="phmj-leader-card">
+                        <div class="phmj-leader-avatar">
+                            @if($ketua->foto)
+                                <img src="{{ asset('storage/' . $ketua->foto) }}" alt="{{ $ketua->nama }}" class="phmj-img-profile">
+                            @else
+                                <img src="{{ $defaultLogo }}" alt="Default Profile" class="phmj-img-profile default">
+                            @endif
+                        </div>
+                        <div class="phmj-leader-badge-role">{{ $ketua->jabatan->nama_jabatan }}</div>
+                        <div class="phmj-leader-name">{{ $ketua->nama }}</div>
+                        @if($ketua->deskripsi)
+                            <div class="phmj-leader-contact">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>{{ $ketua->deskripsi }}</span>
+                            </div>
+                        @endif
                     </div>
-                    <div class="phmj-premium-label">Wakil Ketua</div>
-                    <div class="phmj-premium-name">Pnt. HANS HIMBER (PHMJ)</div>
                 </div>
+            @endif
 
-                <!-- Sekretaris -->
-                <div class="phmj-premium-card card-officer">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-pen-nib"></i>
+            <!-- Officers Grid -->
+            <div class="phmj-officers-grid">
+                @foreach($officers as $officer)
+                    <div class="phmj-leader-card" style="margin: 0 auto;">
+                        <div class="phmj-leader-avatar">
+                            @if($officer->foto)
+                                <img src="{{ asset('storage/' . $officer->foto) }}" alt="{{ $officer->nama }}"
+                                    class="phmj-img-profile">
+                            @else
+                                <img src="{{ $defaultLogo }}" alt="Default Profile" class="phmj-img-profile default">
+                            @endif
+                        </div>
+                        <div class="phmj-leader-badge-role">{{ $officer->jabatan->nama_jabatan }}</div>
+                        <div class="phmj-leader-name">{{ $officer->nama }}</div>
+                        @if($officer->deskripsi)
+                            <div class="phmj-leader-contact">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>{{ $officer->deskripsi }}</span>
+                            </div>
+                        @endif
                     </div>
-                    <div class="phmj-premium-label">Sekretaris</div>
-                    <div class="phmj-premium-name">Pnt. YORGEN NUMBERI (PHMJ)</div>
-                </div>
-
-                <!-- Wakil Sekretaris -->
-                <div class="phmj-premium-card card-officer">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-file-signature"></i>
-                    </div>
-                    <div class="phmj-premium-label">Wakil Sekretaris</div>
-                    <div class="phmj-premium-name">Pnt. MAKLON BOSEREN (PHMJ)</div>
-                </div>
-
-                <!-- Bendahara -->
-                <div class="phmj-premium-card card-officer">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-wallet"></i>
-                    </div>
-                    <div class="phmj-premium-label">Bendahara</div>
-                    <div class="phmj-premium-name">Sym. LILIANE IMBENAI/MATUI (PHMJ)</div>
-                </div>
+                @endforeach
             </div>
 
             <!-- Urusan Section -->
-            <div class="urusan-premium-section">
-                <div style="text-align: center; margin-bottom: 3.5rem;">
-                    <h2 class="section-title" style="margin-bottom: 0.5rem;">Urusan-Urusan</h2>
-                    <p style="color: var(--text-muted);">Pendukung Pelayanan Majelis Jemaat</p>
-                </div>
-
-                <div class="urusan-premium-grid">
-                    <!-- Urusan PSDMKP -->
-                    <div class="urusan-premium-card">
-                        <div class="phmj-premium-label">Urusan PSDMKP</div>
-                        <div class="phmj-premium-name">Pnt. Nelson Tarigan</div>
-                        <div class="phmj-premium-name">Pnt. Hengki Lois Opada</div>
+            @if($urusanMembers->count() > 0)
+                <div class="phmj-urusan-section">
+                    <div class="phmj-urusan-header">
+                        <div class="phmj-urusan-label-wrap">
+                            <span class="phmj-urusan-eyebrow">Bidang Pelayanan</span>
+                            <h2 class="phmj-urusan-title">Urusan-Urusan</h2>
+                            <p class="phmj-urusan-subtitle">Pendukung Pelayanan Majelis Jemaat</p>
+                        </div>
                     </div>
 
-                    <!-- Urusan MPPK -->
-                    <div class="urusan-premium-card">
-                        <div class="phmj-premium-label">Urusan MPPK</div>
-                        <div class="phmj-premium-name">Pnt. Yermias Arobaya</div>
-                        <div class="phmj-premium-name">Pnt. Juli Kristiana Jawan/Mandosi</div>
-                    </div>
-
-                    <!-- Urusan PPJ -->
-                    <div class="urusan-premium-card">
-                        <div class="phmj-premium-label">Urusan PPJ</div>
-                        <div class="phmj-premium-name">Pnt. Herman Mozart Nunaki</div>
-                        <div class="phmj-premium-name">Pnt. Hofni Yappen</div>
-                    </div>
-
-                    <!-- Urusan PKK -->
-                    <div class="urusan-premium-card">
-                        <div class="phmj-premium-label">Urusan PKK</div>
-                        <div class="phmj-premium-name">Sym. Dorkas Marisi Silaban/Labatar</div>
-                        <div class="phmj-premium-name">Pnt. Yakomina Poniman/Marantika</div>
-                    </div>
-
-                    <!-- Urusan AEKP -->
-                    <div class="urusan-premium-card">
-                        <div class="phmj-premium-label">Urusan AEKP</div>
-                        <div class="phmj-premium-name">Pnt. Paulina Watofa</div>
-                        <div class="phmj-premium-name">Sym. Robert Seo</div>
+                    <div class="phmj-urusan-grid">
+                        @foreach($urusanMembers as $urusanName => $members)
+                            <div class="phmj-urusan-card">
+                                <div class="phmj-urusan-card-top">
+                                    <div class="phmj-urusan-name-wrap">
+                                        <div class="phmj-urusan-badge">Urusan {{ $urusanName }}</div>
+                                        <p class="phmj-urusan-desc">{{ $urusanInfo[$urusanName] ?? 'Bidang Pelayanan Gereja' }}</p>
+                                    </div>
+                                </div>
+                                <ul class="phmj-urusan-members">
+                                    @foreach($members as $member)
+                                        <li>
+                                            {{ $member->nama }}
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
-            </div>
-
+            @endif
         </div>
     </section>
 @endsection

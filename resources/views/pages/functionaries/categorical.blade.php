@@ -10,80 +10,96 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section cat-section">
         <div class="container">
-            <div class="categorical-grid">
+
+
+
+            <!-- Category Cards -->
+            <div class="cat-grid">
 
                 <!-- PKB -->
-                <div class="categorical-card">
-                    <div class="categorical-img-wrapper">
-                        <img src="{{ asset('images/categorical/logo PKB.png') }}" alt="Logo PKB" class="categorical-img">
+                <div class="cat-card">
+                    <div class="cat-card-img-wrap">
+                        <img src="{{ asset('images/categorical/logo PKB.png') }}" alt="Logo PKB" class="cat-card-img">
                     </div>
-                    <div class="categorical-content">
-                        <div>
-                            <h3 class="categorical-title">Persekutuan Kaum Bapak (PKB)</h3>
-                            <p class="categorical-desc">
-                                Kepala keluarga yang menjadi imam di tengah keluarga dan masyarakat.
-                                Aktif dalam Ibadah Sektor, Vocal Group, dan Kerja Bakti Gereja.
-                            </p>
+                    <div class="cat-card-body">
+                        <div class="cat-card-badge male">
+                            <i class="fas fa-male"></i> Pria
                         </div>
-                        <span class="categorical-badge">Pria</span>
+                        <h3 class="cat-card-title">Persekutuan Kaum Bapak</h3>
+                        <p class="cat-card-abbr">PKB</p>
+                        <p class="cat-card-desc">
+                            Kepala keluarga yang menjadi imam di tengah keluarga dan masyarakat.
+                            Aktif dalam Ibadah Sektor, Vocal Group, dan Kerja Bakti Gereja.
+                        </p>
+
                     </div>
                 </div>
 
                 <!-- PW -->
-                <div class="categorical-card">
-                    <div class="categorical-img-wrapper">
-                        <img src="{{ asset('images/categorical/logo PW.png') }}" alt="Logo PW" class="categorical-img">
+                <div class="cat-card">
+                    <div class="cat-card-img-wrap">
+                        <img src="{{ asset('images/categorical/logo PW.png') }}" alt="Logo PW" class="cat-card-img">
                     </div>
-                    <div class="categorical-content">
-                        <div>
-                            <h3 class="categorical-title">Persekutuan Wanita (PW)</h3>
-                            <p class="categorical-desc">
-                                Kaum ibu yang setia berdoa dan melayani. Fokus pada pembinaan keluarga kristen,
-                                keterampilan,
-                                dan diakonia.
-                            </p>
+                    <div class="cat-card-body">
+                        <div class="cat-card-badge female">
+                            <i class="fas fa-female"></i> Wanita
                         </div>
-                        <span class="categorical-badge">Wanita</span>
+                        <h3 class="cat-card-title">Persekutuan Wanita</h3>
+                        <p class="cat-card-abbr">PW</p>
+                        <p class="cat-card-desc">
+                            Kaum ibu yang setia berdoa dan melayani. Fokus pada pembinaan keluarga kristen,
+                            keterampilan, dan diakonia sosial jemaat.
+                        </p>
+
                     </div>
                 </div>
 
                 <!-- PAM -->
-                <div class="categorical-card">
-                    <div class="categorical-img-wrapper">
-                        <img src="{{ asset('images/categorical/logo PAM.png') }}" alt="Logo PAM" class="categorical-img">
+                <div class="cat-card">
+                    <div class="cat-card-img-wrap">
+                        <img src="{{ asset('images/categorical/logo PAM.png') }}" alt="Logo PAM" class="cat-card-img">
                     </div>
-                    <div class="categorical-content">
-                        <div>
-                            <h3 class="categorical-title">Persekutuan Anggota Muda (PAM)</h3>
-                            <p class="categorical-desc">
-                                Wadah bagi pemuda dan pemudi gereja untuk bertumbuh, berekspresi, dan melayani.
-                                Program mencakup Ibadah Kreatif, Retreat, Olahraga, dan Seni Musik.
-                            </p>
+                    <div class="cat-card-body">
+                        <div class="cat-card-badge youth">
+                            <i class="fas fa-bolt"></i> Pemuda
                         </div>
-                        <span class="categorical-badge">Pemuda</span>
+                        <h3 class="cat-card-title">Persekutuan Anggota Muda</h3>
+                        <p class="cat-card-abbr">PAM</p>
+                        <p class="cat-card-desc">
+                            Wadah bagi pemuda dan pemudi gereja untuk bertumbuh, berekspresi, dan melayani.
+                            Program mencakup Ibadah Kreatif, Retreat, Olahraga, dan Seni Musik.
+                        </p>
+
                     </div>
                 </div>
 
                 <!-- PAR -->
-                <div class="categorical-card">
-                    <div class="categorical-img-wrapper">
-                        <img src="{{ asset('images/categorical/logo PAR.png') }}" alt="Logo PAR" class="categorical-img">
+                <div class="cat-card">
+                    <div class="cat-card-img-wrap">
+                        <img src="{{ asset('images/categorical/logo PAR.png') }}" alt="Logo PAR" class="cat-card-img">
                     </div>
-                    <div class="categorical-content">
-                        <div>
-                            <h3 class="categorical-title">Persekutuan Anak & Remaja (PAR)</h3>
-                            <p class="categorical-desc">
-                                Membina iman anak-anak mulai dari usia balita hingga remaja (kelas Alkitab).
-                                Kegiatan meliputi Sekolah Minggu Ceria, Panggung Boneka, dan Ibadah Padang.
-                            </p>
+                    <div class="cat-card-body">
+                        <div class="cat-card-badge children">
+                            <i class="fas fa-child"></i> Anak & Remaja
                         </div>
-                        <span class="categorical-badge">Anak & Remaja</span>
+                        <h3 class="cat-card-title">Persekutuan Anak & Remaja</h3>
+                        <p class="cat-card-abbr">PAR</p>
+                        <p class="cat-card-desc">
+                            Membina iman anak-anak mulai dari usia balita hingga remaja (kelas Alkitab).
+                            Kegiatan meliputi Sekolah Minggu Ceria, Panggung Boneka, dan Ibadah Padang.
+                        </p>
+
                     </div>
                 </div>
 
             </div>
+
+
+
         </div>
     </section>
+
+
 @endsection

@@ -10,86 +10,85 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section coord-section">
         <div class="container">
-            <div style="text-align: center; max-width: 800px; margin: 0 auto 4rem;">
-                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-medium);">
-                    GKI Betlehem membagi wilayah pelayanan menjadi 5 Sektor untuk memastikan setiap warga jemaat mendapatkan
-                    pelayanan pastoral yang maksimal dan terjangkau di lingkungan tempat tinggal masing-masing.
+
+            <!-- Intro -->
+            <div class="coord-intro">
+                <p class="coord-intro-text">
+                    GKI Betlehem membagi wilayah pelayanan menjadi <strong>5 Sektor</strong> untuk memastikan setiap
+                    warga jemaat mendapatkan pelayanan pastoral yang maksimal dan terjangkau di lingkungan
+                    tempat tinggal masing-masing.
                 </p>
+
             </div>
 
-            <div class="phmj-premium-grid-flex">
-                <!-- Sektor Sikhem -->
-                <div class="phmj-premium-card">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-church"></i>
-                    </div>
-                    <div class="phmj-premium-label">Sektor I</div>
-                    <div class="phmj-premium-name">Sikhem</div>
-                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
-                        </p>
-                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
-                    </div>
-                </div>
+            <!-- Sector Cards -->
+            <div class="coord-grid">
 
-                <!-- Sektor Moria -->
-                <div class="phmj-premium-card">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-church"></i>
-                    </div>
-                    <div class="phmj-premium-label">Sektor II</div>
-                    <div class="phmj-premium-name">Moria</div>
-                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
-                        </p>
-                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
-                    </div>
-                </div>
+                @php
+                    $sectors = [
+                        [
+                            'number' => 'I',
+                            'name' => 'Sikhem',
+                            'color' => 'blue',
+                            'icon' => 'fas fa-map-pin',
+                            'desc' => 'Meliputi wilayah perumahan dan RT sekitar Sikhem dengan pelayanan kategorial aktif.'
+                        ],
+                        [
+                            'number' => 'II',
+                            'name' => 'Moria',
+                            'color' => 'green',
+                            'icon' => 'fas fa-map-pin',
+                            'desc' => 'Wilayah Moria dengan komunitas jemaat yang aktif dalam setiap persekutuan.'
+                        ],
+                        [
+                            'number' => 'III',
+                            'name' => 'Galilea',
+                            'color' => 'purple',
+                            'icon' => 'fas fa-map-pin',
+                            'desc' => 'Sektor Galilea mencakup lingkungan perumahan di kawasan barat kota.'
+                        ],
+                        [
+                            'number' => 'IV',
+                            'name' => 'Kalvari',
+                            'color' => 'orange',
+                            'icon' => 'fas fa-map-pin',
+                            'desc' => 'Sektor Kalvari bertugas melayani jemaat di kawasan Kalvari dan sekitarnya.'
+                        ],
+                        [
+                            'number' => 'V',
+                            'name' => 'Betania',
+                            'color' => 'teal',
+                            'icon' => 'fas fa-map-pin',
+                            'desc' => 'Sektor Betania meliputi wilayah timur dengan pelayanan berbasis keluarga.'
+                        ],
+                    ];
+                @endphp
 
-                <!-- Sektor Galilea -->
-                <div class="phmj-premium-card">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-church"></i>
-                    </div>
-                    <div class="phmj-premium-label">Sektor III</div>
-                    <div class="phmj-premium-name">Galilea</div>
-                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
-                        </p>
-                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
-                    </div>
-                </div>
+                @foreach($sectors as $sector)
+                    <div class="coord-card coord-card--{{ $sector['color'] }}">
+                        <div class="coord-card-header">
+                            <div class="coord-sector-badge">Sektor {{ $sector['number'] }}</div>
 
-                <!-- Sektor Kalvari -->
-                <div class="phmj-premium-card">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-church"></i>
+                        </div>
+                        <h3 class="coord-sector-name">{{ $sector['name'] }}</h3>
+                        <p class="coord-sector-desc">{{ $sector['desc'] }}</p>
+                        <div class="coord-sector-footer">
+                            <div class="coord-coordinator-label">
+                                <i class="fas fa-user-tie"></i>
+                                Koordinator Sektor
+                            </div>
+                            <div class="coord-coordinator-name">Pnt. [Nama Koordinator]</div>
+                        </div>
+                        <div class="coord-kategorial-chips">
+                            <span class="coord-chip">PKB</span>
+                            <span class="coord-chip">PW</span>
+                            <span class="coord-chip">PAM</span>
+                            <span class="coord-chip">KSP</span>
+                        </div>
                     </div>
-                    <div class="phmj-premium-label">Sektor IV</div>
-                    <div class="phmj-premium-name">Kalvari</div>
-                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
-                        </p>
-                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
-                    </div>
-                </div>
-
-                <!-- Sektor Betania -->
-                <div class="phmj-premium-card">
-                    <div class="member-avatar-circle">
-                        <i class="fas fa-church"></i>
-                    </div>
-                    <div class="phmj-premium-label">Sektor V</div>
-                    <div class="phmj-premium-name">Betania</div>
-                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; width: 100%;">
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Koordinator Sektor:
-                        </p>
-                        <p style="font-weight: 600; color: var(--text-dark);">Pnt. [Nama Koordinator]</p>
-                    </div>
-                </div>
-
+                @endforeach
             </div>
         </div>
     </section>
