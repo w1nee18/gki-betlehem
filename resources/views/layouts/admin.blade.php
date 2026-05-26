@@ -9,6 +9,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ time() }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @livewireStyles
 </head>
 
 <body class="admin-body">
@@ -23,7 +25,7 @@
         <nav class="admin-nav">
             <a href="{{ route('admin.dashboard') }}"
                 class="admin-menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i class="fas fa-tachometer-alt"></i> Dashboard
+                <i data-lucide="layout-dashboard"></i> Dashboard
             </a>
 
             {{-- Menu khusus Admin --}}
@@ -31,7 +33,11 @@
                 <div class="nav-label">Manajemen Akun</div>
                 <a href="{{ route('admin.user.index') }}"
                     class="admin-menu-link {{ request()->routeIs('admin.user.*') ? 'active' : '' }}">
-                    <i class="fas fa-user-cog"></i> Manajemen User
+                    <i data-lucide="users"></i> Manajemen User
+                </a>
+                <a href="{{ route('admin.role.index') }}"
+                    class="admin-menu-link {{ request()->routeIs('admin.role.*') ? 'active' : '' }}">
+                    <i data-lucide="shield"></i> Role Akses
                 </a>
             @endif
 
@@ -40,30 +46,39 @@
                 <div class="nav-label">Manajemen Utama</div>
                 <a href="{{ route('admin.konten.index') }}"
                     class="admin-menu-link {{ request()->routeIs('admin.konten.*') ? 'active' : '' }}">
-                    <i class="fas fa-newspaper"></i> Publikasi Konten
+                    <i data-lucide="newspaper"></i> Publikasi Konten
                 </a>
                 <a href="{{ route('admin.kebaktian.index') }}"
                     class="admin-menu-link {{ request()->routeIs('admin.kebaktian.*') ? 'active' : '' }}">
-                    <i class="fas fa-pray"></i> Jadwal Kebaktian
+                    <i data-lucide="calendar-days"></i> Jadwal Kebaktian
                 </a>
                 <a href="{{ route('admin.kategorial.index') }}"
                     class="admin-menu-link {{ request()->routeIs('admin.kategorial.*') ? 'active' : '' }}">
-                    <i class="fas fa-layer-group"></i> Kategorial
+                    <i data-lucide="layers-3"></i> Kategorial
                 </a>
                 <a href="{{ route('admin.phmj.index') }}"
                     class="admin-menu-link {{ request()->routeIs('admin.phmj.*') ? 'active' : '' }}">
-                    <i class="fas fa-id-badge"></i> Data PHMJ
+                    <i data-lucide="users"></i> Data PHMJ
                 </a>
                 <a href="{{ route('admin.phmj-jabatan.index') }}"
                     class="admin-menu-link {{ request()->routeIs('admin.phmj-jabatan.*') ? 'active' : '' }}">
-                    <i class="fas fa-briefcase"></i> Jabatan PHMJ
+                    <i data-lucide="briefcase"></i> Jabatan PHMJ
                 </a>
 
-                <div class="nav-label">Pengaturan</div>
-                <a href="{{ route('admin.role.index') }}"
-                    class="admin-menu-link {{ request()->routeIs('admin.role.*') ? 'active' : '' }}">
-                    <i class="fas fa-user-shield"></i> Role Akses
-                </a>
+                {{-- Menu Laporan Dropdown --}}
+                <div class="admin-menu-dropdown" id="laporanDropdown">
+                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleLaporanMenu()">
+                        <span style="display:flex; align-items:center; gap:12px;">
+                            <i data-lucide="file-bar-chart"></i> Laporan
+                        </span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </a>
+                    <div class="admin-submenu">
+                        <a href="#" class="admin-submenu-link">
+                            Kebaktian
+                        </a>
+                    </div>
+                </div>
             @endif
         </nav>
     </aside>
@@ -72,29 +87,33 @@
     <main class="admin-main" id="adminMain">
         <header class="admin-header">
             <div class="header-left">
-                <button class="sidebar-toggle-btn" id="toggleSidebarBtn"><i class="fas fa-bars"></i></button>
-                <h1 class="header-title">@yield('title')</h1>
+                <button class="sidebar-toggle-btn" id="toggleSidebarBtn"><i data-lucide="menu"></i></button>
+                @livewire('global-search')
             </div>
 
-            <div class="profile-menu">
-                <button class="profile-btn" id="profileBtn">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama) }}&background=966838&color=fff"
-                        alt="Profile" class="profile-img">
-                    <span class="profile-name">{{ Auth::user()->nama }}</span>
-                    <i class="fas fa-chevron-down profile-dropdown-icon"></i>
-                </button>
-                <div class="profile-dropdown" id="profileDropdown">
-                    <span class="dropdown-item profile-role-text">
-                        <i class="fas fa-circle profile-role-indicator"></i>
-                        {{ Auth::user()->role->nama_role }}
-                    </span>
-                    <a href="{{ route('home') }}" class="dropdown-item"><i class="fas fa-external-link-alt"></i> Ke
-                        Beranda</a>
-                    <hr class="profile-divider">
-                    <form method="POST" action="{{ route('logout') }}" class="logout-form">
-                        @csrf
-                        <button type="submit" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-                    </form>
+            <div class="header-right">
+                <x-notification-dropdown />
+
+                <div class="profile-menu">
+                    <button class="profile-btn" id="profileBtn">
+                        <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->nama) }}&background=8C643E&color=fff&bold=true"
+                            alt="Profile" class="profile-img">
+                        <span class="profile-name">{{ Auth::user()->nama }}</span>
+                        <i data-lucide="chevron-down" class="profile-dropdown-icon" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-user-info">
+                            <span class="user-name">{{ Auth::user()->nama }}</span>
+                            <span class="user-role">{{ Auth::user()->role->nama_role }}</span>
+                        </div>
+                        <hr class="profile-divider">
+                        <a href="{{ route('home') }}" class="dropdown-item"><i class="fas fa-external-link-alt"></i> Ke Beranda</a>
+                        <hr class="profile-divider">
+                        <form method="POST" action="{{ route('logout') }}" class="logout-form">
+                            @csrf
+                            <button type="submit" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </header>
@@ -107,6 +126,7 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @livewireScripts
     <script>
         const sidebar = document.getElementById('adminSidebar');
         const main = document.getElementById('adminMain');
@@ -126,6 +146,13 @@
         toggleBtn.addEventListener('click', toggleSidebar);
         closeBtn.addEventListener('click', toggleSidebar);
 
+        function toggleLaporanMenu() {
+            const dropdown = document.getElementById('laporanDropdown');
+            if (dropdown) {
+                dropdown.classList.toggle('open');
+            }
+        }
+
         profileBtn.addEventListener('click', (e) => { e.stopPropagation(); profileDropdown.classList.toggle('show'); });
         window.addEventListener('click', () => { profileDropdown.classList.remove('show'); });
 
@@ -135,7 +162,7 @@
                 icon: 'success',
                 title: 'Berhasil!',
                 text: '{{ session('success') }}',
-                confirmButtonColor: '#966838',
+                confirmButtonColor: '#8C643E',
                 confirmButtonText: 'OK',
                 timer: 3000,
                 timerProgressBar: true,
@@ -146,7 +173,7 @@
                 icon: 'error',
                 title: 'Gagal!',
                 text: '{{ session('error') }}',
-                confirmButtonColor: '#966838',
+                confirmButtonColor: '#8C643E',
             });
         @endif
 
@@ -190,6 +217,10 @@
                 document.querySelectorAll('.modal-overlay.active').forEach(o => closeModal(o));
             }
         });
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
     </script>
 </body>
 

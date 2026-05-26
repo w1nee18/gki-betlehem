@@ -8,6 +8,7 @@ use App\Models\Kategorial;
 use App\Models\KebaktianDetail;
 use App\Models\PetugasKebaktian;
 use App\Models\Phmj;
+use App\Notifications\AdminNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -88,6 +89,14 @@ class KebaktianController extends Controller
             }
         }
 
+        // Kirim notifikasi kebaktian baru
+        Auth::user()->notify(new AdminNotification(
+            title: 'Jadwal Kebaktian Ditambahkan',
+            message: 'Kebaktian ' . ($request->deskripsi ?? $request->sektor) . ' berhasil ditambahkan.',
+            icon: '⛪',
+            url: route('admin.kebaktian.index')
+        ));
+
         return redirect()->route('admin.kebaktian.index')->with('success', 'Data kebaktian berhasil ditambahkan.');
     }
 
@@ -159,6 +168,14 @@ class KebaktianController extends Controller
                 }
             }
         }
+
+        // Kirim notifikasi update kebaktian
+        Auth::user()->notify(new AdminNotification(
+            title: 'Jadwal Kebaktian Diperbarui',
+            message: 'Data kebaktian ' . ($kebaktian->deskripsi ?? $kebaktian->sektor) . ' berhasil diperbarui.',
+            icon: '⛪',
+            url: route('admin.kebaktian.index')
+        ));
 
         return redirect()->route('admin.kebaktian.index')->with('success', 'Data kebaktian berhasil diperbarui.');
     }

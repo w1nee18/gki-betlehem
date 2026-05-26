@@ -74,11 +74,13 @@
                                                 @foreach($items as $kb)
                                                     <div class="sector-kat-item">
                                                         <div class="sector-kat-date">
-                                                            {{ \Carbon\Carbon::parse($kb->tanggal_kebaktian)->isoFormat('dddd, D MMMM Y') }}
+                                                            {{ \Carbon\Carbon::parse($kb->tanggal_kebaktian)->locale('id')->isoFormat('dddd, D MMMM Y') }}
                                                             — {{ \Carbon\Carbon::parse($kb->tanggal_kebaktian)->format('H:i') }} WIT
                                                         </div>
-                                                        <div class="sector-kat-place">
-                                                            {{ $kb->tempat_kebaktian }}
+                                                        <div class="sector-kat-keluarga">
+                                                            <i class="fas fa-home"></i>
+                                                            <span class="sector-kat-keluarga-label">Keluarga:</span>
+                                                            <span class="sector-kat-keluarga-name">{{ $kb->tempat_kebaktian }}</span>
                                                         </div>
                                                         @if($kb->deskripsi)
                                                             <div class="sector-kat-desc">{{ $kb->deskripsi }}</div>

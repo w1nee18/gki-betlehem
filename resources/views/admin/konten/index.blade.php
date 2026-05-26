@@ -1,20 +1,15 @@
 @extends('layouts.admin')
 @section('title', $jenis ? 'Konten: ' . $jenis : 'Konten Publikasi')
 @section('content')
+
     {{-- ===== HEADER ROW ===== --}}
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
         <div>
             <h2 class="page-greeting" style="margin-bottom:4px;">
                 @if($jenis)
-                    @if($jenis === 'Warta Jemaat') <i class="fas fa-scroll" style="color:#0ea5e9;"></i>
-                    @elseif($jenis === 'Tata Ibadah') <i class="fas fa-book-open" style="color:#a855f7;"></i>
-                    @elseif($jenis === 'Formulir Lainnya') <i class="fas fa-file-signature" style="color:#f97316;"></i>
-                    @elseif($jenis === 'Berita') <i class="fas fa-rss" style="color:#22c55e;"></i>
-                    @elseif($jenis === 'Event') <i class="fas fa-calendar-star" style="color:#f59e0b;"></i>
-                    @endif
                     {{ $jenis }}
                 @else
-                    <i style="color:#1D3557;"></i> Konten Publikasi
+                    Konten Publikasi
                 @endif
             </h2>
         </div>
@@ -62,9 +57,18 @@
                             </td>
                             <td>{{ \Carbon\Carbon::parse($item->tanggal_konten)->format('d M Y') }}</td>
                             <td>
-                                <span class="badge {{ $item->status == 'publish' ? 'green' : 'yellow' }}">
-                                    {{ ucfirst($item->status) }}
-                                </span>
+                                @if(auth()->user()->role->nama_role === 'Sekretaris')
+                                    <select class="badge-select {{ $item->status == 'publish' ? 'green' : 'yellow' }}" 
+                                            onchange="updateKontenStatus(this, {{ $item->id }})"
+                                            data-original-val="{{ $item->status }}">
+                                        <option value="draft" {{ $item->status == 'draft' ? 'selected' : '' }}>Draft</option>
+                                        <option value="publish" {{ $item->status == 'publish' ? 'selected' : '' }}>Publish</option>
+                                    </select>
+                                @else
+                                    <span class="badge {{ $item->status == 'publish' ? 'green' : 'yellow' }}">
+                                        {{ ucfirst($item->status) }}
+                                    </span>
+                                @endif
                             </td>
                             <td class="action-cell">
                                 <button type="button" class="btn-sm btn-edit"
@@ -226,6 +230,70 @@
 
     <script>
         document.getElementById('btnTambahKonten').addEventListener('click', () => openModal('modalTambahKonten'));
-                    @if($errors->any()) openModal('modalTambahKonten'); @endif
+        @if($errors->any()) openModal('modalTambahKonten'); @endif
+
+        function updateKontenStatus(selectElement, id) {
+            const originalValue = selectElement.getAttribute('data-original-val') || selectElement.value;
+            const newValue = selectElement.value;
+            
+            if (!selectElement.getAttribute('data-original-val')) {
+                selectElement.setAttribute('data-original-val', originalValue);
+            }
+            
+            selectElement.disabled = true;
+            
+            fetch(`/admin/konten/${id}/status`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    status: newValue
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Terjadi kesalahan jaringan.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                selectElement.disabled = false;
+                if (data.success) {
+                    selectElement.classList.remove('green', 'yellow');
+                    if (data.status === 'publish') {
+                        selectElement.classList.add('green');
+                    } else {
+                        selectElement.classList.add('yellow');
+                    }
+                    
+                    selectElement.setAttribute('data-original-val', data.status);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: data.message,
+                        confirmButtonColor: '#966838',
+                        timer: 2000,
+                        timerProgressBar: true
+                    });
+                } else {
+                    throw new Error(data.message || 'Gagal memperbarui status.');
+                }
+            })
+            .catch(error => {
+                selectElement.disabled = false;
+                selectElement.value = selectElement.getAttribute('data-original-val');
+                
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal!',
+                    text: error.message,
+                    confirmButtonColor: '#966838'
+                });
+            });
+        }
     </script>
 @endsection

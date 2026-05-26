@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Phmj;
 use App\Models\PhmjJabatan;
+use App\Notifications\AdminNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PhmjController extends Controller
 {
@@ -40,7 +42,15 @@ class PhmjController extends Controller
             $data['foto'] = $request->file('foto')->store('phmj', 'public');
         }
 
-        Phmj::create($data);
+        $phmj = Phmj::create($data);
+
+        // Kirim notifikasi PHMJ baru
+        Auth::user()->notify(new AdminNotification(
+            title: 'Data PHMJ Ditambahkan',
+            message: $phmj->nama . ' berhasil ditambahkan ke daftar PHMJ.',
+            icon: '👤',
+            url: route('admin.phmj.index')
+        ));
 
         return redirect()->route('admin.phmj.index')->with('success', 'Data PHMJ berhasil ditambahkan.');
     }
@@ -70,6 +80,14 @@ class PhmjController extends Controller
         }
 
         $phmj->update($data);
+
+        // Kirim notifikasi update PHMJ
+        Auth::user()->notify(new AdminNotification(
+            title: 'Data PHMJ Diperbarui',
+            message: $phmj->nama . ' berhasil diperbarui.',
+            icon: '👤',
+            url: route('admin.phmj.index')
+        ));
 
         return redirect()->route('admin.phmj.index')->with('success', 'Data PHMJ berhasil diperbarui.');
     }

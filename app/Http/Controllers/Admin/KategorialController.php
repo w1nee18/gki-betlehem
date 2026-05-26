@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Kategorial;
+use App\Notifications\AdminNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class KategorialController extends Controller
 {
@@ -33,7 +35,15 @@ class KategorialController extends Controller
             $data['foto'] = $request->file('foto')->store('kategorial', 'public');
         }
 
-        Kategorial::create($data);
+        $kat = Kategorial::create($data);
+
+        // Kirim notifikasi kategorial baru
+        Auth::user()->notify(new AdminNotification(
+            title: 'Kategorial Ditambahkan',
+            message: $kat->nama_kategorial . ' berhasil ditambahkan.',
+            icon: '📂',
+            url: route('admin.kategorial.index')
+        ));
 
         return redirect()->route('admin.kategorial.index')->with('success', 'Kategorial berhasil ditambahkan.');
     }
@@ -58,6 +68,14 @@ class KategorialController extends Controller
         }
 
         $kategorial->update($data);
+
+        // Kirim notifikasi update kategorial
+        Auth::user()->notify(new AdminNotification(
+            title: 'Kategorial Diperbarui',
+            message: $kategorial->nama_kategorial . ' berhasil diperbarui.',
+            icon: '📂',
+            url: route('admin.kategorial.index')
+        ));
 
         return redirect()->route('admin.kategorial.index')->with('success', 'Kategorial berhasil diperbarui.');
     }

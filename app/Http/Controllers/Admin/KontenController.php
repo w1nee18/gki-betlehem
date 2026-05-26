@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Konten;
+use App\Notifications\AdminNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -72,7 +73,15 @@ class KontenController extends Controller
             $data['dokumen'] = $request->file('dokumen')->store($folder, 'public');
         }
 
-        Konten::create($data);
+        $konten = Konten::create($data);
+
+        // Kirim notifikasi ke user yang membuat konten
+        Auth::user()->notify(new AdminNotification(
+            title: 'Publikasi Konten Ditambahkan',
+            message: '"' . $konten->judul_konten . '" berhasil ditambahkan.',
+            icon: '📄',
+            url: route('admin.konten.index')
+        ));
 
         return redirect()->route('admin.konten.index', ['jenis' => $request->jenis_konten])
             ->with('success', 'Konten berhasil ditambahkan.');
@@ -115,6 +124,14 @@ class KontenController extends Controller
 
         $konten->update($data);
 
+        // Kirim notifikasi update konten
+        Auth::user()->notify(new AdminNotification(
+            title: 'Publikasi Konten Diperbarui',
+            message: '"' . $konten->judul_konten . '" berhasil diperbarui.',
+            icon: '📄',
+            url: route('admin.konten.index')
+        ));
+
         return redirect()->route('admin.konten.index', ['jenis' => $konten->jenis_konten])
             ->with('success', 'Konten berhasil diperbarui.');
     }
@@ -131,6 +148,31 @@ class KontenController extends Controller
         $konten->delete();
         return redirect()->route('admin.konten.index', ['jenis' => $jenis])
             ->with('success', 'Konten berhasil dihapus.');
+    }
+
+    public function updateStatus(Request $request, Konten $konten)
+    {
+        $request->validate([
+            'status' => 'required|in:draft,publish',
+        ]);
+
+        $konten->update([
+            'status' => $request->status,
+        ]);
+
+        // Kirim notifikasi
+        Auth::user()->notify(new AdminNotification(
+            title: 'Status Konten Diperbarui',
+            message: 'Status "' . $konten->judul_konten . '" diubah menjadi ' . ucfirst($konten->status) . '.',
+            icon: '🔄',
+            url: route('admin.konten.index')
+        ));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Status "' . $konten->judul_konten . '" berhasil diubah menjadi ' . ucfirst($konten->status) . '.',
+            'status' => $konten->status
+        ]);
     }
 
     /**
