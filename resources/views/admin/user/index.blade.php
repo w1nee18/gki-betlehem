@@ -19,23 +19,23 @@
             <table class="admin-table">
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Nama</th>
-                        <th>Username</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Aksi</th>
+                        <th style="width: 60px; text-align: center;">No</th>
+                        <th style="text-align: left;">Nama</th>
+                        <th style="text-align: left;">Username</th>
+                        <th style="text-align: left;">Email</th>
+                        <th style="width: 150px; text-align: left;">Role</th>
+                        <th style="width: 100px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($users as $i => $user)
                         <tr>
-                            <td>{{ $users->firstItem() + $i }}</td>
+                            <td style="text-align: center;">{{ $users->firstItem() + $i }}</td>
                             <td>{{ $user->nama }}</td>
                             <td>{{ $user->username }}</td>
                             <td>{{ $user->email }}</td>
                             <td><span class="badge gray">{{ $user->role->nama_role }}</span></td>
-                            <td class="action-cell">
+                            <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditUser{{ $user->id }}')">
                                     <i class="fas fa-edit"></i>
                                 </button>

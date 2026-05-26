@@ -12,19 +12,19 @@
         <table class="admin-table">
             <thead>
                 <tr>
-                    <th>No</th>
-                    <th>Nama Role</th>
-                    <th>Jumlah User</th>
-                    <th>Aksi</th>
+                    <th style="width: 60px; text-align: center;">No</th>
+                    <th style="text-align: left;">Nama Role</th>
+                    <th style="width: 140px; text-align: center;">Jumlah User</th>
+                    <th style="width: 100px; text-align: center;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($roles as $i => $role)
                     <tr>
-                        <td>{{ $roles->firstItem() + $i }}</td>
-                        <td>{{ $role->nama_role }}</td>
-                        <td>{{ $role->users_count }}</td>
-                        <td class="action-cell">
+                        <td style="text-align: center;">{{ $roles->firstItem() + $i }}</td>
+                        <td style="white-space: nowrap;">{{ $role->nama_role }}</td>
+                        <td style="text-align: center; white-space: nowrap;">{{ $role->users_count }}</td>
+                        <td class="action-cell" style="text-align: center;">
                             <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditRole{{ $role->id }}')">
                                 <i class="fas fa-edit"></i>
                             </button>

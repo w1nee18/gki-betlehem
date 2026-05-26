@@ -39,7 +39,6 @@ class GlobalSearch extends Component
 
         foreach ($konten as $item) {
             $results[] = [
-                'icon'     => '📄',
                 'category' => 'Publikasi Konten',
                 'title'    => $item->judul_konten,
                 'subtitle' => $item->jenis_konten . ' · ' . ucfirst($item->status),
@@ -58,7 +57,6 @@ class GlobalSearch extends Component
 
         foreach ($kebaktian as $item) {
             $results[] = [
-                'icon'     => '⛪',
                 'category' => 'Jadwal Kebaktian',
                 'title'    => $item->deskripsi ?? ('Kebaktian ' . $item->sektor),
                 'subtitle' => $item->tempat_kebaktian . ' · ' . ($item->tanggal_kebaktian ? $item->tanggal_kebaktian->format('d M Y') : ''),
@@ -76,7 +74,6 @@ class GlobalSearch extends Component
 
         foreach ($phmj as $item) {
             $results[] = [
-                'icon'     => '👤',
                 'category' => 'Data PHMJ',
                 'title'    => $item->nama,
                 'subtitle' => optional($item->jabatan)->nama_jabatan ?? '' . ' · ' . ucfirst($item->status ?? ''),
@@ -92,7 +89,6 @@ class GlobalSearch extends Component
 
         foreach ($kategorial as $item) {
             $results[] = [
-                'icon'     => '📂',
                 'category' => 'Kategorial',
                 'title'    => $item->nama_kategorial,
                 'subtitle' => $item->deskripsi ? Str::limit($item->deskripsi, 50) : 'Kategorial kebaktian',

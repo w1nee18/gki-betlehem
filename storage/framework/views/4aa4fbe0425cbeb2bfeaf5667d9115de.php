@@ -43,7 +43,6 @@
                         <div class="search-category-label"><?php echo e($category); ?></div>
                         <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $items; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                             <a href="<?php echo e($item['url']); ?>" class="search-result-item" wire:navigate>
-                                <span class="search-result-icon"><?php echo e($item['icon']); ?></span>
                                 <div class="search-result-text">
                                     <span class="search-result-title"><?php echo e($item['title']); ?></span>
                                     <span class="search-result-subtitle"><?php echo e($item['subtitle']); ?></span>

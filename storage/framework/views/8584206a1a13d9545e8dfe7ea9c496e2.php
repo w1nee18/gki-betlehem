@@ -61,7 +61,6 @@
                 ?>
                 <div class="notif-item <?php echo e($isUnread ? 'notif-unread' : ''); ?>">
                     <a href="<?php echo e($url); ?>" class="notif-item-link">
-                        <span class="notif-item-icon"><?php echo e($data['icon'] ?? '🔔'); ?></span>
                         <div class="notif-item-body">
                             <p class="notif-item-title"><?php echo e($data['title'] ?? 'Notifikasi'); ?></p>
                             <p class="notif-item-message"><?php echo e($data['message'] ?? ''); ?></p>

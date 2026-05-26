@@ -1,8 +1,13 @@
 <?php $__env->startSection('title', 'Jabatan PHMJ'); ?>
 <?php $__env->startSection('content'); ?>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-        <h2 class="page-greeting">Daftar Jabatan PHMJ</h2>
-        <button type="button" class="btn-admin-primary" id="btnTambahJabatan">
+    
+    <div style="margin-bottom: 20px;">
+        <h2 class="page-greeting" style="margin-bottom: 4px;">Daftar Jabatan PHMJ</h2>
+    </div>
+
+    
+    <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:24px;">
+        <button type="button" class="btn-admin-primary" id="btnTambahJabatan" style="height:42px; display:inline-flex; align-items:center; gap:8px;">
             <i class="fas fa-plus"></i> Tambah Jabatan
         </button>
     </div>
@@ -12,19 +17,19 @@
             <table class="admin-table">
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Nama Jabatan</th>
-                        <th>Deskripsi</th>
-                        <th>Aksi</th>
+                        <th style="width: 60px; text-align: center;">No</th>
+                        <th style="text-align: left;">Nama Jabatan</th>
+                        <th style="text-align: left;">Deskripsi</th>
+                        <th style="width: 100px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $jabatan; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <tr>
-                            <td><?php echo e($jabatan->firstItem() + $i); ?></td>
+                            <td style="text-align: center;"><?php echo e($jabatan->firstItem() + $i); ?></td>
                             <td><?php echo e($item->nama_jabatan); ?></td>
-                            <td><?php echo e(Str::limit($item->deskripsi, 60)); ?></td>
-                            <td class="action-cell">
+                            <td class="allow-wrap"><?php echo e(Str::limit($item->deskripsi, 60)); ?></td>
+                            <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-edit"
                                     onclick="openModal('modalEditJabatan<?php echo e($item->id); ?>')">
                                     <i class="fas fa-edit"></i>

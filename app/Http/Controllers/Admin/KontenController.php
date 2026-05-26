@@ -22,16 +22,25 @@ class KontenController extends Controller
     public function index(Request $request)
     {
         $jenis = $request->query('jenis');
+        $q = $request->query('q');
+        
         $query = Konten::with('user')->orderBy('created_at', 'desc');
 
         if ($jenis && in_array($jenis, self::JENIS_KONTEN)) {
             $query->where('jenis_konten', $jenis);
         }
 
+        if ($q) {
+            $query->where(function($query) use ($q) {
+                $query->where('judul_konten', 'like', '%' . $q . '%')
+                      ->orWhere('deskripsi', 'like', '%' . $q . '%');
+            });
+        }
+
         $konten = $query->paginate(10)->withQueryString();
         $jenisKonten = self::JENIS_KONTEN;
 
-        return view('admin.konten.index', compact('konten', 'jenis', 'jenisKonten'));
+        return view('admin.konten.index', compact('konten', 'jenis', 'jenisKonten', 'q'));
     }
 
 

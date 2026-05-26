@@ -60,7 +60,6 @@
                 @endphp
                 <div class="notif-item {{ $isUnread ? 'notif-unread' : '' }}">
                     <a href="{{ $url }}" class="notif-item-link">
-                        <span class="notif-item-icon">{{ $data['icon'] ?? '🔔' }}</span>
                         <div class="notif-item-body">
                             <p class="notif-item-title">{{ $data['title'] ?? 'Notifikasi' }}</p>
                             <p class="notif-item-message">{{ $data['message'] ?? '' }}</p>

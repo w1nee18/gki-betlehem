@@ -1,9 +1,14 @@
 @extends('layouts.admin')
 @section('title', 'Jabatan PHMJ')
 @section('content')
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-        <h2 class="page-greeting">Daftar Jabatan PHMJ</h2>
-        <button type="button" class="btn-admin-primary" id="btnTambahJabatan">
+    {{-- ===== TITLE ROW ===== --}}
+    <div style="margin-bottom: 20px;">
+        <h2 class="page-greeting" style="margin-bottom: 4px;">Daftar Jabatan PHMJ</h2>
+    </div>
+
+    {{-- ===== ACTIONS ROW ===== --}}
+    <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:24px;">
+        <button type="button" class="btn-admin-primary" id="btnTambahJabatan" style="height:42px; display:inline-flex; align-items:center; gap:8px;">
             <i class="fas fa-plus"></i> Tambah Jabatan
         </button>
     </div>
@@ -13,19 +18,19 @@
             <table class="admin-table">
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Nama Jabatan</th>
-                        <th>Deskripsi</th>
-                        <th>Aksi</th>
+                        <th style="width: 60px; text-align: center;">No</th>
+                        <th style="text-align: left;">Nama Jabatan</th>
+                        <th style="text-align: left;">Deskripsi</th>
+                        <th style="width: 100px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($jabatan as $i => $item)
                         <tr>
-                            <td>{{ $jabatan->firstItem() + $i }}</td>
+                            <td style="text-align: center;">{{ $jabatan->firstItem() + $i }}</td>
                             <td>{{ $item->nama_jabatan }}</td>
-                            <td>{{ Str::limit($item->deskripsi, 60) }}</td>
-                            <td class="action-cell">
+                            <td class="allow-wrap">{{ Str::limit($item->deskripsi, 60) }}</td>
+                            <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-edit"
                                     onclick="openModal('modalEditJabatan{{ $item->id }}')">
                                     <i class="fas fa-edit"></i>

@@ -43,7 +43,6 @@
                         <div class="search-category-label">{{ $category }}</div>
                         @foreach($items as $item)
                             <a href="{{ $item['url'] }}" class="search-result-item" wire:navigate>
-                                <span class="search-result-icon">{{ $item['icon'] }}</span>
                                 <div class="search-result-text">
                                     <span class="search-result-title">{{ $item['title'] }}</span>
                                     <span class="search-result-subtitle">{{ $item['subtitle'] }}</span>
