@@ -74,10 +74,10 @@
                 <thead>
                     <tr>
                         <th style="width: 60px; text-align: center;">No</th>
-                        <th style="width: 160px; text-align: left; white-space: nowrap;">Tanggal</th>
+                        <th style="width: 160px; text-align: center; white-space: nowrap;">Tanggal</th>
                         <th style="text-align: left;">Kategorial</th>
                         <th style="text-align: left;">Tempat</th>
-                        <th style="width: 120px; text-align: left;">Sektor</th>
+                        <th style="width: 120px; text-align: center;">Sektor</th>
                         <th style="width: 100px; text-align: center;">Jemaat</th>
                         <th style="width: 150px; text-align: center;">Aksi</th>
                     </tr>
@@ -86,10 +86,10 @@
                     @forelse($kebaktian as $i => $item)
                         <tr wire:key="kebaktian-row-{{ $item->id }}">
                             <td style="text-align: center;">{{ $kebaktian->firstItem() + $i }}</td>
-                            <td>{{ \Carbon\Carbon::parse($item->tanggal_kebaktian)->format('d M Y H:i') }}</td>
-                            <td>{{ $item->kategorial->nama_kategorial ?? '-' }}</td>
-                            <td>{{ $item->tempat_kebaktian }}</td>
-                            <td>{{ $item->sektor ?? '-' }}</td>
+                            <td style="text-align: center;">{{ \Carbon\Carbon::parse($item->tanggal_kebaktian)->format('d M Y H:i') }}</td>
+                            <td style="text-align: left;">{{ $item->kategorial->nama_kategorial ?? '-' }}</td>
+                            <td style="text-align: left;">{{ $item->tempat_kebaktian }}</td>
+                            <td style="text-align: center;">{{ $item->sektor ?? '-' }}</td>
                             <td style="text-align: center;">{{ $item->detail->total_jemaat ?? 0 }}</td>
                             <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-read"

@@ -76,9 +76,9 @@
                     <tr>
                         <th style="width: 60px; text-align: center;">No</th>
                         <th style="text-align: left;">Judul</th>
-                        <th style="width: 150px; text-align: left;">Jenis</th>
-                        <th style="width: 140px; text-align: left; white-space: nowrap;">Tanggal</th>
-                        <th style="width: 130px; text-align: left;">Status</th>
+                        <th style="width: 150px; text-align: center;">Jenis</th>
+                        <th style="width: 140px; text-align: center; white-space: nowrap;">Tanggal</th>
+                        <th style="width: 130px; text-align: center;">Status</th>
                         <th style="width: 100px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
@@ -93,7 +93,7 @@
                                         <?php echo e(basename($item->dokumen)); ?></small>
                                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                             </td>
-                            <td>
+                            <td style="text-align: center;">
                                 <span class="badge
                                     <?php if($item->jenis_konten === 'Warta Jemaat'): ?> badge-blue
                                     <?php elseif($item->jenis_konten === 'Tata Ibadah'): ?> badge-purple
@@ -105,17 +105,18 @@
 
                                 </span>
                             </td>
-                            <td><?php echo e(\Carbon\Carbon::parse($item->tanggal_konten)->format('d M Y')); ?></td>
-                            <td>
+                            <td style="text-align: center;"><?php echo e(\Carbon\Carbon::parse($item->tanggal_konten)->format('d M Y')); ?></td>
+                            <td style="text-align: center;">
                                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->user()->role->nama_role === 'Sekretaris'): ?>
                                     <select class="badge-select <?php echo e($item->status == 'publish' ? 'green' : 'yellow'); ?>" 
+                                            style="margin: 0 auto;"
                                             onchange="updateKontenStatus(this, <?php echo e($item->id); ?>)"
                                             data-original-val="<?php echo e($item->status); ?>">
                                         <option value="draft" <?php echo e($item->status == 'draft' ? 'selected' : ''); ?>>Draft</option>
                                         <option value="publish" <?php echo e($item->status == 'publish' ? 'selected' : ''); ?>>Publish</option>
                                     </select>
                                 <?php else: ?>
-                                    <span class="badge <?php echo e($item->status == 'publish' ? 'green' : 'yellow'); ?>">
+                                    <span class="badge <?php echo e($item->status == 'publish' ? 'green' : 'yellow'); ?>" style="margin: 0 auto; display: inline-block;">
                                         <?php echo e(ucfirst($item->status)); ?>
 
                                     </span>

@@ -28,8 +28,8 @@
                     @forelse($jabatan as $i => $item)
                         <tr>
                             <td style="text-align: center;">{{ $jabatan->firstItem() + $i }}</td>
-                            <td>{{ $item->nama_jabatan }}</td>
-                            <td class="allow-wrap">{{ Str::limit($item->deskripsi, 60) }}</td>
+                            <td style="text-align: left;">{{ $item->nama_jabatan }}</td>
+                            <td class="allow-wrap" style="text-align: left;">{{ Str::limit($item->deskripsi, 60) }}</td>
                             <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-edit"
                                     onclick="openModal('modalEditJabatan{{ $item->id }}')">

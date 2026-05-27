@@ -75,10 +75,10 @@
                 <thead>
                     <tr>
                         <th style="width: 60px; text-align: center;">No</th>
-                        <th style="width: 160px; text-align: left; white-space: nowrap;">Tanggal</th>
+                        <th style="width: 160px; text-align: center; white-space: nowrap;">Tanggal</th>
                         <th style="text-align: left;">Kategorial</th>
                         <th style="text-align: left;">Tempat</th>
-                        <th style="width: 120px; text-align: left;">Sektor</th>
+                        <th style="width: 120px; text-align: center;">Sektor</th>
                         <th style="width: 100px; text-align: center;">Jemaat</th>
                         <th style="width: 150px; text-align: center;">Aksi</th>
                     </tr>
@@ -87,10 +87,10 @@
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $kebaktian; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <tr <?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::$currentLoop['key'] = 'kebaktian-row-'.e($item->id).''; ?>wire:key="kebaktian-row-<?php echo e($item->id); ?>">
                             <td style="text-align: center;"><?php echo e($kebaktian->firstItem() + $i); ?></td>
-                            <td><?php echo e(\Carbon\Carbon::parse($item->tanggal_kebaktian)->format('d M Y H:i')); ?></td>
-                            <td><?php echo e($item->kategorial->nama_kategorial ?? '-'); ?></td>
-                            <td><?php echo e($item->tempat_kebaktian); ?></td>
-                            <td><?php echo e($item->sektor ?? '-'); ?></td>
+                            <td style="text-align: center;"><?php echo e(\Carbon\Carbon::parse($item->tanggal_kebaktian)->format('d M Y H:i')); ?></td>
+                            <td style="text-align: left;"><?php echo e($item->kategorial->nama_kategorial ?? '-'); ?></td>
+                            <td style="text-align: left;"><?php echo e($item->tempat_kebaktian); ?></td>
+                            <td style="text-align: center;"><?php echo e($item->sektor ?? '-'); ?></td>
                             <td style="text-align: center;"><?php echo e($item->detail->total_jemaat ?? 0); ?></td>
                             <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-read"

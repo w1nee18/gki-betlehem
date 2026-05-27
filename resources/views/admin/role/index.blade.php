@@ -22,7 +22,7 @@
                 @forelse($roles as $i => $role)
                     <tr>
                         <td style="text-align: center;">{{ $roles->firstItem() + $i }}</td>
-                        <td style="white-space: nowrap;">{{ $role->nama_role }}</td>
+                        <td style="text-align: left; white-space: nowrap;">{{ $role->nama_role }}</td>
                         <td style="text-align: center; white-space: nowrap;">{{ $role->users_count }}</td>
                         <td class="action-cell" style="text-align: center;">
                             <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditRole{{ $role->id }}')">

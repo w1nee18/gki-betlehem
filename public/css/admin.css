@@ -851,7 +851,7 @@ ul {
     font-weight: 700;
     font-size: 0.72rem;
     text-transform: uppercase;
-    color: #8c94a0;
+    color: #111827; /* Dark charcoal/black color for maximum contrast and readability */
     letter-spacing: 0.5px;
     border-bottom: 1.5px solid var(--admin-border);
     white-space: nowrap;
@@ -2884,26 +2884,29 @@ select.form-control {
 .admin-submenu-link {
     display: flex;
     align-items: center;
-    padding: 8px 16px;
-    margin: 2px 16px 2px 0;
+    padding: 8px 14px 8px 16px;
+    margin: 1px 12px 1px 0;
     border-radius: 8px;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     font-weight: 500;
-    color: var(--admin-text-dark) !important;
-    transition: all 0.2s ease;
+    color: var(--admin-text-muted) !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
-    gap: 8px;
+    border-left: 2px solid transparent;
+    letter-spacing: 0.01em;
 }
 
 .admin-submenu-link:hover {
     background-color: var(--admin-sidebar-hover);
     color: var(--admin-primary) !important;
+    border-left-color: rgba(140, 100, 62, 0.25);
 }
 
 .admin-submenu-link.active {
     background-color: var(--admin-active-bg);
-    color: var(--admin-active-text) !important;
-    font-weight: 650;
+    color: var(--admin-primary) !important;
+    font-weight: 600;
+    border-left-color: var(--admin-primary);
 }
 
 /* ==========================================================================
@@ -2984,17 +2987,20 @@ select.form-control {
 .search-input-konten {
     width: 100%;
     padding: 10px 16px 10px 40px;
-    border: 1px solid #dcd5cc; /* Darker cream/gray border for high contrast visibility */
+    border: 1px solid #dcd5cc;
+    /* Darker cream/gray border for high contrast visibility */
     border-radius: 12px;
     font-size: 0.875rem;
-    background: #ffffff; /* Clean white background to pop on cream page background */
+    background: #ffffff;
+    /* Clean white background to pop on cream page background */
     color: var(--admin-text-dark);
     outline: none;
     transition: all 0.25s ease;
 }
 
 .search-input-konten::placeholder {
-    color: #8E877F; /* Darker and more readable placeholder text */
+    color: #8E877F;
+    /* Darker and more readable placeholder text */
     opacity: 0.75;
 }
 

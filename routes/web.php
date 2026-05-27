@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\PhmjController;
 use App\Http\Controllers\Admin\PhmjJabatanController;
 use App\Http\Controllers\Admin\KebaktianController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\LaporanKebaktianController;
 use App\Http\Controllers\Admin\NotificationController;
 
 // Home
@@ -81,5 +82,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::resource('phmj', PhmjController::class)->except(['show']);
         Route::resource('phmj-jabatan', PhmjJabatanController::class)->except(['show']);
         Route::resource('kebaktian', KebaktianController::class)->except(['show']);
+
+        // Laporan
+        Route::get('laporan/kebaktian', [LaporanKebaktianController::class, 'index'])->name('laporan.kebaktian');
+        Route::get('laporan/kebaktian/pdf', [LaporanKebaktianController::class, 'exportPdf'])->name('laporan.kebaktian.pdf');
     });
 });

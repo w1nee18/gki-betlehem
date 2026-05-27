@@ -24,8 +24,8 @@
                         <th style="width: 60px; text-align: center;">No</th>
                         <th style="text-align: left;">Nama</th>
                         <th style="width: 180px; text-align: left;">Jabatan</th>
-                        <th style="width: 140px; text-align: left;">Periode</th>
-                        <th style="width: 100px; text-align: left;">Status</th>
+                        <th style="width: 140px; text-align: center;">Periode</th>
+                        <th style="width: 100px; text-align: center;">Status</th>
                         <th style="width: 100px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
@@ -33,12 +33,12 @@
                     @forelse($phmj as $i => $item)
                         <tr>
                             <td style="text-align: center;">{{ $phmj->firstItem() + $i }}</td>
-                            <td>{{ $item->nama }}</td>
-                            <td>{{ $item->jabatan->nama_jabatan ?? '-' }}</td>
-                            <td>{{ \Carbon\Carbon::parse($item->periode_mulai)->format('Y') }} -
+                            <td style="text-align: left;">{{ $item->nama }}</td>
+                            <td style="text-align: left;">{{ $item->jabatan->nama_jabatan ?? '-' }}</td>
+                            <td style="text-align: center;">{{ \Carbon\Carbon::parse($item->periode_mulai)->format('Y') }} -
                                 {{ $item->periode_selesai ? \Carbon\Carbon::parse($item->periode_selesai)->format('Y') : 'Sekarang' }}
                             </td>
-                            <td><span
+                            <td style="text-align: center;"><span
                                     class="badge {{ $item->status == 'Aktif' ? 'green' : 'yellow' }}">{{ $item->status }}</span>
                             </td>
                             <td class="action-cell" style="text-align: center;">

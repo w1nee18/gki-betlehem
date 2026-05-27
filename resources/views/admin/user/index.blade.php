@@ -23,7 +23,7 @@
                         <th style="text-align: left;">Nama</th>
                         <th style="text-align: left;">Username</th>
                         <th style="text-align: left;">Email</th>
-                        <th style="width: 150px; text-align: left;">Role</th>
+                        <th style="width: 150px; text-align: center;">Role</th>
                         <th style="width: 100px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
@@ -31,10 +31,10 @@
                     @forelse($users as $i => $user)
                         <tr>
                             <td style="text-align: center;">{{ $users->firstItem() + $i }}</td>
-                            <td>{{ $user->nama }}</td>
-                            <td>{{ $user->username }}</td>
-                            <td>{{ $user->email }}</td>
-                            <td><span class="badge gray">{{ $user->role->nama_role }}</span></td>
+                            <td style="text-align: left;">{{ $user->nama }}</td>
+                            <td style="text-align: left;">{{ $user->username }}</td>
+                            <td style="text-align: left;">{{ $user->email }}</td>
+                            <td style="text-align: center;"><span class="badge gray">{{ $user->role->nama_role }}</span></td>
                             <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditUser{{ $user->id }}')">
                                     <i class="fas fa-edit"></i>

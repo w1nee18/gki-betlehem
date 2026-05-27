@@ -27,8 +27,8 @@
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $kategorial; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                         <tr>
                             <td style="text-align: center;"><?php echo e($kategorial->firstItem() + $i); ?></td>
-                            <td><?php echo e($item->nama_kategorial); ?></td>
-                            <td class="allow-wrap"><?php echo e(Str::limit($item->deskripsi, 50)); ?></td>
+                            <td style="text-align: left;"><?php echo e($item->nama_kategorial); ?></td>
+                            <td class="allow-wrap" style="text-align: left;"><?php echo e(Str::limit($item->deskripsi, 50)); ?></td>
                             <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-edit"
                                     onclick="openModal('modalEditKategorial<?php echo e($item->id); ?>')">

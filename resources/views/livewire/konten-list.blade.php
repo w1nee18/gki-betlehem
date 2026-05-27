@@ -75,9 +75,9 @@
                     <tr>
                         <th style="width: 60px; text-align: center;">No</th>
                         <th style="text-align: left;">Judul</th>
-                        <th style="width: 150px; text-align: left;">Jenis</th>
-                        <th style="width: 140px; text-align: left; white-space: nowrap;">Tanggal</th>
-                        <th style="width: 130px; text-align: left;">Status</th>
+                        <th style="width: 150px; text-align: center;">Jenis</th>
+                        <th style="width: 140px; text-align: center; white-space: nowrap;">Tanggal</th>
+                        <th style="width: 130px; text-align: center;">Status</th>
                         <th style="width: 100px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
@@ -92,7 +92,7 @@
                                         {{ basename($item->dokumen) }}</small>
                                 @endif
                             </td>
-                            <td>
+                            <td style="text-align: center;">
                                 <span class="badge
                                     @if($item->jenis_konten === 'Warta Jemaat') badge-blue
                                     @elseif($item->jenis_konten === 'Tata Ibadah') badge-purple
@@ -103,17 +103,18 @@
                                     {{ $item->jenis_konten }}
                                 </span>
                             </td>
-                            <td>{{ \Carbon\Carbon::parse($item->tanggal_konten)->format('d M Y') }}</td>
-                            <td>
+                            <td style="text-align: center;">{{ \Carbon\Carbon::parse($item->tanggal_konten)->format('d M Y') }}</td>
+                            <td style="text-align: center;">
                                 @if(auth()->user()->role->nama_role === 'Sekretaris')
                                     <select class="badge-select {{ $item->status == 'publish' ? 'green' : 'yellow' }}" 
+                                            style="margin: 0 auto;"
                                             onchange="updateKontenStatus(this, {{ $item->id }})"
                                             data-original-val="{{ $item->status }}">
                                         <option value="draft" {{ $item->status == 'draft' ? 'selected' : '' }}>Draft</option>
                                         <option value="publish" {{ $item->status == 'publish' ? 'selected' : '' }}>Publish</option>
                                     </select>
                                 @else
-                                    <span class="badge {{ $item->status == 'publish' ? 'green' : 'yellow' }}">
+                                    <span class="badge {{ $item->status == 'publish' ? 'green' : 'yellow' }}" style="margin: 0 auto; display: inline-block;">
                                         {{ ucfirst($item->status) }}
                                     </span>
                                 @endif

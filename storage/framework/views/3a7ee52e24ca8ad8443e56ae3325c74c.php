@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="<?php echo e(asset('css/admin.css')); ?>?v=<?php echo e(time()); ?>">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+    <?php echo $__env->yieldPushContent('styles'); ?>
     <?php echo \Livewire\Mechanisms\FrontendAssets\FrontendAssets::styles(); ?>
 
 </head>
@@ -67,15 +68,16 @@
                 </a>
 
                 
-                <div class="admin-menu-dropdown" id="laporanDropdown">
-                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleLaporanMenu()">
+                <div class="admin-menu-dropdown <?php echo e(request()->routeIs('admin.laporan.*') ? 'open' : ''); ?>" id="laporanDropdown">
+                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header <?php echo e(request()->routeIs('admin.laporan.*') ? 'active' : ''); ?>" onclick="toggleLaporanMenu()">
                         <span style="display:flex; align-items:center; gap:12px;">
                             <i data-lucide="file-bar-chart"></i> Laporan
                         </span>
                         <i data-lucide="chevron-down" class="chevron-icon"></i>
                     </a>
                     <div class="admin-submenu">
-                        <a href="#" class="admin-submenu-link">
+                        <a href="<?php echo e(route('admin.laporan.kebaktian')); ?>"
+                           class="admin-submenu-link <?php echo e(request()->routeIs('admin.laporan.kebaktian') ? 'active' : ''); ?>">
                             Kebaktian
                         </a>
                     </div>
@@ -244,6 +246,26 @@ unset($__split);
             });
         }
 
+        // ===== Cetak Laporan PDF Confirmation =====
+        function confirmCetakPdf(url) {
+            Swal.fire({
+                title: 'Cetak Laporan?',
+                text: 'Data laporan sesuai filter aktif akan dicetak ke PDF.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#8C643E',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: '<i class="fas fa-print"></i> Ya, Cetak!',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.open(url, '_blank');
+                }
+            });
+            return false;
+        }
+
         // ===== Global Modal Functions =====
         function openModal(id) {
             const el = typeof id === 'string' ? document.getElementById(id) : id;
@@ -270,6 +292,6 @@ unset($__split);
     <script>
         lucide.createIcons();
     </script>
+    <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
-
 </html><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/layouts/admin.blade.php ENDPATH**/ ?>
