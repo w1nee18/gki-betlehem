@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
 /* ==============================
    CSS VARIABLES & ROOT
    ============================== */
@@ -18,11 +20,12 @@
     /* Very Light Beige */
     --bg-medium: #D3C3AD;
 
-    --text-dark: #000000;
-    /* Very Dark text */
-    --text-medium: #4b5563;
-    /* Muted Gray */
-    --text-muted: #4b5563;
+    --text-dark: #1e293b;
+    /* Soft Slate Dark (Premium & smooth on the eyes) */
+    --text-medium: #475569;
+    /* Muted Gray (Slate-600) */
+    --text-muted: #64748b;
+    /* Lighter Muted Gray (Slate-500) */
 
     --border-color: #dee2e6;
 
@@ -35,7 +38,8 @@
     --spacing-xxl: 4rem;
 
     /* Typography */
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: 'Poppins', sans-serif;
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-base: 1rem;
@@ -44,9 +48,13 @@
     --font-size-2xl: 2rem;
     --font-size-3xl: 2.5rem;
 
-    --line-height-tight: 1.2;
-    --line-height-normal: 1.6;
-    --line-height-relaxed: 1.75;
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.65;
+    --line-height-relaxed: 1.8;
+
+    --letter-spacing-tight: -0.015em;
+    --letter-spacing-normal: 0.01em;
+    --letter-spacing-wide: 0.03em;
 
     /* Border Radius */
     --radius-sm: 4px;
@@ -88,6 +96,10 @@ body {
     color: var(--text-dark);
     background-color: var(--bg-white);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    letter-spacing: var(--letter-spacing-normal);
 }
 
 main {
@@ -134,10 +146,12 @@ h3,
 h4,
 h5,
 h6 {
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-weight: 600; /* Sleek, elegant, professional (not too thick) */
     line-height: var(--line-height-tight);
     color: var(--text-dark);
     margin-bottom: var(--spacing-md);
+    letter-spacing: var(--letter-spacing-tight);
 }
 
 h1 {
@@ -154,7 +168,9 @@ h3 {
 
 p {
     margin-bottom: var(--spacing-md);
-    color: var(--text-muted);
+    color: var(--text-medium);
+    line-height: var(--line-height-normal);
+    letter-spacing: var(--letter-spacing-normal);
 }
 
 /* ==============================
@@ -177,12 +193,13 @@ p {
 }
 
 .section-title {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 600;
     text-align: center;
     margin-bottom: var(--spacing-xl);
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     color: var(--text-dark);
 }
 
@@ -440,9 +457,10 @@ p {
 }
 
 .nav-link {
+    font-family: var(--font-heading);
     color: var(--text-dark);
-    font-weight: 600;
-    /* Sedikit lebih tebal agar seimbang dengan logo */
+    font-weight: 500;
+    /* Clean, elegant medium weight */
     padding: var(--spacing-xs) 0;
     border: none;
     background: none;
@@ -451,9 +469,10 @@ p {
     align-items: center;
     gap: 6px;
     transition: var(--transition);
-    font-size: 16px;
-    /* Ukuran font proporsional */
+    font-size: 15px;
+    /* Perfectly proportioned */
     position: relative;
+    letter-spacing: var(--letter-spacing-normal);
 }
 
 /* Underline removed for professional look */
@@ -553,6 +572,7 @@ p {
 }
 
 .dropdown-link {
+    font-family: var(--font-heading);
     display: block;
     padding: 10px 16px;
     color: var(--text-dark);
@@ -562,6 +582,7 @@ p {
     /* Medium weight */
     white-space: nowrap;
     border-radius: var(--radius-sm);
+    letter-spacing: var(--letter-spacing-normal);
 }
 
 .dropdown-link:hover {
@@ -787,19 +808,23 @@ p {
 }
 
 .hero-title {
+    font-family: var(--font-heading);
     color: var(--bg-white);
-    font-size: clamp(2rem, 5vw, var(--font-size-3xl));
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
     font-weight: 700;
     margin-bottom: var(--spacing-md);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: 1.15;
 }
 
 .hero-subtitle {
-    font-size: clamp(1rem, 3vw, var(--font-size-lg));
-    color: rgba(255, 255, 255, 0.95);
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 2.5vw, var(--font-size-lg));
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: var(--spacing-xl);
     font-weight: 400;
     line-height: var(--line-height-relaxed);
+    letter-spacing: var(--letter-spacing-normal);
 }
 
 .hero-small {
@@ -813,14 +838,17 @@ p {
    ============================== */
 
 .btn {
+    font-family: var(--font-heading);
     display: inline-block;
-    padding: var(--spacing-sm) var(--spacing-lg);
-    border-radius: var(--radius-md);
-    font-weight: 600;
-    font-size: var(--font-size-sm);
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px; /* Modern capsule button shape */
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     border: none;
     cursor: pointer;
-    transition: var(--transition);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
     text-align: center;
 }
@@ -828,13 +856,14 @@ p {
 .btn-primary {
     background-color: var(--primary-color);
     color: var(--bg-white);
+    box-shadow: 0 4px 14px rgba(150, 104, 56, 0.25);
 }
 
 .btn-primary:hover {
     background-color: var(--primary-dark);
     color: var(--bg-white);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 6px 20px rgba(150, 104, 56, 0.35);
 }
 
 .btn-secondary {
@@ -846,6 +875,8 @@ p {
 .btn-secondary:hover {
     background-color: var(--primary-color);
     color: var(--bg-white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(150, 104, 56, 0.25);
 }
 
 /* ==============================
@@ -1082,10 +1113,13 @@ p {
 }
 
 .footer-title {
-    font-size: var(--font-size-lg);
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
     margin-bottom: var(--spacing-md);
     color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .footer-logo {
@@ -1140,10 +1174,13 @@ p {
 
 
 .footer-heading {
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
     margin-bottom: var(--spacing-md);
     color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .footer-text {
@@ -1422,14 +1459,14 @@ p {
 }
 
 .doc-title {
+    font-family: var(--font-heading);
     text-align: center;
-    font-weight: 650;
-    font-size: clamp(2rem, 4vw, 2.5rem);
-    margin-bottom: 60px;
+    font-weight: 600;
+    font-size: clamp(1.8rem, 4vw, 2.25rem);
+    margin-bottom: 40px;
     text-transform: uppercase;
     color: var(--text-dark);
-    letter-spacing: 1px;
-    font-family: var(--font-sans);
+    letter-spacing: 2px;
 }
 
 .doc-content {
@@ -1441,33 +1478,35 @@ p {
 }
 
 .doc-heading {
-    font-weight: 650;
-    font-size: 1.25rem;
-    margin-bottom: 10px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 12px;
     text-transform: uppercase;
     color: var(--text-dark);
-    font-family: var(--font-sans);
+    letter-spacing: 1px;
 }
 
 .doc-text {
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font-size: 1.05rem;
+    line-height: var(--line-height-relaxed);
     text-align: justify;
-    color: var(--text-dark);
+    color: var(--text-medium);
     font-family: var(--font-sans);
 }
 
 .doc-highlight {
-    font-weight: 650;
+    font-weight: 600;
+    color: var(--text-dark);
 }
 
 .doc-list {
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font-size: 1.05rem;
+    line-height: var(--line-height-relaxed);
     padding-left: 20px;
     margin-bottom: 0;
     font-family: var(--font-sans);
-    color: var(--text-dark);
+    color: var(--text-medium);
     list-style-type: disc;
 }
 
@@ -1480,31 +1519,38 @@ p {
 @media (max-width: 768px) {
     .doc-title {
         margin-bottom: 40px;
-        font-size: 1.8rem;
+        font-size: 1.6rem;
     }
 
     .doc-text,
     .doc-list {
         text-align: left;
-        font-size: 1rem;
+        font-size: 0.95rem;
     }
 }
 
 .doc-subtitle {
-    font-weight: 700;
-    margin-top: 20px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-top: 24px;
+    color: var(--text-dark);
 }
 
 .doc-subtitle-sm {
-    font-weight: 650;
-    margin-top: 15px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-top: 18px;
+    color: var(--text-dark);
 }
 
 .doc-section-heading {
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-weight: 600;
     margin-top: 30px;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     text-transform: uppercase;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
 }
 
 .text-center {
@@ -1637,8 +1683,9 @@ p {
 }
 
 .categorical-title {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
     color: var(--text-dark);
     margin-bottom: 12px;
     position: relative;
@@ -1746,7 +1793,7 @@ body.login-page * {
 
 .login-page .login-header h1 {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #1e293b;
     margin-bottom: 0.5rem;
     letter-spacing: -0.025em;
@@ -1999,10 +2046,11 @@ body.login-page * {
 }
 
 .schedule-card-title {
-    font-size: 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
     margin-bottom: 0.75rem;
     color: var(--text-dark);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .schedule-card-time {
@@ -2070,11 +2118,12 @@ body.login-page * {
 }
 
 .sector-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
     color: var(--primary-light);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
 .sector-title {
@@ -2126,11 +2175,12 @@ body.login-page * {
 }
 
 .sector-unsur-title {
+    font-family: var(--font-heading);
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: var(--text-dark);
     flex-grow: 1;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .sector-unsur-badge {
@@ -2195,7 +2245,8 @@ body.login-page * {
     align-items: center;
     justify-content: center;
     font-size: 0.85rem;
-    font-weight: bold;
+    font-weight: 600;
+    font-family: var(--font-heading);
     flex-shrink: 0;
     margin-top: 2px;
 }
@@ -2207,7 +2258,8 @@ body.login-page * {
 }
 
 .sector-ksp-family {
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-weight: 600;
     font-size: 1rem;
     color: var(--text-dark);
 }
@@ -2550,11 +2602,13 @@ body.login-page * {
 
 /* Cite/sumber ayat */
 .verse-cite {
+    font-family: var(--font-heading);
     display: block;
     margin-top: 1rem;
-    font-weight: bold;
+    font-weight: 600;
     color: var(--primary-color);
     font-style: normal;
+    letter-spacing: var(--letter-spacing-normal);
 }
 
 /* ==============================
@@ -2563,11 +2617,12 @@ body.login-page * {
 
 /* Label kategori event kecil */
 .event-category-label {
-    font-size: 0.8rem;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
     text-transform: uppercase;
     color: var(--primary-color);
-    font-weight: bold;
-    letter-spacing: 1px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
 }
 
 /* Judul event */
@@ -2736,15 +2791,17 @@ body.login-page * {
 
 /* Tombol kembali di halaman detail */
 .news-detail-back-btn {
+    font-family: var(--font-heading);
     color: #4a5568;
-    font-weight: bold;
+    font-weight: 600;
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     text-transform: uppercase;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     transition: color 0.2s;
+    letter-spacing: var(--letter-spacing-wide);
 }
 
 .news-detail-back-btn:hover {
@@ -2800,8 +2857,9 @@ body.login-page * {
 
 /* Nomor rekening */
 .donation-account-number {
+    font-family: var(--font-heading);
     font-size: 1.5rem;
-    font-weight: bold;
+    font-weight: 600;
     color: var(--primary-color);
 }
 
@@ -2920,8 +2978,9 @@ body.login-page * {
 }
 
 .phmj-premium-label {
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
     color: var(--primary-color);
     text-transform: uppercase;
     letter-spacing: 1.5px;
@@ -2929,8 +2988,9 @@ body.login-page * {
 }
 
 .phmj-premium-name {
+    font-family: var(--font-heading);
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--text-dark);
     line-height: 1.3;
 }
@@ -3051,8 +3111,9 @@ body.login-page * {
 }
 
 .dl-calendar-title {
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
     color: var(--text-dark);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -3087,9 +3148,10 @@ body.login-page * {
 }
 
 .dl-calendar-day-header {
+    font-family: var(--font-heading);
     text-align: center;
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.72rem;
+    font-weight: 600;
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -3122,7 +3184,7 @@ body.login-page * {
 
 .dl-calendar-today {
     background: var(--bg-light);
-    font-weight: 700;
+    font-weight: 600;
     border: 2px solid var(--primary-color);
 }
 
@@ -3139,7 +3201,7 @@ body.login-page * {
 .dl-calendar-selected {
     background: var(--primary-dark) !important;
     color: var(--bg-white) !important;
-    font-weight: 700;
+    font-weight: 600;
     box-shadow: 0 0 0 3px rgba(150, 104, 56, 0.3);
 }
 
@@ -3179,8 +3241,9 @@ body.login-page * {
 }
 
 .dl-result-title {
+    font-family: var(--font-heading);
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-dark);
     margin-bottom: 0.25rem;
     letter-spacing: 0.5px;
@@ -3294,8 +3357,9 @@ body.login-page * {
 }
 
 .dl-form-title {
+    font-family: var(--font-heading);
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-dark);
     margin-bottom: 0;
     letter-spacing: 0.5px;
@@ -3386,6 +3450,7 @@ body.login-page * {
 }
 
 .phmj-intro-badge {
+    font-family: var(--font-heading);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -3400,9 +3465,10 @@ body.login-page * {
 }
 
 .phmj-intro-title {
+    font-family: var(--font-heading);
     font-size: 2rem;
-    font-weight: 700;
-    color: #1a1a1a;
+    font-weight: 600;
+    color: var(--text-dark);
     margin-bottom: 0.75rem;
 }
 
@@ -3464,8 +3530,9 @@ body.login-page * {
 }
 
 .phmj-leader-badge-role {
-    font-size: 0.78rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--primary-color);
@@ -3473,9 +3540,10 @@ body.login-page * {
 }
 
 .phmj-leader-name {
+    font-family: var(--font-heading);
     font-size: 1.25rem;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 600;
+    color: var(--text-dark);
     margin-bottom: 1rem;
     line-height: 1.3;
 }
@@ -3522,8 +3590,9 @@ body.login-page * {
 }
 
 .phmj-urusan-eyebrow {
-    font-size: 0.78rem;
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
     color: var(--primary-color);
@@ -3532,9 +3601,10 @@ body.login-page * {
 }
 
 .phmj-urusan-title {
+    font-family: var(--font-heading);
     font-size: 1.75rem;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 600;
+    color: var(--text-dark);
     margin: 0 0 0.5rem;
 }
 
