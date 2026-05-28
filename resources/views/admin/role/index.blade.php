@@ -3,7 +3,7 @@
 @section('content')
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
         <h2 class="page-greeting">Daftar Role</h2>
-        <button type="button" class="btn-admin-primary" id="btnTambahRole">
+        <button type="button" class="btn-admin-primary" id="btnTambahRole" style="height:36px; padding: 0 12px; font-size: 0.85rem; display:inline-flex; align-items:center; gap:6px;">
             <i class="fas fa-plus"></i> Tambah Role
         </button>
     </div>

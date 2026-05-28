@@ -5,65 +5,68 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Laporan Kebaktian - GKI Betlehem</title>
     <style>
-        /* ── PDF Page & Margin Settings (Professional Landscape Spacious Layout) ── */
+        /* ── PDF Page & Margin Settings ── */
         @page {
             size: A4 landscape;
-            margin-top: 28px; /* Balanced margins to prevent awkward multi-page splitting */
-            margin-bottom: 28px;
-            margin-left: 48px;  /* Wide horizontal margin for beautiful left-right spacing */
-            margin-right: 48px; /* Wide horizontal margin for beautiful left-right spacing */
+            margin: 30px 40px; 
         }
 
         /* ── Reset & Baseline Typography ── */
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            margin: 0;
-            padding: 0;
             background: #ffffff;
             color: #0f172a;
             font-family: 'DejaVu Sans', Arial, sans-serif;
-            font-size: 7.5px;
-            line-height: 1.3;
+            font-size: 8px;
+            line-height: 1.4;
         }
 
+        /* Pembungkus Utama (Gap kiri-kanan & atas kertas) */
         .report-wrapper {
-            width: 100%;
-            margin: 0 auto;
+            width: 96%;        
+            margin: 0 auto;    
+            padding-top: 20px; 
         }
 
-        /* ── Page Break Handling (Allows table to split gracefully across pages) ── */
-        tr,
-        td,
-        th,
-        .info-table,
-        .bottom-section-table {
-            page-break-inside: avoid; /* Prevent splitting inside rows and cards */
-        }
+        /* ── Page Break Handling ── */
+        tr { page-break-inside: avoid; }
+        .summary-card, .sig-container { page-break-inside: avoid; }
 
-        /* ── Header (Premium Centered Kop Surat with Elegant Top Gap) ── */
+        /* ── Header Struktur Kop Center + Logo Aman Menempel ── */
         .header-wrap {
-            text-align: center;
-            margin-bottom: 16px; /* Optimized gap */
             width: 100%;
+            margin-bottom: 20px;
         }
         
-        .header-kop-table {
-            margin: 0 auto 4px;
+        .header-table {
+            width: 100%;
             border-collapse: collapse;
-            border: none;
+            border: none !important;
         }
         
-        .header-kop-table td {
+        .header-table td {
             border: none !important;
             padding: 0 !important;
-            vertical-align: middle;
+            vertical-align: middle; /* Mengunci posisi vertikal agar sejajar */
+        }
+        
+        /* Kolom Kiri Logo: Lebar dikunci dan diatur rata kanan */
+        .logo-td {
+            width: 65px; 
+            text-align: right;
+            padding-right: 15px !important; /* Jarak pas logo ke teks judul */
         }
         
         .header-logo {
-            width: 42px;
-            height: auto;
-            display: block;
+            width: 46px; 
+            height: 46px;
+            display: inline-block;
+        }
+        
+        /* Kolom Tengah: Teks Judul Utama Kop (Center Murni) */
+        .text-td {
+            text-align: center; 
         }
         
         .header-church {
@@ -76,56 +79,61 @@
         }
         
         .header-address {
-            font-size: 8px;
-            color: #64748b;
-            margin-top: 2px;
-            line-height: 1.3;
+            font-size: 8.5px;
+            color: #475569;
+            margin-top: 4px; 
+            line-height: 1.2;
         }
         
-        /* Premium Dual-Line Divider with Precise Spacing */
+        /* Kolom Kanan: Kunci Penyeimbang agar Kolom Tengah Tetap Sempurna di AS TENGAH Kertas */
+        .spacer-td {
+            width: 65px; 
+        }
+        
+        /* Garis Pembatas Ganda Berjarak Renggang */
         .header-line {
             border: none;
-            border-top: 2px solid #0f172a; /* Thick navy top line */
-            border-bottom: 1px solid #ca8a04; /* Gold bottom accent line */
+            border-top: 2.5px solid #0f172a;
+            border-bottom: 1px solid #ca8a04;
             height: 4px;
-            margin-top: 6px;
-            margin-bottom: 10px; /* Elegant gap below double line */
+            margin-top: 22px;   
+            margin-bottom: 18px; 
         }
         
+        /* Tulisan Laporan Kebaktian Tetap Center */
         .header-report-title {
             font-size: 12px;
             font-weight: bold;
             color: #0f172a;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            margin-top: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
+            text-align: center; 
         }
 
         /* ── Info Table ── */
         .info-table {
-            width: 94%;
-            margin: 0 auto 12px;
+            width: 100%;
+            margin-bottom: 12px;
             border-collapse: collapse;
             border: 1px solid #e2e8f0;
             background: #f8fafc;
-            font-size: 7.5px;
-            border-radius: 4px;
         }
         
         .info-table td {
             border: 1px solid #e2e8f0 !important;
-            padding: 4px 6px !important;
-            color: #334155;
+            padding: 8px 10px !important; 
+            color: #1e293b;
+            vertical-align: middle;
         }
 
-        /* ── Laporan Table (Spacious & Modern Landscape) ── */
+        /* ── Laporan Table ── */
         table.rt {
-            width: 94%;
-            margin: 0 auto 12px;
+            width: 100%;
+            margin-bottom: 16px;
             border-collapse: collapse;
             table-layout: fixed;
-            font-size: 7.2px;
+            font-size: 7.5px;
         }
         
         table.rt thead tr {
@@ -135,22 +143,22 @@
         table.rt thead th {
             color: #ffffff;
             font-weight: bold;
-            font-size: 7.2px;
+            font-size: 7.5px;
             text-transform: uppercase;
-            padding: 4px 6px;
+            padding: 5px 6px;
             border: 1px solid #334155;
             text-align: center;
             vertical-align: middle;
-            line-height: 1.25;
+            line-height: 1.3;
         }
         
         table.rt thead th.l { text-align: left; }
         table.rt thead th.r { text-align: right; }
         
         table.rt thead th.sub-th {
-            font-size: 6.8px;
+            font-size: 7px;
             border-top: none;
-            padding: 3px 5px;
+            padding: 4px 5px;
             color: #ffffff;
             background: #1e293b;
         }
@@ -164,68 +172,71 @@
         }
 
         table.rt tbody td {
-            padding: 3px 5px; /* Compact padding to maximize rows on Page 1 */
+            padding: 4px 6px;
             border: 1px solid #e2e8f0;
             color: #334155;
             vertical-align: middle;
-            line-height: 1.25;
+            line-height: 1.3;
             word-wrap: break-word;
         }
         
         table.rt tbody td.c  { text-align: center; }
         table.rt tbody td.r  { text-align: right; }
         table.rt tbody td.l  { text-align: left; }
-        table.rt tbody td.muted { color: #64748b; font-size: 6.5px; }
+        table.rt tbody td.muted { color: #64748b; font-size: 7px; }
 
         .sektor-text {
             font-weight: bold;
             color: #0f172a;
         }
 
-        /* ── Totals Row (Muted Abu-Muda Theme) ── */
+        /* ── Totals Row ── */
         .totals-row td {
             background: #cbd5e1 !important;
             border: 1px solid #cbd5e1 !important;
             font-weight: bold;
-            padding: 4px 5px !important;
+            padding: 5px 6px !important;
             color: #0f172a;
         }
 
         /* ── No Data ── */
         .no-data-cell {
             text-align: center;
-            padding: 16px;
+            padding: 20px;
             color: #64748b;
             font-style: italic;
         }
 
-        /* ── Bottom Section Table (Summary & Signature) ── */
+        /* ── Bottom Section Table ── */
         .bottom-section-table {
-            width: 94%;
-            margin: 12px auto 0; /* Centered with breathing gap */
+            width: 100%;
+            margin-top: 12px;
             border-collapse: collapse;
         }
         
         .bottom-section-table td {
             vertical-align: top;
             border: none !important;
-            padding: 0 !important;
+            padding-top: 35px !important;
+            padding-bottom: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
 
         /* Summary Card */
         .summary-card {
             border: 1px solid #cbd5e1;
             background: #ffffff;
-            padding: 8px 12px;
+            padding: 10px 14px;
             border-radius: 6px;
-            width: 250px;
+            width: 260px;
         }
         
         .summary-title {
             font-size: 8px;
             font-weight: bold;
             color: #0f172a;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
             text-transform: uppercase;
             letter-spacing: 0.3px;
         }
@@ -236,14 +247,14 @@
         }
         
         .summary-sub-table td {
-            padding: 2px 0 !important;
+            padding: 3px 0 !important;
             color: #334155;
-            font-size: 7.5px;
+            font-size: 8px;
             border: none !important;
             vertical-align: middle;
         }
 
-        /* Signature block */
+        /* Signature Block */
         .sig-container {
             display: inline-block;
             text-align: center;
@@ -251,39 +262,39 @@
         }
         
         .sig-date {
-            font-size: 7.2px;
+            font-size: 7.5px;
             color: #475569;
             font-style: italic;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
         
         .sig-title-bold {
             font-weight: bold;
             color: #0f172a;
-            font-size: 7.5px;
+            font-size: 8px;
             line-height: 1.3;
         }
         
         .sig-line {
             border-top: 1.2px solid #334155;
             width: 160px;
-            margin: 30px auto 4px; /* Spacious signature gap */
+            margin: 55px auto 4px;
         }
         
         .sig-name {
             font-weight: bold;
             color: #475569;
-            font-size: 7.2px;
+            font-size: 7.5px;
         }
 
         /* ── Footer ── */
         .page-foot {
-            font-size: 7px;
+            font-size: 7.5px;
             color: #64748b;
             text-align: center;
-            margin-top: 15px;
-            border-top: 1.5px dashed #e2e8f0;
-            padding-top: 4px;
+            margin-top: 24px;
+            border-top: 0.8px solid #0f172a;
+            padding-top: 6px;
             width: 100%;
         }
     </style>
@@ -292,57 +303,61 @@
 
     <div class="report-wrapper">
         
-        {{-- ── HEADER (Centered logo and organization text side-by-side) ── --}}
+        {{-- ── HEADER KOP SURAT ── --}}
         <div class="header-wrap">
-            <table class="header-kop-table">
+            <table class="header-table">
                 <tr>
-                    <td style="padding-right: 10px;">
+                    <td class="logo-td">
                         @if(extension_loaded('gd') && file_exists($logoPath))
                             <img class="header-logo" src="{{ $logoPath }}" alt="GKI Betlehem">
                         @endif
                     </td>
-                    <td style="text-align: left;">
+                    
+                    <td class="text-td">
                         <div class="header-church">GKI BETLEHEM RSUD DOK II JAYAPURA</div>
                         <div class="header-address">Jl. Kesehatan, Kota Jayapura, Papua</div>
                     </td>
+                    
+                    <td class="spacer-td"></td>
                 </tr>
             </table>
-            <!-- Premium Dual-Line divider (Navy & Gold Accent) -->
+            
             <div class="header-line"></div>
+            
             <h3 class="header-report-title">LAPORAN KEBAKTIAN</h3>
         </div>
 
         {{-- ── INFO METADATA TABLE ── --}}
         <table class="info-table">
             <tr>
-                <td style="width: 65%; font-weight: 500;">
-                    <strong>Periode :</strong> {{ $periodeLabel }}
+                <td style="width: 55%; font-size: 10px;">
+                    <strong>Periode :</strong> <span style="color: #475569;">{{ $periodeLabel }}</span>
                 </td>
-                <td rowspan="2" style="width: 35%; text-align: right; vertical-align: bottom; font-weight: 500;">
-                    <strong>Jumlah Data :</strong> {{ $kebaktian->count() }} kebaktian
+                <td rowspan="2" style="width: 45%; font-size: 10px; font-weight: bold; text-align: left;">
+                    Jumlah Kebaktian : <span style="font-weight: normal; color: #334155;">{{ $kebaktian->count() }} Kebaktian</span>
                 </td>
             </tr>
             <tr>
-                <td style="font-weight: 500;">
-                    <strong>Sektor &nbsp;:</strong> {{ $sektorLabel }}
+                <td style="font-size: 10px;">
+                    <strong>Sektor &nbsp;:</strong> <span style="color: #475569;">{{ $sektorLabel }}</span>
                 </td>
             </tr>
         </table>
 
-        {{-- ── TABEL LAPORAN (Precise Column Widths for Landscape A4, Optimized for 701px width) ── --}}
+        {{-- ── TABEL LAPORAN ── --}}
         <table class="rt">
             <colgroup>
-                <col style="width: 24px;">   {{-- NO --}}
-                <col style="width: 75px;">   {{-- TANGGAL --}}
-                <col style="width: 105px;">  {{-- KATEGORIAL --}}
-                <col style="width: 95px;">   {{-- TEMPAT --}}
-                <col style="width: 55px;">   {{-- SEKTOR --}}
-                <col style="width: 32px;">   {{-- PRIA --}}
-                <col style="width: 32px;">   {{-- WAN --}}
-                <col style="width: 32px;">   {{-- ANAK --}}
-                <col style="width: 38px;">   {{-- TOTAL --}}
-                <col style="width: 88px;">   {{-- PERSEMBAHAN --}}
-                <col style="width: 125px;">  {{-- DESKRIPSI / KETERANGAN --}}
+                <col style="width: 4%;">
+                <col style="width: 11%;">
+                <col style="width: 14%;">
+                <col style="width: 14%;">
+                <col style="width: 8%;">
+                <col style="width: 6%;">
+                <col style="width: 6%;">
+                <col style="width: 6%;">
+                <col style="width: 7%;">
+                <col style="width: 11%;">
+                <col style="width: 13%;">
             </colgroup>
             <thead>
                 <tr>
@@ -357,7 +372,7 @@
                 </tr>
                 <tr>
                     <th class="sub-th">PRIA</th>
-                    <th class="sub-th">WAN</th>
+                    <th class="sub-th">WANITA</th>
                     <th class="sub-th">ANAK</th>
                     <th class="sub-th" style="font-weight: bold;">TOTAL</th>
                 </tr>
@@ -367,9 +382,9 @@
                     <tr>
                         <td class="c muted">{{ $i + 1 }}</td>
                         <td>
-                            {{ \Carbon\Carbon::parse($item->tanggal_kebaktian)->locale('id')->translatedFormat('d Mei Y') }}
+                            {{ \Carbon\Carbon::parse($item->tanggal_kebaktian)->locale('id')->translatedFormat('d M Y') }}
                             <br>
-                            <span style="color:#64748b; font-size:6.5px;">
+                            <span style="color:#64748b; font-size:6.8px;">
                                 {{ \Carbon\Carbon::parse($item->tanggal_kebaktian)->format('H:i') }} WIT
                             </span>
                         </td>
@@ -399,7 +414,6 @@
                     </tr>
                 @endforelse
 
-                {{-- Totals row --}}
                 @if($kebaktian->count() > 0)
                     <tr class="totals-row">
                         <td colspan="5" style="text-align: right; font-weight: bold;">JUMLAH TOTAL</td>
@@ -417,14 +431,12 @@
         {{-- ── FOOTER SIGNATURE & SUMMARY SECTION ── --}}
         <table class="bottom-section-table">
             <tr>
-                <!-- Summary Card exactly like reference image -->
                 <td style="width: 50%;">
                     <div class="summary-card">
                         <div class="summary-title">RINGKASAN LAPORAN</div>
                         <table class="summary-sub-table">
                             <tr>
                                 <td style="width: 120px;">
-                                    <!-- Inline SVG Church Icon in Deep Navy -->
                                     <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#172554" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 5px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                                     Jumlah Kebaktian
                                 </td>
@@ -433,7 +445,6 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <!-- Inline SVG People Icon in Deep Navy -->
                                     <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#172554" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 5px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                                     Total Jemaat
                                 </td>
@@ -442,7 +453,6 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <!-- Inline SVG Banknote Icon in Deep Navy -->
                                     <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#172554" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: inline-block; margin-right: 5px;"><rect x="2" y="4" width="20" height="12" rx="2" ry="2"></rect><circle cx="12" cy="10" r="3"></circle><line x1="22" y1="10" x2="22" y2="10"></line><line x1="2" y1="10" x2="2" y2="10"></line></svg>
                                     Total Persembahan
                                 </td>
@@ -452,14 +462,12 @@
                         </table>
                     </div>
                 </td>
-                <!-- Signature (Right) -->
                 <td style="width: 50%; text-align: right;">
                     <div class="sig-container">
-                        <div class="sig-date">Jayapura, {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('d F Y') }}</div>
+                        <div class="sig-date">Jayapura, {{ \Carbon\Carbon::now('Asia/Jayapura')->locale('id')->translatedFormat('d F Y') }}</div>
                         <span class="sig-title-bold">Mengetahui,</span><br>
-                        <span class="sig-title-bold">Admin / Sekretaris Jemaat</span>
+                        <span class="sig-title-bold">Ketua Majelis Jemaat</span>
                         <div class="sig-line"></div>
-                        <span class="sig-name">( Nama & Tanda Tangan )</span>
                     </div>
                 </td>
             </tr>
@@ -468,7 +476,7 @@
         {{-- ── BOTTOM FOOTER ── --}}
         <div class="page-foot">
             GKI Betlehem RSUD Dok II Jayapura &nbsp;&bull;&nbsp; Dokumen Administrasi Resmi &nbsp;&bull;&nbsp;
-            Dicetak: {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('d/m/Y H:i') }} WIT
+            Dicetak: {{ \Carbon\Carbon::now('Asia/Jayapura')->locale('id')->translatedFormat('d/m/Y H:i') }} WIT
         </div>
 
     </div>

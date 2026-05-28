@@ -22,9 +22,11 @@
                     @click="open = !open"
                     title="Filter Konten"
                 >
-                    <!-- Lucide-style minimal filter icon (SVG) -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-filter">
-                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                    <!-- Lucide list-filter icon (Modern & Professional) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-filter">
+                        <line x1="3" x2="21" y1="6" y2="6"/>
+                        <line x1="6" x2="18" y1="12" y2="12"/>
+                        <line x1="9" x2="15" y1="18" y2="18"/>
                     </svg>
                 </button>
 
@@ -62,7 +64,7 @@
             </div>
 
             
-            <button type="button" class="btn-admin-primary" id="btnTambahKonten" onclick="openModal('modalTambahKonten')" style="height:42px; display:inline-flex; align-items:center; gap:8px;">
+            <button type="button" class="btn-admin-primary" id="btnTambahKonten" onclick="openModal('modalTambahKonten')" style="height:36px; padding: 0 12px; font-size: 0.85rem; display:inline-flex; align-items:center; gap:6px;">
                 <i class="fas fa-plus"></i> Tambah Konten
             </button>
         </div>

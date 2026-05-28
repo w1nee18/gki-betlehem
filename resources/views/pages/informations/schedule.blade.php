@@ -52,54 +52,93 @@
             @else
                 <div class="sector-list">
                     @foreach($jadwalBySektor as $sektorName => $katGroups)
-                        <div class="sector-card">
-                            <div class="sector-header">
-                                <div class="sector-header-left">
-                                    <div class="sector-header-info">
-                                        <span class="sector-eyebrow">Wilayah Pelayanan</span>
-                                        <h3 class="sector-title">Sektor {{ $sektorName }}</h3>
+                        <div class="sched-sektor-card">
+                            {{-- Sektor Header --}}
+                            <div class="sched-sektor-header">
+                                <div class="sched-sektor-header-left">
+                                    <span class="sched-sektor-eyebrow">Wilayah Pelayanan</span>
+                                    <h3 class="sched-sektor-title">Sektor {{ $sektorName }}</h3>
+                                    <p class="sched-sektor-subtitle">Jadwal pelayanan persekutuan di wilayah Sektor {{ $sektorName }}.</p>
+                                </div>
+                                <div class="sched-sektor-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    <div>
+                                        <div class="sched-sektor-badge-label">Terakhir diperbarui</div>
+                                        <div class="sched-sektor-badge-val">
+                                            @php
+                                                $latestItem = collect($katGroups->flatten())->sortByDesc('updated_at')->first();
+                                                echo $latestItem
+                                                    ? \Carbon\Carbon::parse($latestItem->updated_at)->timezone('Asia/Jayapura')->locale('id')->isoFormat('D MMM Y') . ' • ' . \Carbon\Carbon::parse($latestItem->updated_at)->timezone('Asia/Jayapura')->format('H:i') . ' WIB'
+                                                    : '-';
+                                            @endphp
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="sector-content">
-                                <div class="sector-jadwal-grid">
-                                    @foreach($katGroups as $namaKat => $items)
-                                        <div class="sector-kat-group">
-                                            <div class="sector-kat-label">
-                                                <span class="sector-kat-dot"></span>
-                                                {{ $namaKat }}
+                            {{-- Kategorial Cards Grid --}}
+                            <div class="sched-kat-grid">
+                                @foreach($katGroups as $namaKat => $items)
+                                    @foreach($items as $kb)
+                                        <div class="sched-kat-card">
+                                            {{-- Kategorial Name --}}
+                                            <div class="sched-kat-name">
+                                                <span class="sched-kat-name-short">{{ $namaKat }}</span>
                                             </div>
-                                            <div class="sector-kat-items">
-                                                @foreach($items as $kb)
-                                                    <div class="sector-kat-item">
-                                                        <div class="sector-kat-date">
-                                                            {{ \Carbon\Carbon::parse($kb->tanggal_kebaktian)->locale('id')->isoFormat('dddd, D MMMM Y') }}
-                                                            — {{ \Carbon\Carbon::parse($kb->tanggal_kebaktian)->format('H:i') }} WIT
-                                                        </div>
-                                                        <div class="sector-kat-keluarga">
-                                                            <i class="fas fa-home"></i>
-                                                            <span class="sector-kat-keluarga-label">Keluarga:</span>
-                                                            <span class="sector-kat-keluarga-name">{{ $kb->tempat_kebaktian }}</span>
-                                                        </div>
-                                                        @if($kb->deskripsi)
-                                                            <div class="sector-kat-desc">{{ $kb->deskripsi }}</div>
-                                                        @endif
-                                                        @if($kb->petugasKebaktian->isNotEmpty())
-                                                            <div class="sector-kat-petugas">
-                                                                @foreach($kb->petugasKebaktian as $pt)
-                                                                    <span class="jadwal-petugas-badge">
-                                                                        {{ $pt->phmj->nama ?? $pt->nama_petugas }}
-                                                                        @if($pt->pelayanan) — {{ $pt->pelayanan }} @endif
-                                                                    </span>
-                                                                @endforeach
-                                                            </div>
-                                                        @endif
+
+                                            {{-- Date & Time Row --}}
+                                            <div class="sched-kat-datetime">
+                                                <span class="sched-kat-date-pill">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                                    {{ \Carbon\Carbon::parse($kb->tanggal_kebaktian)->locale('id')->isoFormat('dddd, D MMM Y') }}
+                                                </span>
+                                                <span class="sched-kat-time-pill">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                                    {{ \Carbon\Carbon::parse($kb->tanggal_kebaktian)->format('H:i') }} WIT
+                                                </span>
+                                            </div>
+
+                                            {{-- Keluarga Box --}}
+                                            <div class="sched-kat-keluarga-box">
+                                                <div class="sched-kat-keluarga-icon">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                                </div>
+                                                <div>
+                                                    <div class="sched-kat-keluarga-label">Keluarga</div>
+                                                    <div class="sched-kat-keluarga-name">{{ $kb->tempat_kebaktian }}</div>
+                                                </div>
+                                            </div>
+
+                                            {{-- Petugas Section --}}
+                                            @if($kb->petugasKebaktian->isNotEmpty())
+                                                <div class="sched-kat-petugas-section">
+                                                    <div class="sched-kat-petugas-label">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                                        Petugas Kebaktian
                                                     </div>
-                                                @endforeach
-                                            </div>
+                                                    <div class="sched-kat-petugas-list">
+                                                        @foreach($kb->petugasKebaktian as $pt)
+                                                            <span class="sched-petugas-badge">
+                                                                {{ $pt->phmj?->nama ?? $pt->nama_petugas }}
+                                                                @if($pt->pelayanan) — {{ $pt->pelayanan }} @endif
+                                                            </span>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            @endif
                                         </div>
                                     @endforeach
+                                @endforeach
+                            </div>
+
+                            {{-- Info Notice --}}
+                            <div class="sched-sektor-info">
+                                <div class="sched-sektor-info-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                </div>
+                                <div>
+                                    <strong>Informasi</strong>
+                                    <p>Jadwal dapat berubah sewaktu-waktu.<br>Pastikan untuk selalu mengecek pembaruan terbaru dari admin wilayah.</p>
                                 </div>
                             </div>
                         </div>

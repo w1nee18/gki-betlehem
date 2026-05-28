@@ -88,11 +88,6 @@ ul {
     max-height: 60px;
     max-width: 100%;
     object-fit: contain;
-    transition: transform 0.2s ease;
-}
-
-.admin-sidebar-logo:hover {
-    transform: scale(1.02);
 }
 
 .mobile-close-btn {
@@ -333,10 +328,6 @@ ul {
     transition: var(--transition-fast);
 }
 
-.profile-btn:hover {
-    background: #f9fafb;
-}
-
 .profile-img {
     width: 38px;
     height: 38px;
@@ -348,15 +339,15 @@ ul {
 .profile-dropdown {
     position: absolute;
     right: 0;
-    top: 54px;
+    top: 52px;
     background: var(--admin-white);
     border: 1px solid var(--admin-border);
-    border-radius: 14px;
+    border-radius: 10px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-    width: 220px;
+    width: 170px;
     display: none;
     flex-direction: column;
-    padding: 12px 0;
+    padding: 6px 0;
     animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -377,40 +368,42 @@ ul {
 }
 
 .dropdown-user-info {
-    padding: 6px 20px 10px 20px;
+    padding: 8px 12px;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
 }
 
 .dropdown-user-info .user-name {
     font-weight: 700;
-    font-size: 0.92rem;
+    font-size: 0.85rem;
     color: var(--admin-text-dark);
 }
 
 .dropdown-user-info .user-role {
-    font-size: 0.76rem;
+    font-size: 0.7rem;
     font-weight: 600;
     color: var(--admin-primary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
 }
 
 .dropdown-item {
-    padding: 10px 20px;
-    font-size: 0.88rem;
+    padding: 6px 12px;
+    font-size: 0.8rem;
     color: #4b5563;
     font-weight: 500;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .dropdown-item i {
-    font-size: 1rem;
+    font-size: 0.85rem;
     color: #9ca3af;
-    width: 18px;
+    width: 14px;
     text-align: center;
 }
 
@@ -434,21 +427,21 @@ ul {
     background: transparent;
     border: none;
     cursor: pointer;
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     font-weight: 500;
     font-family: inherit;
-    padding: 10px 20px;
+    padding: 6px 12px;
     color: #ef4444;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     transition: var(--transition-fast);
 }
 
 .logout-btn i {
-    font-size: 1rem;
+    font-size: 0.85rem;
     color: #fca5a5;
-    width: 18px;
+    width: 14px;
     text-align: center;
 }
 
@@ -2246,11 +2239,6 @@ select.form-control {
     cursor: pointer;
 }
 
-.profile-btn:hover {
-    background-color: #FAF6F0 !important;
-    border-radius: 12px !important;
-}
-
 .profile-name {
     color: var(--admin-text-dark) !important;
     font-weight: 600 !important;
@@ -2873,8 +2861,10 @@ select.form-control {
 .admin-submenu {
     display: none;
     flex-direction: column;
-    padding-left: 28px;
+    margin-left: 41px;
+    padding-left: 16px;
     margin-bottom: 4px;
+    border-left: 1.5px solid var(--admin-border);
 }
 
 .admin-menu-dropdown.open .admin-submenu {

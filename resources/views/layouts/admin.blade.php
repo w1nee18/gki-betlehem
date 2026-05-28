@@ -68,7 +68,7 @@
 
                 {{-- Menu Laporan Dropdown --}}
                 <div class="admin-menu-dropdown {{ request()->routeIs('admin.laporan.*') ? 'open' : '' }}" id="laporanDropdown">
-                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header {{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}" onclick="toggleLaporanMenu()">
+                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleLaporanMenu()">
                         <span style="display:flex; align-items:center; gap:12px;">
                             <i data-lucide="file-bar-chart"></i> Laporan
                         </span>
@@ -104,11 +104,6 @@
                         <i data-lucide="chevron-down" class="profile-dropdown-icon" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i>
                     </button>
                     <div class="profile-dropdown" id="profileDropdown">
-                        <div class="dropdown-user-info">
-                            <span class="user-name">{{ Auth::user()->nama }}</span>
-                            <span class="user-role">{{ Auth::user()->role->nama_role }}</span>
-                        </div>
-                        <hr class="profile-divider">
                         <a href="{{ route('home') }}" class="dropdown-item"><i class="fas fa-external-link-alt"></i> Ke Beranda</a>
                         <hr class="profile-divider">
                         <form method="POST" action="{{ route('logout') }}" class="logout-form">

@@ -889,6 +889,13 @@ p {
     box-shadow: var(--shadow-hover);
 }
 
+.sector-card {
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
 .card-header {
     margin-bottom: var(--spacing-md);
     padding-bottom: var(--spacing-md);
@@ -1163,6 +1170,7 @@ p {
     font-size: var(--font-size-sm);
     padding: 2px 0;
     text-decoration: none;
+    width: fit-content;
 }
 
 .footer-link:hover {
@@ -3831,123 +3839,290 @@ body.login-page * {
     }
 }
 
-/* ===== Sektor Per Jadwal (schedule.blade.php) ===== */
-.sector-kat-petugas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 6px;
+/* ===== NEW SCHEDULE REDESIGN: Sektor Per Jadwal ===== */
+
+/* Outer sector card */
+.sched-sektor-card {
+    background: #ffffff;
+    border: 1px solid #e8ecf0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
-.jadwal-petugas-badge {
+/* Sector header */
+.sched-sektor-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2rem 2rem 1.5rem;
+    flex-wrap: wrap;
+}
+
+.sched-sektor-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.sched-sektor-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--primary-light);
+}
+
+.sched-sektor-title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.sched-sektor-subtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+/* Last updated badge */
+.sched-sektor-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    flex-shrink: 0;
+    color: #64748b;
+}
+
+.sched-sektor-badge-label {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.sched-sektor-badge-val {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+}
+
+/* Kategorial 3-column grid */
+.sched-kat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 0 2rem 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .sched-kat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .sched-kat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sched-sektor-header {
+        flex-direction: column;
+    }
+
+    .sched-sektor-badge {
+        width: 100%;
+    }
+}
+
+/* Individual kategorial card */
+.sched-kat-card {
+    background: #ffffff;
+    border: 1px solid #e8ecf0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+/* Kategorial Name */
+.sched-kat-name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.sched-kat-name-short {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+.sched-kat-name-full {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+/* Date + Time row */
+.sched-kat-datetime {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.sched-kat-date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.sched-kat-date-pill svg {
+    color: #f97316;
+    flex-shrink: 0;
+}
+
+.sched-kat-time-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.sched-kat-time-pill svg {
+    color: #3b82f6;
+    flex-shrink: 0;
+}
+
+/* Keluarga box */
+.sched-kat-keluarga-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fffbf5;
+    border: 1px solid #fde8c5;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.sched-kat-keluarga-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #fff3e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--primary-color);
+}
+
+.sched-kat-keluarga-label {
+    font-size: 0.7rem;
+    color: #92400e;
+    font-weight: 500;
+    margin-bottom: 1px;
+}
+
+.sched-kat-keluarga-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #7c2d12;
+}
+
+/* Petugas section */
+.sched-kat-petugas-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.sched-kat-petugas-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.sched-kat-petugas-label svg {
+    color: #16a34a;
+}
+
+.sched-kat-petugas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sched-petugas-badge {
     display: inline-flex;
     align-items: center;
     background: #f0fdf4;
     color: #15803d;
     border: 1px solid #bbf7d0;
     border-radius: 6px;
-    padding: 3px 10px;
-    font-size: 0.72rem;
+    padding: 4px 10px;
+    font-size: 0.77rem;
     font-weight: 600;
+    width: fit-content;
 }
 
-.sector-jadwal-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.25rem;
-    padding: 1.25rem;
+/* Info notice bar at the bottom of each sector */
+.sched-sektor-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: #f8fafc;
+    border-top: 1px solid #e8ecf0;
+    padding: 1rem 2rem;
 }
 
-.sector-kat-group {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 1.25rem;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-}
-
-.sector-kat-label {
+.sched-sektor-info-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff3e0;
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.85rem;
-    font-weight: 800;
-    color: #374151;
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid #f1f5f9;
-}
-
-.sector-kat-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #f97316;
+    justify-content: center;
     flex-shrink: 0;
+    color: var(--primary-color);
 }
 
-.sector-kat-item {
-    padding: 0.75rem 0;
-    border-bottom: 1px solid #f8fafc;
-    font-size: 0.8rem;
-}
-
-.sector-kat-item:first-child {
-    padding-top: 0;
-}
-
-.sector-kat-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-.sector-kat-date {
-    color: #475569;
-    font-weight: 500;
+.sched-sektor-info strong {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #0f172a;
     margin-bottom: 4px;
 }
 
-.sector-kat-keluarga {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
-    padding: 6px 12px;
-    background: linear-gradient(135deg, #fef9f0, #fdf2e3);
-    border: 1px solid #f5deb3;
-    border-radius: 8px;
+.sched-sektor-info p {
     font-size: 0.8rem;
-    color: #92400e;
-}
-
-.sector-kat-keluarga i {
-    font-size: 0.75rem;
-    color: #b45309;
-    flex-shrink: 0;
-}
-
-.sector-kat-keluarga-label {
-    font-weight: 500;
-    color: #92400e;
-    white-space: nowrap;
-}
-
-.sector-kat-keluarga-name {
-    font-weight: 700;
-    color: #78350f;
-    letter-spacing: 0.01em;
-}
-
-.sector-kat-desc {
-    color: #94a3b8;
-    font-style: italic;
-    margin-top: 4px;
-}
-
-@media (max-width: 768px) {
-    .sector-jadwal-grid {
-        grid-template-columns: 1fr;
-    }
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
 }
 
 /* ===== CATEGORICAL PAGE REDESIGN (categorical.blade.php) ===== */

@@ -8,7 +8,7 @@
 
     {{-- ===== ACTIONS ROW ===== --}}
     <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:24px;">
-        <button type="button" class="btn-admin-primary" id="btnTambahKategorial" style="height:42px; display:inline-flex; align-items:center; gap:8px;">
+        <button type="button" class="btn-admin-primary" id="btnTambahKategorial" style="height:36px; padding: 0 12px; font-size: 0.85rem; display:inline-flex; align-items:center; gap:6px;">
             <i class="fas fa-plus"></i> Tambah Kategorial
         </button>
     </div>
