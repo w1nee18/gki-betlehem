@@ -11,42 +11,34 @@ class KontenList extends Component
     use WithPagination;
 
     public string $search = '';
-    public string $jenis = '';
-    
+    public string $jenis  = '';
+
+    /** Daftar jenis konten dari config — di-load saat mount */
     public array $jenisKonten = [];
 
-    // Livewire 3 query string binding
     protected $queryString = [
         'search' => ['except' => '', 'as' => 'q'],
-        'jenis' => ['except' => ''],
+        'jenis'  => ['except' => ''],
     ];
 
-    public function mount()
+    public function mount(): void
     {
-        // Load initial filter and search states from request query
-        $this->jenis = request()->query('jenis', '');
-        $this->search = request()->query('q', '');
-        
-        $this->jenisKonten = [
-            'Warta Jemaat',
-            'Tata Ibadah',
-            'Kegiatan',
-            'Formulir Lainnya',
-            'Berita',
-        ];
+        $this->jenis      = request()->query('jenis', '');
+        $this->search     = request()->query('q', '');
+        $this->jenisKonten = config('church.jenis_konten');
     }
 
-    public function updatingSearch()
+    public function updatingSearch(): void
     {
         $this->resetPage();
     }
 
-    public function updatingJenis()
+    public function updatingJenis(): void
     {
         $this->resetPage();
     }
 
-    public function selectJenis($val)
+    public function selectJenis(string $val): void
     {
         $this->jenis = $val;
         $this->resetPage();
@@ -61,9 +53,10 @@ class KontenList extends Component
         }
 
         if ($this->search) {
-            $query->where(function($q) {
-                $q->where('judul_konten', 'like', '%' . $this->search . '%')
-                  ->orWhere('deskripsi', 'like', '%' . $this->search . '%');
+            $term = $this->search;
+            $query->where(function ($q) use ($term) {
+                $q->where('judul_konten', 'like', "%{$term}%")
+                  ->orWhere('deskripsi',  'like', "%{$term}%");
             });
         }
 

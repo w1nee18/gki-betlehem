@@ -1,7 +1,7 @@
 <nav class="navbar {{ Route::is('home') ? '' : 'scrolled force-scrolled' }}">
     <div class="navbar-container">
         <div class="navbar-brand">
-            <a href="{{ route('home') }}" class="brand-link">
+            <a href="{{ route('home') }}" class="brand-link" wire:navigate>
                 <img src="{{ asset('images/1.png') }}" alt="GKI Betlehem Logo" class="brand-logo brand-logo-white">
                 <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem Logo" class="brand-logo brand-logo-dark">
             </a>
@@ -15,7 +15,7 @@
 
         <ul class="nav-menu" id="navMenu">
             <li class="nav-item">
-                <a href="{{ route('home') }}" class="nav-link">Beranda</a>
+                <a href="{{ route('home') }}" class="nav-link" wire:navigate>Beranda</a>
             </li>
 
             <li class="nav-item nav-dropdown">
@@ -27,8 +27,8 @@
                     </svg>
                 </button>
                 <ul class="dropdown-menu" id="about">
-                    <li><a href="{{ route('about.history') }}" class="dropdown-link">Sejarah</a></li>
-                    <li><a href="{{ route('about.mission') }}" class="dropdown-link">Visi & Misi</a></li>
+                    <li><a href="{{ route('about.history') }}" class="dropdown-link" wire:navigate>Sejarah</a></li>
+                    <li><a href="{{ route('about.mission') }}" class="dropdown-link" wire:navigate>Visi & Misi</a></li>
                 </ul>
             </li>
 
@@ -41,10 +41,10 @@
                     </svg>
                 </button>
                 <ul class="dropdown-menu" id="functionaries">
-                    <li><a href="{{ route('functionaries.phmj') }}" class="dropdown-link">PHMJ</a></li>
-                    <li><a href="{{ route('functionaries.coordinator') }}" class="dropdown-link">Koordinator Sektor</a>
+                    <li><a href="{{ route('functionaries.phmj') }}" class="dropdown-link" wire:navigate>PHMJ</a></li>
+                    <li><a href="{{ route('functionaries.coordinator') }}" class="dropdown-link" wire:navigate>Koordinator Sektor</a>
                     </li>
-                    <li><a href="{{ route('functionaries.categorical') }}" class="dropdown-link">Pelayanan
+                    <li><a href="{{ route('functionaries.categorical') }}" class="dropdown-link" wire:navigate>Pelayanan
                             Kategorial</a></li>
                 </ul>
             </li>
@@ -58,9 +58,9 @@
                     </svg>
                 </button>
                 <ul class="dropdown-menu" id="information">
-                    <li><a href="{{ route('informations.news') }}" class="dropdown-link">Berita</a></li>
-                    <li><a href="{{ route('informations.schedule') }}" class="dropdown-link">Jadwal Ibadah</a></li>
-                    <li><a href="{{ route('informations.donation') }}" class="dropdown-link">Persembahan & Donasi</a>
+                    <li><a href="{{ route('informations.news') }}" class="dropdown-link" wire:navigate>Berita</a></li>
+                    <li><a href="{{ route('informations.schedule') }}" class="dropdown-link" wire:navigate>Jadwal Ibadah</a></li>
+                    <li><a href="{{ route('informations.donation') }}" class="dropdown-link" wire:navigate>Persembahan & Donasi</a>
                     </li>
 
 
@@ -77,9 +77,9 @@
                     </svg>
                 </button>
                 <ul class="dropdown-menu" id="downloads">
-                    <li><a href="{{ route('downloads.news') }}" class="dropdown-link">Warta Jemaat</a></li>
-                    <li><a href="{{ route('downloads.worship') }}" class="dropdown-link">Tata Ibadah</a></li>
-                    <li><a href="{{ route('downloads.form') }}" class="dropdown-link">Formulir Lainnya</a></li>
+                    <li><a href="{{ route('downloads.news') }}" class="dropdown-link" wire:navigate>Warta Jemaat</a></li>
+                    <li><a href="{{ route('downloads.worship') }}" class="dropdown-link" wire:navigate>Tata Ibadah</a></li>
+                    <li><a href="{{ route('downloads.form') }}" class="dropdown-link" wire:navigate>Formulir Lainnya</a></li>
                 </ul>
             </li>
 

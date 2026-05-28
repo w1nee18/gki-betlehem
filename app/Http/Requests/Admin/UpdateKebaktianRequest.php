@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateKebaktianRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'tanggal_kebaktian' => 'required|date',
+            'tempat_kebaktian'  => 'required|string|max:50',
+            'sektor'            => 'nullable|string|max:50',
+            'id_kategorial'     => 'required|exists:kategorial,id',
+            'deskripsi'         => 'nullable|string|max:255',
+            'jumlah_pria'       => 'nullable|integer|min:0',
+            'jumlah_wanita'     => 'nullable|integer|min:0',
+            'jumlah_anak'       => 'nullable|integer|min:0',
+            'persembahan'       => 'nullable|integer|min:0',
+        ];
+    }
+
+    /**
+     * Normalkan field persembahan sebelum validasi dijalankan.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'persembahan' => str_replace('.', '', $this->persembahan ?? '0'),
+        ]);
+    }
+}

@@ -106,7 +106,8 @@
                             
                             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->user()->role->nama_role === 'Sekretaris'): ?>
                                 <select class="dash-status-select <?php echo e($konten->status == 'aktif' || $konten->status == 'publish' ? 'published' : 'draft'); ?>" 
-                                        onchange="updateDashboardKontenStatus(this, <?php echo e($konten->id); ?>)"
+                                        onchange="window.updateDashboardKontenStatus(this, <?php echo e($konten->id); ?>)"
+                                        data-url="<?php echo e(route('admin.konten.updateStatus', $konten->id)); ?>"
                                         data-original-val="<?php echo e($konten->status == 'aktif' || $konten->status == 'publish' ? 'publish' : 'draft'); ?>">
                                     <option value="draft" <?php echo e($konten->status == 'draft' ? 'selected' : ''); ?>>Draft</option>
                                     <option value="publish" <?php echo e($konten->status == 'publish' || $konten->status == 'aktif' ? 'selected' : ''); ?>>Publish</option>
@@ -188,78 +189,8 @@
         
     </div>
 
-    <script>
-        function updateDashboardKontenStatus(selectElement, id) {
-            const originalValue = selectElement.getAttribute('data-original-val') || selectElement.value;
-            const newValue = selectElement.value;
-            
-            if (!selectElement.getAttribute('data-original-val')) {
-                selectElement.setAttribute('data-original-val', originalValue);
-            }
-            
-            selectElement.disabled = true;
-            
-            fetch(`/admin/konten/${id}/status`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    status: newValue
-                })
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Terjadi kesalahan jaringan.');
-                }
-                return response.json();
-            })
-            .then(data => {
-                selectElement.disabled = false;
-                if (data.success) {
-                    selectElement.classList.remove('published', 'draft');
-                    const dotElement = document.getElementById(`dot-konten-${id}`);
-                    
-                    if (data.status === 'publish') {
-                        selectElement.classList.add('published');
-                        if (dotElement) {
-                            dotElement.style.backgroundColor = '#10B981';
-                        }
-                    } else {
-                        selectElement.classList.add('draft');
-                        if (dotElement) {
-                            dotElement.style.backgroundColor = '#F59E0B';
-                        }
-                    }
-                    
-                    selectElement.setAttribute('data-original-val', data.status);
-                    
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Berhasil!',
-                        text: data.message,
-                        confirmButtonColor: '#8C643E',
-                        timer: 2000,
-                        timerProgressBar: true
-                    });
-                } else {
-                    throw new Error(data.message || 'Gagal memperbarui status.');
-                }
-            })
-            .catch(error => {
-                selectElement.disabled = false;
-                selectElement.value = selectElement.getAttribute('data-original-val');
-                
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Gagal!',
-                    text: error.message,
-                    confirmButtonColor: '#8C643E'
-                });
-            });
-        }
-    </script>
+    <?php $__env->startPush('scripts'); ?>
+        <script src="<?php echo e(asset('js/admin/dashboard.js')); ?>?v=<?php echo e(time()); ?>"></script>
+    <?php $__env->stopPush(); ?>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.admin', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/admin/dashboard.blade.php ENDPATH**/ ?>

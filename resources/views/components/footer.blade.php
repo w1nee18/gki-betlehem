@@ -1,7 +1,7 @@
 <footer class="footer">
     <div class="footer-container">
         <div class="footer-section">
-            <a href="{{ route('home') }}">
+            <a href="{{ route('home') }}" wire:navigate>
                 <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem Logo" class="footer-logo">
             </a>
             <div class="footer-socials">
@@ -31,17 +31,17 @@
         <div class="footer-section">
             <h4 class="footer-heading">Quick Links</h4>
             <ul class="footer-links">
-                <li><a href="{{ route('home') }}" class="footer-link">Beranda</a></li>
-                <li><a href="{{ route('about.history') }}" class="footer-link">Tentang Kami</a></li>
-                <li><a href="{{ route('informations.donation') }}" class="footer-link">Kontak & Donasi</a></li>
+                <li><a href="{{ route('home') }}" class="footer-link" wire:navigate>Beranda</a></li>
+                <li><a href="{{ route('about.history') }}" class="footer-link" wire:navigate>Tentang Kami</a></li>
+                <li><a href="{{ route('informations.donation') }}" class="footer-link" wire:navigate>Kontak & Donasi</a></li>
             </ul>
         </div>
 
         <div class="footer-section">
             <h4 class="footer-heading">Informasi</h4>
             <ul class="footer-links">
-                <li><a href="{{ route('informations.schedule') }}" class="footer-link">Jadwal Ibadah</a></li>
-                <li><a href="{{ route('downloads.news') }}" class="footer-link">Warta Jemaat</a></li>
+                <li><a href="{{ route('informations.schedule') }}" class="footer-link" wire:navigate>Jadwal Ibadah</a></li>
+                <li><a href="{{ route('downloads.news') }}" class="footer-link" wire:navigate>Warta Jemaat</a></li>
             </ul>
         </div>
 

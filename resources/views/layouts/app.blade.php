@@ -7,6 +7,7 @@
     <title>@yield('title', 'Church Community')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/gkiLogo.png') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @livewireStyles
 </head>
 
 <body>
@@ -18,7 +19,8 @@
 
     @include('components.footer')
 
-    <script src="{{ asset('js/menu.js') }}"></script>
+    @livewireScripts
+    <script src="{{ asset('js/menu.js') }}?v={{ time() }}"></script>
 </body>
 
 </html>

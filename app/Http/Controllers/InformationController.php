@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kebaktian;
+use App\Models\Konten;
 use Illuminate\Http\Request;
 
 class InformationController extends Controller
@@ -13,39 +15,39 @@ class InformationController extends Controller
 
     public function schedule()
     {
-        // Ambil semua kebaktian berikut relasi kategorial, diurutkan berdasarkan tanggal terbaru
-        $kebaktianList = \App\Models\Kebaktian::with(['kategorial', 'petugasKebaktian.phmj'])
+        $sektorNames = config('church.sektor');
+
+        // Ambil semua kebaktian berikut relasi, diurutkan berdasarkan tanggal
+        $kebaktianList = Kebaktian::with(['kategorial', 'petugasKebaktian.phmj'])
             ->orderBy('tanggal_kebaktian', 'asc')
             ->get();
 
         // Kelompokkan berdasarkan nama kategorial
-        $jadwalByKategorial = $kebaktianList->groupBy(function ($item) {
-            return $item->kategorial->nama_kategorial ?? 'Umum';
-        });
+        $jadwalByKategorial = $kebaktianList->groupBy(
+            fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
+        );
 
         // Kelompokkan berdasarkan sektor
-        $sektorNames = ['Sikhem', 'Moria', 'Galilea', 'Kalvari', 'Betania'];
         $jadwalBySektor = [];
 
         foreach ($sektorNames as $sektorName) {
-            $rows = $kebaktianList->filter(function ($item) use ($sektorName) {
-                return $item->sektor === $sektorName;
-            })->values();
+            $rows = $kebaktianList
+                ->filter(fn ($item) => $item->sektor === $sektorName)
+                ->values();
 
             if ($rows->isNotEmpty()) {
-                $jadwalBySektor[$sektorName] = $rows->groupBy(function ($item) {
-                    return $item->kategorial->nama_kategorial ?? 'Umum';
-                });
+                $jadwalBySektor[$sektorName] = $rows->groupBy(
+                    fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
+                );
             }
         }
 
         return view('pages.informations.schedule', compact('jadwalBySektor', 'jadwalByKategorial'));
     }
 
-
     public function news()
     {
-        $newsList = \App\Models\Konten::where('jenis_konten', 'Berita')
+        $newsList = Konten::where('jenis_konten', 'Berita')
             ->where('status', 'publish')
             ->orderBy('tanggal_konten', 'desc')
             ->paginate(6);
@@ -53,9 +55,9 @@ class InformationController extends Controller
         return view('pages.informations.news.index', compact('newsList'));
     }
 
-    public function showNews($id)
+    public function showNews(int $id)
     {
-        $news = \App\Models\Konten::findOrFail($id);
+        $news = Konten::findOrFail($id);
 
         if ($news->jenis_konten !== 'Berita' || $news->status !== 'publish') {
             abort(404);

@@ -107,7 +107,8 @@
                             
                             @if(auth()->user()->role->nama_role === 'Sekretaris')
                                 <select class="dash-status-select {{ $konten->status == 'aktif' || $konten->status == 'publish' ? 'published' : 'draft' }}" 
-                                        onchange="updateDashboardKontenStatus(this, {{ $konten->id }})"
+                                        onchange="window.updateDashboardKontenStatus(this, {{ $konten->id }})"
+                                        data-url="{{ route('admin.konten.updateStatus', $konten->id) }}"
                                         data-original-val="{{ $konten->status == 'aktif' || $konten->status == 'publish' ? 'publish' : 'draft' }}">
                                     <option value="draft" {{ $konten->status == 'draft' ? 'selected' : '' }}>Draft</option>
                                     <option value="publish" {{ $konten->status == 'publish' || $konten->status == 'aktif' ? 'selected' : '' }}>Publish</option>
@@ -185,77 +186,7 @@
         
     </div>
 
-    <script>
-        function updateDashboardKontenStatus(selectElement, id) {
-            const originalValue = selectElement.getAttribute('data-original-val') || selectElement.value;
-            const newValue = selectElement.value;
-            
-            if (!selectElement.getAttribute('data-original-val')) {
-                selectElement.setAttribute('data-original-val', originalValue);
-            }
-            
-            selectElement.disabled = true;
-            
-            fetch(`/admin/konten/${id}/status`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    status: newValue
-                })
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Terjadi kesalahan jaringan.');
-                }
-                return response.json();
-            })
-            .then(data => {
-                selectElement.disabled = false;
-                if (data.success) {
-                    selectElement.classList.remove('published', 'draft');
-                    const dotElement = document.getElementById(`dot-konten-${id}`);
-                    
-                    if (data.status === 'publish') {
-                        selectElement.classList.add('published');
-                        if (dotElement) {
-                            dotElement.style.backgroundColor = '#10B981';
-                        }
-                    } else {
-                        selectElement.classList.add('draft');
-                        if (dotElement) {
-                            dotElement.style.backgroundColor = '#F59E0B';
-                        }
-                    }
-                    
-                    selectElement.setAttribute('data-original-val', data.status);
-                    
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Berhasil!',
-                        text: data.message,
-                        confirmButtonColor: '#8C643E',
-                        timer: 2000,
-                        timerProgressBar: true
-                    });
-                } else {
-                    throw new Error(data.message || 'Gagal memperbarui status.');
-                }
-            })
-            .catch(error => {
-                selectElement.disabled = false;
-                selectElement.value = selectElement.getAttribute('data-original-val');
-                
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Gagal!',
-                    text: error.message,
-                    confirmButtonColor: '#8C643E'
-                });
-            });
-        }
-    </script>
+    @push('scripts')
+        <script src="{{ asset('js/admin/dashboard.js') }}?v={{ time() }}"></script>
+    @endpush
 @endsection

@@ -203,76 +203,17 @@
                         <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Petugas Pelayanan</h4>
                         <div id="petugasContainerEdit{{ $item->id }}">
                             @foreach($item->petugasKebaktian as $idx => $pt)
-                                <div class="petugas-row"
-                                    style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label>PHMJ</label>
-                                            <select name="petugas[{{ $idx }}][id_phmj]" class="form-control">
-                                                <option value="">-- Pilih PHMJ --</option>
-                                                @foreach($phmjList as $p)
-                                                    <option value="{{ $p->id }}" {{ $pt->id_phmj == $p->id ? 'selected' : '' }}>{{ $p->nama }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Pelayanan</label>
-                                            <input type="text" name="petugas[{{ $idx }}][pelayanan_phmj]" class="form-control"
-                                                value="{{ $pt->id_phmj ? $pt->pelayanan : '' }}">
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label>Atau Nama Petugas (Non-PHMJ)</label>
-                                            <input type="text" name="petugas[{{ $idx }}][nama_petugas]" class="form-control"
-                                                value="{{ old('petugas.' . $idx . '.nama_petugas', $pt->nama_petugas) }}"
-                                                placeholder="cth: Pdt. John Doe">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Pelayanan</label>
-                                            <input type="text" name="petugas[{{ $idx }}][pelayanan_nama]" class="form-control"
-                                                value="{{ !$pt->id_phmj ? $pt->pelayanan : '' }}">
-                                        </div>
-                                        @if($idx > 0)
-                                            <button type="button" onclick="this.closest('.petugas-row').remove()"
-                                                style="position:absolute; right:0; bottom:22px; margin:0; color:#ef4444; background:none; border:none; cursor:pointer; font-size:1.2rem;">
-                                                <i class="fas fa-times-circle"></i>
-                                            </button>
-                                        @endif
-                                    </div>
-                                </div>
+                                @include('admin.kebaktian.partials.petugas-row', [
+                                    'idx' => $idx,
+                                    'pt' => $pt,
+                                    'showRemoveButton' => $idx > 0
+                                ])
                             @endforeach
                             @if($item->petugasKebaktian->count() == 0)
-                                <div class="petugas-row"
-                                    style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label>PHMJ</label>
-                                            <select name="petugas[0][id_phmj]" class="form-control">
-                                                <option value="">-- Pilih PHMJ --</option>
-                                                @foreach($phmjList as $p)
-                                                    <option value="{{ $p->id }}">{{ $p->nama }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Pelayanan</label>
-                                            <input type="text" name="petugas[0][pelayanan_phmj]" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label>Atau Nama Petugas (Non-PHMJ)</label>
-                                            <input type="text" name="petugas[0][nama_petugas]" class="form-control"
-                                                placeholder="cth: Pdt. John Doe">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Pelayanan</label>
-                                            <input type="text" name="petugas[0][pelayanan_nama]" class="form-control">
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('admin.kebaktian.partials.petugas-row', [
+                                    'idx' => 0,
+                                    'showRemoveButton' => false
+                                ])
                             @endif
                         </div>
                         <button type="button" class="btn-admin-secondary" style="margin-bottom:8px;"

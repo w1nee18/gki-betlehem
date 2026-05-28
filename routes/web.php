@@ -6,7 +6,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\FunctionaryController;
 use App\Http\Controllers\InformationController;
 use App\Http\Controllers\DownloadController;
-
+use App\Http\Controllers\AuthController;
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
@@ -21,8 +21,6 @@ use App\Http\Controllers\Admin\NotificationController;
 
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
-
-use App\Http\Controllers\AuthController;
 
 // Authentication
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');

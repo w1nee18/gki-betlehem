@@ -217,77 +217,17 @@
                         <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Petugas Pelayanan</h4>
                         <div id="petugasContainerEdit<?php echo e($item->id); ?>">
                             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $item->petugasKebaktian; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $idx => $pt): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-                                <div class="petugas-row"
-                                    style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label>PHMJ</label>
-                                            <select name="petugas[<?php echo e($idx); ?>][id_phmj]" class="form-control">
-                                                <option value="">-- Pilih PHMJ --</option>
-                                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $phmjList; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-                                                    <option value="<?php echo e($p->id); ?>" <?php echo e($pt->id_phmj == $p->id ? 'selected' : ''); ?>><?php echo e($p->nama); ?>
-
-                                                    </option>
-                                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Pelayanan</label>
-                                            <input type="text" name="petugas[<?php echo e($idx); ?>][pelayanan_phmj]" class="form-control"
-                                                value="<?php echo e($pt->id_phmj ? $pt->pelayanan : ''); ?>">
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label>Atau Nama Petugas (Non-PHMJ)</label>
-                                            <input type="text" name="petugas[<?php echo e($idx); ?>][nama_petugas]" class="form-control"
-                                                value="<?php echo e(old('petugas.' . $idx . '.nama_petugas', $pt->nama_petugas)); ?>"
-                                                placeholder="cth: Pdt. John Doe">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Pelayanan</label>
-                                            <input type="text" name="petugas[<?php echo e($idx); ?>][pelayanan_nama]" class="form-control"
-                                                value="<?php echo e(!$pt->id_phmj ? $pt->pelayanan : ''); ?>">
-                                        </div>
-                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($idx > 0): ?>
-                                            <button type="button" onclick="this.closest('.petugas-row').remove()"
-                                                style="position:absolute; right:0; bottom:22px; margin:0; color:#ef4444; background:none; border:none; cursor:pointer; font-size:1.2rem;">
-                                                <i class="fas fa-times-circle"></i>
-                                            </button>
-                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                                    </div>
-                                </div>
+                                <?php echo $__env->make('admin.kebaktian.partials.petugas-row', [
+                                    'idx' => $idx,
+                                    'pt' => $pt,
+                                    'showRemoveButton' => $idx > 0
+                                ], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
                             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($item->petugasKebaktian->count() == 0): ?>
-                                <div class="petugas-row"
-                                    style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label>PHMJ</label>
-                                            <select name="petugas[0][id_phmj]" class="form-control">
-                                                <option value="">-- Pilih PHMJ --</option>
-                                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $phmjList; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-                                                    <option value="<?php echo e($p->id); ?>"><?php echo e($p->nama); ?></option>
-                                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Pelayanan</label>
-                                            <input type="text" name="petugas[0][pelayanan_phmj]" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label>Atau Nama Petugas (Non-PHMJ)</label>
-                                            <input type="text" name="petugas[0][nama_petugas]" class="form-control"
-                                                placeholder="cth: Pdt. John Doe">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Pelayanan</label>
-                                            <input type="text" name="petugas[0][pelayanan_nama]" class="form-control">
-                                        </div>
-                                    </div>
-                                </div>
+                                <?php echo $__env->make('admin.kebaktian.partials.petugas-row', [
+                                    'idx' => 0,
+                                    'showRemoveButton' => false
+                                ], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
                             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                         </div>
                         <button type="button" class="btn-admin-secondary" style="margin-bottom:8px;"

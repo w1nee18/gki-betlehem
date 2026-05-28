@@ -148,37 +148,10 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                 <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
                 <h4 style="margin-bottom:14px; font-size:0.95rem; color:#334155;">Petugas Pelayanan</h4>
                 <div id="petugasContainer">
-                    <div class="petugas-row"
-                        style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>PHMJ</label>
-                                <select name="petugas[0][id_phmj]" class="form-control">
-                                    <option value="">-- Pilih PHMJ --</option>
-                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $phmjList; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-                                        <option value="<?php echo e($p->id); ?>"><?php echo e($p->nama); ?></option>
-                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Pelayanan</label>
-                                <input type="text" name="petugas[0][pelayanan_phmj]" class="form-control"
-                                    placeholder="cth: Liturgi">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Atau Nama Petugas (Non-PHMJ)</label>
-                                <input type="text" name="petugas[0][nama_petugas]" class="form-control"
-                                    placeholder="cth: Pdt. John Doe">
-                            </div>
-                            <div class="form-group">
-                                <label>Pelayanan</label>
-                                <input type="text" name="petugas[0][pelayanan_nama]" class="form-control"
-                                    placeholder="cth: Firman">
-                            </div>
-                        </div>
-                    </div>
+                    <?php echo $__env->make('admin.kebaktian.partials.petugas-row', [
+                        'idx' => 0,
+                        'showRemoveButton' => false
+                    ], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
                 </div>
                 <button type="button" class="btn-admin-secondary" style="margin-bottom:8px;" onclick="tambahPetugasModal()">
                     <i class="fas fa-plus"></i> Tambah Petugas
@@ -206,95 +179,19 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
 
 
 
-    <script>
-        document.getElementById('btnTambahKebaktian').addEventListener('click', () => openModal('modalTambahKebaktian'));
-            <?php if($errors->any()): ?> openModal('modalTambahKebaktian'); <?php endif; ?>
-
-        let petugasIdx = 1;
-        function tambahPetugasModal() {
-            const container = document.getElementById('petugasContainer');
-            const firstSelect = container.querySelector('select');
-            const opts = firstSelect ? firstSelect.innerHTML : '';
-            const i = petugasIdx;
-            const html = `
-                    <div class="petugas-row" style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>PHMJ</label>
-                                <select name="petugas[${i}][id_phmj]" class="form-control">${opts}</select>
-                            </div>
-                            <div class="form-group">
-                                <label>Pelayanan</label>
-                                <input type="text" name="petugas[${i}][pelayanan_phmj]" class="form-control" placeholder="cth: Liturgi">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Atau Nama Petugas (Non-PHMJ)</label>
-                                <input type="text" name="petugas[${i}][nama_petugas]" class="form-control" placeholder="cth: Pdt. John Doe">
-                            </div>
-                            <div class="form-group">
-                                <label>Pelayanan</label>
-                                <input type="text" name="petugas[${i}][pelayanan_nama]" class="form-control" placeholder="cth: Firman">
-                            </div>
-                            <button type="button" onclick="this.closest('.petugas-row').remove()"
-                                style="position:absolute; right:0; bottom:22px; margin:0; color:#ef4444; background:none; border:none; cursor:pointer; font-size:1.2rem;">
-                                <i class="fas fa-times-circle"></i>
-                            </button>
-                        </div>
-                    </div>`;
-            container.insertAdjacentHTML('beforeend', html);
-            petugasIdx++;
-        }
-
-        const petugasEditIndices = {};
-        function tambahPetugasEditModal(itemId, initialCount) {
-            if (petugasEditIndices[itemId] === undefined) {
-                petugasEditIndices[itemId] = initialCount;
-            }
-            const container = document.getElementById('petugasContainerEdit' + itemId);
-            const firstSelect = container.querySelector('select');
-            const opts = firstSelect ? firstSelect.innerHTML : '';
-            const i = petugasEditIndices[itemId];
-            const html = `
-                    <div class="petugas-row" style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>PHMJ</label>
-                                <select name="petugas[${i}][id_phmj]" class="form-control">${opts}</select>
-                            </div>
-                            <div class="form-group">
-                                <label>Pelayanan</label>
-                                <input type="text" name="petugas[${i}][pelayanan_phmj]" class="form-control" placeholder="cth: Liturgi">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Atau Nama Petugas (Non-PHMJ)</label>
-                                <input type="text" name="petugas[${i}][nama_petugas]" class="form-control" placeholder="cth: Pdt. John Doe">
-                            </div>
-                            <div class="form-group">
-                                <label>Pelayanan</label>
-                                <input type="text" name="petugas[${i}][pelayanan_nama]" class="form-control" placeholder="cth: Firman">
-                            </div>
-                            <button type="button" onclick="this.closest('.petugas-row').remove()"
-                                style="position:absolute; right:0; bottom:22px; margin:0; color:#ef4444; background:none; border:none; cursor:pointer; font-size:1.2rem;">
-                                <i class="fas fa-times-circle"></i>
-                            </button>
-                        </div>
-                    </div>`;
-            container.insertAdjacentHTML('beforeend', html);
-            petugasEditIndices[itemId]++;
-        }
-
-        // Rupiah Masking
-        document.addEventListener('input', function (e) {
-            if (e.target.classList.contains('mask-money')) {
-                let value = e.target.value.replace(/[^0-9]/g, '');
-                if (value === '') value = '0';
-                e.target.value = new Intl.NumberFormat('id-ID').format(parseInt(value));
-            }
-        });
-    </script>
+    <?php $__env->startPush('scripts'); ?>
+        <script src="<?php echo e(asset('js/admin/kebaktian.js')); ?>?v=<?php echo e(time()); ?>"></script>
+        <script>
+            <?php if($errors->any()): ?>
+                const openErrorModal = function () {
+                    if (typeof window.openModal === 'function') {
+                        window.openModal('modalTambahKebaktian');
+                    }
+                };
+                document.addEventListener('DOMContentLoaded', openErrorModal);
+                document.addEventListener('livewire:navigated', openErrorModal);
+            <?php endif; ?>
+        </script>
+    <?php $__env->stopPush(); ?>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.admin', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/admin/kebaktian/index.blade.php ENDPATH**/ ?>
