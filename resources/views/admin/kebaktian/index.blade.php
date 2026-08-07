@@ -43,14 +43,38 @@
                     </div>
                     <div class="form-group">
                         <label>Sektor</label>
-                        <input type="text" name="sektor" class="form-control" value="{{ old('sektor') }}"
-                            placeholder="cth: Sektor A">
+                        <select name="id_sektor" class="form-control">
+                            <option value="">-- Pilih Sektor --</option>
+                            @foreach($sektorList as $s)
+                                <option value="{{ $s->id }}" {{ old('id_sektor') == $s->id ? 'selected' : '' }}>
+                                    {{ $s->nama_wilayah }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
                 <div class="form-group">
                     <label>Deskripsi</label>
                     <textarea name="deskripsi" class="form-control" rows="2"
                         placeholder="Keterangan tambahan (opsional)...">{{ old('deskripsi') }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Jemaat Tuan Rumah</label>
+                    <select name="id_jemaat" class="form-control">
+                        <option value="">-- Pilih Jemaat (opsional) --</option>
+                        @foreach($jemaatList as $j)
+                            <option value="{{ $j->id }}" {{ old('id_jemaat') == $j->id ? 'selected' : '' }}>
+                                {{ $j->nama }} ({{ $j->sektor?->nama_wilayah ?? '-' }})
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Jenis Kebaktian</label>
+                    <input type="text" name="jenis_kebaktian" class="form-control"
+                        value="{{ old('jenis_kebaktian') }}"
+                        placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
+                    @error('jenis_kebaktian') <span class="form-error">{{ $message }}</span> @enderror
                 </div>
 
                 {{-- Detail Kehadiran --}}

@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Phmj;
 use App\Models\PhmjJabatan;
+use Illuminate\Support\Facades\Cache;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -23,7 +24,9 @@ class PhmjList extends Component
     public function mount()
     {
         $this->search = request()->query('q', '');
-        $this->jabatan = PhmjJabatan::all();
+        $this->jabatan = Cache::remember('phmj_jabatan_all', 86400, function () {
+            return PhmjJabatan::all();
+        });
     }
 
     public function updatingSearch()

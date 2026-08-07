@@ -65,6 +65,14 @@
                     class="admin-menu-link {{ request()->routeIs('admin.phmj-jabatan.*') ? 'active' : '' }}">
                     <i data-lucide="briefcase"></i> Jabatan PHMJ
                 </a>
+                <a href="{{ route('admin.sektor.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.sektor.*') ? 'active' : '' }}">
+                    <i data-lucide="map-pin"></i> Data Sektor
+                </a>
+                <a href="{{ route('admin.jemaat.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.jemaat.*') ? 'active' : '' }}">
+                    <i data-lucide="user-check"></i> Data Jemaat
+                </a>
 
                 {{-- Menu Laporan Dropdown --}}
                 <div class="admin-menu-dropdown {{ request()->routeIs('admin.laporan.*') ? 'open' : '' }}" id="laporanDropdown">

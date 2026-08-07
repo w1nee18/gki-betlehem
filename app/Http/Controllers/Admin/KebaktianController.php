@@ -7,7 +7,9 @@ use App\Http\Requests\Admin\StoreKebaktianRequest;
 use App\Http\Requests\Admin\UpdateKebaktianRequest;
 use App\Models\Kebaktian;
 use App\Models\Kategorial;
+use App\Models\Jemaat;
 use App\Models\Phmj;
+use App\Models\Sektor;
 use App\Notifications\AdminNotification;
 use Illuminate\Support\Facades\Auth;
 
@@ -15,31 +17,37 @@ class KebaktianController extends Controller
 {
     public function index()
     {
-        $kebaktian = Kebaktian::with(['user', 'kategorial', 'detail', 'petugasKebaktian'])
+        $kebaktian = Kebaktian::with(['user', 'kategorial', 'sektor', 'jemaatTuanRumah', 'detail', 'petugasKebaktian'])
             ->orderBy('tanggal_kebaktian', 'desc')
             ->paginate(10);
 
-        $kategorial = Kategorial::all();
-        $phmjList   = Phmj::where('status', 'Aktif')->get();
+        $kategorial  = Kategorial::all();
+        $phmjList    = Phmj::where('status', 'Aktif')->get();
+        $sektorList  = Sektor::orderBy('nama_wilayah')->get();
+        $jemaatList  = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
 
-        return view('admin.kebaktian.index', compact('kebaktian', 'kategorial', 'phmjList'));
+        return view('admin.kebaktian.index', compact('kebaktian', 'kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }
 
     public function create()
     {
-        $kategorial = Kategorial::all();
-        $phmjList   = Phmj::where('status', 'Aktif')->get();
+        $kategorial  = Kategorial::all();
+        $phmjList    = Phmj::where('status', 'Aktif')->get();
+        $sektorList  = Sektor::orderBy('nama_wilayah')->get();
+        $jemaatList  = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
 
-        return view('admin.kebaktian.create', compact('kategorial', 'phmjList'));
+        return view('admin.kebaktian.create', compact('kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }
 
     public function store(StoreKebaktianRequest $request)
     {
         $kebaktian = Kebaktian::create([
             'id_user'           => Auth::id(),
+            'jenis_kebaktian'   => $request->jenis_kebaktian,
             'tanggal_kebaktian' => $request->tanggal_kebaktian,
             'tempat_kebaktian'  => $request->tempat_kebaktian,
-            'sektor'            => $request->sektor,
+            'id_sektor'         => $request->id_sektor,
+            'id_jemaat'         => $request->id_jemaat,
             'id_kategorial'     => $request->id_kategorial,
             'deskripsi'         => $request->deskripsi,
         ]);
@@ -58,7 +66,7 @@ class KebaktianController extends Controller
 
         Auth::user()->notify(new AdminNotification(
             title:   'Jadwal Kebaktian Ditambahkan',
-            message: 'Kebaktian ' . ($request->deskripsi ?? $request->sektor) . ' berhasil ditambahkan.',
+            message: 'Kebaktian ' . ($request->deskripsi ?? $kebaktian->sektor?->nama_wilayah ?? '-') . ' berhasil ditambahkan.',
             icon:    '⛪',
             url:     route('admin.kebaktian.index'),
         ));
@@ -70,18 +78,22 @@ class KebaktianController extends Controller
     public function edit(Kebaktian $kebaktian)
     {
         $kebaktian->load(['detail', 'petugasKebaktian.phmj']);
-        $kategorial = Kategorial::all();
-        $phmjList   = Phmj::where('status', 'Aktif')->get();
+        $kategorial  = Kategorial::all();
+        $phmjList    = Phmj::where('status', 'Aktif')->get();
+        $sektorList  = Sektor::orderBy('nama_wilayah')->get();
+        $jemaatList  = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
 
-        return view('admin.kebaktian.edit', compact('kebaktian', 'kategorial', 'phmjList'));
+        return view('admin.kebaktian.edit', compact('kebaktian', 'kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }
 
     public function update(UpdateKebaktianRequest $request, Kebaktian $kebaktian)
     {
         $kebaktian->update($request->only([
+            'jenis_kebaktian',
             'tanggal_kebaktian',
             'tempat_kebaktian',
-            'sektor',
+            'id_sektor',
+            'id_jemaat',
             'id_kategorial',
             'deskripsi',
         ]));
@@ -105,7 +117,7 @@ class KebaktianController extends Controller
 
         Auth::user()->notify(new AdminNotification(
             title:   'Jadwal Kebaktian Diperbarui',
-            message: 'Data kebaktian ' . ($kebaktian->deskripsi ?? $kebaktian->sektor) . ' berhasil diperbarui.',
+            message: 'Data kebaktian ' . ($kebaktian->deskripsi ?? $kebaktian->sektor?->nama_wilayah ?? '-') . ' berhasil diperbarui.',
             icon:    '⛪',
             url:     route('admin.kebaktian.index'),
         ));

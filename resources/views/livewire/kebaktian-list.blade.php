@@ -40,7 +40,7 @@
                     x-cloak
                 >
                     <div style="padding:6px 0;">
-                        <a 
+                        <a
                             href="javascript:void(0)"
                             wire:click="selectSektor('')"
                             @click="open = false"
@@ -48,14 +48,14 @@
                         >
                             Semua Sektor
                         </a>
-                        @foreach(['Sikhem', 'Moria', 'Galilea', 'Kalvari', 'Betania'] as $sek)
-                            <a 
+                        @foreach($sektorList as $sek)
+                            <a
                                 href="javascript:void(0)"
-                                wire:click="selectSektor('{{ $sek }}')"
+                                wire:click="selectSektor('{{ $sek->id }}')"
                                 @click="open = false"
-                                class="filter-item {{ $sektorFilter === $sek ? 'filter-active' : '' }}"
+                                class="filter-item {{ $sektorFilter == $sek->id ? 'filter-active' : '' }}"
                             >
-                                {{ $sek }}
+                                {{ $sek->nama_wilayah }}
                             </a>
                         @endforeach
                     </div>
@@ -91,7 +91,7 @@
                             <td style="text-align: center;">{{ \Carbon\Carbon::parse($item->tanggal_kebaktian)->format('d M Y H:i') }}</td>
                             <td style="text-align: left;">{{ $item->kategorial->nama_kategorial ?? '-' }}</td>
                             <td style="text-align: left;">{{ $item->tempat_kebaktian }}</td>
-                            <td style="text-align: center;">{{ $item->sektor ?? '-' }}</td>
+                            <td style="text-align: center;">{{ $item->sektor?->nama_wilayah ?? '-' }}</td>
                             <td style="text-align: center;">{{ $item->detail->total_jemaat ?? 0 }}</td>
                             <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-read"
@@ -156,13 +156,39 @@
                             </div>
                             <div class="form-group">
                                 <label>Sektor</label>
-                                <input type="text" name="sektor" class="form-control" value="{{ old('sektor', $item->sektor) }}">
+                                <select name="id_sektor" class="form-control">
+                                    <option value="">-- Pilih Sektor --</option>
+                                    @foreach($sektorList as $s)
+                                        <option value="{{ $s->id }}"
+                                            {{ old('id_sektor', $item->id_sektor) == $s->id ? 'selected' : '' }}>
+                                            {{ $s->nama_wilayah }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="form-group">
                             <label>Deskripsi</label>
                             <textarea name="deskripsi" class="form-control"
                                 rows="2">{{ old('deskripsi', $item->deskripsi) }}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Jenis Kebaktian</label>
+                            <input type="text" name="jenis_kebaktian" class="form-control"
+                                value="{{ old('jenis_kebaktian', $item->jenis_kebaktian) }}"
+                                placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
+                        </div>
+                        <div class="form-group">
+                            <label>Jemaat Tuan Rumah</label>
+                            <select name="id_jemaat" class="form-control">
+                                <option value="">-- Pilih Jemaat (opsional) --</option>
+                                @foreach($jemaatList ?? [] as $j)
+                                    <option value="{{ $j->id }}"
+                                        {{ old('id_jemaat', $item->id_jemaat) == $j->id ? 'selected' : '' }}>
+                                        {{ $j->nama }} ({{ $j->sektor?->nama_wilayah ?? '-' }})
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
 
                         <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
@@ -255,6 +281,14 @@
                             </span>
                         </div>
                     </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
+                        <div>
+                            <span style="display:block; font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#64748b; margin-bottom:6px; letter-spacing:0.5px;">Jenis Kebaktian</span>
+                            <span style="font-size:0.925rem; font-weight:600; color:#1e293b;">
+                                {{ $item->jenis_kebaktian ?? '-' }}
+                            </span>
+                        </div>
+                    </div>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
                         <div>
@@ -266,7 +300,7 @@
                         <div>
                             <span style="display:block; font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#64748b; margin-bottom:6px; letter-spacing:0.5px;">Sektor Pelayanan</span>
                             <span style="font-size:0.925rem; font-weight:600; color:#1e293b;">
-                                Sektor {{ $item->sektor ?? '-' }}
+                                {{ $item->sektor?->nama_wilayah ? 'Sektor ' . $item->sektor->nama_wilayah : '-' }}
                             </span>
                         </div>
                     </div>

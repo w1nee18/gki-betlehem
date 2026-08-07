@@ -24,11 +24,11 @@ class KebaktianDetail extends Model
     protected function casts(): array
     {
         return [
-            'total_jemaat' => 'integer',
-            'jumlah_pria' => 'integer',
+            'total_jemaat'  => 'integer',
+            'jumlah_pria'   => 'integer',
             'jumlah_wanita' => 'integer',
-            'jumlah_anak' => 'integer',
-            'persembahan' => 'integer',
+            'jumlah_anak'   => 'integer',
+            'persembahan'   => 'decimal:2',
         ];
     }
 

@@ -1,10 +1,10 @@
-<?php $__env->startSection('title', 'Tata Ibadah - GKI Betlehem'); ?>
+<?php $__env->startSection('title', 'Warta Jemaat - GKI Betlehem'); ?>
 
 <?php $__env->startSection('content'); ?>
     <section class="hero hero-small">
         <div class="hero-content">
-            <h1 class="hero-title">Tata Ibadah</h1>
-            <p class="hero-subtitle">Unduh Liturgi dan Panduan Ibadah Mingguan</p>
+            <h1 class="hero-title">Warta Jemaat</h1>
+            <p class="hero-subtitle">Arsip Informasi Pelayanan dan Keuangan Mingguan</p>
         </div>
     </section>
 
@@ -12,7 +12,7 @@
         <div class="container">
             
             <div class="dl-calendar-wrapper">
-                <div class="dl-calendar" id="ibadahCalendar">
+                <div class="dl-calendar" id="wartaCalendar">
                     <div class="dl-calendar-header">
                         <button type="button" class="dl-calendar-nav" id="prevMonth" aria-label="Bulan sebelumnya">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -37,7 +37,7 @@
 
             
             <div class="dl-results-section">
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $tataIbadah; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $warta; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                     <div class="dl-result-item">
                         <div class="dl-result-info">
                             <h3 class="dl-result-title"><?php echo e(strtoupper($item->judul_konten)); ?></h3>
@@ -61,15 +61,15 @@
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
                     <div class="dl-empty-state">
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-muted); margin-bottom: 1rem;">
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
                         </svg>
-                        <p>Belum ada tata ibadah untuk periode ini.</p>
+                        <p>Belum ada arsip warta jemaat untuk periode ini.</p>
                     </div>
                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </div>
 
             <div class="pagination-wrapper" style="margin-top: 2rem;">
-                <?php echo e($tataIbadah->appends(request()->query())->links()); ?>
+                <?php echo e($warta->appends(request()->query())->links()); ?>
 
             </div>
         </div>
@@ -80,10 +80,10 @@
             const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
                 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-            let currentMonth = <?php echo e($currentMonth); ?> - 1;
+            let currentMonth = <?php echo e($currentMonth); ?> - 1; // JS months are 0-indexed
             let currentYear = <?php echo e($currentYear); ?>;
-            const highlightedDates = <?php echo json_encode($ibadahDates, 15, 512) ?>;
-            const baseUrl = "<?php echo e(route('downloads.worship')); ?>";
+            const highlightedDates = <?php echo json_encode($wartaDates, 15, 512) ?>;
+            const baseUrl = "<?php echo e(route('downloads.news')); ?>";
 
             const calendarTitle = document.getElementById('calendarTitle');
             const calendarBody = document.getElementById('calendarBody');
@@ -98,6 +98,7 @@
                 const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
                 const today = new Date();
 
+                // Empty cells for days before the first day
                 for (let i = 0; i < firstDay; i++) {
                     const empty = document.createElement('div');
                     empty.className = 'dl-calendar-cell dl-calendar-cell-empty';
@@ -113,6 +114,7 @@
                         String(currentMonth + 1).padStart(2, '0') + '-' +
                         String(day).padStart(2, '0');
 
+                    // Highlight today
                     if (day === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
                         cell.classList.add('dl-calendar-today');
                     }
@@ -124,11 +126,12 @@
                             '&bulan=' + (currentMonth + 1) + '&tahun=' + currentYear;
                     });
 
-                    // Highlight dates with tata ibadah using a dot
+                    // Highlight dates with warta using a dot
                     if (highlightedDates.includes(dateStr)) {
                         cell.classList.add('dl-calendar-has-dot');
                     }
 
+                    // Mark selected date
                     const urlParams = new URLSearchParams(window.location.search);
                     if (urlParams.get('tanggal') === dateStr) {
                         cell.classList.add('dl-calendar-selected');
@@ -154,4 +157,4 @@
         })();
     </script>
 <?php $__env->stopSection(); ?>
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/pages/downloads/worship.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/pages/downloads/news.blade.php ENDPATH**/ ?>

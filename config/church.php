@@ -17,8 +17,9 @@ return [
     |--------------------------------------------------------------------------
     | Daftar Sektor Pelayanan
     |--------------------------------------------------------------------------
-    | Digunakan di: KebaktianController, KebaktianList, LaporanKebaktian,
-    |               InformationController, laporan blade, kebaktian blade.
+    | CATATAN: Data sektor sudah dipindahkan ke tabel database `sektor`.
+    | Gunakan Sektor::all() atau Sektor::orderBy('nama_wilayah')->get() untuk mengambil data.
+    | Array di bawah hanya digunakan saat migrasi pertama kali (seed data awal).
     */
     'sektor' => [
         'Betania',

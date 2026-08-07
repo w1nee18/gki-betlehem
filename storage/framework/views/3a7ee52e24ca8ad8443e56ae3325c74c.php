@@ -66,6 +66,14 @@
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.phmj-jabatan.*') ? 'active' : ''); ?>">
                     <i data-lucide="briefcase"></i> Jabatan PHMJ
                 </a>
+                <a href="<?php echo e(route('admin.sektor.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.sektor.*') ? 'active' : ''); ?>">
+                    <i data-lucide="map-pin"></i> Data Sektor
+                </a>
+                <a href="<?php echo e(route('admin.jemaat.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.jemaat.*') ? 'active' : ''); ?>">
+                    <i data-lucide="user-check"></i> Data Jemaat
+                </a>
 
                 
                 <div class="admin-menu-dropdown <?php echo e(request()->routeIs('admin.laporan.*') ? 'open' : ''); ?>" id="laporanDropdown">

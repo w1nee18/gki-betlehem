@@ -14,6 +14,7 @@ class Phmj extends Model
     protected $table = 'phmj';
 
     protected $fillable = [
+        'id_jemaat',
         'nama',
         'id_phmj_jabatan',
         'periode_mulai',
@@ -34,6 +35,12 @@ class Phmj extends Model
     public function jabatan(): BelongsTo
     {
         return $this->belongsTo(PhmjJabatan::class, 'id_phmj_jabatan');
+    }
+
+    /** Jemaat yang menjadi pelayan gereja (sesuai ERD FK2) */
+    public function jemaat(): BelongsTo
+    {
+        return $this->belongsTo(Jemaat::class, 'id_jemaat');
     }
 
     public function petugasKebaktian(): HasMany

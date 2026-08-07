@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->integer('jumlah_pria')->default(0);
             $table->integer('jumlah_wanita')->default(0);
             $table->integer('jumlah_anak')->default(0);
-            $table->integer('persembahan')->default(0);
+            $table->decimal('persembahan', 15, 2)->default(0);
             $table->timestamps();
 
             $table->foreign('id_kebaktian')

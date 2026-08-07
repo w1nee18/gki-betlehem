@@ -3,8 +3,11 @@
 namespace App\Livewire;
 
 use App\Models\Kebaktian;
+use App\Models\Jemaat;
 use App\Models\Kategorial;
 use App\Models\Phmj;
+use App\Models\Sektor;
+use Illuminate\Support\Facades\Cache;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -29,7 +32,9 @@ class KebaktianList extends Component
         $this->sektorFilter = request()->query('sektor', '');
         $this->search       = request()->query('q', '');
 
-        $this->kategorial = Kategorial::all();
+        $this->kategorial = Cache::remember('kategorial_all', 86400, function () {
+            return Kategorial::all();
+        });
         $this->phmjList   = Phmj::where('status', 'Aktif')->get();
     }
 
@@ -54,12 +59,14 @@ class KebaktianList extends Component
         $query = Kebaktian::with([
             'user',
             'kategorial',
+            'sektor',
+            'jemaatTuanRumah.sektor',
             'detail',
-            'petugasKebaktian.phmj', // eager load phmj untuk hindari N+1
+            'petugasKebaktian.phmj',
         ]);
 
         if ($this->sektorFilter) {
-            $query->where('sektor', $this->sektorFilter);
+            $query->where('id_sektor', $this->sektorFilter);
         }
 
         if ($this->search) {
@@ -67,16 +74,23 @@ class KebaktianList extends Component
             $query->where(function ($q) use ($term) {
                 $q->where('deskripsi',         'like', "%{$term}%")
                   ->orWhere('tempat_kebaktian', 'like', "%{$term}%")
-                  ->orWhere('sektor',           'like', "%{$term}%")
+                  ->orWhereHas('sektor', fn ($sub) =>
+                      $sub->where('nama_wilayah', 'like', "%{$term}%")
+                  )
                   ->orWhereHas('kategorial', fn ($sub) =>
                       $sub->where('nama_kategorial', 'like', "%{$term}%")
                   );
             });
         }
 
-        $kebaktian   = $query->orderBy('tanggal_kebaktian', 'desc')->paginate(10);
-        $sektorList  = config('church.sektor');
+        $kebaktian  = $query->orderBy('tanggal_kebaktian', 'desc')->paginate(10);
+        
+        $sektorList = Cache::remember('sektor_all', 86400, function () {
+            return Sektor::orderBy('nama_wilayah')->get();
+        });
+        
+        $jemaatList = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->with('sektor')->get();
 
-        return view('livewire.kebaktian-list', compact('kebaktian', 'sektorList'));
+        return view('livewire.kebaktian-list', compact('kebaktian', 'sektorList', 'jemaatList'));
     }
 }

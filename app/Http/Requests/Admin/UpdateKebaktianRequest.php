@@ -15,8 +15,10 @@ class UpdateKebaktianRequest extends FormRequest
     {
         return [
             'tanggal_kebaktian' => 'required|date',
+            'jenis_kebaktian'   => 'nullable|string|max:50',
             'tempat_kebaktian'  => 'required|string|max:50',
-            'sektor'            => 'nullable|string|max:50',
+            'id_sektor'         => 'nullable|exists:sektor,id',
+            'id_jemaat'         => 'nullable|exists:jemaat,id',
             'id_kategorial'     => 'required|exists:kategorial,id',
             'deskripsi'         => 'nullable|string|max:255',
             'jumlah_pria'       => 'nullable|integer|min:0',

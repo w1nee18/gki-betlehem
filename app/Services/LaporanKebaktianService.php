@@ -52,7 +52,7 @@ class LaporanKebaktianService
         $this->applyDateFilter($query, $start, $end);
 
         if ($sektor !== '' && $sektor !== 'ALL') {
-            $query->where('sektor', $sektor);
+            $query->where('id_sektor', (int) $sektor);
         }
     }
 
@@ -69,7 +69,7 @@ class LaporanKebaktianService
         $this->applyDateFilterRaw($query, $start, $end);
 
         if ($sektor !== '' && $sektor !== 'ALL') {
-            $query->where('kebaktian.sektor', $sektor);
+            $query->where('kebaktian.id_sektor', (int) $sektor);
         }
     }
 

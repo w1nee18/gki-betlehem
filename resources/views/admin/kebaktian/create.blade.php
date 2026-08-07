@@ -54,6 +54,13 @@
                     <textarea name="deskripsi" class="form-control" rows="3">{{ old('deskripsi') }}</textarea>
                 </div>
 
+                <div class="form-group">
+                    <label>Jenis Kebaktian</label>
+                    <input type="text" name="jenis_kebaktian" class="form-control"
+                        value="{{ old('jenis_kebaktian') }}"
+                        placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
+                </div>
+
                 <hr style="margin:24px 0; border:0; border-top:1px solid #e2e8f0;">
 
                 <h4 style="margin-bottom:16px;">Detail Kehadiran & Persembahan</h4>
@@ -97,21 +104,34 @@
                 <h4 style="margin-bottom:16px;">Petugas Pelayanan</h4>
 
                 <div id="petugas-container">
-                    <div class="form-row petugas-row">
-                        <div class="form-group">
-                            <label>PHMJ</label>
-                            <select name="petugas[0][id_phmj]" class="form-control">
-                                <option value="">-- Pilih --</option>
-                                @foreach($phmjList as $p)
-                                    <option value="{{ $p->id }}">{{ $p->nama }}</option>
-                                @endforeach
-                            </select>
+                    <div class="petugas-row" style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>PHMJ</label>
+                                <select name="petugas[0][id_phmj]" class="form-control">
+                                    <option value="">-- Pilih PHMJ --</option>
+                                    @foreach($phmjList as $p)
+                                        <option value="{{ $p->id }}">{{ $p->nama }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan (PHMJ)</label>
+                                <input type="text" name="petugas[0][pelayanan_phmj]" class="form-control"
+                                    placeholder="cth: Pengkhotbah">
+                            </div>
                         </div>
-
-                        <div class="form-group">
-                            <label>Pelayanan</label>
-                            <input type="text" name="petugas[0][pelayanan]" class="form-control"
-                                placeholder="cth: Pengkhotbah">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Atau Nama Petugas (Non-PHMJ)</label>
+                                <input type="text" name="petugas[0][nama_petugas]" class="form-control"
+                                    placeholder="cth: Pdt. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan (Non-PHMJ)</label>
+                                <input type="text" name="petugas[0][pelayanan_nama]" class="form-control"
+                                    placeholder="cth: Firman">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -137,27 +157,33 @@
             const options = firstSelect ? firstSelect.innerHTML : '';
 
             const html = `
-                    <div class="form-row petugas-row">
-                        <div class="form-group">
-                            <label>PHMJ</label>
-                            <select name="petugas[${petugasIndex}][id_phmj]" class="form-control">
-                                ${options}
-                            </select>
+                    <div class="petugas-row" style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>PHMJ</label>
+                                <select name="petugas[${petugasIndex}][id_phmj]" class="form-control">
+                                    ${options}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan (PHMJ)</label>
+                                <input type="text" name="petugas[${petugasIndex}][pelayanan_phmj]" class="form-control" placeholder="cth: Liturgi">
+                            </div>
                         </div>
-
-                        <div class="form-group">
-                            <label>Pelayanan</label>
-                            <input 
-                                type="text" 
-                                name="petugas[${petugasIndex}][pelayanan]" 
-                                class="form-control"
-                            >
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Atau Nama Petugas (Non-PHMJ)</label>
+                                <input type="text" name="petugas[${petugasIndex}][nama_petugas]" class="form-control" placeholder="cth: Pdt. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Pelayanan (Non-PHMJ)</label>
+                                <input type="text" name="petugas[${petugasIndex}][pelayanan_nama]" class="form-control" placeholder="cth: Firman">
+                            </div>
                         </div>
-
                         <button 
                             type="button" 
-                            onclick="this.parentElement.remove()" 
-                            style="align-self:flex-end;margin-bottom:16px;color:#ef4444;background:none;border:none;cursor:pointer;font-size:1.2rem;"
+                            onclick="this.closest('.petugas-row').remove()" 
+                            style="position:absolute;right:0;top:0;color:#ef4444;background:none;border:none;cursor:pointer;font-size:1.2rem;"
                         >
                             <i class="fas fa-times-circle"></i>
                         </button>

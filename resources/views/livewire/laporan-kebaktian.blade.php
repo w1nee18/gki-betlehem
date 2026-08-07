@@ -95,7 +95,7 @@
                 >
                     <option value="ALL">Semua Sektor</option>
                     @foreach($this->sektorList as $sek)
-                        <option value="{{ $sek }}">{{ $sek }}</option>
+                        <option value="{{ $sek['id'] }}">{{ $sek['nama_wilayah'] }}</option>
                     @endforeach
                 </select>
             </div>
@@ -145,7 +145,14 @@
                 @if($sektorFilter && $sektorFilter !== '')
                     <span style="background:#eff6ff; color:#2563eb; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:600; border:1px solid rgba(37,99,235,0.15); display:inline-flex; align-items:center; gap:5px;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-                        {{ $sektorFilter === 'ALL' ? 'Semua Sektor' : $sektorFilter }}
+                        @php
+                            $sektorLabel = 'Semua Sektor';
+                            if ($sektorFilter && $sektorFilter !== 'ALL') {
+                                $found = collect($this->sektorList)->firstWhere('id', (int) $sektorFilter);
+                                $sektorLabel = $found['nama_wilayah'] ?? $sektorFilter;
+                            }
+                        @endphp
+                        {{ $sektorFilter === 'ALL' ? 'Semua Sektor' : $sektorLabel }}
                     </span>
                 @endif
             </div>

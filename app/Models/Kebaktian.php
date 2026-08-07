@@ -16,10 +16,12 @@ class Kebaktian extends Model
 
     protected $fillable = [
         'id_user',
+        'id_sektor',
+        'id_jemaat',
+        'jenis_kebaktian',
         'tanggal_kebaktian',
         'deskripsi',
         'tempat_kebaktian',
-        'sektor',
         'id_kategorial',
     ];
 
@@ -39,6 +41,18 @@ class Kebaktian extends Model
     public function kategorial(): BelongsTo
     {
         return $this->belongsTo(Kategorial::class, 'id_kategorial');
+    }
+
+    /** Sektor/wilayah pelayanan (sesuai ERD FK3) */
+    public function sektor(): BelongsTo
+    {
+        return $this->belongsTo(Sektor::class, 'id_sektor');
+    }
+
+    /** Jemaat tuan rumah kebaktian (sesuai ERD FK4) */
+    public function jemaatTuanRumah(): BelongsTo
+    {
+        return $this->belongsTo(Jemaat::class, 'id_jemaat');
     }
 
     public function detail(): HasOne

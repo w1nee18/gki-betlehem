@@ -76,7 +76,7 @@ class GlobalSearch extends Component
             $results[] = [
                 'category' => 'Data PHMJ',
                 'title'    => $item->nama,
-                'subtitle' => optional($item->jabatan)->nama_jabatan ?? '' . ' · ' . ucfirst($item->status ?? ''),
+                'subtitle' => (optional($item->jabatan)->nama_jabatan ?? '') . ' · ' . ucfirst($item->status ?? ''),
                 'url'      => route('admin.phmj.index'),
             ];
         }

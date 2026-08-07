@@ -3,7 +3,9 @@
 namespace App\Livewire;
 
 use App\Models\Kebaktian;
+use App\Models\Sektor;
 use App\Services\LaporanKebaktianService;
+use Illuminate\Support\Facades\Cache;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -38,7 +40,9 @@ class LaporanKebaktian extends Component
 
     public function mount(): void
     {
-        $this->sektorList = config('church.sektor');
+        $this->sektorList = Cache::remember('sektor_all', 86400, function () {
+            return Sektor::orderBy('nama_wilayah')->get();
+        })->toArray();
     }
 
     public function updatingDateStart(): void    { $this->resetPage(); }
@@ -92,10 +96,11 @@ class LaporanKebaktian extends Component
 
         // Data tabel — paginated + eager loading
         $kebaktianQuery = Kebaktian::select([
-                'id', 'tanggal_kebaktian', 'id_kategorial', 'tempat_kebaktian', 'sektor',
+                'id', 'tanggal_kebaktian', 'id_kategorial', 'tempat_kebaktian', 'id_sektor',
             ])
             ->with([
                 'kategorial:id,nama_kategorial',
+                'sektor:id,nama_wilayah',
                 'detail:id_kebaktian,total_jemaat,persembahan',
             ])
             ->orderBy('tanggal_kebaktian', 'desc');

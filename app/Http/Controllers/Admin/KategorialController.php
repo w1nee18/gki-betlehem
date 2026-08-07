@@ -7,6 +7,7 @@ use App\Models\Kategorial;
 use App\Notifications\AdminNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class KategorialController extends Controller
 {
@@ -36,6 +37,7 @@ class KategorialController extends Controller
         }
 
         $kat = Kategorial::create($data);
+        Cache::forget('kategorial_all');
 
         // Kirim notifikasi kategorial baru
         Auth::user()->notify(new AdminNotification(
@@ -68,6 +70,7 @@ class KategorialController extends Controller
         }
 
         $kategorial->update($data);
+        Cache::forget('kategorial_all');
 
         // Kirim notifikasi update kategorial
         Auth::user()->notify(new AdminNotification(
@@ -83,6 +86,7 @@ class KategorialController extends Controller
     public function destroy(Kategorial $kategorial)
     {
         $kategorial->delete();
+        Cache::forget('kategorial_all');
         return redirect()->route('admin.kategorial.index')->with('success', 'Kategorial berhasil dihapus.');
     }
 }

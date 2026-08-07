@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Jemaat extends Model
+{
+    use HasFactory;
+
+    protected $table = 'jemaat';
+
+    protected $fillable = [
+        'id_sektor',
+        'nik',
+        'nama',
+        'jenis_kelamin',
+        'tempat_lahir',
+        'tanggal_lahir',
+        'alamat',
+        'no_tlp',
+        'email',
+        'foto',
+        'status_perkawinan',
+        'status_keanggotaan',
+        'tanggal_bergabung',
+        'status_baptis',
+        'tanggal_baptis',
+        'status_sidi',
+        'tanggal_sidi',
+        'pekerjaan',
+        'pendidikan_terakhir',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'tanggal_lahir'    => 'date',
+            'tanggal_baptis'   => 'date',
+            'tanggal_sidi'     => 'date',
+            'tanggal_bergabung'=> 'date',
+            'status_baptis'    => 'boolean',
+            'status_sidi'      => 'boolean',
+        ];
+    }
+
+    public function sektor(): BelongsTo
+    {
+        return $this->belongsTo(Sektor::class, 'id_sektor');
+    }
+
+    /** Pelayan gereja yang berasal dari jemaat ini */
+    public function pelayanGereja(): HasMany
+    {
+        return $this->hasMany(Phmj::class, 'id_jemaat');
+    }
+
+    /** Kebaktian di mana jemaat ini menjadi tuan rumah */
+    public function kebaktianTuanRumah(): HasMany
+    {
+        return $this->hasMany(Kebaktian::class, 'id_jemaat');
+    }
+}
