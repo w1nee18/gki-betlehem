@@ -102,11 +102,9 @@
                 </tbody>
             </table>
         </div>
-        @if($jemaat->hasPages())
-            <div style="padding:16px 20px; border-top:1px solid #f1f5f9;">
-                @include('livewire.custom-pagination', ['paginator' => $jemaat])
-            </div>
-        @endif
+        <div class="pagination-wrapper">
+            {{ $jemaat->links('livewire.custom-pagination') }}
+        </div>
     </div>
 
     {{-- MODAL TAMBAH JEMAAT --}}

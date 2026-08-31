@@ -72,11 +72,19 @@
                             <div class="event-details">
                                 <span class="event-category-label">Kegiatan</span>
                                 <h3 class="event-title-sm">{{ $kegiatan->judul_konten }}</h3>
-                                <p class="event-text-no-margin">{{ Str::limit(strip_tags($kegiatan->deskripsi), 100) }}</p>
+                                @php $deskripsi = strip_tags($kegiatan->deskripsi); @endphp
+                                @if(strlen($deskripsi) > 100)
+                                    <div class="event-desc-wrapper">
+                                        <p class="event-text-no-margin event-desc-short">{{ Str::limit($deskripsi, 100) }}</p>
+                                        <p class="event-text-no-margin event-desc-full" style="display:none;">{{ $deskripsi }}</p>
+                                        <button class="event-toggle-btn" onclick="toggleDesc(this)">Selengkapnya ▾</button>
+                                    </div>
+                                @else
+                                    <p class="event-text-no-margin">{{ $deskripsi }}</p>
+                                @endif
                                 @if($kegiatan->dokumen)
                                     <a href="{{ asset('storage/' . $kegiatan->dokumen) }}" target="_blank"
-                                        style="font-size: 0.85rem; color: var(--primary-color); font-weight: 600; text-decoration: underline; margin-top: 0.5rem; display: inline-block;">Lihat
-                                        Detail / Lampiran</a>
+                                        class="event-attachment-link">📎 Lihat Detail / Lampiran</a>
                                 @endif
                             </div>
                         </div>
@@ -184,3 +192,24 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+<script>
+function toggleDesc(btn) {
+    const wrapper = btn.closest('.event-desc-wrapper');
+    const short   = wrapper.querySelector('.event-desc-short');
+    const full    = wrapper.querySelector('.event-desc-full');
+    const isShown = full.style.display !== 'none';
+
+    if (isShown) {
+        full.style.display  = 'none';
+        short.style.display = '';
+        btn.textContent     = 'Selengkapnya ▾';
+    } else {
+        short.style.display = 'none';
+        full.style.display  = '';
+        btn.textContent     = 'Sembunyikan ▴';
+    }
+}
+</script>
+@endpush

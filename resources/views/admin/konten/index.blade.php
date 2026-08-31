@@ -82,9 +82,27 @@
 
 
 
+    @push('scripts')
     <script>
-        document.getElementById('btnTambahKonten').addEventListener('click', () => openModal('modalTambahKonten'));
-        @if($errors->any()) openModal('modalTambahKonten'); @endif
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnTambah = document.getElementById('btnTambahKonten');
+            if (btnTambah) {
+                btnTambah.addEventListener('click', () => openModal('modalTambahKonten'));
+            }
+            @if($errors->any()) openModal('modalTambahKonten'); @endif
+        });
+
+        document.addEventListener('livewire:navigated', function() {
+            const btnTambah = document.getElementById('btnTambahKonten');
+            if (btnTambah) {
+                // Ensure event is not attached multiple times by cloning or checking
+                // Simple approach for livewire:navigated is to let livewire handle the DOM,
+                // but re-attach event listener if needed.
+                btnTambah.removeEventListener('click', () => openModal('modalTambahKonten'));
+                btnTambah.addEventListener('click', () => openModal('modalTambahKonten'));
+            }
+            @if($errors->any()) openModal('modalTambahKonten'); @endif
+        });
 
         function updateKontenStatus(selectElement, id) {
             const originalValue = selectElement.getAttribute('data-original-val') || selectElement.value;
@@ -150,4 +168,5 @@
             });
         }
     </script>
+    @endpush
 @endsection

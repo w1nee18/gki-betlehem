@@ -24,13 +24,15 @@
                                     {{ $jbt->nama_jabatan }}</option>
                             @endforeach
                         </select>
+                        @error('id_phmj_jabatan') <span class="form-error">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
                         <label>Status <span class="required">*</span></label>
                         <select name="status" class="form-control" required>
                             <option value="Aktif" {{ old('status') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
-                            <option value="Nonaktif" {{ old('status') == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+                            <option value="Tidak Aktif" {{ old('status') == 'Tidak Aktif' ? 'selected' : '' }}>Tidak Aktif</option>
                         </select>
+                        @error('status') <span class="form-error">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="form-row">
@@ -38,19 +40,23 @@
                         <label>Periode Mulai <span class="required">*</span></label>
                         <input type="date" name="periode_mulai" class="form-control" value="{{ old('periode_mulai') }}"
                             required>
+                        @error('periode_mulai') <span class="form-error">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
                         <label>Periode Selesai</label>
                         <input type="date" name="periode_selesai" class="form-control" value="{{ old('periode_selesai') }}">
+                        @error('periode_selesai') <span class="form-error">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="form-group">
                     <label>Deskripsi</label>
                     <textarea name="deskripsi" class="form-control" rows="3">{{ old('deskripsi') }}</textarea>
+                    @error('deskripsi') <span class="form-error">{{ $message }}</span> @enderror
                 </div>
                 <div class="form-group">
                     <label>Foto</label>
                     <input type="file" name="foto" class="form-control" accept="image/*">
+                    @error('foto') <span class="form-error">{{ $message }}</span> @enderror
                 </div>
                 <div class="form-actions">
                     <button type="submit" class="btn-admin-primary">Simpan</button>

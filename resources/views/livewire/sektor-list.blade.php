@@ -63,10 +63,8 @@
                 </tbody>
             </table>
         </div>
-        @if($sektor->hasPages())
-            <div style="padding:16px 20px; border-top:1px solid #f1f5f9;">
-                @include('livewire.custom-pagination', ['paginator' => $sektor])
-            </div>
-        @endif
+        <div class="pagination-wrapper">
+            {{ $sektor->links('livewire.custom-pagination') }}
+        </div>
     </div>
 </div>

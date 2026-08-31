@@ -104,11 +104,10 @@
                 </tbody>
             </table>
         </div>
-        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($jemaat->hasPages()): ?>
-            <div style="padding:16px 20px; border-top:1px solid #f1f5f9;">
-                <?php echo $__env->make('livewire.custom-pagination', ['paginator' => $jemaat], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
-            </div>
-        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+        <div class="pagination-wrapper">
+            <?php echo e($jemaat->links('livewire.custom-pagination')); ?>
+
+        </div>
     </div>
 
     

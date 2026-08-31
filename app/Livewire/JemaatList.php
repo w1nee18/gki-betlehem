@@ -62,7 +62,7 @@ class JemaatList extends Component
             });
         }
 
-        $jemaat = $query->paginate(15);
+        $jemaat = $query->paginate(10);
 
         return view('livewire.jemaat-list', compact('jemaat'));
     }

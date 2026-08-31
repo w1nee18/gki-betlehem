@@ -2,23 +2,30 @@
     $idx = $idx ?? 0;
     $pt = $pt ?? null;
     $showRemoveButton = $showRemoveButton ?? false;
+    $initialPhmjName = ($pt && $pt->id_phmj && $pt->phmj) ? $pt->phmj->nama : '';
+    $initialPhmjId = ($pt && $pt->id_phmj) ? $pt->id_phmj : '';
 @endphp
 
 <div class="petugas-row" style="border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:16px; position:relative; padding-right:40px;">
     <div class="form-row">
         <div class="form-group">
             <label>PHMJ</label>
-            <select name="petugas[{{ $idx }}][id_phmj]" class="form-control">
-                <option value="">-- Pilih PHMJ --</option>
-                @foreach($phmjList as $p)
-                    <option value="{{ $p->id }}" {{ ($pt && $pt->id_phmj == $p->id) ? 'selected' : '' }}>
-                        {{ $p->nama }}
-                    </option>
-                @endforeach
-            </select>
+            <div class="gki-autocomplete" data-type="phmj">
+                <div class="gki-autocomplete-wrap">
+                    <i class="fas fa-search gki-autocomplete-icon"></i>
+                    <input type="text" 
+                           class="form-control gki-autocomplete-input" 
+                           placeholder="Ketik nama majelis / PHMJ..." 
+                           autocomplete="off"
+                           value="{{ $initialPhmjName }}">
+                    <button type="button" class="gki-autocomplete-clear" title="Hapus"><i class="fas fa-times"></i></button>
+                </div>
+                <input type="hidden" name="petugas[{{ $idx }}][id_phmj]" class="gki-autocomplete-hidden-id" value="{{ $initialPhmjId }}">
+                <div class="gki-autocomplete-dropdown"></div>
+            </div>
         </div>
         <div class="form-group">
-            <label>Pelayanan</label>
+            <label>Pelayanan (PHMJ)</label>
             <input type="text" name="petugas[{{ $idx }}][pelayanan_phmj]" class="form-control"
                 value="{{ $pt && $pt->id_phmj ? $pt->pelayanan : '' }}" placeholder="cth: Liturgi">
         </div>
@@ -31,7 +38,7 @@
                 placeholder="cth: Pdt. John Doe">
         </div>
         <div class="form-group">
-            <label>Pelayanan</label>
+            <label>Pelayanan (Non-PHMJ)</label>
             <input type="text" name="petugas[{{ $idx }}][pelayanan_nama]" class="form-control"
                 value="{{ $pt && !$pt->id_phmj ? $pt->pelayanan : '' }}" placeholder="cth: Firman">
         </div>

@@ -45,7 +45,28 @@
 
                     <div class="form-group">
                         <label>Sektor</label>
-                        <input type="text" name="sektor" class="form-control" value="{{ old('sektor') }}">
+                        <select name="id_sektor" class="form-control">
+                            <option value="">-- Pilih Sektor --</option>
+                            @foreach($sektorList as $s)
+                                <option value="{{ $s->id }}" {{ old('id_sektor') == $s->id ? 'selected' : '' }}>
+                                    {{ $s->nama_wilayah }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jemaat Tuan Rumah (Opsional)</label>
+                        <select name="id_jemaat" class="form-control">
+                            <option value="">-- Pilih Jemaat --</option>
+                            @foreach($jemaatList as $j)
+                                <option value="{{ $j->id }}" {{ old('id_jemaat') == $j->id ? 'selected' : '' }}>
+                                    {{ $j->nama }} ({{ $j->sektor?->nama_wilayah ?? 'Tanpa Sektor' }})
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
 

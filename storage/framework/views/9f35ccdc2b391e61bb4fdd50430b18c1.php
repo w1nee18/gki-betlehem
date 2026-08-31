@@ -70,11 +70,19 @@
                             <div class="event-details">
                                 <span class="event-category-label">Kegiatan</span>
                                 <h3 class="event-title-sm"><?php echo e($kegiatan->judul_konten); ?></h3>
-                                <p class="event-text-no-margin"><?php echo e(Str::limit(strip_tags($kegiatan->deskripsi), 100)); ?></p>
+                                <?php $deskripsi = strip_tags($kegiatan->deskripsi); ?>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(strlen($deskripsi) > 100): ?>
+                                    <div class="event-desc-wrapper">
+                                        <p class="event-text-no-margin event-desc-short"><?php echo e(Str::limit($deskripsi, 100)); ?></p>
+                                        <p class="event-text-no-margin event-desc-full" style="display:none;"><?php echo e($deskripsi); ?></p>
+                                        <button class="event-toggle-btn" onclick="toggleDesc(this)">Selengkapnya ▾</button>
+                                    </div>
+                                <?php else: ?>
+                                    <p class="event-text-no-margin"><?php echo e($deskripsi); ?></p>
+                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($kegiatan->dokumen): ?>
                                     <a href="<?php echo e(asset('storage/' . $kegiatan->dokumen)); ?>" target="_blank"
-                                        style="font-size: 0.85rem; color: var(--primary-color); font-weight: 600; text-decoration: underline; margin-top: 0.5rem; display: inline-block;">Lihat
-                                        Detail / Lampiran</a>
+                                        class="event-attachment-link">📎 Lihat Detail / Lampiran</a>
                                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                             </div>
                         </div>
@@ -184,4 +192,25 @@
         </div>
     </section>
 <?php $__env->stopSection(); ?>
+
+<?php $__env->startPush('scripts'); ?>
+<script>
+function toggleDesc(btn) {
+    const wrapper = btn.closest('.event-desc-wrapper');
+    const short   = wrapper.querySelector('.event-desc-short');
+    const full    = wrapper.querySelector('.event-desc-full');
+    const isShown = full.style.display !== 'none';
+
+    if (isShown) {
+        full.style.display  = 'none';
+        short.style.display = '';
+        btn.textContent     = 'Selengkapnya ▾';
+    } else {
+        short.style.display = 'none';
+        full.style.display  = '';
+        btn.textContent     = 'Sembunyikan ▴';
+    }
+}
+</script>
+<?php $__env->stopPush(); ?>
 <?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/pages/home/index.blade.php ENDPATH**/ ?>

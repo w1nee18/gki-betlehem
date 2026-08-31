@@ -2,28 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Konten;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    /**
-     * Display the home page.
-     */
-    public function index()
+    public function index(): View
     {
-        $latestNews = \App\Models\Konten::where('jenis_konten', 'Berita')
+        $latestNews = Konten::where('jenis_konten', 'Berita')
             ->where('status', 'publish')
             ->orderBy('tanggal_konten', 'desc')
             ->take(3)
             ->get();
 
-        $latestKegiatan = \App\Models\Konten::where('jenis_konten', 'Kegiatan')
+        $latestKegiatan = Konten::where('jenis_konten', 'Kegiatan')
             ->where('status', 'publish')
             ->orderBy('tanggal_konten', 'desc')
             ->take(2)
             ->get();
 
-        $latestWarta = \App\Models\Konten::where('jenis_konten', 'Warta Jemaat')
+        $latestWarta = Konten::where('jenis_konten', 'Warta Jemaat')
             ->where('status', 'publish')
             ->orderBy('tanggal_konten', 'desc')
             ->first();

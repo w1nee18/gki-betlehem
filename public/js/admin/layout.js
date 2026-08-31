@@ -1,13 +1,13 @@
 // ===== Define Global Functions Once =====
 if (!window.adminLayoutInitialized) {
-    window.toggleLaporanMenu = function() {
+    window.toggleLaporanMenu = function () {
         const dropdown = document.getElementById('laporanDropdown');
         if (dropdown) {
             dropdown.classList.toggle('open');
         }
     };
 
-    window.confirmDelete = function(form) {
+    window.confirmDelete = function (form) {
         Swal.fire({
             title: 'Yakin ingin menghapus?',
             text: 'Data yang dihapus tidak dapat dikembalikan.',
@@ -25,7 +25,7 @@ if (!window.adminLayoutInitialized) {
         });
     };
 
-    window.confirmCetakPdf = function(url) {
+    window.confirmCetakPdf = function (url) {
         Swal.fire({
             title: 'Cetak Laporan?',
             text: 'Data laporan sesuai filter aktif akan dicetak ke PDF.',
@@ -44,12 +44,18 @@ if (!window.adminLayoutInitialized) {
         return false;
     };
 
-    window.openModal = function(id) {
+    window.openModal = function (id) {
         const el = typeof id === 'string' ? document.getElementById(id) : id;
-        if (el) { el.classList.add('active'); document.body.style.overflow = 'hidden'; }
+        if (el) { 
+            el.classList.add('active'); 
+            document.body.style.overflow = 'hidden'; 
+            if (typeof window.initGkiAutocompletes === 'function') {
+                window.initGkiAutocompletes(el);
+            }
+        }
     };
-    
-    window.closeModal = function(overlay) {
+
+    window.closeModal = function (overlay) {
         const el = typeof overlay === 'string' ? document.getElementById(overlay) : overlay;
         if (el) { el.classList.remove('active'); document.body.style.overflow = ''; }
     };
@@ -96,7 +102,7 @@ function initAdminLayout() {
         toggleBtn.parentNode.replaceChild(newToggle, toggleBtn);
         newToggle.addEventListener('click', toggleSidebar);
     }
-    
+
     if (closeBtn) {
         const newClose = closeBtn.cloneNode(true);
         closeBtn.parentNode.replaceChild(newClose, closeBtn);
@@ -111,7 +117,7 @@ function initAdminLayout() {
             profileDropdown.classList.toggle('show');
         });
     }
-    
+
     // Re-create lucide icons for elements loaded via wire:navigate
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();

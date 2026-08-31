@@ -21,6 +21,7 @@
 
     @livewireScripts
     <script src="{{ asset('js/menu.js') }}?v={{ time() }}"></script>
+    @stack('scripts')
 </body>
 
 </html>

@@ -23,6 +23,7 @@
     <?php echo \Livewire\Mechanisms\FrontendAssets\FrontendAssets::scripts(); ?>
 
     <script src="<?php echo e(asset('js/menu.js')); ?>?v=<?php echo e(time()); ?>"></script>
+    <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 
 </html><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/layouts/app.blade.php ENDPATH**/ ?>

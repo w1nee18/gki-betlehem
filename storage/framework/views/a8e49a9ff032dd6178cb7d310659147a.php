@@ -9,7 +9,6 @@
     </section>
 
     <?php
-        // Organize PHMJ Data
         $ketua = $phmjList->first(function ($item) {
             return $item->jabatan && strtolower($item->jabatan->nama_jabatan) === 'ketua majelis jemaat';
         });
@@ -37,7 +36,6 @@
             return 5;
         });
 
-        // Map abbreviations to full names
         $urusanInfo = [
             'PSDMKP' => 'Pengembangan Sumber Daya Manusia & Kelembagaan Pelayanan',
             'MPPK' => 'Misi, Pelayanan, Pekabaran Injil & Koinonia',
@@ -49,23 +47,19 @@
         $urusanMembers = $phmjList->filter(function ($item) {
             return $item->jabatan && str_contains(strtolower($item->jabatan->nama_jabatan), 'urusan');
         })->groupBy(function ($item) {
-            // e.g., "Anggota Urusan PSDMKP" -> "PSDMKP"
             $parts = explode('Urusan', $item->jabatan->nama_jabatan);
             return trim(end($parts));
         });
 
-        // Default logo profil
         $defaultLogo = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d1c4ae"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
     ?>
 
     <section class="section phmj-section">
         <div class="container">
-
-            <!-- Section intro -->
             <div class="phmj-intro">
                 <div class="phmj-intro-badge">
                     <i class="fas fa-cross"></i>
-                    Periode Pelayanan 2024 – 2027
+                    Periode Pelayanan 2021 – 2027
                 </div>
                 <h2 class="phmj-intro-title">Struktur Kepemimpinan</h2>
                 <p class="phmj-intro-desc">
@@ -74,7 +68,6 @@
                 </p>
             </div>
 
-            <!-- Ketua -->
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($ketua): ?>
                 <div class="phmj-leader-wrap">
                     <div class="phmj-leader-card">
@@ -97,7 +90,6 @@
                 </div>
             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
-            <!-- Officers Grid -->
             <div class="phmj-officers-grid">
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $officers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $officer): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
                     <div class="phmj-leader-card" style="margin: 0 auto;">
@@ -121,7 +113,6 @@
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
             </div>
 
-            <!-- Urusan Section -->
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($urusanMembers->count() > 0): ?>
                 <div class="phmj-urusan-section">
                     <div class="phmj-urusan-header">

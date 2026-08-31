@@ -35,7 +35,7 @@ class KebaktianList extends Component
         $this->kategorial = Cache::remember('kategorial_all', 86400, function () {
             return Kategorial::all();
         });
-        $this->phmjList   = Phmj::where('status', 'Aktif')->get();
+        $this->phmjList   = Phmj::with('jabatan')->where('status', 'Aktif')->get();
     }
 
     public function updatingSearch(): void

@@ -178,17 +178,24 @@
                                 value="{{ old('jenis_kebaktian', $item->jenis_kebaktian) }}"
                                 placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
                         </div>
+                        @php
+                            $currentJemaatName = $item->jemaatTuanRumah ? ($item->jemaatTuanRumah->nama . ' (' . ($item->jemaatTuanRumah->sektor?->nama_wilayah ?? '-') . ')') : '';
+                        @endphp
                         <div class="form-group">
-                            <label>Jemaat Tuan Rumah</label>
-                            <select name="id_jemaat" class="form-control">
-                                <option value="">-- Pilih Jemaat (opsional) --</option>
-                                @foreach($jemaatList ?? [] as $j)
-                                    <option value="{{ $j->id }}"
-                                        {{ old('id_jemaat', $item->id_jemaat) == $j->id ? 'selected' : '' }}>
-                                        {{ $j->nama }} ({{ $j->sektor?->nama_wilayah ?? '-' }})
-                                    </option>
-                                @endforeach
-                            </select>
+                            <label>Jemaat Tuan Rumah (Opsional)</label>
+                            <div class="gki-autocomplete" data-type="jemaat">
+                                <div class="gki-autocomplete-wrap">
+                                    <i class="fas fa-search gki-autocomplete-icon"></i>
+                                    <input type="text" 
+                                           class="form-control gki-autocomplete-input" 
+                                           placeholder="Ketik nama jemaat atau sektor (cth: Edwin / Galilea)..." 
+                                           autocomplete="off"
+                                           value="{{ $currentJemaatName }}">
+                                    <button type="button" class="gki-autocomplete-clear" title="Hapus pilihan" style="{{ $currentJemaatName ? 'display:flex;' : 'display:none;' }}"><i class="fas fa-times"></i></button>
+                                </div>
+                                <input type="hidden" name="id_jemaat" class="gki-autocomplete-hidden-id" value="{{ old('id_jemaat', $item->id_jemaat) }}">
+                                <div class="gki-autocomplete-dropdown"></div>
+                            </div>
                         </div>
 
                         <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
@@ -378,4 +385,32 @@
             </x-modal>
         </div>
     @endforeach
+
+    @php
+        $gkiJemaatJson = ($jemaatList ?? collect())->map(function ($j) {
+            return [
+                'id' => $j->id,
+                'nama' => $j->nama,
+                'sektor' => $j->sektor?->nama_wilayah ?? 'Tanpa Sektor',
+            ];
+        })->values();
+
+        $gkiPhmjJson = ($phmjList ?? collect())->map(function ($p) {
+            return [
+                'id' => $p->id,
+                'nama' => $p->nama,
+                'jabatan' => $p->jabatan?->nama_jabatan ?? 'PHMJ',
+            ];
+        })->values();
+    @endphp
+
+    <script>
+        window.GKI_DATA = {
+            jemaat: {!! json_encode($gkiJemaatJson) !!},
+            phmj: {!! json_encode($gkiPhmjJson) !!}
+        };
+        if (typeof window.initGkiAutocompletes === 'function') {
+            window.initGkiAutocompletes();
+        }
+    </script>
 </div>

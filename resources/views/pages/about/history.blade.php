@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'Sejarah Gereja - GKI Betlehem')
-
 @section('content')
     <section class="hero hero-small">
         <div class="hero-content">
@@ -9,14 +7,9 @@
             <p class="hero-subtitle">Perjalanan Iman dan Pelayanan GKI Betlehem</p>
         </div>
     </section>
-
     <section class="doc-section">
         <div class="doc-container">
-
-            <!-- Main Title Removed (Moved to Hero) -->
-
             <div class="doc-content">
-
                 <div class="doc-item">
                     <h3 class="doc-heading">LATAR BELAKANG</h3>
                     <p class="doc-text">
@@ -37,7 +30,6 @@
                         juga pengembangannya dengan karunia dan talenta masing-masing.
                     </p>
                 </div>
-
                 <div class="doc-item">
                     <h3 class="doc-heading">Awal Pelayanan dan Kemandirian Jemaat</h3>
                     <p class="doc-text">
@@ -46,7 +38,6 @@
                         dihuni oleh 106 kepala keluarga, yang terbagi dalam 4 Kelompok Sel Pemuridan (KSP 1–4) dan dilayani
                         oleh 8 orang majelis.
                     </p>
-
                     <p class="doc-text doc-subtitle">Majelis Pelayan (1996–2000)</p>
                     <ul class="doc-list">
                         <li><strong>Penatua (5 orang):</strong> Pnt. Mesach Jakarimilena, Pnt. Obet Opada, Pnt. Hans Himber,
@@ -54,7 +45,6 @@
                         <li><strong>Syamas (3 orang):</strong> Sym. Mozez Dimalouw, Sym. Maria Wapay / Aronggear, Sym.
                             Martafina Wayoi / Sembor.</li>
                     </ul>
-
                     <p class="doc-text doc-subtitle-sm">Koordinator Unsur Pelayanan</p>
                     <ul class="doc-list">
                         <li><strong>PKB:</strong> Bpk. Demianus Abidondifu</li>
@@ -63,7 +53,6 @@
                         <li><strong>PAR:</strong> Ibu Caroline Muabuay / Marantika (almh)</li>
                     </ul>
                     <p class="doc-text">Seluruh pelayanan unsur berjalan dengan baik dan terus mengalami perkembangan.</p>
-
                     <h4 class="doc-text doc-section-heading">Jemaat Mandiri (Periode 2005–2006)</h4>
                     <p class="doc-text">
                         Sebagai jemaat yang telah mandiri, susunan Badan Pelaksana Harian Majelis Antar Waktu Jemaat GKI
@@ -82,7 +71,6 @@
                         <li><strong>Sekretaris Urusan Tata Usaha:</strong> Pnt. Elihut Robaha</li>
                     </ul>
                 </div>
-
                 <div class="doc-item">
                     <h3 class="doc-heading">Penetapan Nama Bethlehem Sebagai Nama Jemaat</h3>
                     <p class="doc-text">

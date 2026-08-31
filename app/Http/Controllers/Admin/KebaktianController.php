@@ -22,9 +22,9 @@ class KebaktianController extends Controller
             ->paginate(10);
 
         $kategorial  = Kategorial::all();
-        $phmjList    = Phmj::where('status', 'Aktif')->get();
+        $phmjList    = Phmj::with('jabatan')->where('status', 'Aktif')->get();
         $sektorList  = Sektor::orderBy('nama_wilayah')->get();
-        $jemaatList  = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
+        $jemaatList  = Jemaat::with('sektor')->where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
 
         return view('admin.kebaktian.index', compact('kebaktian', 'kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }
@@ -32,9 +32,9 @@ class KebaktianController extends Controller
     public function create()
     {
         $kategorial  = Kategorial::all();
-        $phmjList    = Phmj::where('status', 'Aktif')->get();
+        $phmjList    = Phmj::with('jabatan')->where('status', 'Aktif')->get();
         $sektorList  = Sektor::orderBy('nama_wilayah')->get();
-        $jemaatList  = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
+        $jemaatList  = Jemaat::with('sektor')->where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
 
         return view('admin.kebaktian.create', compact('kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }
@@ -79,9 +79,9 @@ class KebaktianController extends Controller
     {
         $kebaktian->load(['detail', 'petugasKebaktian.phmj']);
         $kategorial  = Kategorial::all();
-        $phmjList    = Phmj::where('status', 'Aktif')->get();
+        $phmjList    = Phmj::with('jabatan')->where('status', 'Aktif')->get();
         $sektorList  = Sektor::orderBy('nama_wilayah')->get();
-        $jemaatList  = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
+        $jemaatList  = Jemaat::with('sektor')->where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
 
         return view('admin.kebaktian.edit', compact('kebaktian', 'kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $__env->yieldContent('title', 'Admin Dashboard'); ?> - GKI Betlehem</title>
+    <link rel="icon" type="image/png" href="<?php echo e(asset('images/gkiLogo.png')); ?>">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo e(asset('css/admin.css')); ?>?v=<?php echo e(time()); ?>">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+    <?php echo $__env->yieldPushContent('styles'); ?>
+    <?php echo \Livewire\Mechanisms\FrontendAssets\FrontendAssets::styles(); ?>
+
+</head>
+
+<body class="admin-body">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="admin-sidebar-header">
+            <img src="<?php echo e(asset('images/2.png')); ?>" alt="GKI Betlehem" class="admin-sidebar-logo">
+            <button class="mobile-close-btn" id="closeSidebarBtn"><i class="fas fa-times"></i></button>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="<?php echo e(route('admin.dashboard')); ?>" wire:navigate
+                class="admin-menu-link <?php echo e(request()->routeIs('admin.dashboard') ? 'active' : ''); ?>">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+
+            
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::user()->role->nama_role === 'Admin'): ?>
+                <div class="nav-label">Manajemen Akun</div>
+                <a href="<?php echo e(route('admin.user.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.user.*') ? 'active' : ''); ?>">
+                    <i data-lucide="users"></i> Manajemen User
+                </a>
+                <a href="<?php echo e(route('admin.role.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.role.*') ? 'active' : ''); ?>">
+                    <i data-lucide="shield"></i> Role Akses
+                </a>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+            
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::user()->role->nama_role === 'Sekretaris'): ?>
+                <div class="nav-label">Manajemen Utama</div>
+                <a href="<?php echo e(route('admin.konten.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.konten.*') ? 'active' : ''); ?>">
+                    <i data-lucide="newspaper"></i> Publikasi Konten
+                </a>
+                <a href="<?php echo e(route('admin.kebaktian.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.kebaktian.*') ? 'active' : ''); ?>">
+                    <i data-lucide="calendar-days"></i> Jadwal Kebaktian
+                </a>
+                <a href="<?php echo e(route('admin.kategorial.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.kategorial.*') ? 'active' : ''); ?>">
+                    <i data-lucide="layers-3"></i> Kategorial
+                </a>
+                <a href="<?php echo e(route('admin.phmj.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.phmj.*') ? 'active' : ''); ?>">
+                    <i data-lucide="users"></i> Data PHMJ
+                </a>
+                <a href="<?php echo e(route('admin.phmj-jabatan.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.phmj-jabatan.*') ? 'active' : ''); ?>">
+                    <i data-lucide="briefcase"></i> Jabatan PHMJ
+                </a>
+                <a href="<?php echo e(route('admin.sektor.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.sektor.*') ? 'active' : ''); ?>">
+                    <i data-lucide="map-pin"></i> Data Sektor
+                </a>
+                <a href="<?php echo e(route('admin.jemaat.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.jemaat.*') ? 'active' : ''); ?>">
+                    <i data-lucide="user-check"></i> Data Jemaat
+                </a>
+
+                
+                <div class="admin-menu-dropdown <?php echo e(request()->routeIs('admin.laporan.*') ? 'open' : ''); ?>" id="laporanDropdown">
+                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleLaporanMenu()">
+                        <span style="display:flex; align-items:center; gap:12px;">
+                            <i data-lucide="file-bar-chart"></i> Laporan
+                        </span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </a>
+                    <div class="admin-submenu">
+                        <a href="<?php echo e(route('admin.laporan.kebaktian')); ?>" wire:navigate
+                           class="admin-submenu-link <?php echo e(request()->routeIs('admin.laporan.kebaktian') ? 'active' : ''); ?>">
+                            Kebaktian
+                        </a>
+                    </div>
+                </div>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" id="adminMain">
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="sidebar-toggle-btn" id="toggleSidebarBtn"><i data-lucide="menu"></i></button>
+                <?php
+$__split = function ($name, $params = []) {
+    return [$name, $params];
+};
+[$__name, $__params] = $__split('global-search');
+
+$__keyOuter = $__key ?? null;
+
+$__key = null;
+$__componentSlots = [];
+
+$__key ??= \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::generateKey('lw-1087431602-2', $__key);
+
+$__html = app('livewire')->mount($__name, $__params, $__key, $__componentSlots);
+
+echo $__html;
+
+unset($__html);
+unset($__key);
+$__key = $__keyOuter;
+unset($__keyOuter);
+unset($__name);
+unset($__params);
+unset($__componentSlots);
+unset($__split);
+?>
+            </div>
+
+            <div class="header-right">
+                <?php if (isset($component)) { $__componentOriginal0676521d0d1386b8a24fdc18016b8d4a = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal0676521d0d1386b8a24fdc18016b8d4a = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.notification-dropdown','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('notification-dropdown'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::processComponentKey($component); ?>
+
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal0676521d0d1386b8a24fdc18016b8d4a)): ?>
+<?php $attributes = $__attributesOriginal0676521d0d1386b8a24fdc18016b8d4a; ?>
+<?php unset($__attributesOriginal0676521d0d1386b8a24fdc18016b8d4a); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal0676521d0d1386b8a24fdc18016b8d4a)): ?>
+<?php $component = $__componentOriginal0676521d0d1386b8a24fdc18016b8d4a; ?>
+<?php unset($__componentOriginal0676521d0d1386b8a24fdc18016b8d4a); ?>
+<?php endif; ?>
+
+                <div class="profile-menu">
+                    <button class="profile-btn" id="profileBtn">
+                        <img src="https://ui-avatars.com/api/?name=<?php echo e(urlencode(Auth::user()->nama)); ?>&background=8C643E&color=fff&bold=true"
+                            alt="Profile" class="profile-img">
+                        <span class="profile-name"><?php echo e(Auth::user()->nama); ?></span>
+                        <i data-lucide="chevron-down" class="profile-dropdown-icon" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="<?php echo e(route('home')); ?>" class="dropdown-item"><i class="fas fa-external-link-alt"></i> Ke Beranda</a>
+                        <hr class="profile-divider">
+                        <form method="POST" action="<?php echo e(route('logout')); ?>" class="logout-form">
+                            <?php echo csrf_field(); ?>
+                            <button type="submit" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <div class="admin-content-inner">
+                <?php echo $__env->yieldContent('content'); ?>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="<?php echo e(asset('js/admin/layout.js')); ?>?v=<?php echo e(time()); ?>"></script>
+    <?php echo \Livewire\Mechanisms\FrontendAssets\FrontendAssets::scripts(); ?>
+
+    <script>
+        // ===== SweetAlert Flash Messages =====
+        <?php if(session('success')): ?>
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: '<?php echo e(session('success')); ?>',
+                confirmButtonColor: '#8C643E',
+                confirmButtonText: 'OK',
+                timer: 3000,
+                timerProgressBar: true,
+            });
+        <?php endif; ?>
+        <?php if(session('error')): ?>
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: '<?php echo e(session('error')); ?>',
+                confirmButtonColor: '#8C643E',
+            });
+        <?php endif; ?>
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <?php echo $__env->yieldPushContent('scripts'); ?>
+</body>
+</html><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views\layouts\admin.blade.php ENDPATH**/ ?>

@@ -59,15 +59,20 @@
                         placeholder="Keterangan tambahan (opsional)...">{{ old('deskripsi') }}</textarea>
                 </div>
                 <div class="form-group">
-                    <label>Jemaat Tuan Rumah</label>
-                    <select name="id_jemaat" class="form-control">
-                        <option value="">-- Pilih Jemaat (opsional) --</option>
-                        @foreach($jemaatList as $j)
-                            <option value="{{ $j->id }}" {{ old('id_jemaat') == $j->id ? 'selected' : '' }}>
-                                {{ $j->nama }} ({{ $j->sektor?->nama_wilayah ?? '-' }})
-                            </option>
-                        @endforeach
-                    </select>
+                    <label>Jemaat Tuan Rumah (Opsional)</label>
+                    <div class="gki-autocomplete" data-type="jemaat">
+                        <div class="gki-autocomplete-wrap">
+                            <i class="fas fa-search gki-autocomplete-icon"></i>
+                            <input type="text" 
+                                   class="form-control gki-autocomplete-input" 
+                                   placeholder="Ketik nama jemaat atau sektor (cth: Edwin / Galilea)..." 
+                                   autocomplete="off"
+                                   value="">
+                            <button type="button" class="gki-autocomplete-clear" title="Hapus pilihan"><i class="fas fa-times"></i></button>
+                        </div>
+                        <input type="hidden" name="id_jemaat" class="gki-autocomplete-hidden-id" value="{{ old('id_jemaat') }}">
+                        <div class="gki-autocomplete-dropdown"></div>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Jenis Kebaktian</label>
@@ -138,6 +143,29 @@
 
 
     @push('scripts')
+        @php
+            $gkiJemaatJson = $jemaatList->map(function ($j) {
+                return [
+                    'id' => $j->id,
+                    'nama' => $j->nama,
+                    'sektor' => $j->sektor?->nama_wilayah ?? 'Tanpa Sektor',
+                ];
+            })->values();
+
+            $gkiPhmjJson = $phmjList->map(function ($p) {
+                return [
+                    'id' => $p->id,
+                    'nama' => $p->nama,
+                    'jabatan' => $p->jabatan?->nama_jabatan ?? 'PHMJ',
+                ];
+            })->values();
+        @endphp
+        <script>
+            window.GKI_DATA = {
+                jemaat: {!! json_encode($gkiJemaatJson) !!},
+                phmj: {!! json_encode($gkiPhmjJson) !!}
+            };
+        </script>
         <script src="{{ asset('js/admin/kebaktian.js') }}?v={{ time() }}"></script>
         <script>
             @if($errors->any())

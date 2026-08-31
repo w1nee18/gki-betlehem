@@ -163,9 +163,27 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
 
 
 
+    <?php $__env->startPush('scripts'); ?>
     <script>
-        document.getElementById('btnTambahKonten').addEventListener('click', () => openModal('modalTambahKonten'));
-        <?php if($errors->any()): ?> openModal('modalTambahKonten'); <?php endif; ?>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnTambah = document.getElementById('btnTambahKonten');
+            if (btnTambah) {
+                btnTambah.addEventListener('click', () => openModal('modalTambahKonten'));
+            }
+            <?php if($errors->any()): ?> openModal('modalTambahKonten'); <?php endif; ?>
+        });
+
+        document.addEventListener('livewire:navigated', function() {
+            const btnTambah = document.getElementById('btnTambahKonten');
+            if (btnTambah) {
+                // Ensure event is not attached multiple times by cloning or checking
+                // Simple approach for livewire:navigated is to let livewire handle the DOM,
+                // but re-attach event listener if needed.
+                btnTambah.removeEventListener('click', () => openModal('modalTambahKonten'));
+                btnTambah.addEventListener('click', () => openModal('modalTambahKonten'));
+            }
+            <?php if($errors->any()): ?> openModal('modalTambahKonten'); <?php endif; ?>
+        });
 
         function updateKontenStatus(selectElement, id) {
             const originalValue = selectElement.getAttribute('data-original-val') || selectElement.value;
@@ -231,5 +249,6 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
             });
         }
     </script>
+    <?php $__env->stopPush(); ?>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.admin', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views/admin/konten/index.blade.php ENDPATH**/ ?>

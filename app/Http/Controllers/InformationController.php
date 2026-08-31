@@ -4,30 +4,27 @@ namespace App\Http\Controllers;
 
 use App\Models\Kebaktian;
 use App\Models\Konten;
-use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class InformationController extends Controller
 {
-    public function donation()
+    public function donation(): View
     {
         return view('pages.informations.donation');
     }
 
-    public function schedule()
+    public function schedule(): View
     {
         $sektorNames = config('church.sektor');
 
-        // Ambil semua kebaktian berikut relasi, diurutkan berdasarkan tanggal
         $kebaktianList = Kebaktian::with(['kategorial', 'petugasKebaktian.phmj'])
             ->orderBy('tanggal_kebaktian', 'asc')
             ->get();
 
-        // Kelompokkan berdasarkan nama kategorial
         $jadwalByKategorial = $kebaktianList->groupBy(
             fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
         );
 
-        // Kelompokkan berdasarkan sektor
         $jadwalBySektor = [];
 
         foreach ($sektorNames as $sektorName) {
@@ -45,7 +42,7 @@ class InformationController extends Controller
         return view('pages.informations.schedule', compact('jadwalBySektor', 'jadwalByKategorial'));
     }
 
-    public function news()
+    public function news(): View
     {
         $newsList = Konten::where('jenis_konten', 'Berita')
             ->where('status', 'publish')
@@ -55,7 +52,7 @@ class InformationController extends Controller
         return view('pages.informations.news.index', compact('newsList'));
     }
 
-    public function showNews(int $id)
+    public function showNews(int $id): View
     {
         $news = Konten::findOrFail($id);
 
