@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreSektorRequest;
 use App\Http\Requests\Admin\UpdateSektorRequest;
+use App\Models\Phmj;
 use App\Models\Sektor;
 use App\Notifications\AdminNotification;
 use Illuminate\Support\Facades\Auth;
@@ -14,12 +15,19 @@ class SektorController extends Controller
 {
     public function index()
     {
-        return view('admin.sektor.index');
+        $phmjList = Phmj::where('status', 'Aktif')->orderBy('nama')->get();
+        $phmjListJson = $phmjList->map(fn($p) => [
+            'id' => $p->id,
+            'nama' => $p->nama,
+        ])->values();
+
+        return view('admin.sektor.index', compact('phmjList', 'phmjListJson'));
     }
 
     public function create()
     {
-        return view('admin.sektor.create');
+        $phmjList = Phmj::where('status', 'Aktif')->orderBy('nama')->get();
+        return view('admin.sektor.create', compact('phmjList'));
     }
 
     public function store(StoreSektorRequest $request)
@@ -40,7 +48,13 @@ class SektorController extends Controller
 
     public function edit(Sektor $sektor)
     {
-        return view('admin.sektor.edit', compact('sektor'));
+        $phmjList = Phmj::where('status', 'Aktif')->orderBy('nama')->get();
+        $phmjListJson = $phmjList->map(fn($p) => [
+            'id' => $p->id,
+            'nama' => $p->nama,
+        ])->values();
+
+        return view('admin.sektor.edit', compact('sektor', 'phmjList', 'phmjListJson'));
     }
 
     public function update(UpdateSektorRequest $request, Sektor $sektor)

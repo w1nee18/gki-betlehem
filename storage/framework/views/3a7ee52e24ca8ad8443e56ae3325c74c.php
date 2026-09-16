@@ -41,6 +41,16 @@
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.role.*') ? 'active' : ''); ?>">
                     <i data-lucide="shield"></i> Role Akses
                 </a>
+
+                <div class="nav-label">Inventaris Gereja</div>
+                <a href="<?php echo e(route('admin.inventaris.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.inventaris.*') ? 'active' : ''); ?>">
+                    <i data-lucide="package"></i> Data Inventaris
+                </a>
+                <a href="<?php echo e(route('admin.kategori-inventaris.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.kategori-inventaris.*') ? 'active' : ''); ?>">
+                    <i data-lucide="boxes"></i> Kategori Inventaris
+                </a>
             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
             
@@ -75,6 +85,20 @@
                     <i data-lucide="user-check"></i> Data Jemaat
                 </a>
 
+                <div class="nav-label">Pelayanan & Kegiatan</div>
+                <a href="<?php echo e(route('admin.pengajuan-sakramen.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.pengajuan-sakramen.*') ? 'active' : ''); ?>">
+                    <i data-lucide="file-check-2"></i> Pengajuan Sakramen
+                </a>
+                <a href="<?php echo e(route('admin.event.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.event.*') ? 'active' : ''); ?>">
+                    <i data-lucide="calendar-check"></i> Kegiatan & Event
+                </a>
+                <a href="<?php echo e(route('admin.permohonan-doa.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.permohonan-doa.*') ? 'active' : ''); ?>">
+                    <i data-lucide="heart-handshake"></i> Permohonan Doa
+                </a>
+
                 
                 <div class="admin-menu-dropdown <?php echo e(request()->routeIs('admin.laporan.*') ? 'open' : ''); ?>" id="laporanDropdown">
                     <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleLaporanMenu()">
@@ -88,8 +112,50 @@
                            class="admin-submenu-link <?php echo e(request()->routeIs('admin.laporan.kebaktian') ? 'active' : ''); ?>">
                             Kebaktian
                         </a>
+                        <a href="<?php echo e(route('admin.laporan.sakramen')); ?>" wire:navigate
+                           class="admin-submenu-link <?php echo e(request()->routeIs('admin.laporan.sakramen') ? 'active' : ''); ?>">
+                            Sakramen Gereja
+                        </a>
                     </div>
                 </div>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+            
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::user()->role->nama_role === 'Bendahara'): ?>
+                <div class="nav-label">Keuangan Gereja</div>
+                <a href="<?php echo e(route('admin.keuangan.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.keuangan.*') ? 'active' : ''); ?>">
+                    <i data-lucide="wallet"></i> Transaksi Kas
+                </a>
+                <a href="<?php echo e(route('admin.kategori-keuangan.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.kategori-keuangan.*') ? 'active' : ''); ?>">
+                    <i data-lucide="tags"></i> Kategori Keuangan
+                </a>
+                <a href="<?php echo e(route('admin.laporan.keuangan')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.laporan.keuangan*') ? 'active' : ''); ?>">
+                    <i data-lucide="file-spreadsheet"></i> Laporan Keuangan
+                </a>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+            
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::user()->role->nama_role === 'Jemaat'): ?>
+                <div class="nav-label">Layanan Jemaat</div>
+                <a href="<?php echo e(route('jemaat.status')); ?>"
+                    class="admin-menu-link <?php echo e(request()->routeIs('jemaat.status') ? 'active' : ''); ?>">
+                    <i data-lucide="badge-check"></i> Status Keanggotaan
+                </a>
+                <a href="<?php echo e(route('jemaat.sakramen.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('jemaat.sakramen.*') ? 'active' : ''); ?>">
+                    <i data-lucide="file-check-2"></i> Pengajuan Sakramen
+                </a>
+                <a href="<?php echo e(route('jemaat.event.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('jemaat.event.*') ? 'active' : ''); ?>">
+                    <i data-lucide="calendar-check"></i> Kegiatan & Event
+                </a>
+                <a href="<?php echo e(route('jemaat.permohonan-doa.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('jemaat.permohonan-doa.*') ? 'active' : ''); ?>">
+                    <i data-lucide="heart-handshake"></i> Permohonan Doa
+                </a>
             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
         </nav>
     </aside>

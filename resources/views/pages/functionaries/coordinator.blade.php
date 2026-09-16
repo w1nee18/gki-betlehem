@@ -26,60 +26,27 @@
             <!-- Sector Cards -->
             <div class="coord-grid">
 
-                @php
-                    $sectors = [
-                        [
-                            'number' => 'I',
-                            'name' => 'Sikhem',
-                            'color' => 'blue',
-                            'icon' => 'fas fa-map-pin',
-                            'desc' => 'Meliputi wilayah perumahan dan RT sekitar Sikhem dengan pelayanan kategorial aktif.'
-                        ],
-                        [
-                            'number' => 'II',
-                            'name' => 'Moria',
-                            'color' => 'green',
-                            'icon' => 'fas fa-map-pin',
-                            'desc' => 'Wilayah Moria dengan komunitas jemaat yang aktif dalam setiap persekutuan.'
-                        ],
-                        [
-                            'number' => 'III',
-                            'name' => 'Galilea',
-                            'color' => 'purple',
-                            'icon' => 'fas fa-map-pin',
-                            'desc' => 'Sektor Galilea mencakup lingkungan perumahan di kawasan barat kota.'
-                        ],
-                        [
-                            'number' => 'IV',
-                            'name' => 'Kalvari',
-                            'color' => 'orange',
-                            'icon' => 'fas fa-map-pin',
-                            'desc' => 'Sektor Kalvari bertugas melayani jemaat di kawasan Kalvari dan sekitarnya.'
-                        ],
-                        [
-                            'number' => 'V',
-                            'name' => 'Betania',
-                            'color' => 'teal',
-                            'icon' => 'fas fa-map-pin',
-                            'desc' => 'Sektor Betania meliputi wilayah timur dengan pelayanan berbasis keluarga.'
-                        ],
-                    ];
-                @endphp
-
-                @foreach($sectors as $sector)
-                    <div class="coord-card coord-card--{{ $sector['color'] }}">
+                @foreach($sektorList as $sektor)
+                    <div class="coord-card">
                         <div class="coord-card-header">
-                            <div class="coord-sector-badge">Sektor {{ $sector['number'] }}</div>
-
+                            <div class="coord-sector-badge">{{ $sektor->kategori_wilayah ?? 'Rayon' }}</div>
                         </div>
-                        <h3 class="coord-sector-name">{{ $sector['name'] }}</h3>
-                        <p class="coord-sector-desc">{{ $sector['desc'] }}</p>
+                        <h3 class="coord-sector-name">{{ $sektor->nama_wilayah }}</h3>
+                        @if($sektor->deskripsi)
+                            <p class="coord-sector-desc">{{ $sektor->deskripsi }}</p>
+                        @endif
                         <div class="coord-sector-footer">
                             <div class="coord-coordinator-label">
                                 <i class="fas fa-user-tie"></i>
                                 Koordinator Sektor
                             </div>
-                            <div class="coord-coordinator-name">Pnt. [Nama Koordinator]</div>
+                            <div class="coord-coordinator-name">
+                                @if($sektor->koordinator)
+                                    {{ $sektor->koordinator->nama }}
+                                @else
+                                    <em style="color: #aaa;">Belum ditentukan</em>
+                                @endif
+                            </div>
                         </div>
                         <div class="coord-kategorial-chips">
                             <span class="coord-chip">PKB</span>
@@ -89,6 +56,7 @@
                         </div>
                     </div>
                 @endforeach
+
             </div>
         </div>
     </section>

@@ -53,4 +53,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Kebaktian::class, 'id_user');
     }
+
+    /** Data jemaat yang terhubung ke akun ini */
+    public function jemaat(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Jemaat::class, 'id_user');
+    }
 }

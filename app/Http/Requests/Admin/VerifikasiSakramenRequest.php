@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class VerifikasiSakramenRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'status'              => 'required|in:Disetujui,Ditolak',
+            'catatan_verifikasi'  => 'nullable|string|max:500',
+            'tanggal_pelaksanaan' => 'nullable|date',
+            'tempat'              => 'nullable|string|max:150',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'status.required' => 'Status verifikasi wajib dipilih (Disetujui / Ditolak).',
+            'status.in'       => 'Status verifikasi harus Disetujui atau Ditolak.',
+        ];
+    }
+}

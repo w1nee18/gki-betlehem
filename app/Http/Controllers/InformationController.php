@@ -15,9 +15,7 @@ class InformationController extends Controller
 
     public function schedule(): View
     {
-        $sektorNames = config('church.sektor');
-
-        $kebaktianList = Kebaktian::with(['kategorial', 'petugasKebaktian.phmj'])
+        $kebaktianList = Kebaktian::with(['kategorial', 'sektor', 'petugasKebaktian.phmj'])
             ->orderBy('tanggal_kebaktian', 'asc')
             ->get();
 
@@ -25,21 +23,20 @@ class InformationController extends Controller
             fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
         );
 
-        $jadwalBySektor = [];
+        $jadwalUmum = $kebaktianList
+            ->filter(fn ($item) => $item->sektor === null)
+            ->groupBy(fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum');
 
-        foreach ($sektorNames as $sektorName) {
-            $rows = $kebaktianList
-                ->filter(fn ($item) => $item->sektor === $sektorName)
-                ->values();
-
-            if ($rows->isNotEmpty()) {
-                $jadwalBySektor[$sektorName] = $rows->groupBy(
+        $jadwalBySektor = $kebaktianList
+            ->filter(fn ($item) => $item->sektor !== null)
+            ->groupBy(fn ($item) => $item->sektor->nama_wilayah)
+            ->map(function ($sektorItems) {
+                return $sektorItems->groupBy(
                     fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
                 );
-            }
-        }
+            });
 
-        return view('pages.informations.schedule', compact('jadwalBySektor', 'jadwalByKategorial'));
+        return view('pages.informations.schedule', compact('jadwalBySektor', 'jadwalByKategorial', 'jadwalUmum'));
     }
 
     public function news(): View
@@ -61,5 +58,16 @@ class InformationController extends Controller
         }
 
         return view('pages.informations.news.show', compact('news'));
+    }
+
+    public function doa(): View
+    {
+        $pokokDoa = \App\Models\PermohonanDoa::with('jemaat.sektor')
+            ->where('is_publik', true)
+            ->where('status', '!=', 'Baru')
+            ->orderBy('tanggal_pengajuan', 'desc')
+            ->paginate(9);
+
+        return view('pages.informations.doa', compact('pokokDoa'));
     }
 }

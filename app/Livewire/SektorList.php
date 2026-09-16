@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Phmj;
 use App\Models\Sektor;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -28,7 +29,7 @@ class SektorList extends Component
 
     public function render()
     {
-        $query = Sektor::withCount('jemaat')->orderBy('nama_wilayah');
+        $query = Sektor::with('koordinator')->withCount('jemaat')->orderBy('nama_wilayah');
 
         if ($this->search) {
             $query->where('nama_wilayah', 'like', '%' . $this->search . '%')
@@ -36,7 +37,12 @@ class SektorList extends Component
         }
 
         $sektor = $query->paginate(10);
+        $phmjList = Phmj::where('status', 'Aktif')->orderBy('nama')->get();
+        $phmjListJson = $phmjList->map(fn($p) => [
+            'id' => $p->id,
+            'nama' => $p->nama,
+        ])->values();
 
-        return view('livewire.sektor-list', compact('sektor'));
+        return view('livewire.sektor-list', compact('sektor', 'phmjList', 'phmjListJson'));
     }
 }

@@ -392,7 +392,7 @@
                         <td>{{ $item->tempat_kebaktian ?? '—' }}</td>
                         <td class="c">
                             @if($item->sektor)
-                                <span class="sektor-text">{{ $item->sektor }}</span>
+                                <span class="sektor-text">{{ is_object($item->sektor) ? ($item->sektor->nama_wilayah ?? '-') : $item->sektor }}</span>
                             @else
                                 <span style="color:#94a3b8;">—</span>
                             @endif

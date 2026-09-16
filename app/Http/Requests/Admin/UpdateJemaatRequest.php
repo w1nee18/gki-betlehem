@@ -27,7 +27,7 @@ class UpdateJemaatRequest extends FormRequest
             'email'              => 'nullable|email|max:100',
             'foto'               => 'nullable|image|max:2048',
             'status_perkawinan'  => 'nullable|in:Belum Menikah,Menikah,Cerai,Janda,Duda',
-            'status_keanggotaan' => 'required|in:Aktif,Tidak Aktif,Pindah,Meninggal',
+            'status_keanggotaan' => 'required|in:Menunggu Verifikasi,Aktif,Ditolak,Tidak Aktif,Pindah,Meninggal',
             'tanggal_bergabung'  => 'nullable|date',
             'status_baptis'      => 'boolean',
             'tanggal_baptis'     => 'nullable|date',

@@ -82,8 +82,9 @@
                 </button>
             </form>
 
-            <div class="footer-links">
-                <a href="#">Lupa Password?</a>
+            <div class="footer-links" style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                <a href="{{ route('register') }}" style="color:#8C643E; font-weight:600; font-size:0.875rem;">Daftar Akun Jemaat</a>
+                <a href="#" style="color:#64748b; font-size:0.875rem;">Lupa Password?</a>
             </div>
         </div>
 

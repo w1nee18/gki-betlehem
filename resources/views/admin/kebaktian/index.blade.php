@@ -34,6 +34,29 @@
                         @error('id_kategorial') <span class="form-error">{{ $message }}</span> @enderror
                     </div>
                 </div>
+                <div class="form-group">
+                    <label>Jemaat Tuan Rumah (Opsional)</label>
+                    <div class="gki-autocomplete" data-type="jemaat">
+                        <div class="gki-autocomplete-wrap">
+                            <i class="fas fa-search gki-autocomplete-icon"></i>
+                            <input type="text" 
+                                   class="form-control gki-autocomplete-input" 
+                                   placeholder="Ketik nama jemaat atau sektor (cth: Edwin / Galilea)..." 
+                                   autocomplete="off"
+                                   value="">
+                            <button type="button" class="gki-autocomplete-clear" title="Hapus pilihan"><i class="fas fa-times"></i></button>
+                        </div>
+                        <input type="hidden" name="id_jemaat" class="gki-autocomplete-hidden-id" value="{{ old('id_jemaat') }}">
+                        <div class="gki-autocomplete-dropdown"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Jenis Kebaktian</label>
+                    <input type="text" name="jenis_kebaktian" class="form-control"
+                        value="{{ old('jenis_kebaktian') }}"
+                        placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
+                    @error('jenis_kebaktian') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label>Tempat Kebaktian <span class="required">*</span></label>
@@ -57,29 +80,6 @@
                     <label>Deskripsi</label>
                     <textarea name="deskripsi" class="form-control" rows="2"
                         placeholder="Keterangan tambahan (opsional)...">{{ old('deskripsi') }}</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Jemaat Tuan Rumah (Opsional)</label>
-                    <div class="gki-autocomplete" data-type="jemaat">
-                        <div class="gki-autocomplete-wrap">
-                            <i class="fas fa-search gki-autocomplete-icon"></i>
-                            <input type="text" 
-                                   class="form-control gki-autocomplete-input" 
-                                   placeholder="Ketik nama jemaat atau sektor (cth: Edwin / Galilea)..." 
-                                   autocomplete="off"
-                                   value="">
-                            <button type="button" class="gki-autocomplete-clear" title="Hapus pilihan"><i class="fas fa-times"></i></button>
-                        </div>
-                        <input type="hidden" name="id_jemaat" class="gki-autocomplete-hidden-id" value="{{ old('id_jemaat') }}">
-                        <div class="gki-autocomplete-dropdown"></div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Jenis Kebaktian</label>
-                    <input type="text" name="jenis_kebaktian" class="form-control"
-                        value="{{ old('jenis_kebaktian') }}"
-                        placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
-                    @error('jenis_kebaktian') <span class="form-error">{{ $message }}</span> @enderror
                 </div>
 
                 {{-- Detail Kehadiran --}}

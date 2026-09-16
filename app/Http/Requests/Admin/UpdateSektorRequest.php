@@ -19,6 +19,7 @@ class UpdateSektorRequest extends FormRequest
             'nama_wilayah'     => "required|string|max:100|unique:sektor,nama_wilayah,{$id}",
             'kategori_wilayah' => 'nullable|string|max:50',
             'deskripsi'        => 'nullable|string',
+            'id_phmj'          => 'nullable|exists:phmj,id',
         ];
     }
 

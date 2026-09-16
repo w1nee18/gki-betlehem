@@ -33,6 +33,14 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
+            $user = Auth::user();
+            if ($user->role && $user->role->nama_role === 'Jemaat') {
+                $jemaat = $user->jemaat;
+                if (!$jemaat || $jemaat->status_keanggotaan !== 'Aktif') {
+                    return redirect()->route('jemaat.status');
+                }
+            }
+
             return redirect()->intended(route('admin.dashboard'));
         }
 

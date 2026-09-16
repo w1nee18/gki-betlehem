@@ -19,6 +19,7 @@
                 <thead>
                     <tr>
                         <th style="width: 60px; text-align: center;">No</th>
+                        <th style="width: 80px; text-align: center;">Foto</th>
                         <th style="text-align: left;">Nama Kategorial</th>
                         <th style="text-align: left;">Deskripsi</th>
                         <th style="width: 100px; text-align: center;">Aksi</th>
@@ -28,6 +29,17 @@
                     @forelse($kategorial as $i => $item)
                         <tr>
                             <td style="text-align: center;">{{ $kategorial->firstItem() + $i }}</td>
+                            <td style="text-align: center;">
+                                @if($item->foto)
+                                    <img src="{{ asset('storage/' . $item->foto) }}"
+                                         alt="{{ $item->nama_kategorial }}"
+                                         style="width:52px; height:52px; object-fit:cover; border-radius:10px; border:1px solid #e5e7eb; box-shadow:0 1px 4px rgba(0,0,0,.08);">
+                                @else
+                                    <div style="width:52px; height:52px; background:linear-gradient(135deg,#ede8df,#cfc7b8); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:#a09070; font-size:1.3rem;">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                @endif
+                            </td>
                             <td style="text-align: left;">{{ $item->nama_kategorial }}</td>
                             <td class="allow-wrap" style="text-align: left;">{{ Str::limit($item->deskripsi, 50) }}</td>
                             <td class="action-cell" style="text-align: center;">

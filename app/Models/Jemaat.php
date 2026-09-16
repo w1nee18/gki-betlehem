@@ -15,6 +15,7 @@ class Jemaat extends Model
 
     protected $fillable = [
         'id_sektor',
+        'id_user',
         'nik',
         'nama',
         'jenis_kelamin',
@@ -52,6 +53,12 @@ class Jemaat extends Model
         return $this->belongsTo(Sektor::class, 'id_sektor');
     }
 
+    /** Akun login yang terhubung ke jemaat ini */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'id_user');
+    }
+
     /** Pelayan gereja yang berasal dari jemaat ini */
     public function pelayanGereja(): HasMany
     {
@@ -62,5 +69,23 @@ class Jemaat extends Model
     public function kebaktianTuanRumah(): HasMany
     {
         return $this->hasMany(Kebaktian::class, 'id_jemaat');
+    }
+
+    /** Pengajuan sakramen milik jemaat ini */
+    public function pengajuanSakramen(): HasMany
+    {
+        return $this->hasMany(PengajuanSakramen::class, 'id_jemaat');
+    }
+
+    /** Pendaftaran event milik jemaat ini */
+    public function pendaftaranEvent(): HasMany
+    {
+        return $this->hasMany(PendaftaranEvent::class, 'id_jemaat');
+    }
+
+    /** Permohonan doa milik jemaat ini */
+    public function permohonanDoa(): HasMany
+    {
+        return $this->hasMany(PermohonanDoa::class, 'id_jemaat');
     }
 }

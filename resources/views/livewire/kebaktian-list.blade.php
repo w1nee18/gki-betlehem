@@ -148,6 +148,31 @@
                                 </select>
                             </div>
                         </div>
+                        @php
+                            $currentJemaatName = $item->jemaatTuanRumah ? ($item->jemaatTuanRumah->nama . ' (' . ($item->jemaatTuanRumah->sektor?->nama_wilayah ?? '-') . ')') : '';
+                        @endphp
+                        <div class="form-group">
+                            <label>Jemaat Tuan Rumah (Opsional)</label>
+                            <div class="gki-autocomplete" data-type="jemaat">
+                                <div class="gki-autocomplete-wrap">
+                                    <i class="fas fa-search gki-autocomplete-icon"></i>
+                                    <input type="text" 
+                                           class="form-control gki-autocomplete-input" 
+                                           placeholder="Ketik nama jemaat atau sektor (cth: Edwin / Galilea)..." 
+                                           autocomplete="off"
+                                           value="{{ $currentJemaatName }}">
+                                    <button type="button" class="gki-autocomplete-clear" title="Hapus pilihan" style="{{ $currentJemaatName ? 'display:flex;' : 'display:none;' }}"><i class="fas fa-times"></i></button>
+                                </div>
+                                <input type="hidden" name="id_jemaat" class="gki-autocomplete-hidden-id" value="{{ old('id_jemaat', $item->id_jemaat) }}">
+                                <div class="gki-autocomplete-dropdown"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Jenis Kebaktian</label>
+                            <input type="text" name="jenis_kebaktian" class="form-control"
+                                value="{{ old('jenis_kebaktian', $item->jenis_kebaktian) }}"
+                                placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
+                        </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Tempat Kebaktian <span class="required">*</span></label>
@@ -171,31 +196,6 @@
                             <label>Deskripsi</label>
                             <textarea name="deskripsi" class="form-control"
                                 rows="2">{{ old('deskripsi', $item->deskripsi) }}</textarea>
-                        </div>
-                        <div class="form-group">
-                            <label>Jenis Kebaktian</label>
-                            <input type="text" name="jenis_kebaktian" class="form-control"
-                                value="{{ old('jenis_kebaktian', $item->jenis_kebaktian) }}"
-                                placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
-                        </div>
-                        @php
-                            $currentJemaatName = $item->jemaatTuanRumah ? ($item->jemaatTuanRumah->nama . ' (' . ($item->jemaatTuanRumah->sektor?->nama_wilayah ?? '-') . ')') : '';
-                        @endphp
-                        <div class="form-group">
-                            <label>Jemaat Tuan Rumah (Opsional)</label>
-                            <div class="gki-autocomplete" data-type="jemaat">
-                                <div class="gki-autocomplete-wrap">
-                                    <i class="fas fa-search gki-autocomplete-icon"></i>
-                                    <input type="text" 
-                                           class="form-control gki-autocomplete-input" 
-                                           placeholder="Ketik nama jemaat atau sektor (cth: Edwin / Galilea)..." 
-                                           autocomplete="off"
-                                           value="{{ $currentJemaatName }}">
-                                    <button type="button" class="gki-autocomplete-clear" title="Hapus pilihan" style="{{ $currentJemaatName ? 'display:flex;' : 'display:none;' }}"><i class="fas fa-times"></i></button>
-                                </div>
-                                <input type="hidden" name="id_jemaat" class="gki-autocomplete-hidden-id" value="{{ old('id_jemaat', $item->id_jemaat) }}">
-                                <div class="gki-autocomplete-dropdown"></div>
-                            </div>
                         </div>
 
                         <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">

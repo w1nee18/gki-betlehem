@@ -37,7 +37,6 @@ class Phmj extends Model
         return $this->belongsTo(PhmjJabatan::class, 'id_phmj_jabatan');
     }
 
-    /** Jemaat yang menjadi pelayan gereja (sesuai ERD FK2) */
     public function jemaat(): BelongsTo
     {
         return $this->belongsTo(Jemaat::class, 'id_jemaat');

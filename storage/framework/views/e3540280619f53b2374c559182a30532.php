@@ -17,49 +17,158 @@
 
     
     <div class="saas-stats-grid">
-        
-        <div class="saas-stat-card">
-            <div class="saas-icon-box users-bg">
-                <i data-lucide="users"></i>
+        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($userRole === 'Bendahara'): ?>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #d1fae5; color: #059669;">
+                    <i data-lucide="arrow-down-left"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Total Pemasukan Kas</span>
+                    <span class="saas-stat-value" style="font-size: 1.1rem; color: #059669;">Rp <?php echo e(number_format($statistik['total_pemasukan'], 0, ',', '.')); ?></span>
+                </div>
             </div>
-            <div class="saas-stat-info">
-                <span class="saas-stat-label">Total Pengguna</span>
-                <span class="saas-stat-value"><?php echo e(number_format($statistik['total_users'])); ?></span>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #fee2e2; color: #dc2626;">
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Total Pengeluaran Kas</span>
+                    <span class="saas-stat-value" style="font-size: 1.1rem; color: #dc2626;">Rp <?php echo e(number_format($statistik['total_pengeluaran'], 0, ',', '.')); ?></span>
+                </div>
             </div>
-        </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #fef3c7; color: #8C643E;">
+                    <i data-lucide="wallet"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Saldo Bersih Kas</span>
+                    <span class="saas-stat-value" style="font-size: 1.1rem; color: #8C643E;">Rp <?php echo e(number_format($statistik['saldo_kas'], 0, ',', '.')); ?></span>
+                </div>
+            </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #e0e7ff; color: #4338ca;">
+                    <i data-lucide="receipt"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Kategori Pos</span>
+                    <span class="saas-stat-value"><?php echo e(\App\Models\KategoriKeuangan::count()); ?> Pos</span>
+                </div>
+            </div>
 
-        
-        <div class="saas-stat-card">
-            <div class="saas-icon-box konten-bg">
-                <i data-lucide="newspaper"></i>
+        <?php elseif($userRole === 'Admin'): ?>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box users-bg">
+                    <i data-lucide="users"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Total Akun Pengguna</span>
+                    <span class="saas-stat-value"><?php echo e(number_format($statistik['total_users'])); ?></span>
+                </div>
             </div>
-            <div class="saas-stat-info">
-                <span class="saas-stat-label">Publikasi Konten</span>
-                <span class="saas-stat-value"><?php echo e(number_format($statistik['total_konten'])); ?></span>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #e0e7ff; color: #4338ca;">
+                    <i data-lucide="shield"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Role Akses Sistem</span>
+                    <span class="saas-stat-value"><?php echo e(\App\Models\Role::count()); ?> Role</span>
+                </div>
             </div>
-        </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #fef3c7; color: #8C643E;">
+                    <i data-lucide="package"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Inventaris Barang</span>
+                    <span class="saas-stat-value"><?php echo e(number_format($statistik['total_inventaris'])); ?> Unit</span>
+                </div>
+            </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #dbeafe; color: #2563eb;">
+                    <i data-lucide="boxes"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Kategori Inventaris</span>
+                    <span class="saas-stat-value"><?php echo e(\App\Models\KategoriInventaris::count()); ?> Kategori</span>
+                </div>
+            </div>
 
-        
-        <div class="saas-stat-card">
-            <div class="saas-icon-box kebaktian-bg">
-                <i data-lucide="calendar-days"></i>
+        <?php elseif($userRole === 'Jemaat'): ?>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #d1fae5; color: #059669;">
+                    <i data-lucide="badge-check"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Status Keanggotaan</span>
+                    <span class="saas-stat-value" style="font-size: 1rem; color: #059669;"><?php echo e(Auth::user()->jemaat?->status_keanggotaan ?? 'Aktif'); ?></span>
+                </div>
             </div>
-            <div class="saas-stat-info">
-                <span class="saas-stat-label">Jadwal Kebaktian</span>
-                <span class="saas-stat-value"><?php echo e(number_format($statistik['total_kebaktian'])); ?></span>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #fef3c7; color: #8C643E;">
+                    <i data-lucide="file-check-2"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Pengajuan Sakramen</span>
+                    <span class="saas-stat-value"><?php echo e($statistik['jemaat_sakramen'] ?? 0); ?> Berkas</span>
+                </div>
             </div>
-        </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #dbeafe; color: #2563eb;">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Event Diikuti</span>
+                    <span class="saas-stat-value"><?php echo e($statistik['jemaat_event'] ?? 0); ?> Kegiatan</span>
+                </div>
+            </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #ede9fe; color: #7c3aed;">
+                    <i data-lucide="heart-handshake"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Pokok Doa Terkirim</span>
+                    <span class="saas-stat-value"><?php echo e($statistik['jemaat_doa'] ?? 0); ?> Pokok</span>
+                </div>
+            </div>
 
-        
-        <div class="saas-stat-card">
-            <div class="saas-icon-box phmj-bg">
-                <i data-lucide="contact"></i>
+        <?php else: ?> 
+            <div class="saas-stat-card">
+                <div class="saas-icon-box users-bg">
+                    <i data-lucide="user-check"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Total Data Jemaat</span>
+                    <span class="saas-stat-value"><?php echo e(number_format($statistik['total_jemaat'])); ?></span>
+                </div>
             </div>
-            <div class="saas-stat-info">
-                <span class="saas-stat-label">Anggota PHMJ</span>
-                <span class="saas-stat-value"><?php echo e(number_format($statistik['total_phmj'])); ?></span>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #fef3c7; color: #d97706;">
+                    <i data-lucide="file-check-2"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Sakramen Menunggu</span>
+                    <span class="saas-stat-value"><?php echo e(number_format($statistik['total_sakramen'])); ?></span>
+                </div>
             </div>
-        </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #dbeafe; color: #2563eb;">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Event Berjalan</span>
+                    <span class="saas-stat-value"><?php echo e(number_format($statistik['total_event'])); ?></span>
+                </div>
+            </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #fee2e2; color: #dc2626;">
+                    <i data-lucide="heart-handshake"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Permohonan Doa Baru</span>
+                    <span class="saas-stat-value"><?php echo e(number_format($statistik['total_doa'])); ?></span>
+                </div>
+            </div>
+        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
     </div>
 
     
@@ -170,7 +279,7 @@
                                     </span>
                                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($ibadah->sektor): ?>
                                         <span class="saas-chip-pill" style="font-size: 0.65rem; padding: 2px 8px;">
-                                            <?php echo e($ibadah->sektor); ?>
+                                            <?php echo e(is_object($ibadah->sektor) ? ($ibadah->sektor->nama_wilayah ?? '-') : $ibadah->sektor); ?>
 
                                         </span>
                                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>

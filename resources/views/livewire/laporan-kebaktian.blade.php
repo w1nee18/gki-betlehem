@@ -314,7 +314,7 @@
                                 <td style="text-align:center;">
                                     @if($item->sektor)
                                         <span style="background:var(--admin-active-bg); color:var(--admin-primary); padding:3px 10px; border-radius:20px; font-size:0.73rem; font-weight:600; white-space:nowrap; border:1px solid rgba(140,100,62,0.15); display:inline-block;">
-                                            {{ $item->sektor }}
+                                            {{ is_object($item->sektor) ? ($item->sektor->nama_wilayah ?? '-') : $item->sektor }}
                                         </span>
                                     @else
                                         <span style="color:var(--admin-text-muted);">—</span>

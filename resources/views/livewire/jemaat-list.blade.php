@@ -25,7 +25,7 @@
                 <select wire:model.live="statusFilter" class="form-control"
                     style="min-width:140px; height:36px; font-size:0.85rem;">
                     <option value="">Semua Status</option>
-                    @foreach(['Aktif','Tidak Aktif','Pindah','Meninggal'] as $st)
+                    @foreach(['Menunggu Verifikasi','Aktif','Ditolak','Tidak Aktif','Pindah','Meninggal'] as $st)
                         <option value="{{ $st }}">{{ $st }}</option>
                     @endforeach
                 </select>
@@ -41,25 +41,50 @@
         </div>
     </div>
 
+    @if(session()->has('success'))
+        <div style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:12px 16px; border-radius:8px; margin-bottom:16px; font-size:0.875rem; display:flex; align-items:center; gap:8px;">
+            <i class="fas fa-check-circle" style="color:#10b981; font-size:1.1rem;"></i>
+            <span>{{ session('success') }}</span>
+        </div>
+    @endif
+
+    @if(session()->has('warning'))
+        <div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:12px 16px; border-radius:8px; margin-bottom:16px; font-size:0.875rem; display:flex; align-items:center; gap:8px;">
+            <i class="fas fa-exclamation-triangle" style="color:#f59e0b; font-size:1.1rem;"></i>
+            <span>{{ session('warning') }}</span>
+        </div>
+    @endif
+
     <div class="admin-card">
         <div class="table-responsive">
             <table class="admin-table">
                 <thead>
                     <tr>
                         <th style="width:50px; text-align:center;">No</th>
-                        <th style="text-align:left;">Nama</th>
+                        <th style="text-align:left;">Nama & Akun</th>
                         <th style="width:140px; text-align:left;">NIK</th>
                         <th style="width:120px; text-align:left;">Sektor</th>
                         <th style="width:80px; text-align:center;">JK</th>
                         <th style="width:110px; text-align:center;">Status</th>
-                        <th style="width:100px; text-align:center;">Aksi</th>
+                        <th style="width:120px; text-align:center;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($jemaat as $i => $item)
                         <tr wire:key="jemaat-row-{{ $item->id }}">
                             <td style="text-align:center;">{{ $jemaat->firstItem() + $i }}</td>
-                            <td style="text-align:left; font-weight:500;">{{ $item->nama }}</td>
+                            <td style="text-align:left;">
+                                <div style="font-weight:600; color:#1e293b;">{{ $item->nama }}</div>
+                                @if($item->user)
+                                    <div style="font-size:0.75rem; color:#059669; display:flex; align-items:center; gap:4px; margin-top:2px;">
+                                        <i class="fas fa-user-check"></i> <span>Akun: <strong>{{ $item->user->username }}</strong></span>
+                                    </div>
+                                @else
+                                    <div style="font-size:0.75rem; color:#94a3b8; display:flex; align-items:center; gap:4px; margin-top:2px;">
+                                        <i class="fas fa-times-circle"></i> <span>Belum ada akun</span>
+                                    </div>
+                                @endif
+                            </td>
                             <td style="text-align:left; font-family:monospace; font-size:0.85rem; color:#64748b;">
                                 {{ $item->nik ?? '-' }}
                             </td>
@@ -72,20 +97,30 @@
                             <td style="text-align:center;">
                                 <span class="badge {{ match($item->status_keanggotaan) {
                                     'Aktif' => 'green',
-                                    'Tidak Aktif' => 'yellow',
+                                    'Menunggu Verifikasi' => 'yellow',
+                                    'Ditolak' => 'red',
+                                    'Tidak Aktif' => 'gray',
                                     'Pindah' => 'blue',
-                                    'Meninggal' => 'red',
+                                    'Meninggal' => 'dark',
                                     default => 'gray'
                                 } }}">{{ $item->status_keanggotaan }}</span>
                             </td>
                             <td class="action-cell" style="text-align:center;">
-                                <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditJemaat{{ $item->id }}')">
+                                @if(!$item->id_user)
+                                    <button type="button" class="btn-sm" style="background:#e0e7ff; color:#4338ca; border:none; border-radius:6px; padding:6px 8px; margin-right:4px;"
+                                        wire:click="generateAkun({{ $item->id }})"
+                                        wire:confirm="Buatkan akun login website untuk {{ $item->nama }}?"
+                                        title="Buatkan Akun Login">
+                                        <i class="fas fa-key"></i>
+                                    </button>
+                                @endif
+                                <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditJemaat{{ $item->id }}')" title="Edit Data">
                                     <i class="fas fa-edit"></i>
                                 </button>
                                 <form action="{{ route('admin.jemaat.destroy', $item) }}" method="POST" style="display:inline;">
                                     @csrf @method('DELETE')
                                     <button type="button" class="btn-sm btn-delete"
-                                        onclick="confirmDelete(this.closest('form'))">
+                                        onclick="confirmDelete(this.closest('form'))" title="Hapus Data">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>
@@ -130,7 +165,7 @@
                     <div class="form-group">
                         <label>Status Keanggotaan <span class="required">*</span></label>
                         <select name="status_keanggotaan" class="form-control" required>
-                            @foreach(['Aktif','Tidak Aktif','Pindah','Meninggal'] as $st)
+                            @foreach(['Menunggu Verifikasi','Aktif','Ditolak','Tidak Aktif','Pindah','Meninggal'] as $st)
                                 <option value="{{ $st }}" {{ old('status_keanggotaan', 'Aktif') == $st ? 'selected' : '' }}>{{ $st }}</option>
                             @endforeach
                         </select>
@@ -293,7 +328,7 @@
                             <div class="form-group">
                                 <label>Status Keanggotaan <span class="required">*</span></label>
                                 <select name="status_keanggotaan" class="form-control" required>
-                                    @foreach(['Aktif','Tidak Aktif','Pindah','Meninggal'] as $st)
+                                    @foreach(['Menunggu Verifikasi','Aktif','Ditolak','Tidak Aktif','Pindah','Meninggal'] as $st)
                                         <option value="{{ $st }}"
                                             {{ old('status_keanggotaan', $item->status_keanggotaan) == $st ? 'selected' : '' }}>
                                             {{ $st }}
