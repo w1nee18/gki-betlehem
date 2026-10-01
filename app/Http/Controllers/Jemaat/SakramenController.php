@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Jemaat;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Jemaat\UploadBerkasSakramenRequest;
 use App\Http\Requests\StorePengajuanSakramenRequest;
 use App\Models\DetailPemakaman;
 use App\Models\DetailPernikahan;
@@ -10,6 +11,7 @@ use App\Models\PengajuanSakramen;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class SakramenController extends Controller
 {
@@ -37,12 +39,11 @@ class SakramenController extends Controller
     public function create()
     {
         $jemaat = Auth::user()->jemaat;
-
         return view('pages.jemaat.sakramen.create', compact('jemaat'));
     }
 
     /**
-     * Simpan pengajuan sakramen beserta detail terkait dalam database transaction.
+     * Simpan pengajuan sakramen beserta detail terkait.
      */
     public function store(StorePengajuanSakramenRequest $request)
     {
@@ -83,6 +84,72 @@ class SakramenController extends Controller
         });
 
         return redirect()->route('jemaat.sakramen.index')
-            ->with('success', 'Pengajuan sakramen berhasil dikirim dan sedang menunggu verifikasi oleh Sekretariat.');
+            ->with('success', 'Pengajuan sakramen berhasil dikirim dan sedang menunggu verifikasi.');
+    }
+
+    /**
+     * Upload berkas bukti Baptis/Sidi yang sudah dimiliki jemaat (dokumen lama).
+     */
+    public function uploadBerkas(UploadBerkasSakramenRequest $request)
+    {
+        $jemaat = Auth::user()->jemaat;
+        if (!$jemaat) {
+            abort(403);
+        }
+
+        $jenis = $request->input('jenis'); // 'baptis' atau 'sidi'
+        $field = 'berkas_' . $jenis;
+
+        // Hapus file lama jika ada
+        if ($jemaat->$field && Storage::disk('public')->exists($jemaat->$field)) {
+            Storage::disk('public')->delete($jemaat->$field);
+        }
+
+        $path = $request->file('berkas')->store('sakramen/berkas-jemaat', 'public');
+        $jemaat->update([$field => $path]);
+
+        return back()->with('success', 'Berkas ' . ucfirst($jenis) . ' berhasil diunggah.');
+    }
+
+    /**
+     * Download sertifikat resmi yang sudah diterbitkan sekretaris.
+     */
+    public function downloadSertifikat(PengajuanSakramen $pengajuanSakramen)
+    {
+        // Pastikan pengajuan milik jemaat yang sedang login
+        $jemaat = Auth::user()->jemaat;
+        if (!$jemaat || $pengajuanSakramen->id_jemaat !== $jemaat->id) {
+            abort(403);
+        }
+
+        if (!$pengajuanSakramen->berkas_resmi || !Storage::disk('public')->exists($pengajuanSakramen->berkas_resmi)) {
+            return back()->with('error', 'Sertifikat belum tersedia. Silakan hubungi sekretariat.');
+        }
+
+        return Storage::disk('public')->download(
+            $pengajuanSakramen->berkas_resmi,
+            'sertifikat-' . str_replace(' ', '-', strtolower($pengajuanSakramen->jenis_sakramen)) . '.pdf'
+        );
+    }
+
+    /**
+     * Download berkas bukti yang pernah diupload jemaat sendiri.
+     */
+    public function downloadBerkas(Request $request)
+    {
+        $jemaat = Auth::user()->jemaat;
+        if (!$jemaat) {
+            abort(403);
+        }
+
+        $jenis = $request->query('jenis'); // 'baptis' atau 'sidi'
+        $field = 'berkas_' . $jenis;
+        $path  = $jemaat->$field;
+
+        if (!$path || !Storage::disk('public')->exists($path)) {
+            return back()->with('error', 'File tidak ditemukan.');
+        }
+
+        return Storage::disk('public')->download($path, 'berkas-' . $jenis . '.' . pathinfo($path, PATHINFO_EXTENSION));
     }
 }

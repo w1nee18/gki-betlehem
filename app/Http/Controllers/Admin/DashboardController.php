@@ -3,14 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Event;
 use App\Models\Inventaris;
 use App\Models\Jemaat;
 use App\Models\Kategorial;
 use App\Models\Kebaktian;
 use App\Models\Keuangan;
 use App\Models\Konten;
-use App\Models\PendaftaranEvent;
 use App\Models\PengajuanSakramen;
 use App\Models\PermohonanDoa;
 use App\Models\Phmj;
@@ -40,8 +38,7 @@ class DashboardController extends Controller
             'total_jemaat'      => Jemaat::count(),
             'total_inventaris'  => Inventaris::sum('jumlah'),
             'total_sakramen'    => PengajuanSakramen::where('status', 'Menunggu Verifikasi')->count(),
-            'total_event'       => Event::where('status', 'Publish')->count(),
-            'total_doa'         => PermohonanDoa::where('status', 'Baru')->count(),
+            'total_doa'         => PermohonanDoa::count(),
             'total_pemasukan'   => $totalPemasukan,
             'total_pengeluaran' => $totalPengeluaran,
             'saldo_kas'         => $totalPemasukan - $totalPengeluaran,
@@ -50,7 +47,6 @@ class DashboardController extends Controller
         if ($userRole === 'Jemaat') {
             $jemaat = $user->jemaat;
             $statistik['jemaat_sakramen'] = $jemaat ? PengajuanSakramen::where('id_jemaat', $jemaat->id)->count() : 0;
-            $statistik['jemaat_event']    = $jemaat ? PendaftaranEvent::where('id_jemaat', $jemaat->id)->count() : 0;
             $statistik['jemaat_doa']      = $jemaat ? PermohonanDoa::where('id_jemaat', $jemaat->id)->count() : 0;
         }
 
@@ -62,6 +58,11 @@ class DashboardController extends Controller
             ->orderBy('tanggal_kebaktian', 'desc')
             ->take(5)
             ->get();
+
+        // Bendahara tidak perlu dashboard — langsung ke halaman kerjanya
+        if ($userRole === 'Bendahara') {
+            return redirect()->route('admin.keuangan.index');
+        }
 
         return view('admin.dashboard', compact('statistik', 'kontenTerbaru', 'kebaktianTerdekat', 'userRole'));
     }

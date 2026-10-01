@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class PengajuanSakramenController extends Controller
 {
@@ -30,10 +31,9 @@ class PengajuanSakramenController extends Controller
 
         $pengajuanList = $query->paginate(15)->withQueryString();
 
-        // Ringkasan status
-        $totalMenunggu = PengajuanSakramen::where('status', 'Menunggu Verifikasi')->count();
+        $totalMenunggu  = PengajuanSakramen::where('status', 'Menunggu Verifikasi')->count();
         $totalDisetujui = PengajuanSakramen::where('status', 'Disetujui')->count();
-        $totalDitolak = PengajuanSakramen::where('status', 'Ditolak')->count();
+        $totalDitolak   = PengajuanSakramen::where('status', 'Ditolak')->count();
 
         return view('admin.sakramen.index', compact(
             'pengajuanList',
@@ -63,11 +63,12 @@ class PengajuanSakramenController extends Controller
                 'catatan_verifikasi'  => $validated['catatan_verifikasi'] ?? null,
                 'tanggal_pelaksanaan' => $validated['tanggal_pelaksanaan'] ?? $pengajuanSakramen->tanggal_pelaksanaan,
                 'tempat'              => $validated['tempat'] ?? $pengajuanSakramen->tempat,
+                'nomor_sertifikat'    => $validated['nomor_sertifikat'] ?? null,
             ]);
 
             // Jika disetujui, perbarui status keanggotaan sakramen jemaat terkait
             if ($validated['status'] === 'Disetujui') {
-                $jemaat = $pengajuanSakramen->jemaat;
+                $jemaat         = $pengajuanSakramen->jemaat;
                 $tglPelaksanaan = $validated['tanggal_pelaksanaan'] ?? $pengajuanSakramen->tanggal_pelaksanaan ?? now()->toDateString();
 
                 if ($pengajuanSakramen->jenis_sakramen === 'Baptis') {
@@ -81,11 +82,52 @@ class PengajuanSakramenController extends Controller
                         'tanggal_sidi' => $tglPelaksanaan,
                     ]);
                 }
+
+                // Generate PDF sertifikat resmi jika nomor sertifikat diisi
+                if (!empty($validated['nomor_sertifikat'])) {
+                    $this->generateSertifikat($pengajuanSakramen->fresh()->load(['jemaat.sektor', 'detailPernikahan', 'detailPemakaman']));
+                }
             }
         });
 
         return redirect()->route('admin.pengajuan-sakramen.show', $pengajuanSakramen)
             ->with('success', "Pengajuan sakramen berhasil diverifikasi dengan status '{$validated['status']}'.");
+    }
+
+    /**
+     * Generate PDF sertifikat resmi dan simpan ke storage.
+     */
+    private function generateSertifikat(PengajuanSakramen $pengajuan): void
+    {
+        $logoPath = public_path('images/gkiLogo.png');
+
+        $pdf = Pdf::loadView('admin.sakramen.sertifikat-pdf', compact('pengajuan', 'logoPath'))
+            ->setPaper('a4', 'portrait')
+            ->setOption('defaultFont', 'serif')
+            ->setOption('isHtml5ParserEnabled', true)
+            ->setOption('isRemoteEnabled', true);
+
+        $filename = 'sertifikat-' . strtolower($pengajuan->jenis_sakramen) . '-' . $pengajuan->id . '.pdf';
+        $path     = 'sakramen/sertifikat/' . $filename;
+
+        Storage::disk('public')->put($path, $pdf->output());
+
+        $pengajuan->update(['berkas_resmi' => $path]);
+    }
+
+    /**
+     * Download sertifikat resmi (digunakan admin/sekretaris).
+     */
+    public function downloadSertifikat(PengajuanSakramen $pengajuanSakramen)
+    {
+        if (!$pengajuanSakramen->berkas_resmi || !Storage::disk('public')->exists($pengajuanSakramen->berkas_resmi)) {
+            return back()->with('error', 'Berkas sertifikat belum tersedia.');
+        }
+
+        return Storage::disk('public')->download(
+            $pengajuanSakramen->berkas_resmi,
+            'sertifikat-' . str_replace(' ', '-', strtolower($pengajuanSakramen->jenis_sakramen)) . '.pdf'
+        );
     }
 
     /**

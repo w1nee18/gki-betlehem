@@ -22,6 +22,8 @@ class PengajuanSakramen extends Model
         'tempat',
         'status',
         'catatan_verifikasi',
+        'nomor_sertifikat',
+        'berkas_resmi',
     ];
 
     protected function casts(): array

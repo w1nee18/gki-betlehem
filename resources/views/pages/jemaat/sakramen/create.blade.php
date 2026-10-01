@@ -1,21 +1,22 @@
 @extends('layouts.admin')
 @section('title', 'Formulir Pengajuan Sakramen')
 @section('content')
+
 <div style="margin-bottom: 24px;">
-    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-        <a href="{{ route('jemaat.sakramen.index') }}" style="color: #8C643E; text-decoration: none; font-size: 0.9rem;">
-            <i class="fas fa-arrow-left"></i> Kembali ke Riwayat Sakramen
+    <div style="margin-bottom: 8px;">
+        <a href="{{ route('jemaat.sakramen.index') }}" style="color: #8C643E; text-decoration: none; font-size: 0.88rem;">
+            &larr; Kembali ke Riwayat Sakramen
         </a>
     </div>
-    <h2 class="page-greeting" style="margin-bottom: 4px;">Formulir Pengajuan Pelayanan Sakramen</h2>
-    <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Isi formulir berikut dengan lengkap untuk ditinjau oleh Sekretariat GKI Betlehem DOK II Jayapura</p>
+    <h2 class="page-greeting" style="margin-bottom: 4px;">Formulir Pengajuan Sakramen</h2>
+    <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Isi formulir berikut untuk ditinjau dan diverifikasi oleh Sekretariat GKI Betlehem</p>
 </div>
 
-<div class="admin-card" style="max-width: 800px; padding: 28px;">
+<div class="admin-card" style="max-width: 760px; padding: 28px;">
     @if($errors->any())
-        <div style="margin-bottom: 20px; background-color: #fef2f2; border: 1px solid #fee2e2; color: #b91c1c; padding: 12px 16px; border-radius: 8px;">
-            <strong style="display: block; margin-bottom: 6px;"><i class="fas fa-exclamation-triangle"></i> Terjadi kesalahan validasi:</strong>
-            <ul style="margin: 0; padding-left: 20px; font-size: 0.85rem;">
+        <div style="margin-bottom: 20px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 12px 16px; border-radius: 8px; font-size: 0.88rem;">
+            <strong>Terjadi kesalahan:</strong>
+            <ul style="margin: 6px 0 0 0; padding-left: 20px;">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -26,28 +27,26 @@
     <form action="{{ route('jemaat.sakramen.store') }}" method="POST">
         @csrf
 
-        {{-- Data Pemohon --}}
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
-            <div style="font-size: 0.82rem; font-weight: 600; color: #64748b; text-transform: uppercase; margin-bottom: 8px;">
-                Identitas Pemohon (Sesuai Akun Terdaftar)
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; font-size: 0.9rem;">
-                <div><strong>Nama:</strong> {{ $jemaat->nama }}</div>
-                <div><strong>Sektor:</strong> {{ $jemaat->sektor?->nama_wilayah ?? '-' }}</div>
-                <div><strong>NIK:</strong> {{ $jemaat->nik ?? '-' }}</div>
-                <div><strong>No HP:</strong> {{ $jemaat->no_tlp ?? '-' }}</div>
+        {{-- Identitas Pemohon --}}
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 24px;">
+            <div style="font-size: 0.78rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">Identitas Pemohon</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-size: 0.88rem; color: #334155;">
+                <div><span style="color: #94a3b8;">Nama:</span> <strong>{{ $jemaat->nama }}</strong></div>
+                <div><span style="color: #94a3b8;">Sektor:</span> <strong>{{ $jemaat->sektor?->nama_wilayah ?? '-' }}</strong></div>
+                <div><span style="color: #94a3b8;">NIK:</span> <strong>{{ $jemaat->nik ?? '-' }}</strong></div>
+                <div><span style="color: #94a3b8;">No HP:</span> <strong>{{ $jemaat->no_tlp ?? '-' }}</strong></div>
             </div>
         </div>
 
-        {{-- Pemilihan Sakramen --}}
+        {{-- Jenis Sakramen --}}
         <div class="form-row">
             <div class="form-group">
-                <label>Jenis Sakramen / Pelayanan <span class="required">*</span></label>
+                <label>Jenis Sakramen <span class="required">*</span></label>
                 <select name="jenis_sakramen" id="jenis_sakramen" class="form-control" required onchange="toggleSakramenFields()">
-                    <option value="">-- Pilih Jenis Sakramen --</option>
+                    <option value="">— Pilih Jenis —</option>
                     <option value="Baptis" {{ old('jenis_sakramen') == 'Baptis' ? 'selected' : '' }}>Baptisan Kudus</option>
                     <option value="Sidi" {{ old('jenis_sakramen') == 'Sidi' ? 'selected' : '' }}>Peneguhan Sidi</option>
-                    <option value="Pernikahan" {{ old('jenis_sakramen') == 'Pernikahan' ? 'selected' : '' }}>Pemberkatan Pernikahan Kudus</option>
+                    <option value="Pernikahan" {{ old('jenis_sakramen') == 'Pernikahan' ? 'selected' : '' }}>Pemberkatan Pernikahan</option>
                     <option value="Pemakaman" {{ old('jenis_sakramen') == 'Pemakaman' ? 'selected' : '' }}>Ibadah Pemakaman</option>
                 </select>
             </div>
@@ -57,24 +56,22 @@
             </div>
         </div>
 
-        <div class="form-group" style="margin-bottom: 16px;">
-            <label>Usulan Tempat Pelaksanaan (Gedung Gereja / Rumah Duka / Lainnya)</label>
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label>Usulan Tempat Pelaksanaan</label>
             <input type="text" name="tempat" class="form-control" placeholder="Contoh: Gedung Gereja GKI Betlehem DOK II" value="{{ old('tempat') }}">
         </div>
 
         {{-- Kolom Khusus Pernikahan --}}
         <div id="section_pernikahan" style="display: none; background: #fffaf0; border: 1px solid #fed7aa; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-            <h4 style="margin: 0 0 14px 0; color: #9a3412; font-size: 0.95rem;">
-                <i class="fas fa-heart"></i> Data Calon Pasangan Pernikahan
-            </h4>
+            <div style="font-size: 0.78rem; font-weight: 600; color: #92400e; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px;">Data Calon Pasangan</div>
             <div class="form-row">
                 <div class="form-group">
                     <label>Nama Lengkap Pasangan <span class="required">*</span></label>
                     <input type="text" name="nama_pasangan" id="nama_pasangan" class="form-control" placeholder="Nama lengkap calon suami/istri" value="{{ old('nama_pasangan') }}">
                 </div>
                 <div class="form-group">
-                    <label>NIK Pasangan (16 digit)</label>
-                    <input type="text" name="nik_pasangan" class="form-control" maxlength="16" placeholder="16 digit NIK pasangan" value="{{ old('nik_pasangan') }}">
+                    <label>NIK Pasangan</label>
+                    <input type="text" name="nik_pasangan" class="form-control" maxlength="16" placeholder="16 digit NIK" value="{{ old('nik_pasangan') }}">
                 </div>
             </div>
             <div class="form-group">
@@ -85,12 +82,10 @@
 
         {{-- Kolom Khusus Pemakaman --}}
         <div id="section_pemakaman" style="display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-            <h4 style="margin: 0 0 14px 0; color: #334155; font-size: 0.95rem;">
-                <i class="fas fa-cross"></i> Data Almarhum / Almarhumah
-            </h4>
+            <div style="font-size: 0.78rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px;">Data Almarhum / Almarhumah</div>
             <div class="form-row">
                 <div class="form-group">
-                    <label>Nama Lengkap Almarhum / Almarhumah <span class="required">*</span></label>
+                    <label>Nama Lengkap Almarhum/ah <span class="required">*</span></label>
                     <input type="text" name="nama_almarhum" id="nama_almarhum" class="form-control" placeholder="Nama almarhum/almarhumah" value="{{ old('nama_almarhum') }}">
                 </div>
                 <div class="form-group">
@@ -104,10 +99,10 @@
             </div>
         </div>
 
-        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
-            <a href="{{ route('jemaat.sakramen.index') }}" class="btn-cancel" style="padding: 10px 20px; border-radius: 8px; text-decoration: none; border: 1px solid #cbd5e1; color: #475569;">Batal</a>
-            <button type="submit" class="btn-submit" style="padding: 10px 24px; border-radius: 8px;">
-                <i class="fas fa-paper-plane"></i> Kirim Pengajuan Sakramen
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; padding-top: 20px; border-top: 1px solid #f1f5f9;">
+            <a href="{{ route('jemaat.sakramen.index') }}" style="padding: 10px 20px; border-radius: 8px; border: 1px solid #e2e8f0; color: #64748b; text-decoration: none; font-size: 0.88rem; font-weight: 500;">Batal</a>
+            <button type="submit" class="btn-submit" style="padding: 10px 24px; border-radius: 8px; font-size: 0.88rem;">
+                Kirim Pengajuan
             </button>
         </div>
     </form>
@@ -118,30 +113,17 @@
     function toggleSakramenFields() {
         const jenis = document.getElementById('jenis_sakramen').value;
         const secPernikahan = document.getElementById('section_pernikahan');
-        const secPemakaman = document.getElementById('section_pemakaman');
+        const secPemakaman  = document.getElementById('section_pemakaman');
         const inputPasangan = document.getElementById('nama_pasangan');
         const inputAlmarhum = document.getElementById('nama_almarhum');
-        const inputWafat = document.getElementById('tanggal_wafat');
+        const inputWafat    = document.getElementById('tanggal_wafat');
 
-        if (jenis === 'Pernikahan') {
-            secPernikahan.style.display = 'block';
-            secPemakaman.style.display = 'none';
-            inputPasangan.required = true;
-            inputAlmarhum.required = false;
-            inputWafat.required = false;
-        } else if (jenis === 'Pemakaman') {
-            secPernikahan.style.display = 'none';
-            secPemakaman.style.display = 'block';
-            inputPasangan.required = false;
-            inputAlmarhum.required = true;
-            inputWafat.required = true;
-        } else {
-            secPernikahan.style.display = 'none';
-            secPemakaman.style.display = 'none';
-            inputPasangan.required = false;
-            inputAlmarhum.required = false;
-            inputWafat.required = false;
-        }
+        secPernikahan.style.display = jenis === 'Pernikahan' ? 'block' : 'none';
+        secPemakaman.style.display  = jenis === 'Pemakaman'  ? 'block' : 'none';
+
+        inputPasangan.required = jenis === 'Pernikahan';
+        inputAlmarhum.required = jenis === 'Pemakaman';
+        inputWafat.required    = jenis === 'Pemakaman';
     }
 
     document.addEventListener('DOMContentLoaded', toggleSakramenFields);

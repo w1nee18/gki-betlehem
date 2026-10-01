@@ -4,7 +4,7 @@
 <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
     <div>
         <h2 class="page-greeting" style="margin-bottom: 4px;">Manajemen Keuangan Gereja</h2>
-        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Pencatatan kas pemasukan dan pengeluaran jemaat</p>
+        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Pencatatan transaksi keuangan pemasukan dan pengeluaran jemaat</p>
     </div>
     <div style="display: flex; gap: 10px;">
         <a href="{{ route('admin.kategori-keuangan.index') }}" class="btn-admin-secondary" style="padding: 9px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #334155; background: #fff;">
@@ -31,7 +31,7 @@
         </div>
     </div>
     <div style="background: #ffffff; padding: 20px; border-radius: 12px; border-left: 4px solid #8C643E; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-        <div style="font-size: 0.85rem; color: #64748b; font-weight: 500; margin-bottom: 6px;">Saldo Bersih Kas</div>
+        <div style="font-size: 0.85rem; color: #64748b; font-weight: 500; margin-bottom: 6px;">Saldo Bersih</div>
         <div style="font-size: 1.4rem; font-weight: 700; color: {{ $saldo >= 0 ? '#8C643E' : '#dc2626' }};">
             Rp {{ number_format($saldo, 0, ',', '.') }}
         </div>
@@ -176,8 +176,8 @@
                 <div class="form-group">
                     <label>Jenis Transaksi <span class="required">*</span></label>
                     <select name="jenis_transaksi" id="tambah_jenis_transaksi" class="form-control" required onchange="filterKategori('tambah')">
-                        <option value="Pemasukan" {{ old('jenis_transaksi') == 'Pemasukan' ? 'selected' : '' }}>Pemasukan (Kas Masuk)</option>
-                        <option value="Pengeluaran" {{ old('jenis_transaksi') == 'Pengeluaran' ? 'selected' : '' }}>Pengeluaran (Kas Keluar)</option>
+                        <option value="Pemasukan" {{ old('jenis_transaksi') == 'Pemasukan' ? 'selected' : '' }}>Pemasukan</option>
+                        <option value="Pengeluaran" {{ old('jenis_transaksi') == 'Pengeluaran' ? 'selected' : '' }}>Pengeluaran</option>
                     </select>
                 </div>
                 <div class="form-group">

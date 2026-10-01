@@ -61,7 +61,6 @@
                     <li><a href="{{ route('informations.news') }}" class="dropdown-link" wire:navigate>Berita</a></li>
                     <li><a href="{{ route('informations.schedule') }}" class="dropdown-link" wire:navigate>Jadwal Ibadah</a></li>
                     <li><a href="{{ route('informations.donation') }}" class="dropdown-link" wire:navigate>Persembahan & Donasi</a></li>
-                    <li><a href="{{ route('informations.doa') }}" class="dropdown-link" wire:navigate>Pokok Doa</a></li>
                 </ul>
             </li>
             

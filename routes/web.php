@@ -26,15 +26,14 @@ use App\Http\Controllers\Admin\KeuanganController;
 use App\Http\Controllers\Admin\KategoriInventarisController;
 use App\Http\Controllers\Admin\InventarisController;
 use App\Http\Controllers\Admin\PengajuanSakramenController;
-use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\PermohonanDoaController;
 
 use App\Http\Controllers\Jemaat\SakramenController as JemaatSakramenController;
-use App\Http\Controllers\Jemaat\EventController as JemaatEventController;
 use App\Http\Controllers\Jemaat\PermohonanDoaController as JemaatPermohonanDoaController;
 
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/kirim-pokok-doa', [HomeController::class, 'kirimDoa'])->name('doa.kirim');
 
 // Authentication & Self Registration
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -65,8 +64,8 @@ Route::prefix('informations')->name('informations.')->group(function () {
     Route::get('/news', [InformationController::class, 'news'])->name('news');
     Route::get('/news/{id}', [InformationController::class, 'showNews'])->name('news.show');
 
-    // Pokok Doa Publik
-    Route::get('/doa', [InformationController::class, 'doa'])->name('doa');
+    // Pokok Doa (Dialihkan langsung ke Kotak Doa di Beranda)
+    Route::get('/doa', fn () => redirect('/#pokok-doa'))->name('doa');
 });
 
 // Downloads
@@ -87,11 +86,9 @@ Route::prefix('jemaat')->name('jemaat.')->middleware(['auth', 'role:Jemaat', 'je
     Route::get('/sakramen', [JemaatSakramenController::class, 'index'])->name('sakramen.index');
     Route::get('/sakramen/create', [JemaatSakramenController::class, 'create'])->name('sakramen.create');
     Route::post('/sakramen', [JemaatSakramenController::class, 'store'])->name('sakramen.store');
-
-    // Event Jemaat
-    Route::get('/event', [JemaatEventController::class, 'index'])->name('event.index');
-    Route::post('/event/{event}/daftar', [JemaatEventController::class, 'daftar'])->name('event.daftar');
-    Route::post('/event/{event}/batal', [JemaatEventController::class, 'batal'])->name('event.batal');
+    Route::post('/sakramen/upload-berkas', [JemaatSakramenController::class, 'uploadBerkas'])->name('sakramen.upload-berkas');
+    Route::get('/sakramen/{pengajuan_sakramen}/download', [JemaatSakramenController::class, 'downloadSertifikat'])->name('sakramen.download-sertifikat');
+    Route::get('/sakramen/download-berkas', [JemaatSakramenController::class, 'downloadBerkas'])->name('sakramen.download-berkas');
 
     // Permohonan Doa
     Route::get('/permohonan-doa', [JemaatPermohonanDoaController::class, 'index'])->name('permohonan-doa.index');
@@ -108,14 +105,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
 
-    // Khusus Admin — User, Role & Inventaris Gereja
+    // Khusus Admin — User & Role
     Route::middleware('role:Admin')->group(function () {
         Route::resource('user', UserController::class)->except(['show', 'create']);
         Route::resource('role', RoleController::class)->except(['show']);
-
-        // Modul Inventaris
-        Route::resource('kategori-inventaris', KategoriInventarisController::class)->except(['show', 'create', 'edit']);
-        Route::resource('inventaris', InventarisController::class)->except(['show', 'create', 'edit']);
     });
 
     // Khusus Bendahara — Keuangan Kas Gereja
@@ -139,23 +132,18 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::resource('sektor', SektorController::class)->except(['show']);
         Route::resource('jemaat', JemaatController::class)->except(['show']);
 
-        // Pengajuan Sakramen
+        // Inventaris Gereja
+        Route::resource('kategori-inventaris', KategoriInventarisController::class)->except(['show', 'create', 'edit']);
+        Route::resource('inventaris', InventarisController::class)->except(['show', 'create', 'edit']);
         Route::get('pengajuan-sakramen', [PengajuanSakramenController::class, 'index'])->name('pengajuan-sakramen.index');
         Route::get('pengajuan-sakramen/{pengajuan_sakramen}', [PengajuanSakramenController::class, 'show'])->name('pengajuan-sakramen.show');
         Route::patch('pengajuan-sakramen/{pengajuan_sakramen}/verifikasi', [PengajuanSakramenController::class, 'verifikasi'])->name('pengajuan-sakramen.verifikasi');
+        Route::get('pengajuan-sakramen/{pengajuan_sakramen}/download', [PengajuanSakramenController::class, 'downloadSertifikat'])->name('pengajuan-sakramen.download');
         Route::get('laporan/sakramen', [PengajuanSakramenController::class, 'laporan'])->name('laporan.sakramen');
         Route::get('laporan/sakramen/pdf', [PengajuanSakramenController::class, 'exportPdf'])->name('laporan.sakramen.pdf');
 
-        // Event Gereja
-        Route::resource('event', EventController::class);
-        Route::patch('event/{event}/status', [EventController::class, 'updateStatus'])->name('event.updateStatus');
-        Route::get('event/{event}/peserta', [EventController::class, 'peserta'])->name('event.peserta');
-        Route::patch('event/{event}/peserta/{pendaftaran}/kehadiran', [EventController::class, 'updateKehadiran'])->name('event.kehadiran');
-
         // Permohonan Doa
         Route::get('permohonan-doa', [PermohonanDoaController::class, 'index'])->name('permohonan-doa.index');
-        Route::patch('permohonan-doa/{permohonan_doa}/status', [PermohonanDoaController::class, 'updateStatus'])->name('permohonan-doa.status');
-        Route::patch('permohonan-doa/{permohonan_doa}/toggle-publik', [PermohonanDoaController::class, 'togglePublik'])->name('permohonan-doa.toggle-publik');
         Route::delete('permohonan-doa/{permohonan_doa}', [PermohonanDoaController::class, 'destroy'])->name('permohonan-doa.destroy');
 
         // Laporan Kebaktian

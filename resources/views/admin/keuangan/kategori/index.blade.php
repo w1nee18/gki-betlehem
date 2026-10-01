@@ -87,8 +87,8 @@
             <div class="form-group" style="margin-bottom: 14px;">
                 <label>Jenis Pos <span class="required">*</span></label>
                 <select name="jenis" class="form-control" required>
-                    <option value="Pemasukan">Pemasukan (Kas Masuk)</option>
-                    <option value="Pengeluaran">Pengeluaran (Kas Keluar)</option>
+                    <option value="Pemasukan">Pemasukan</option>
+                    <option value="Pengeluaran">Pengeluaran</option>
                 </select>
             </div>
             <div class="form-group" style="margin-bottom: 14px;">
@@ -116,8 +116,8 @@
                 <div class="form-group" style="margin-bottom: 14px;">
                     <label>Jenis Pos <span class="required">*</span></label>
                     <select name="jenis" class="form-control" required>
-                        <option value="Pemasukan" {{ $item->jenis == 'Pemasukan' ? 'selected' : '' }}>Pemasukan (Kas Masuk)</option>
-                        <option value="Pengeluaran" {{ $item->jenis == 'Pengeluaran' ? 'selected' : '' }}>Pengeluaran (Kas Keluar)</option>
+                        <option value="Pemasukan" {{ $item->jenis == 'Pemasukan' ? 'selected' : '' }}>Pemasukan</option>
+                        <option value="Pengeluaran" {{ $item->jenis == 'Pengeluaran' ? 'selected' : '' }}>Pengeluaran</option>
                     </select>
                 </div>
                 <div class="form-group" style="margin-bottom: 14px;">

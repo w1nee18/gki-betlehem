@@ -191,6 +191,60 @@
 
         </div>
     </section>
+
+    <!-- Pokok Doa Section (Kotak Permohonan Doa di Bagian Bawah Beranda) -->
+    <section class="section section-prayer" id="pokok-doa" style="background: #FAF7F2; padding: 60px 0 80px; border-top: 1px solid #ebdccb;">
+        <div class="container" style="max-width: 820px; margin: 0 auto; padding: 0 20px;">
+            <div style="text-align: center; margin-bottom: 32px;">
+                <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #966838; background: #eedfcb; padding: 5px 14px; border-radius: 9999px; margin-bottom: 12px;">
+                    Pelayanan Pastoral & Syafaat
+                </span>
+                <h2 style="font-family: var(--font-heading); font-size: 1.85rem; font-weight: 700; color: #1e293b; margin: 0 0 10px 0;">
+                    Kotak Permohonan Doa
+                </h2>
+                <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6; max-width: 620px; margin: 0 auto;">
+                    <em>"Saling mendoakanlah kamu, supaya kamu sembuh. Doa orang yang benar, bila dengan yakin didoakan, sangat besar kuasanya."</em> <strong>(Yakobus 5:16b)</strong>
+                </p>
+                <p style="color: #64748b; font-size: 0.9rem; margin-top: 8px;">
+                    Apakah Anda atau keluarga membutuhkan dukungan doa? Tuliskan pergumulan atau ucapan syukur Anda di bawah ini agar dapat ditopang dalam doa oleh Majelis & Tim Pelayan Doa Jemaat.
+                </p>
+            </div>
+
+            
+            <div style="background: #ffffff; border-radius: 16px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(150, 104, 56, 0.08); border: 1px solid #ebdccb;">
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session('success_doa')): ?>
+                    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; font-size: 0.92rem; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: #10b981; font-size: 1.2rem;"></i>
+                        <div><?php echo e(session('success_doa')); ?></div>
+                    </div>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($errors->any()): ?>
+                    <div style="background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.88rem;">
+                        <?php echo e($errors->first()); ?>
+
+                    </div>
+                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+                <form method="POST" action="<?php echo e(route('doa.kirim')); ?>" style="display: flex; flex-direction: column; gap: 16px;">
+                    <?php echo csrf_field(); ?>
+                    <div>
+                        <textarea name="isi_permohonan" rows="5" required
+                                  placeholder="Tuliskan pokok permohonan doa atau pergumulan Anda di sini..."
+                                  style="width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; font-size: 0.95rem; font-family: inherit; resize: vertical; line-height: 1.6; color: #1e293b; background: #fafafa; transition: border-color 0.2s;"
+                                  onfocus="this.style.borderColor='#966838'; this.style.background='#fff';"
+                                  onblur="this.style.borderColor='#cbd5e1';"><?php echo e(old('isi_permohonan')); ?></textarea>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px; font-size: 0.95rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; background: #966838; color: #fff; border: none; cursor: pointer; transition: all 0.2s ease;">
+                            <i class="fas fa-paper-plane"></i> Kirimkan Pokok Doa
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
 <?php $__env->stopSection(); ?>
 
 <?php $__env->startPush('scripts'); ?>

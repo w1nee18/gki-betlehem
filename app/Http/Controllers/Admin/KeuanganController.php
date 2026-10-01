@@ -128,24 +128,33 @@ class KeuanganController extends Controller
      */
     public function laporan(Request $request)
     {
-        $bulan = $request->input('bulan', date('m'));
-        $tahun = $request->input('tahun', date('Y'));
+        $bulan      = $request->input('bulan', date('m'));
+        $tahun      = $request->input('tahun', date('Y'));
+        $jenis      = $request->input('jenis');
+        $kategoriId = $request->input('id_kategori');
 
-        $query = Keuangan::with('kategoriKeuangan')
+        // Query dasar berdasarkan periode
+        $periodeQuery = Keuangan::with('kategoriKeuangan')
             ->whereMonth('tanggal_transaksi', $bulan)
             ->whereYear('tanggal_transaksi', $tahun);
 
-        $transaksi = (clone $query)->orderBy('tanggal_transaksi', 'asc')->get();
+        // Query tabel ikut filter jenis & kategori
+        $tabelQuery = (clone $periodeQuery);
+        if ($jenis) {
+            $tabelQuery->where('jenis_transaksi', $jenis);
+        }
+        if ($kategoriId) {
+            $tabelQuery->where('id_kategori_keuangan', $kategoriId);
+        }
 
-        $totalPemasukan = (clone $query)->where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
-        $totalPengeluaran = (clone $query)->where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
-        $saldo = $totalPemasukan - $totalPengeluaran;
+        $transaksi = (clone $tabelQuery)->orderBy('tanggal_transaksi', 'asc')->get();
 
-        $breakdownKategori = (clone $query)
-            ->selectRaw('id_kategori_keuangan, jenis_transaksi, SUM(jumlah) as total')
-            ->groupBy('id_kategori_keuangan', 'jenis_transaksi')
-            ->with('kategoriKeuangan')
-            ->get();
+        // Kartu ringkasan selalu dihitung dari seluruh periode (tidak ikut filter)
+        $totalPemasukan   = (clone $periodeQuery)->where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
+        $totalPengeluaran = (clone $periodeQuery)->where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
+        $saldo            = $totalPemasukan - $totalPengeluaran;
+
+        $kategoriList = KategoriKeuangan::orderBy('nama_kategori')->get();
 
         $tahunList = Keuangan::selectRaw('YEAR(tanggal_transaksi) as year')
             ->distinct()
@@ -162,10 +171,12 @@ class KeuanganController extends Controller
             'totalPemasukan',
             'totalPengeluaran',
             'saldo',
-            'breakdownKategori',
+            'kategoriList',
             'bulan',
             'tahun',
-            'tahunList'
+            'tahunList',
+            'jenis',
+            'kategoriId'
         ));
     }
 
@@ -174,43 +185,48 @@ class KeuanganController extends Controller
      */
     public function exportPdf(Request $request)
     {
-        $bulan = $request->input('bulan', date('m'));
-        $tahun = $request->input('tahun', date('Y'));
+        $bulan      = $request->input('bulan', date('m'));
+        $tahun      = $request->input('tahun', date('Y'));
+        $jenis      = $request->input('jenis');
+        $kategoriId = $request->input('id_kategori');
 
-        $query = Keuangan::with('kategoriKeuangan')
+        $periodeQuery = Keuangan::with('kategoriKeuangan')
             ->whereMonth('tanggal_transaksi', $bulan)
             ->whereYear('tanggal_transaksi', $tahun);
 
-        $transaksi = (clone $query)->orderBy('tanggal_transaksi', 'asc')->get();
+        $tabelQuery = (clone $periodeQuery);
+        if ($jenis) {
+            $tabelQuery->where('jenis_transaksi', $jenis);
+        }
+        if ($kategoriId) {
+            $tabelQuery->where('id_kategori_keuangan', $kategoriId);
+        }
 
-        $totalPemasukan = (clone $query)->where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
-        $totalPengeluaran = (clone $query)->where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
-        $saldo = $totalPemasukan - $totalPengeluaran;
+        $transaksi        = (clone $tabelQuery)->orderBy('tanggal_transaksi', 'asc')->get();
+        $totalPemasukan   = (clone $periodeQuery)->where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
+        $totalPengeluaran = (clone $periodeQuery)->where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
+        $saldo            = $totalPemasukan - $totalPengeluaran;
 
-        $breakdownKategori = (clone $query)
-            ->selectRaw('id_kategori_keuangan, jenis_transaksi, SUM(jumlah) as total')
-            ->groupBy('id_kategori_keuangan', 'jenis_transaksi')
-            ->with('kategoriKeuangan')
-            ->get();
-
-        $namaBulan = Carbon::createFromDate($tahun, $bulan, 1)->translatedFormat('F');
-        $periodeLabel = "Periode {$namaBulan} {$tahun}";
-        $logoPath = public_path('images/gkiLogo.png');
+        $namaBulan    = Carbon::createFromDate($tahun, $bulan, 1)->translatedFormat('F');
+        $jenisLabel   = $jenis ? " — {$jenis}" : '';
+        $periodeLabel = "Periode {$namaBulan} {$tahun}{$jenisLabel}";
+        $logoPath     = public_path('images/gkiLogo.png');
 
         $pdf = Pdf::loadView('admin.laporan.keuangan-pdf', compact(
             'transaksi',
             'totalPemasukan',
             'totalPengeluaran',
             'saldo',
-            'breakdownKategori',
             'periodeLabel',
-            'logoPath'
+            'logoPath',
+            'jenis'
         ))
             ->setPaper('a4', 'portrait')
             ->setOption('defaultFont', 'sans-serif')
             ->setOption('isHtml5ParserEnabled', true);
 
-        $filename = "laporan-keuangan-{$tahun}-{$bulan}.pdf";
+        $suffix   = ($jenis ? "-{$jenis}" : '') . ($kategoriId ? "-kat{$kategoriId}" : '');
+        $filename = "laporan-keuangan-{$tahun}-{$bulan}{$suffix}.pdf";
 
         return $pdf->stream($filename);
     }

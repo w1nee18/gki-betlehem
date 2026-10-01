@@ -32,6 +32,8 @@ class Jemaat extends Model
         'tanggal_baptis',
         'status_sidi',
         'tanggal_sidi',
+        'berkas_baptis',
+        'berkas_sidi',
         'pekerjaan',
         'pendidikan_terakhir',
     ];

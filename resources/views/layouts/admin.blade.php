@@ -24,10 +24,12 @@
         </div>
 
         <nav class="admin-nav">
+            @if(Auth::user()->role->nama_role !== 'Bendahara')
             <a href="{{ route('admin.dashboard') }}" wire:navigate
                 class="admin-menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <i data-lucide="layout-dashboard"></i> Dashboard
             </a>
+            @endif
 
             {{-- Menu khusus Admin --}}
             @if(Auth::user()->role->nama_role === 'Admin')
@@ -39,16 +41,6 @@
                 <a href="{{ route('admin.role.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.role.*') ? 'active' : '' }}">
                     <i data-lucide="shield"></i> Role Akses
-                </a>
-
-                <div class="nav-label">Inventaris Gereja</div>
-                <a href="{{ route('admin.inventaris.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.inventaris.*') ? 'active' : '' }}">
-                    <i data-lucide="package"></i> Data Inventaris
-                </a>
-                <a href="{{ route('admin.kategori-inventaris.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.kategori-inventaris.*') ? 'active' : '' }}">
-                    <i data-lucide="boxes"></i> Kategori Inventaris
                 </a>
             @endif
 
@@ -84,14 +76,20 @@
                     <i data-lucide="user-check"></i> Data Jemaat
                 </a>
 
+                <div class="nav-label">Inventaris Gereja</div>
+                <a href="{{ route('admin.inventaris.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.inventaris.*') ? 'active' : '' }}">
+                    <i data-lucide="package"></i> Data Inventaris
+                </a>
+                <a href="{{ route('admin.kategori-inventaris.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.kategori-inventaris.*') ? 'active' : '' }}">
+                    <i data-lucide="boxes"></i> Kategori Inventaris
+                </a>
+
                 <div class="nav-label">Pelayanan & Kegiatan</div>
                 <a href="{{ route('admin.pengajuan-sakramen.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.pengajuan-sakramen.*') ? 'active' : '' }}">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
-                </a>
-                <a href="{{ route('admin.event.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.event.*') ? 'active' : '' }}">
-                    <i data-lucide="calendar-check"></i> Kegiatan & Event
                 </a>
                 <a href="{{ route('admin.permohonan-doa.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.permohonan-doa.*') ? 'active' : '' }}">
@@ -124,7 +122,7 @@
                 <div class="nav-label">Keuangan Gereja</div>
                 <a href="{{ route('admin.keuangan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.keuangan.*') ? 'active' : '' }}">
-                    <i data-lucide="wallet"></i> Transaksi Kas
+                    <i data-lucide="wallet"></i> Transaksi Keuangan
                 </a>
                 <a href="{{ route('admin.kategori-keuangan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.kategori-keuangan.*') ? 'active' : '' }}">
@@ -146,10 +144,6 @@
                 <a href="{{ route('jemaat.sakramen.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.sakramen.*') ? 'active' : '' }}">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
-                </a>
-                <a href="{{ route('jemaat.event.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('jemaat.event.*') ? 'active' : '' }}">
-                    <i data-lucide="calendar-check"></i> Kegiatan & Event
                 </a>
                 <a href="{{ route('jemaat.permohonan-doa.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.permohonan-doa.*') ? 'active' : '' }}">

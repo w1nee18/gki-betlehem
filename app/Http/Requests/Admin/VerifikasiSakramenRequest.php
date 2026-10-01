@@ -18,6 +18,7 @@ class VerifikasiSakramenRequest extends FormRequest
             'catatan_verifikasi'  => 'nullable|string|max:500',
             'tanggal_pelaksanaan' => 'nullable|date',
             'tempat'              => 'nullable|string|max:150',
+            'nomor_sertifikat'    => 'nullable|string|max:100',
         ];
     }
 

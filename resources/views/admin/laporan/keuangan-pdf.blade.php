@@ -150,7 +150,7 @@
         </table>
         <div class="divider-line"></div>
 
-        <div class="report-title">LAPORAN REKAPITULASI KEUANGAN KAS GEREJA</div>
+        <div class="report-title">LAPORAN REKAPITULASI KEUANGAN GEREJA</div>
         <div class="report-periode">{{ $periodeLabel }}</div>
 
         {{-- KARTU RINGKASAN --}}
@@ -169,7 +169,7 @@
                     </div>
                 </td>
                 <td style="width: 33.34%; background: #f8fafc;">
-                    <div style="color: #334155; font-weight: bold;">SALDO KAS (SURPLUS/DEFISIT):</div>
+                    <div style="color: #334155; font-weight: bold;">SALDO (SURPLUS/DEFISIT):</div>
                     <div style="font-size: 11px; font-weight: bold; color: {{ $saldo >= 0 ? '#8C643E' : '#dc2626' }}; margin-top: 3px;">
                         Rp {{ number_format($saldo, 0, ',', '.') }}
                     </div>
@@ -177,39 +177,8 @@
             </tr>
         </table>
 
-        {{-- RINCIAN PER KATEGORI --}}
-        <div class="section-heading">I. Rekapitulasi Berdasarkan Pos Kategori</div>
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th style="width: 30px; text-align: center;">No</th>
-                    <th style="width: 90px; text-align: center;">Jenis Pos</th>
-                    <th>Nama Pos Kategori</th>
-                    <th style="width: 130px; text-align: right;">Total Nominal</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($breakdownKategori as $idx => $bk)
-                    <tr>
-                        <td style="text-align: center;">{{ $idx + 1 }}</td>
-                        <td style="text-align: center; font-weight: bold; color: {{ $bk->jenis_transaksi == 'Pemasukan' ? '#15803d' : '#b91c1c' }};">
-                            {{ $bk->jenis_transaksi }}
-                        </td>
-                        <td>{{ $bk->kategoriKeuangan->nama_kategori ?? '-' }}</td>
-                        <td style="text-align: right; font-weight: bold;">
-                            Rp {{ number_format($bk->total, 0, ',', '.') }}
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="4" style="text-align: center; color: #94a3b8; padding: 10px;">Tidak ada transaksi per pos pada periode ini.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-
-        {{-- MUTASI TRANSAKSI RINCI --}}
-        <div class="section-heading">II. Buku Mutasi Transaksi Kas</div>
+        {{-- DAFTAR TRANSAKSI --}}
+        <div class="section-heading">Daftar Transaksi Keuangan</div>
         <table class="data-table">
             <thead>
                 <tr>
@@ -237,7 +206,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" style="text-align: center; color: #94a3b8; padding: 10px;">Tidak ada transaksi keuangan pada periode ini.</td>
+                        <td colspan="6" style="text-align: center; color: #94a3b8; padding: 10px;">Tidak ada transaksi pada periode ini.</td>
                     </tr>
                 @endforelse
             </tbody>

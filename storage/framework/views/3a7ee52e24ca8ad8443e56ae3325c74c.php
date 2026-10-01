@@ -25,10 +25,12 @@
         </div>
 
         <nav class="admin-nav">
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::user()->role->nama_role !== 'Bendahara'): ?>
             <a href="<?php echo e(route('admin.dashboard')); ?>" wire:navigate
                 class="admin-menu-link <?php echo e(request()->routeIs('admin.dashboard') ? 'active' : ''); ?>">
                 <i data-lucide="layout-dashboard"></i> Dashboard
             </a>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
             
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::user()->role->nama_role === 'Admin'): ?>
@@ -40,16 +42,6 @@
                 <a href="<?php echo e(route('admin.role.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.role.*') ? 'active' : ''); ?>">
                     <i data-lucide="shield"></i> Role Akses
-                </a>
-
-                <div class="nav-label">Inventaris Gereja</div>
-                <a href="<?php echo e(route('admin.inventaris.index')); ?>" wire:navigate
-                    class="admin-menu-link <?php echo e(request()->routeIs('admin.inventaris.*') ? 'active' : ''); ?>">
-                    <i data-lucide="package"></i> Data Inventaris
-                </a>
-                <a href="<?php echo e(route('admin.kategori-inventaris.index')); ?>" wire:navigate
-                    class="admin-menu-link <?php echo e(request()->routeIs('admin.kategori-inventaris.*') ? 'active' : ''); ?>">
-                    <i data-lucide="boxes"></i> Kategori Inventaris
                 </a>
             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
@@ -85,14 +77,20 @@
                     <i data-lucide="user-check"></i> Data Jemaat
                 </a>
 
+                <div class="nav-label">Inventaris Gereja</div>
+                <a href="<?php echo e(route('admin.inventaris.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.inventaris.*') ? 'active' : ''); ?>">
+                    <i data-lucide="package"></i> Data Inventaris
+                </a>
+                <a href="<?php echo e(route('admin.kategori-inventaris.index')); ?>" wire:navigate
+                    class="admin-menu-link <?php echo e(request()->routeIs('admin.kategori-inventaris.*') ? 'active' : ''); ?>">
+                    <i data-lucide="boxes"></i> Kategori Inventaris
+                </a>
+
                 <div class="nav-label">Pelayanan & Kegiatan</div>
                 <a href="<?php echo e(route('admin.pengajuan-sakramen.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.pengajuan-sakramen.*') ? 'active' : ''); ?>">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
-                </a>
-                <a href="<?php echo e(route('admin.event.index')); ?>" wire:navigate
-                    class="admin-menu-link <?php echo e(request()->routeIs('admin.event.*') ? 'active' : ''); ?>">
-                    <i data-lucide="calendar-check"></i> Kegiatan & Event
                 </a>
                 <a href="<?php echo e(route('admin.permohonan-doa.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.permohonan-doa.*') ? 'active' : ''); ?>">
@@ -125,7 +123,7 @@
                 <div class="nav-label">Keuangan Gereja</div>
                 <a href="<?php echo e(route('admin.keuangan.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.keuangan.*') ? 'active' : ''); ?>">
-                    <i data-lucide="wallet"></i> Transaksi Kas
+                    <i data-lucide="wallet"></i> Transaksi Keuangan
                 </a>
                 <a href="<?php echo e(route('admin.kategori-keuangan.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.kategori-keuangan.*') ? 'active' : ''); ?>">
@@ -147,10 +145,6 @@
                 <a href="<?php echo e(route('jemaat.sakramen.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('jemaat.sakramen.*') ? 'active' : ''); ?>">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
-                </a>
-                <a href="<?php echo e(route('jemaat.event.index')); ?>" wire:navigate
-                    class="admin-menu-link <?php echo e(request()->routeIs('jemaat.event.*') ? 'active' : ''); ?>">
-                    <i data-lucide="calendar-check"></i> Kegiatan & Event
                 </a>
                 <a href="<?php echo e(route('jemaat.permohonan-doa.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('jemaat.permohonan-doa.*') ? 'active' : ''); ?>">

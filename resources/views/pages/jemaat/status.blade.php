@@ -91,7 +91,7 @@
                     </h4>
                     <p style="margin: 0; font-size: 0.86rem; color: #78350f; line-height: 1.5;">
                         Data pendaftaran Anda telah kami terima dan sedang dalam proses peninjauan oleh Sekretaris Jemaat GKI Betlehem DOK II Jayapura. 
-                        Setelah disetujui, Anda dapat menggunakan seluruh layanan jemaat seperti pengajuan sakramen, pendaftaran event, dan pokok doa.
+                        Setelah disetujui, Anda dapat menggunakan seluruh layanan jemaat seperti pengajuan sakramen dan permohonan doa.
                     </p>
                 </div>
             @elseif($status === 'Aktif')
