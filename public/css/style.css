@@ -4586,3 +4586,511 @@ body.login-page * {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==============================================================
+   BESPOKE EDITORIAL SECTION: WARTA MINGGUAN & AGENDA PELAYANAN
+   ============================================================== */
+
+.warta-agenda-section {
+    padding: 5rem 0;
+    background: linear-gradient(180deg, #FBF9F6 0%, #FFFFFF 100%);
+    position: relative;
+}
+
+.warta-agenda-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3rem auto;
+}
+
+.warta-agenda-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: rgba(150, 104, 56, 0.08);
+    border: 1px solid rgba(150, 104, 56, 0.2);
+    color: #8C643E;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+}
+
+.warta-agenda-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.5px;
+    font-family: var(--font-heading);
+}
+
+.warta-agenda-subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0 auto;
+}
+
+.warta-agenda-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.25rem;
+    align-items: stretch;
+}
+
+@media (max-width: 992px) {
+    .warta-agenda-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* ===== LEFT COLUMN: AGENDA KEGIATAN ===== */
+.agenda-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.agenda-column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(150, 104, 56, 0.12);
+}
+
+.agenda-column-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--font-heading);
+}
+
+.agenda-column-title i {
+    color: #8C643E;
+    font-size: 1.1rem;
+}
+
+.agenda-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    flex: 1;
+}
+
+/* Event Item Card */
+.agenda-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(150, 104, 56, 0.14);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    gap: 1.25rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.agenda-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #8C643E;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.agenda-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(150, 104, 56, 0.1);
+    border-color: rgba(150, 104, 56, 0.3);
+}
+
+.agenda-card:hover::before {
+    opacity: 1;
+}
+
+/* Calendar Date Capsule */
+.agenda-date-capsule {
+    width: 70px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(150, 104, 56, 0.22);
+    box-shadow: 0 3px 8px rgba(150, 104, 56, 0.08);
+    height: fit-content;
+}
+
+.agenda-date-month {
+    background: #8C643E;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    padding: 4px 0;
+}
+
+.agenda-date-day {
+    background: #fdfaf7;
+    color: #1e293b;
+    font-size: 1.55rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 6px 0 8px 0;
+    line-height: 1;
+}
+
+/* Agenda Content */
+.agenda-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.agenda-meta-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.agenda-category-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #8C643E;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.agenda-status-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.agenda-status-badge.open {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.agenda-status-badge.closed {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.agenda-status-badge.done {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.agenda-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 6px 0;
+    line-height: 1.35;
+}
+
+.agenda-details-bar {
+    display: flex;
+    gap: 14px;
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.agenda-details-bar span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.agenda-details-bar i {
+    color: #8C643E;
+}
+
+.agenda-excerpt {
+    font-size: 0.84rem;
+    color: #475569;
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.agenda-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(0, 0, 0, 0.06);
+    flex-wrap: wrap;
+}
+
+.agenda-link-poster {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+}
+
+.agenda-link-poster:hover {
+    color: #8C643E;
+}
+
+.agenda-link-register {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #8C643E;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(150, 104, 56, 0.08);
+    transition: all 0.2s;
+}
+
+.agenda-link-register:hover {
+    background: #8C643E;
+    color: #ffffff;
+}
+
+.btn-browse-agenda {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1.5px solid #8C643E;
+    color: #8C643E;
+    background: transparent;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    margin-top: 1.25rem;
+    width: fit-content;
+}
+
+.btn-browse-agenda:hover {
+    background: #8C643E;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(140, 100, 62, 0.25);
+    transform: translateY(-2px);
+}
+
+/* ===== RIGHT COLUMN: WARTA JEMAAT EDITORIAL SHOWCASE ===== */
+.warta-showcase-card {
+    background: linear-gradient(160deg, #FFFFFF 0%, #FAF6F0 100%);
+    border-radius: 20px;
+    border: 1.5px solid rgba(150, 104, 56, 0.22);
+    box-shadow: 0 10px 30px rgba(150, 104, 56, 0.08);
+    padding: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.warta-showcase-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(150, 104, 56, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.warta-top-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.warta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: #8C643E;
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.warta-date-stamp {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Document Mockup Box inside Warta Card */
+.warta-document-mockup {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid rgba(150, 104, 56, 0.18);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    padding: 1.4rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.warta-showcase-card:hover .warta-document-mockup {
+    transform: scale(1.01);
+}
+
+.warta-doc-icon {
+    width: 58px;
+    height: 72px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #8C643E 0%, #6d4a2a 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(140, 100, 62, 0.3);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.warta-doc-icon i {
+    font-size: 1.6rem;
+}
+
+.warta-doc-icon span {
+    font-size: 0.65rem;
+    font-weight: 800;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+}
+
+.warta-doc-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.warta-doc-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+    line-height: 1.35;
+}
+
+.warta-doc-subtitle {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.warta-editorial-blurb {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #475569;
+    background: rgba(255, 255, 255, 0.7);
+    border-left: 3px solid #8C643E;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.75rem;
+}
+
+/* Warta CTA Buttons */
+.warta-actions-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.warta-btn-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #8C643E;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 13px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(140, 100, 62, 0.28);
+    transition: all 0.25s ease;
+}
+
+.warta-btn-main:hover {
+    background: #734A23;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(140, 100, 62, 0.35);
+    color: #ffffff;
+}
+
+.warta-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #8C643E;
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.warta-btn-secondary:hover {
+    color: #734A23;
+    text-decoration: underline;
+}

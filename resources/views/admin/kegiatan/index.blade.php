@@ -6,10 +6,10 @@
         <h2 class="page-greeting" style="margin-bottom: 4px;">Kegiatan Gereja</h2>
         <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Kelola kegiatan gereja dan pendaftaran peserta</p>
     </div>
-    <a href="{{ route('admin.kegiatan.create') }}"
-        style="padding: 10px 20px; background: #8C643E; color: #fff; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+    <button type="button" class="btn-admin-primary" onclick="openModal('modalTambahKegiatan')"
+        style="padding: 10px 20px; background: #8C643E; color: #fff; border-radius: 8px; border: none; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background 0.2s;">
         <i class="fas fa-plus"></i> Tambah Kegiatan
-    </a>
+    </button>
 </div>
 
 {{-- Ringkasan --}}
@@ -48,7 +48,7 @@
     </form>
 </div>
 
-{{-- Tabel --}}
+{{-- Tabel Kegiatan --}}
 <div class="admin-card">
     <div class="table-responsive">
         <table class="admin-table">
@@ -91,9 +91,11 @@
                         </td>
                         <td class="action-cell" style="text-align: center;">
                             <a href="{{ route('admin.kegiatan.show', $item) }}" class="btn-sm btn-edit" title="Detail & Peserta"><i class="fas fa-eye"></i></a>
-                            <a href="{{ route('admin.kegiatan.edit', $item) }}" class="btn-sm btn-edit" title="Edit"><i class="fas fa-edit"></i></a>
+                            <button type="button" class="btn-sm btn-edit" title="Edit" onclick="openModal('modalEditKegiatan{{ $item->id }}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
                             <form action="{{ route('admin.kegiatan.destroy', $item) }}" method="POST" style="display: inline;"
-                                onsubmit="return confirm('Yakin ingin menghapus kegiatan ini?')">
+                                onsubmit="return confirmDeleteKegiatan(event, this, '{{ addslashes($item->nama_kegiatan) }}')">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn-sm btn-hapus" title="Hapus"><i class="fas fa-trash"></i></button>
                             </form>
@@ -115,4 +117,187 @@
         <div class="pagination-wrapper" style="padding: 16px;">{{ $kegiatanList->links() }}</div>
     @endif
 </div>
+
+{{-- ===== MODAL TAMBAH KEGIATAN ===== --}}
+<x-modal id="modalTambahKegiatan" title="Tambah Kegiatan Baru" maxWidth="680px">
+    <form action="{{ route('admin.kegiatan.store') }}" method="POST" enctype="multipart/form-data" id="formTambahKegiatan">
+        @csrf
+        <div class="modal-body">
+            <div class="form-group" style="margin-bottom: 14px;">
+                <label>Nama Kegiatan <span class="required">*</span></label>
+                <input type="text" name="nama_kegiatan" class="form-control" value="{{ old('nama_kegiatan') }}" required placeholder="Contoh: Retret Pemuda 2026">
+                @error('nama_kegiatan') <span class="form-error">{{ $message }}</span> @enderror
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+                <label>Deskripsi</label>
+                <textarea name="deskripsi" class="form-control" rows="3" placeholder="Informasi detail mengenai kegiatan ini...">{{ old('deskripsi') }}</textarea>
+                @error('deskripsi') <span class="form-error">{{ $message }}</span> @enderror
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tanggal Mulai <span class="required">*</span></label>
+                    <input type="date" name="tanggal_mulai" class="form-control" value="{{ old('tanggal_mulai') }}" required>
+                    @error('tanggal_mulai') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Selesai</label>
+                    <input type="date" name="tanggal_selesai" class="form-control" value="{{ old('tanggal_selesai') }}">
+                    @error('tanggal_selesai') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tempat / Lokasi</label>
+                    <input type="text" name="tempat" class="form-control" value="{{ old('tempat') }}" placeholder="Lokasi kegiatan...">
+                    @error('tempat') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+                <div class="form-group">
+                    <label>Kuota Peserta</label>
+                    <input type="number" name="kuota" class="form-control" value="{{ old('kuota') }}" min="1" placeholder="Kosongkan jika tanpa batas">
+                    @error('kuota') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Status <span class="required">*</span></label>
+                    <select name="status" class="form-control" required>
+                        <option value="Pendaftaran Dibuka" {{ old('status', 'Pendaftaran Dibuka') == 'Pendaftaran Dibuka' ? 'selected' : '' }}>Pendaftaran Dibuka</option>
+                        <option value="Ditutup" {{ old('status') == 'Ditutup' ? 'selected' : '' }}>Ditutup</option>
+                        <option value="Selesai" {{ old('status') == 'Selesai' ? 'selected' : '' }}>Selesai</option>
+                    </select>
+                    @error('status') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+                <div class="form-group">
+                    <label>Poster / Gambar Kegiatan</label>
+                    <input type="file" name="poster" class="form-control" accept="image/*">
+                    <small style="color: #64748b; font-size: 0.75rem;">Format JPG/PNG, Maksimal 2MB</small>
+                    @error('poster') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-admin-secondary" onclick="closeModal('modalTambahKegiatan')">
+                <i class="fas fa-times"></i> Batal
+            </button>
+            <button type="submit" class="btn-admin-primary">
+                <i class="fas fa-save"></i> Simpan Kegiatan
+            </button>
+        </div>
+    </form>
+</x-modal>
+
+{{-- ===== MODAL EDIT KEGIATAN UNTUK SETIAP ITEM ===== --}}
+@foreach($kegiatanList as $item)
+    <x-modal id="modalEditKegiatan{{ $item->id }}" title="Edit Kegiatan: {{ $item->nama_kegiatan }}" maxWidth="680px">
+        <form action="{{ route('admin.kegiatan.update', $item) }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+            <div class="modal-body">
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Nama Kegiatan <span class="required">*</span></label>
+                    <input type="text" name="nama_kegiatan" class="form-control" value="{{ old('nama_kegiatan', $item->nama_kegiatan) }}" required>
+                    @error('nama_kegiatan') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Deskripsi</label>
+                    <textarea name="deskripsi" class="form-control" rows="3">{{ old('deskripsi', $item->deskripsi) }}</textarea>
+                    @error('deskripsi') <span class="form-error">{{ $message }}</span> @enderror
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tanggal Mulai <span class="required">*</span></label>
+                        <input type="date" name="tanggal_mulai" class="form-control" value="{{ old('tanggal_mulai', $item->tanggal_mulai->format('Y-m-d')) }}" required>
+                        @error('tanggal_mulai') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Selesai</label>
+                        <input type="date" name="tanggal_selesai" class="form-control" value="{{ old('tanggal_selesai', $item->tanggal_selesai?->format('Y-m-d')) }}">
+                        @error('tanggal_selesai') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tempat / Lokasi</label>
+                        <input type="text" name="tempat" class="form-control" value="{{ old('tempat', $item->tempat) }}">
+                        @error('tempat') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="form-group">
+                        <label>Kuota Peserta</label>
+                        <input type="number" name="kuota" class="form-control" value="{{ old('kuota', $item->kuota) }}" min="1" placeholder="Kosongkan jika tanpa batas">
+                        @error('kuota') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status <span class="required">*</span></label>
+                        <select name="status" class="form-control" required>
+                            <option value="Pendaftaran Dibuka" {{ old('status', $item->status) == 'Pendaftaran Dibuka' ? 'selected' : '' }}>Pendaftaran Dibuka</option>
+                            <option value="Ditutup" {{ old('status', $item->status) == 'Ditutup' ? 'selected' : '' }}>Ditutup</option>
+                            <option value="Selesai" {{ old('status', $item->status) == 'Selesai' ? 'selected' : '' }}>Selesai</option>
+                        </select>
+                        @error('status') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="form-group">
+                        <label>Poster / Gambar Kegiatan</label>
+                        <input type="file" name="poster" class="form-control" accept="image/*">
+                        @if($item->poster)
+                            <small style="color: #64748b; font-size: 0.78rem; display: block; margin-top: 4px;">
+                                Poster saat ini: <a href="{{ asset('storage/' . $item->poster) }}" target="_blank" style="color: #8C643E; font-weight: 600;">Lihat Poster</a> (Upload baru untuk mengganti)
+                            </small>
+                        @endif
+                        @error('poster') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-admin-secondary" onclick="closeModal('modalEditKegiatan{{ $item->id }}')">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button type="submit" class="btn-admin-primary">
+                    <i class="fas fa-save"></i> Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </x-modal>
+@endforeach
+
+@push('scripts')
+<script>
+    function confirmDeleteKegiatan(e, form, name) {
+        e.preventDefault();
+        Swal.fire({
+            title: 'Hapus Kegiatan?',
+            text: 'Kegiatan "' + name + '" akan dihapus secara permanen beserta data pendaftarannya.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#6b7280',
+            confirmButtonText: '<i class="fas fa-trash"></i> Ya, Hapus!',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+        return false;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        @if($errors->any())
+            openModal('modalTambahKegiatan');
+        @endif
+    });
+</script>
+@endpush
 @endsection

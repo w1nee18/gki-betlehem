@@ -66,6 +66,7 @@ Route::prefix('informations')->name('informations.')->group(function () {
     Route::get('/news', [InformationController::class, 'news'])->name('news');
     Route::get('/news/{id}', [InformationController::class, 'showNews'])->name('news.show');
 
+    Route::get('/kegiatan', [InformationController::class, 'kegiatan'])->name('kegiatan');
 });
 
 // Downloads

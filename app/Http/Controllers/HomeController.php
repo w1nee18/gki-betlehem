@@ -18,10 +18,9 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        $latestKegiatan = Konten::where('jenis_konten', 'Kegiatan')
-            ->where('status', 'publish')
-            ->orderBy('tanggal_konten', 'desc')
-            ->take(2)
+        // Ambil langsung dari tabel kegiatan (single source of truth kegiatan gereja)
+        $latestKegiatan = Kegiatan::orderBy('tanggal_mulai', 'desc')
+            ->take(3)
             ->get();
 
         $latestWarta = Konten::where('jenis_konten', 'Warta Jemaat')
@@ -29,14 +28,7 @@ class HomeController extends Controller
             ->orderBy('tanggal_konten', 'desc')
             ->first();
 
-        // Kegiatan gereja yang sedang dibuka
-        $upcomingKegiatan = Kegiatan::where('status', 'Dibuka')
-            ->where('tanggal_mulai', '>=', now()->toDateString())
-            ->orderBy('tanggal_mulai', 'asc')
-            ->take(3)
-            ->get();
-
-        return view('pages.home.index', compact('latestNews', 'latestKegiatan', 'latestWarta', 'upcomingKegiatan'));
+        return view('pages.home.index', compact('latestNews', 'latestKegiatan', 'latestWarta'));
     }
 }
 

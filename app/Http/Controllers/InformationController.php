@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kebaktian;
+use App\Models\Kegiatan;
 use App\Models\Konten;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class InformationController extends Controller
@@ -58,6 +60,32 @@ class InformationController extends Controller
         }
 
         return view('pages.informations.news.show', compact('news'));
+    }
+
+    public function kegiatan(Request $request): View
+    {
+        $status = $request->query('status');
+        $search = $request->query('q');
+
+        $query = Kegiatan::withCount(['pendaftaran' => function ($q) {
+            $q->where('status', 'Terdaftar');
+        }]);
+
+        if ($status && in_array($status, ['Pendaftaran Dibuka', 'Selesai', 'Ditutup'])) {
+            $query->where('status', $status);
+        }
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_kegiatan', 'like', "%{$search}%")
+                  ->orWhere('tempat', 'like', "%{$search}%")
+                  ->orWhere('deskripsi', 'like', "%{$search}%");
+            });
+        }
+
+        $kegiatanList = $query->orderBy('tanggal_mulai', 'desc')->paginate(9)->withQueryString();
+
+        return view('pages.informations.kegiatan', compact('kegiatanList', 'status', 'search'));
     }
 }
 

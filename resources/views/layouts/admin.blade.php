@@ -209,10 +209,10 @@
             Swal.fire({
                 icon: 'success',
                 title: 'Berhasil!',
-                text: '{{ session('success') }}',
+                html: {!! json_encode(html_entity_decode(session('success'), ENT_QUOTES, 'UTF-8')) !!},
                 confirmButtonColor: '#8C643E',
                 confirmButtonText: 'OK',
-                timer: 3000,
+                timer: 4000,
                 timerProgressBar: true,
             });
         @endif
@@ -220,7 +220,23 @@
             Swal.fire({
                 icon: 'error',
                 title: 'Gagal!',
-                text: '{{ session('error') }}',
+                html: {!! json_encode(html_entity_decode(session('error'), ENT_QUOTES, 'UTF-8')) !!},
+                confirmButtonColor: '#8C643E',
+            });
+        @endif
+        @if(session('warning'))
+            Swal.fire({
+                icon: 'warning',
+                title: 'Peringatan',
+                html: {!! json_encode(html_entity_decode(session('warning'), ENT_QUOTES, 'UTF-8')) !!},
+                confirmButtonColor: '#8C643E',
+            });
+        @endif
+        @if(session('info'))
+            Swal.fire({
+                icon: 'info',
+                title: 'Informasi',
+                html: {!! json_encode(html_entity_decode(session('info'), ENT_QUOTES, 'UTF-8')) !!},
                 confirmButtonColor: '#8C643E',
             });
         @endif

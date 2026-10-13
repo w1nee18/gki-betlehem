@@ -7,6 +7,14 @@ if (!window.adminLayoutInitialized) {
         }
     };
 
+    window.toggleNotifDropdown = function (e) {
+        if (e) e.stopPropagation();
+        const menu = document.getElementById('notifDropdownMenu');
+        const profileDropdown = document.getElementById('profileDropdown');
+        if (profileDropdown) profileDropdown.classList.remove('show');
+        if (menu) menu.classList.toggle('show');
+    };
+
     window.confirmDelete = function (form) {
         Swal.fire({
             title: 'Yakin ingin menghapus?',
@@ -70,10 +78,12 @@ if (!window.adminLayoutInitialized) {
         }
     });
 
-    // Close profile dropdown when clicking outside
+    // Close dropdowns when clicking outside
     window.addEventListener('click', () => {
         const profileDropdown = document.getElementById('profileDropdown');
         if (profileDropdown) profileDropdown.classList.remove('show');
+        const notifMenu = document.querySelector('.notif-dropdown-menu');
+        if (notifMenu) notifMenu.classList.remove('show');
     });
 
     window.adminLayoutInitialized = true;
@@ -87,6 +97,8 @@ function initAdminLayout() {
     const closeBtn = document.getElementById('closeSidebarBtn');
     const profileBtn = document.getElementById('profileBtn');
     const profileDropdown = document.getElementById('profileDropdown');
+    const notifBtn = document.querySelector('.notification-btn');
+    const notifMenu = document.querySelector('.notif-dropdown-menu');
 
     function toggleSidebar() {
         if (window.innerWidth <= 768) {
@@ -114,6 +126,7 @@ function initAdminLayout() {
         profileBtn.parentNode.replaceChild(newProfile, profileBtn);
         newProfile.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (notifMenu) notifMenu.classList.remove('show');
             profileDropdown.classList.toggle('show');
         });
     }

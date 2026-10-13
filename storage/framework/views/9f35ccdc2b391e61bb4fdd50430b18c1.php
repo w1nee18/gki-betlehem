@@ -53,64 +53,169 @@
         </div>
     </section>
 
-    <!-- Warta & Kegiatan Section -->
-    <section class="section">
+    <!-- Warta & Agenda Pelayanan Section -->
+    <section class="warta-agenda-section">
         <div class="container">
-            <h2 class="section-title">Warta &amp; Kegiatan</h2>
-            <div class="grid-cols-2">
-                <div class="event-list">
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $latestKegiatan; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kegiatan): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-                        <div class="event-item">
-                            <div class="event-date">
-                                <span
-                                    class="date-day"><?php echo e(\Carbon\Carbon::parse($kegiatan->tanggal_konten)->format('d')); ?></span>
-                                <span
-                                    class="date-month"><?php echo e(\Carbon\Carbon::parse($kegiatan->tanggal_konten)->translatedFormat('M')); ?></span>
-                            </div>
-                            <div class="event-details">
-                                <span class="event-category-label">Kegiatan</span>
-                                <h3 class="event-title-sm"><?php echo e($kegiatan->judul_konten); ?></h3>
-                                <?php $deskripsi = strip_tags($kegiatan->deskripsi); ?>
-                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(strlen($deskripsi) > 100): ?>
-                                    <div class="event-desc-wrapper">
-                                        <p class="event-text-no-margin event-desc-short"><?php echo e(Str::limit($deskripsi, 100)); ?></p>
-                                        <p class="event-text-no-margin event-desc-full" style="display:none;"><?php echo e($deskripsi); ?></p>
-                                        <button class="event-toggle-btn" onclick="toggleDesc(this)">Selengkapnya ▾</button>
+            <div class="warta-agenda-header">
+                <div class="warta-agenda-badge">
+                    <i class="fas fa-church"></i> Kabar &amp; Persekutuan
+                </div>
+                <h2 class="warta-agenda-title">Warta Jemaat &amp; Agenda Pelayanan</h2>
+                <p class="warta-agenda-subtitle">
+                    Tetap terhubung dengan warta persekutuan jemaat serta ikuti rangkaian agenda pelayanan dan pembinaan iman di GKI Betlehem RSUD DOK II Jayapura.
+                </p>
+            </div>
+
+            <div class="warta-agenda-grid">
+                <!-- Kolom Kiri: Agenda & Kegiatan Gereja -->
+                <div class="agenda-column">
+                    <div class="agenda-column-header">
+                        <h3 class="agenda-column-title">
+                            <i class="fas fa-calendar-check"></i> Kegiatan &amp; Agenda Gereja
+                        </h3>
+                    </div>
+
+                    <div class="agenda-list">
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__empty_1 = true; $__currentLoopData = $latestKegiatan; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kegiatan): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+                            <div class="agenda-card">
+                                <div class="agenda-date-capsule">
+                                    <div class="agenda-date-month">
+                                        <?php echo e(\Carbon\Carbon::parse($kegiatan->tanggal_mulai)->translatedFormat('M')); ?>
+
                                     </div>
-                                <?php else: ?>
-                                    <p class="event-text-no-margin"><?php echo e($deskripsi); ?></p>
-                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($kegiatan->dokumen): ?>
-                                    <a href="<?php echo e(asset('storage/' . $kegiatan->dokumen)); ?>" target="_blank"
-                                        class="event-attachment-link">📎 Lihat Detail / Lampiran</a>
-                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                    <div class="agenda-date-day">
+                                        <?php echo e(\Carbon\Carbon::parse($kegiatan->tanggal_mulai)->format('d')); ?>
+
+                                    </div>
+                                </div>
+
+                                <div class="agenda-content">
+                                    <div class="agenda-meta-top">
+                                        <span class="agenda-category-tag">Kegiatan Jemaat</span>
+                                        <span class="agenda-status-badge <?php echo e($kegiatan->status === 'Pendaftaran Dibuka' ? 'open' : ($kegiatan->status === 'Ditutup' ? 'closed' : 'done')); ?>">
+                                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($kegiatan->status === 'Pendaftaran Dibuka'): ?>
+                                                <i class="fas fa-circle" style="font-size: 6px;"></i>
+                                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                            <?php echo e($kegiatan->status); ?>
+
+                                        </span>
+                                    </div>
+
+                                    <h4 class="agenda-title"><?php echo e($kegiatan->nama_kegiatan); ?></h4>
+
+                                    <div class="agenda-details-bar">
+                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($kegiatan->tempat): ?>
+                                            <span><i class="fas fa-map-marker-alt"></i> <?php echo e($kegiatan->tempat); ?></span>
+                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($kegiatan->tanggal_selesai && $kegiatan->tanggal_selesai != $kegiatan->tanggal_mulai): ?>
+                                            <span><i class="fas fa-calendar-alt"></i> s/d <?php echo e(\Carbon\Carbon::parse($kegiatan->tanggal_selesai)->translatedFormat('d M Y')); ?></span>
+                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($kegiatan->kuota): ?>
+                                            <span><i class="fas fa-users"></i> Kuota: <?php echo e($kegiatan->kuota); ?> peserta</span>
+                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                    </div>
+
+                                    <?php $deskripsi = strip_tags($kegiatan->deskripsi ?? ''); ?>
+                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($deskripsi): ?>
+                                        <p class="agenda-excerpt"><?php echo e(Str::limit($deskripsi, 110)); ?></p>
+                                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+                                    <div class="agenda-actions">
+                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($kegiatan->poster): ?>
+                                            <a href="<?php echo e(asset('storage/' . $kegiatan->poster)); ?>" target="_blank" class="agenda-link-poster">
+                                                <i class="fas fa-image"></i> Lihat Poster
+                                            </a>
+                                        <?php else: ?>
+                                            <span></span>
+                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+                                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($kegiatan->status === 'Pendaftaran Dibuka'): ?>
+                                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->guard()->check()): ?>
+                                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->user()->role && auth()->user()->role->nama_role === 'Jemaat'): ?>
+                                                    <a href="<?php echo e(route('jemaat.kegiatan.index')); ?>" class="agenda-link-register">
+                                                        Daftar Kegiatan &rarr;
+                                                    </a>
+                                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                            <?php else: ?>
+                                                <a href="<?php echo e(route('login')); ?>" class="agenda-link-register">
+                                                    Masuk &amp; Daftar &rarr;
+                                                </a>
+                                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
-                        <div
-                            style="padding: 2rem; text-align: center; background: var(--bg-light); border-radius: 12px; height: 100%; display: flex; align-items: center; justify-content: center;">
-                            <p style="color: var(--text-muted);">Belum ada kegiatan terbaru.</p>
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
+                            <div style="padding: 3rem 2rem; text-align: center; background: #fff; border-radius: 16px; border: 1px dashed rgba(150, 104, 56, 0.2);">
+                                <i class="fas fa-calendar-times" style="font-size: 2.2rem; color: #cbd5e1; margin-bottom: 0.75rem; display: block;"></i>
+                                <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Belum ada agenda kegiatan gereja terbaru.</p>
+                            </div>
+                        <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    </div>
+
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($latestKegiatan->isNotEmpty()): ?>
+                        <div style="margin-top: 1rem;">
+                            <a href="<?php echo e(route('informations.kegiatan')); ?>" class="btn-browse-agenda">
+                                <span>Jelajahi Semua Agenda Gereja</span> <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </div>
 
-                <div class="card warta-card">
-                    <div class="card-body warta-card-body">
-                        <h3 class="warta-card-title">Warta Jemaat Terbaru</h3>
+                <!-- Kolom Kanan: Warta Jemaat Editorial Showcase -->
+                <div class="warta-showcase-column">
+                    <div class="warta-showcase-card">
+                        <div class="warta-top-banner">
+                            <span class="warta-tag">
+                                <i class="fas fa-scroll"></i> Edisi Minggu Ini
+                            </span>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($latestWarta): ?>
+                                <div class="warta-date-stamp">
+                                    <i class="fas fa-clock"></i> <?php echo e(\Carbon\Carbon::parse($latestWarta->tanggal_konten)->translatedFormat('d M Y')); ?>
+
+                                </div>
+                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                        </div>
+
                         <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($latestWarta): ?>
-                            <p class="warta-card-text" style="margin-bottom: 1.5rem;">
-                                <?php echo e($latestWarta->judul_konten); ?> <br>
-                                <small>Dipublikasikan pada:
-                                    <?php echo e(\Carbon\Carbon::parse($latestWarta->tanggal_konten)->translatedFormat('d M Y')); ?></small>
-                            </p>
-                            <div>
-                                <a href="<?php echo e(asset('storage/' . $latestWarta->dokumen)); ?>" target="_blank"
-                                    class="btn btn-warta">Download Warta</a>
+                            <div class="warta-document-mockup">
+                                <div class="warta-doc-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>PDF</span>
+                                </div>
+                                <div class="warta-doc-info">
+                                    <h4 class="warta-doc-title"><?php echo e($latestWarta->judul_konten); ?></h4>
+                                    <p class="warta-doc-subtitle">
+                                        Publikasi Resmi Sekretariat GKI Betlehem
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="warta-editorial-blurb">
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($latestWarta->deskripsi): ?>
+                                    <?php echo e(Str::limit(strip_tags($latestWarta->deskripsi), 140)); ?>
+
+                                <?php else: ?>
+                                    Warta jemaat memuat panduan tata ibadah mingguan, pengumuman pelayanan majelis jemaat, pokok doa syafaat, serta laporan keuangan dan persembahan sepekan.
+                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                            </div>
+
+                            <div class="warta-actions-row">
+                                <a href="<?php echo e(asset('storage/' . $latestWarta->dokumen)); ?>" target="_blank" class="warta-btn-main">
+                                    <i class="fas fa-download"></i> Unduh Warta Jemaat (PDF)
+                                </a>
+                                <a href="<?php echo e(route('downloads.news')); ?>" class="warta-btn-secondary">
+                                    <i class="fas fa-archive"></i> Buka Arsip Warta Jemaat &rarr;
+                                </a>
                             </div>
                         <?php else: ?>
-                            <p class="warta-card-text">
-                                Belum ada warta jemaat terbaru untuk diunduh.
-                            </p>
+                            <div style="padding: 3rem 1.5rem; text-align: center;">
+                                <i class="fas fa-newspaper" style="font-size: 2.5rem; color: #cbd5e1; margin-bottom: 0.75rem; display: block;"></i>
+                                <h4 style="font-size: 1.1rem; color: #334155; margin-bottom: 0.5rem;">Warta Belum Tersedia</h4>
+                                <p style="color: #64748b; font-size: 0.88rem; margin: 0;">
+                                    Warta jemaat mingguan terbaru belum dipublikasikan oleh sekretariat.
+                                </p>
+                            </div>
                         <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     </div>
                 </div>
@@ -192,60 +297,6 @@
         </div>
     </section>
 
-    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(isset($upcomingKegiatan) && $upcomingKegiatan->count() > 0): ?>
-    <!-- Agenda & Kegiatan Gereja -->
-    <section class="section" id="kegiatan-gereja" style="background: #FAF7F2; padding: 60px 0 80px; border-top: 1px solid #ebdccb;">
-        <div class="container" style="max-width: 1080px; margin: 0 auto; padding: 0 20px;">
-            <div style="text-align: center; margin-bottom: 36px;">
-                <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #966838; background: #eedfcb; padding: 5px 14px; border-radius: 9999px; margin-bottom: 12px;">
-                    Persekutuan & Pelayanan
-                </span>
-                <h2 style="font-family: var(--font-heading); font-size: 1.85rem; font-weight: 700; color: #1e293b; margin: 0 0 10px 0;">
-                    Agenda & Kegiatan Gereja
-                </h2>
-                <p style="color: #64748b; font-size: 0.95rem; max-width: 600px; margin: 0 auto;">
-                    Ikuti kegiatan persekutuan, pembinaan iman, dan pelayanan bersama jemaat GKI Betlehem.
-                </p>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $upcomingKegiatan; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kegiatan): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
-                    <div style="background: #ffffff; border-radius: 14px; padding: 24px; border: 1px solid #ebdccb; box-shadow: 0 4px 16px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px;">
-                                <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #966838; background: #eedfcb; padding: 4px 10px; border-radius: 6px;">
-                                    <?php echo e($kegiatan->kategori); ?>
-
-                                </span>
-                                <span style="font-size: 0.78rem; font-weight: 600; color: #059669; background: #d1fae5; padding: 4px 10px; border-radius: 6px;">
-                                    <?php echo e($kegiatan->status); ?>
-
-                                </span>
-                            </div>
-                            <h3 style="font-size: 1.1rem; font-weight: 700; color: #1e293b; margin: 0 0 10px 0; line-height: 1.4;">
-                                <?php echo e($kegiatan->nama_kegiatan); ?>
-
-                            </h3>
-                            <p style="color: #64748b; font-size: 0.88rem; line-height: 1.5; margin: 0 0 16px 0;">
-                                <?php echo e(Str::limit($kegiatan->deskripsi, 110)); ?>
-
-                            </p>
-                        </div>
-                        <div style="border-top: 1px solid #f1f5f9; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: #475569;">
-                            <div><i class="fas fa-calendar-alt" style="color: #966838; width: 18px;"></i> <?php echo e(\Carbon\Carbon::parse($kegiatan->tanggal_mulai)->format('d M Y')); ?></div>
-                            <div><i class="fas fa-map-marker-alt" style="color: #966838; width: 18px;"></i> <?php echo e($kegiatan->lokasi); ?></div>
-                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::check() && Auth::user()->role && Auth::user()->role->nama_role === 'Jemaat'): ?>
-                                <a href="<?php echo e(route('jemaat.kegiatan.index')); ?>" style="margin-top: 10px; text-align: center; background: #966838; color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.84rem;">
-                                    Daftar Kegiatan
-                                </a>
-                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-                        </div>
-                    </div>
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
-            </div>
-        </div>
-    </section>
-    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 <?php $__env->stopSection(); ?>
 
 <?php $__env->startPush('scripts'); ?>

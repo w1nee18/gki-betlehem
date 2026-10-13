@@ -59,6 +59,7 @@
                 </button>
                 <ul class="dropdown-menu" id="information">
                     <li><a href="<?php echo e(route('informations.news')); ?>" class="dropdown-link" wire:navigate>Berita</a></li>
+                    <li><a href="<?php echo e(route('informations.kegiatan')); ?>" class="dropdown-link" wire:navigate>Kegiatan Gereja</a></li>
                     <li><a href="<?php echo e(route('informations.schedule')); ?>" class="dropdown-link" wire:navigate>Jadwal Ibadah</a></li>
                     <li><a href="<?php echo e(route('informations.donation')); ?>" class="dropdown-link" wire:navigate>Persembahan & Donasi</a></li>
                 </ul>

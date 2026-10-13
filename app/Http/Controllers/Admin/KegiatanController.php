@@ -57,14 +57,14 @@ class KegiatanController extends Controller
         $kegiatan = Kegiatan::create($data);
 
         Auth::user()->notify(new AdminNotification(
-            title:   'Kegiatan Ditambahkan',
-            message: $kegiatan->nama_kegiatan . ' berhasil ditambahkan.',
-            icon:    '🎉',
+            title:   'Kegiatan Berhasil Ditambahkan',
+            message: 'Kegiatan "' . $kegiatan->nama_kegiatan . '" telah berhasil dibuat dan otomatis tampil di halaman depan serta portal jemaat.',
+            icon:    '📅',
             url:     route('admin.kegiatan.index'),
         ));
 
         return redirect()->route('admin.kegiatan.index')
-            ->with('success', 'Kegiatan berhasil ditambahkan.');
+            ->with('success', 'Kegiatan "' . $kegiatan->nama_kegiatan . '" berhasil ditambahkan dan langsung aktif di agenda gereja.');
     }
 
     public function show(Kegiatan $kegiatan)
@@ -96,12 +96,21 @@ class KegiatanController extends Controller
 
         $kegiatan->update($data);
 
+        Auth::user()->notify(new AdminNotification(
+            title:   'Kegiatan Diperbarui',
+            message: 'Informasi kegiatan "' . $kegiatan->nama_kegiatan . '" telah berhasil diperbarui.',
+            icon:    '✏️',
+            url:     route('admin.kegiatan.index'),
+        ));
+
         return redirect()->route('admin.kegiatan.index')
-            ->with('success', 'Kegiatan berhasil diperbarui.');
+            ->with('success', 'Kegiatan "' . $kegiatan->nama_kegiatan . '" berhasil diperbarui.');
     }
 
     public function destroy(Kegiatan $kegiatan)
     {
+        $namaKegiatan = $kegiatan->nama_kegiatan;
+
         if ($kegiatan->poster && Storage::disk('public')->exists($kegiatan->poster)) {
             Storage::disk('public')->delete($kegiatan->poster);
         }
@@ -109,6 +118,6 @@ class KegiatanController extends Controller
         $kegiatan->delete();
 
         return redirect()->route('admin.kegiatan.index')
-            ->with('success', 'Kegiatan berhasil dihapus.');
+            ->with('success', 'Kegiatan "' . $namaKegiatan . '" berhasil dihapus dari agenda.');
     }
 }
