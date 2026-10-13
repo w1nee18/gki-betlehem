@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #0b0b0b;
+            color: #ffffff;
+            font-family: "Segoe UI", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+        svg {
+            background-color: #0b0b0b;
+        }
+        text {
+            fill: #ffffff;
+            font-family: "Segoe UI", Arial, sans-serif;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+        .title {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .actor-label {
+            font-size: 13.5px;
+            font-weight: bold;
+        }
+        .usecase-text {
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .usecase-added {
+            stroke: #38bdf8;
+            stroke-width: 1.8;
+        }
+        .include-text {
+            font-size: 10.5px;
+            font-style: italic;
+            fill: #e2e8f0;
+        }
+        .line {
+            stroke: #cccccc;
+            stroke-width: 1.4;
+            fill: none;
+        }
+        .dash-line {
+            stroke: #cccccc;
+            stroke-width: 1.3;
+            stroke-dasharray: 4, 3;
+            fill: none;
+        }
+        .actor-shape {
+            stroke: #ffffff;
+            stroke-width: 1.8;
+            fill: none;
+        }
+        .oval {
+            fill: #0b0b0b;
+            stroke: #ffffff;
+            stroke-width: 1.5;
+        }
+        .boundary {
+            stroke: #ffffff;
+            stroke-width: 1.5;
+            fill: none;
+        }
+    </style>
+</head>
+<body>
+<svg width="1050" height="1160" viewBox="0 0 1050 1160" xmlns="http://www.w3.org/2000/svg">
+    <!-- DEFINITIONS (ARROWHEAD) -->
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#cccccc" />
+        </marker>
+    </defs>
+
+    <!-- SYSTEM BOUNDARY -->
+    <rect class="boundary" x="120" y="25" width="800" height="1105" />
+    <text class="title" x="520" y="50">Website Gereja Betlehem DOK II Jayapura</text>
+
+    <!-- ==================== ACTORS ==================== -->
+    <!-- 1. SEKRETARIS (x=55, y=210) -->
+    <g transform="translate(55, 210)">
+        <circle class="actor-shape" cx="0" cy="-22" r="10" />
+        <line class="actor-shape" x1="0" y1="-12" x2="0" y2="15" />
+        <line class="actor-shape" x1="-18" y1="-2" x2="18" y2="-2" />
+        <line class="actor-shape" x1="0" y1="15" x2="-14" y2="40" />
+        <line class="actor-shape" x1="0" y1="15" x2="14" y2="40" />
+        <text class="actor-label" x="0" y="58">Sekretaris</text>
+    </g>
+
+    <!-- 2. ADMIN (x=55, y=755) -->
+    <g transform="translate(55, 755)">
+        <circle class="actor-shape" cx="0" cy="-22" r="10" />
+        <line class="actor-shape" x1="0" y1="-12" x2="0" y2="15" />
+        <line class="actor-shape" x1="-18" y1="-2" x2="18" y2="-2" />
+        <line class="actor-shape" x1="0" y1="15" x2="-14" y2="40" />
+        <line class="actor-shape" x1="0" y1="15" x2="14" y2="40" />
+        <text class="actor-label" x="0" y="58">Admin</text>
+    </g>
+
+    <!-- 3. BENDAHARA (x=980, y=175) -->
+    <g transform="translate(980, 175)">
+        <circle class="actor-shape" cx="0" cy="-22" r="10" />
+        <line class="actor-shape" x1="0" y1="-12" x2="0" y2="15" />
+        <line class="actor-shape" x1="-18" y1="-2" x2="18" y2="-2" />
+        <line class="actor-shape" x1="0" y1="15" x2="-14" y2="40" />
+        <line class="actor-shape" x1="0" y1="15" x2="14" y2="40" />
+        <text class="actor-label" x="0" y="58">Bendahara</text>
+    </g>
+
+    <!-- 4. JEMAAT (x=980, y=560) -->
+    <g transform="translate(980, 560)">
+        <circle class="actor-shape" cx="0" cy="-22" r="10" />
+        <line class="actor-shape" x1="0" y1="-12" x2="0" y2="15" />
+        <line class="actor-shape" x1="-18" y1="-2" x2="18" y2="-2" />
+        <line class="actor-shape" x1="0" y1="15" x2="-14" y2="40" />
+        <line class="actor-shape" x1="0" y1="15" x2="14" y2="40" />
+        <text class="actor-label" x="0" y="58">Jemaat</text>
+    </g>
+
+    <!-- 5. GUEST (x=980, y=910) -->
+    <g transform="translate(980, 910)">
+        <circle class="actor-shape" cx="0" cy="-22" r="10" />
+        <line class="actor-shape" x1="0" y1="-12" x2="0" y2="15" />
+        <line class="actor-shape" x1="-18" y1="-2" x2="18" y2="-2" />
+        <line class="actor-shape" x1="0" y1="15" x2="-14" y2="40" />
+        <line class="actor-shape" x1="0" y1="15" x2="14" y2="40" />
+        <text class="actor-label" x="0" y="58">Guest</text>
+    </g>
+
+
+    <!-- ==================== LINES: SEKRETARIS ==================== -->
+    <line class="line" x1="75" y1="210" x2="200" y2="95" />
+    <line class="line" x1="75" y1="210" x2="200" y2="155" />
+    <line class="line" x1="75" y1="210" x2="200" y2="215" />
+    <line class="line" x1="75" y1="210" x2="200" y2="275" />
+    <line class="line" x1="75" y1="210" x2="370" y2="115" />
+    <line class="line" x1="75" y1="210" x2="370" y2="175" />
+    <line class="line" x1="75" y1="210" x2="370" y2="235" />
+    <line class="line" x1="75" y1="210" x2="375" y2="295" />
+    <line class="line" x1="75" y1="210" x2="190" y2="335" />
+    <line class="line" x1="75" y1="210" x2="195" y2="395" />
+    <line class="line" x1="75" y1="210" x2="480" y2="615" /> <!-- Sekretaris to Login -->
+
+    <!-- ==================== LINES: ADMIN ==================== -->
+    <line class="line" x1="75" y1="755" x2="480" y2="615" /> <!-- Admin to Login -->
+    <line class="line" x1="75" y1="755" x2="200" y2="725" />
+    <line class="line" x1="75" y1="755" x2="200" y2="805" />
+
+    <!-- ==================== LINES: BENDAHARA ==================== -->
+    <line class="line" x1="960" y1="175" x2="550" y2="615" /> <!-- Bendahara to Login -->
+    <line class="line" x1="960" y1="175" x2="825" y2="105" />
+    <line class="line" x1="960" y1="175" x2="825" y2="190" />
+
+    <!-- ==================== LINES: JEMAAT ==================== -->
+    <line class="line" x1="960" y1="560" x2="550" y2="615" /> <!-- Jemaat to Login -->
+    <line class="line" x1="960" y1="560" x2="825" y2="425" /> <!-- Status Keanggotaan (Added) -->
+    <line class="line" x1="960" y1="560" x2="820" y2="490" />
+    <line class="line" x1="960" y1="560" x2="820" y2="555" />
+    <line class="line" x1="960" y1="560" x2="820" y2="640" />
+    <line class="line" x1="960" y1="560" x2="820" y2="705" /> <!-- Permohonan Doa (Added) -->
+
+    <!-- ==================== LINES: GUEST ==================== -->
+    <line class="line" x1="960" y1="910" x2="820" y2="765" />
+    <line class="line" x1="960" y1="910" x2="820" y2="830" />
+    <line class="line" x1="960" y1="910" x2="820" y2="890" />
+    <line class="line" x1="960" y1="910" x2="820" y2="950" />
+    <line class="line" x1="960" y1="910" x2="820" y2="1010" /> <!-- Register Jemaat (Added) -->
+
+    <!-- ==================== INCLUDES (DASHED) ==================== -->
+    <!-- Memverifikasi -> Mencetak Laporan Sakramen -->
+    <line class="dash-line" x1="380" y1="340" x2="435" y2="355" marker-end="url(#arrow)" />
+    <text class="include-text" x="400" y="340">&lt;&lt;include&gt;&gt;</text>
+
+    <!-- Melihat Laporan Kebaktian -> Mencetak Laporan -->
+    <line class="dash-line" x1="365" y1="405" x2="445" y2="425" marker-end="url(#arrow)" />
+    <text class="include-text" x="400" y="410">&lt;&lt;include&gt;&gt;</text>
+
+    <!-- Melihat Laporan Keuangan -> Mencetak Laporan -->
+    <path class="dash-line" d="M 690 205 Q 650 310 580 415" marker-end="url(#arrow)" />
+    <text class="include-text" x="655" y="305">&lt;&lt;include&gt;&gt;</text>
+
+
+    <!-- ==================== USE CASES (OVALS) ==================== -->
+
+    <!-- SEKRETARIS OVALS -->
+    <g transform="translate(280, 95)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mengelola Kebaktian</text>
+    </g>
+
+    <g transform="translate(280, 155)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mengelola Kategorial</text>
+    </g>
+
+    <g transform="translate(280, 215)">
+        <ellipse class="oval" cx="0" cy="0" rx="74" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mengelola Sektor</text>
+    </g>
+
+    <g transform="translate(280, 275)">
+        <ellipse class="oval" cx="0" cy="0" rx="74" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mengelola Konten</text>
+    </g>
+
+    <g transform="translate(450, 115)">
+        <ellipse class="oval" cx="0" cy="0" rx="84" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mengelola Data</text>
+        <text class="usecase-text" x="0" y="8">Pelayan (PHMJ)</text>
+    </g>
+
+    <g transform="translate(450, 175)">
+        <ellipse class="oval" cx="0" cy="0" rx="80" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mengelola Data Jemaat</text>
+    </g>
+
+    <g transform="translate(450, 235)">
+        <ellipse class="oval" cx="0" cy="0" rx="80" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mengelola Data</text>
+        <text class="usecase-text" x="0" y="8">Inventaris Gereja</text>
+    </g>
+
+    <g transform="translate(450, 295)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mengelola Pokok Doa</text>
+    </g>
+
+    <g transform="translate(280, 335)">
+        <ellipse class="oval" cx="0" cy="0" rx="90" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Memverifikasi Pengajuan</text>
+        <text class="usecase-text" x="0" y="8">Sakramen</text>
+    </g>
+
+    <g transform="translate(280, 395)">
+        <ellipse class="oval" cx="0" cy="0" rx="80" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Melihat Laporan</text>
+        <text class="usecase-text" x="0" y="8">Kebaktian</text>
+    </g>
+
+    <g transform="translate(510, 360)">
+        <ellipse class="oval" cx="0" cy="0" rx="76" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mencetak Laporan</text>
+        <text class="usecase-text" x="0" y="8">Sakramen</text>
+    </g>
+
+    <g transform="translate(515, 430)">
+        <ellipse class="oval" cx="0" cy="0" rx="74" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mencetak Laporan</text>
+    </g>
+
+    <!-- BENDAHARA OVALS -->
+    <g transform="translate(740, 105)">
+        <ellipse class="oval" cx="0" cy="0" rx="80" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mengelola Data</text>
+        <text class="usecase-text" x="0" y="8">Keuangan</text>
+    </g>
+
+    <g transform="translate(740, 190)">
+        <ellipse class="oval" cx="0" cy="0" rx="80" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Melihat Laporan</text>
+        <text class="usecase-text" x="0" y="8">Keuangan</text>
+    </g>
+
+    <!-- ADMIN OVALS -->
+    <g transform="translate(270, 725)">
+        <ellipse class="oval" cx="0" cy="0" rx="74" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mengelola Data</text>
+        <text class="usecase-text" x="0" y="8">Pengguna</text>
+    </g>
+
+    <g transform="translate(270, 805)">
+        <ellipse class="oval" cx="0" cy="0" rx="74" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mengelola Role &amp;</text>
+        <text class="usecase-text" x="0" y="8">Hak Akses</text>
+    </g>
+
+    <!-- CENTER LOGIN -->
+    <g transform="translate(515, 615)">
+        <ellipse class="oval" cx="0" cy="0" rx="42" ry="22" />
+        <text class="usecase-text" x="0" y="0" style="font-weight:bold;">Login</text>
+    </g>
+
+    <!-- JEMAAT OVALS -->
+    <!-- 1. Tambahan: Melihat Status Keanggotaan -->
+    <g transform="translate(730, 425)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Melihat Status</text>
+        <text class="usecase-text" x="0" y="8">Keanggotaan</text>
+    </g>
+
+    <g transform="translate(730, 490)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mengajukan Formulir</text>
+        <text class="usecase-text" x="0" y="8">Sakramen</text>
+    </g>
+
+    <g transform="translate(730, 555)">
+        <ellipse class="oval" cx="0" cy="0" rx="80" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mengunduh Sertifikat</text>
+        <text class="usecase-text" x="0" y="8">Digital Sakramen</text>
+    </g>
+
+    <g transform="translate(730, 640)">
+        <ellipse class="oval" cx="0" cy="0" rx="80" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Upload Berkas Bukti</text>
+        <text class="usecase-text" x="0" y="8">Baptis / Sidi</text>
+    </g>
+
+    <!-- 2. Tambahan: Mengirim Permohonan Doa (Akun Jemaat) -->
+    <g transform="translate(730, 705)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mengirim Permohonan Doa</text>
+    </g>
+
+    <!-- GUEST OVALS -->
+    <g transform="translate(720, 765)">
+        <ellipse class="oval" cx="0" cy="0" rx="82" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Melihat Jadwal ibadah</text>
+        <text class="usecase-text" x="0" y="8">dan pelayanan</text>
+    </g>
+
+    <g transform="translate(720, 830)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Melihat Informasi</text>
+        <text class="usecase-text" x="0" y="8">Gereja</text>
+    </g>
+
+    <g transform="translate(720, 890)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mengirim Pokok Doa</text>
+    </g>
+
+    <g transform="translate(720, 950)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="-6">Mengunduh Formulir</text>
+        <text class="usecase-text" x="0" y="8">&amp; Warta</text>
+    </g>
+
+    <!-- 3. Tambahan: Mendaftar Akun Jemaat (Guest) -->
+    <g transform="translate(720, 1010)">
+        <ellipse class="oval" cx="0" cy="0" rx="78" ry="22" />
+        <text class="usecase-text" x="0" y="0">Mendaftar Akun Jemaat</text>
+    </g>
+</svg>
+</body>
+</html>

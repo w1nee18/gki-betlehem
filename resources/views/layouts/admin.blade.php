@@ -24,12 +24,10 @@
         </div>
 
         <nav class="admin-nav">
-            @if(Auth::user()->role->nama_role !== 'Bendahara')
             <a href="{{ route('admin.dashboard') }}" wire:navigate
                 class="admin-menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <i data-lucide="layout-dashboard"></i> Dashboard
             </a>
-            @endif
 
             {{-- Menu khusus Admin --}}
             @if(Auth::user()->role->nama_role === 'Admin')
@@ -91,9 +89,17 @@
                     class="admin-menu-link {{ request()->routeIs('admin.pengajuan-sakramen.*') ? 'active' : '' }}">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
                 </a>
-                <a href="{{ route('admin.permohonan-doa.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.permohonan-doa.*') ? 'active' : '' }}">
-                    <i data-lucide="heart-handshake"></i> Permohonan Doa
+                <a href="{{ route('admin.surat-keterangan.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.surat-keterangan.*') ? 'active' : '' }}">
+                    <i data-lucide="file-text"></i> Surat Keterangan
+                </a>
+                <a href="{{ route('admin.kegiatan.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.kegiatan.*') ? 'active' : '' }}">
+                    <i data-lucide="calendar-check"></i> Kegiatan Gereja
+                </a>
+                <a href="{{ route('admin.verifikasi-jemaat.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.verifikasi-jemaat.*') ? 'active' : '' }}">
+                    <i data-lucide="user-plus"></i> Verifikasi Jemaat
                 </a>
 
                 {{-- Menu Laporan Dropdown --}}
@@ -145,9 +151,13 @@
                     class="admin-menu-link {{ request()->routeIs('jemaat.sakramen.*') ? 'active' : '' }}">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
                 </a>
-                <a href="{{ route('jemaat.permohonan-doa.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('jemaat.permohonan-doa.*') ? 'active' : '' }}">
-                    <i data-lucide="heart-handshake"></i> Permohonan Doa
+                <a href="{{ route('jemaat.surat-keterangan.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('jemaat.surat-keterangan.*') ? 'active' : '' }}">
+                    <i data-lucide="file-text"></i> Surat Keterangan
+                </a>
+                <a href="{{ route('jemaat.kegiatan.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('jemaat.kegiatan.*') ? 'active' : '' }}">
+                    <i data-lucide="calendar-check"></i> Kegiatan Gereja
                 </a>
             @endif
         </nav>

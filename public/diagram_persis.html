@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagram Lengkap & Rapi (Tanpa Bertumpuk) — GKI Betlehem DOK II Jayapura</title>
+    <style>
+        :root {
+            --bg-page: #000000;
+            --panel-bg: #0d0d0d;
+            --border-color: #262626;
+            --text: #ffffff;
+            --text-dim: #999999;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.2);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", -apple-system, Arial, sans-serif; }
+        body { background-color: var(--bg-page); color: var(--text); padding: 12px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        
+        .control-bar {
+            width: 100%;
+            max-width: 1720px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+        .title-group h1 { font-size: 1.15rem; font-weight: 700; color: #fff; letter-spacing: 0.3px; }
+        .title-group p { font-size: 0.82rem; color: var(--text-dim); }
+        .btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .btn {
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 7px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn:hover { background: #2a2a2a; border-color: #555; }
+        .btn.active { background: #ffffff; color: #000000; border-color: #ffffff; }
+        .btn-highlight { background: #075985; border-color: #38bdf8; color: #fff; }
+        .btn-highlight:hover { background: #0284c7; }
+        .btn-download { background: #15803d; border-color: #22c55e; color: #fff; }
+        .btn-download:hover { background: #16a34a; }
+        .zoom-group { display: flex; align-items: center; gap: 4px; background: #141414; padding: 3px 6px; border-radius: 6px; border: 1px solid #2a2a2a; }
+        .zoom-btn { background: transparent; border: none; color: #ccc; font-size: 1rem; width: 26px; height: 26px; cursor: pointer; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+        .zoom-btn:hover { background: #2a2a2a; color: #fff; }
+        .zoom-text { font-size: 0.78rem; color: #888; min-width: 44px; text-align: center; }
+
+        .diagram-outer {
+            width: 100%;
+            max-width: 1720px;
+            background: #000000;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            overflow: auto;
+            position: relative;
+        }
+        .diagram-view { display: none; text-align: center; }
+        .diagram-view.active { display: block; }
+        
+        svg {
+            background-color: #000000;
+            display: inline-block;
+            transform-origin: top center;
+            transition: transform 0.2s ease-out;
+        }
+
+        /* SVG Typography & Styles */
+        .th-card { fill: #000000; stroke: #ffffff; stroke-width: 1.2; }
+        .th-head-bg { fill: #111111; stroke: #ffffff; stroke-width: 1.2; }
+        .th-title { font-size: 11.5px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+        .th-k { font-size: 9.5px; font-weight: bold; fill: #ffffff; text-anchor: start; }
+        .th-c { font-size: 9.5px; fill: #ffffff; text-anchor: start; }
+        .sep-h { stroke: #ffffff; stroke-width: 1.2; }
+        .sep-v { stroke: #ffffff; stroke-width: 1.2; }
+        
+        .rel-line { stroke: #ffffff; stroke-width: 1.2; fill: none; }
+        .card-added { stroke: #38bdf8 !important; stroke-width: 1.8 !important; }
+        .line-added { stroke: #38bdf8 !important; stroke-width: 1.8 !important; }
+        .text-added { fill: #38bdf8 !important; font-weight: bold !important; }
+        .badge-card { font-size: 8px; fill: #38bdf8; font-weight: bold; }
+
+        .info-panel {
+            width: 100%;
+            max-width: 1720px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-top: 12px;
+            font-size: 0.88rem;
+        }
+        .info-panel h3 { color: var(--accent); margin-bottom: 8px; font-size: 0.95rem; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+        .info-box { background: #050505; border: 1px solid #222; border-radius: 6px; padding: 10px 14px; }
+        .info-box b { color: #fff; }
+        .info-box p { color: #888; font-size: 0.82rem; margin-top: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="title-group">
+            <h1>Diagram Sistem GKI Betlehem DOK II Jayapura</h1>
+            <p>Struktur & Penulisan Persis Gambar Asli — Tata Letak Lapang, Bebas Tumpang Tindih &amp; Garis Presisi</p>
+        </div>
+        <div class="btn-group">
+            <button id="btnTabErd" class="btn active" onclick="switchView('erd')">🗄️ ERD Diagram (Rapi & Jelas)</button>
+            <button id="btnTabUsecase" class="btn" onclick="switchView('usecase')">📊 Use Case Diagram</button>
+            <div class="zoom-group">
+                <button class="zoom-btn" onclick="changeZoom(-0.1)" title="Zoom Out">−</button>
+                <span id="zoomLabel" class="zoom-text">100%</span>
+                <button class="zoom-btn" onclick="changeZoom(0.1)" title="Zoom In">+</button>
+                <button class="zoom-btn" onclick="resetZoom()" title="Reset Zoom">↺</button>
+            </div>
+            <button id="btnHighlight" class="btn btn-highlight" onclick="toggleHighlight()">✨ Sorot Bagian Tambahan / Fix</button>
+            <button class="btn btn-download" onclick="downloadCurrentPNG()">💾 Download Gambar (PNG)</button>
+        </div>
+    </div>
+
+    <div class="diagram-outer">
+        <!-- ============================================================== -->
+        <!-- VIEW 1: ERD DIAGRAM (SPACIOUS, LAPANG & 100% BEBAS BERTUMPUK)  -->
+        <!-- ============================================================== -->
+        <div id="viewErd" class="diagram-view active">
+            <svg id="svgErd" width="1680" height="1060" viewBox="0 0 1680 1060" xmlns="http://www.w3.org/2000/svg">
+                <!-- ARROW & CROW DEFINITIONS -->
+                <defs>
+                    <marker id="crow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 6 L 0 11 M 0 6 L 10 6" stroke="#ffffff" stroke-width="1.3" fill="none" />
+                    </marker>
+                    <marker id="one" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <line x1="3" y1="1" x2="3" y2="9" stroke="#ffffff" stroke-width="1.5" />
+                        <line x1="7" y1="1" x2="7" y2="9" stroke="#ffffff" stroke-width="1.5" />
+                    </marker>
+                </defs>
+
+                <!-- ==================== CROW'S FOOT RELATIONSHIP LINES ==================== -->
+                <!-- 1. kategori_keuangan (right: 220, 390) -> keuangan (left: 270, 390) -->
+                <path class="rel-line" d="M 220 390 L 270 390" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 2. user (left: 510, 480) -> keuangan (right: 445, 480) -->
+                <path class="rel-line" d="M 510 480 L 445 480" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 3. kategori_inventaris (right: 220, 660) -> inventaris (left: 270, 660) -->
+                <path class="rel-line" d="M 220 660 L 270 660" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 4. user (left: 510, 615) -> inventaris (right: 445, 615) -->
+                <path class="rel-line" d="M 510 615 L 445 615" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 5. role (left: 710, 325) -> user (top: 590, 445) -->
+                <path class="rel-line" d="M 710 325 L 685 325 L 685 415 L 590 415 L 590 445" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 6. user (top: 550, 445) -> konten (bottom: 550, 385) -->
+                <path class="rel-line" d="M 550 445 L 550 385" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 7. user (right: 670, 560) -> jemaat (left: 930, 560) [CRITICAL FIX!] -->
+                <path class="rel-line line-added" d="M 670 560 L 930 560" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 8. sektor (right: 875, 485) -> jemaat (left: 930, 485) -->
+                <path class="rel-line" d="M 875 485 L 930 485" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 9. sektor (right: 875, 440) -> pelayan_gereja/phmj (left: 1200, 440) -->
+                <path class="rel-line line-added" d="M 875 440 L 910 440 L 910 260 L 1180 260 L 1180 440 L 1200 440" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 10. jabatan_pelayan (bottom: 1285, 360) -> pelayan_gereja (top: 1285, 415) -->
+                <path class="rel-line" d="M 1285 360 L 1285 415" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 11. jemaat (right: 1110, 485) -> pelayan_gereja (left: 1200, 485) -->
+                <path class="rel-line" d="M 1110 485 L 1200 485" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 12. jemaat (top: 980, 290) -> pengajuan_sakramen (right: 885, 150) -->
+                <path class="rel-line" d="M 980 290 L 980 230 L 885 230 L 885 150" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 13. pengajuan_sakramen (left: 710, 110) -> detail_pernikahan (right: 670, 110) -->
+                <path class="rel-line line-added" d="M 710 110 L 670 110" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 14. detail_pernikahan (left: 520, 110) -> detail_pemakaman (right: 475, 110) -->
+                <path class="rel-line line-added" d="M 520 110 L 475 110" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 15. jemaat (top: 1045, 290) -> permohonan_doa (bottom: 1045, 185) -->
+                <path class="rel-line" d="M 1045 290 L 1045 185" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 16. user (bottom: 640, 640) -> kebaktian (left: 730, 720) -->
+                <path class="rel-line" d="M 640 640 L 640 720 L 730 720" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 17. sektor (bottom: 805, 535) -> kebaktian (top: 805, 685) -->
+                <path class="rel-line" d="M 805 535 L 805 685" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 18. kategorial (right: 650, 770) -> kebaktian (left: 730, 770) -->
+                <path class="rel-line" d="M 650 770 L 730 770" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 19. kategorial (bottom: 570, 815) -> jadwal_kategorial (top: 570, 865) -->
+                <path class="rel-line line-added" d="M 570 815 L 570 865" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 20. kebaktian (right: 900, 770) -> kebaktian_detail (left: 960, 770) -->
+                <path class="rel-line" d="M 900 770 L 960 770" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 21. kebaktian_detail (right: 1115, 740) -> petugas_kebaktian (left: 1200, 740) -->
+                <path class="rel-line" d="M 1115 740 L 1200 740" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 22. pelayan_gereja (bottom: 1285, 580) -> petugas_kebaktian (top: 1285, 685) -->
+                <path class="rel-line" d="M 1285 580 L 1285 685" marker-start="url(#one)" marker-end="url(#crow)" />
+
+
+                <!-- ==================== TABLES ==================== -->
+
+                <!-- 1. KATEGORI_KEUANGAN (x=50, y=345, w=170, h=90) -->
+                <g transform="translate(50, 345)">
+                    <rect class="th-card" width="170" height="90" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">kategori_keuangan</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="90" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-c" x="36" y="58">nama_kategori (varchar50)</text>
+                    <text class="th-c" x="36" y="76">jenis (varchar50)</text>
+                </g>
+
+                <!-- 2. KEUANGAN / TRANSAKSI_KEUANGAN (x=270, y=320, w=175, h=175) -->
+                <g transform="translate(270, 320)" id="cardKeuangan">
+                    <rect class="th-card" width="175" height="175" />
+                    <rect class="th-head-bg" width="175" height="24" />
+                    <text class="th-title" x="87" y="16">keuangan</text>
+                    <line class="sep-h" x1="0" y1="24" x2="175" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="175" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="38" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="58">FK1</text><text class="th-c" x="38" y="58">id_user (int)</text>
+                    <text class="th-k" x="6" y="76">FK2</text><text class="th-c" x="38" y="76">id_kategori_keuangan (int)</text>
+                    <text class="th-c" x="38" y="94">jenis_transaksi (varchar50)</text>
+                    <text class="th-c" x="38" y="112">tanggal_transaksi (date)</text>
+                    <text class="th-c col-fix" x="38" y="130">jumlah (decimal)</text>
+                    <text class="th-c" x="38" y="148">keterangan (varchar255)</text>
+                    <text class="th-c col-fix" x="38" y="166">bukti_transaksi (varchar255)</text>
+                </g>
+
+                <!-- 3. KATEGORI_INVENTARIS (x=50, y=615, w=170, h=90) -->
+                <g transform="translate(50, 615)">
+                    <rect class="th-card" width="170" height="90" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">kategori_inventaris</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="90" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-c" x="36" y="58">nama_kategori (varchar50)</text>
+                    <text class="th-c" x="36" y="76">deskripsi (longtext)</text>
+                </g>
+
+                <!-- 4. INVENTARIS (x=270, y=575, w=175, h=185) -->
+                <g transform="translate(270, 575)">
+                    <rect class="th-card" width="175" height="185" />
+                    <rect class="th-head-bg" width="175" height="24" />
+                    <text class="th-title" x="87" y="16">inventaris</text>
+                    <line class="sep-h" x1="0" y1="24" x2="175" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="185" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="38" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="57">FK1</text><text class="th-c" x="38" y="57">id_kategori_inventaris (int)</text>
+                    <text class="th-k" x="6" y="74">FK2</text><text class="th-c" x="38" y="74">id_user (int)</text>
+                    <text class="th-c" x="38" y="92">nama_barang (varchar50)</text>
+                    <text class="th-c" x="38" y="109">jumlah (int)</text>
+                    <text class="th-c" x="38" y="126">kondisi (varchar50)</text>
+                    <text class="th-c" x="38" y="143">lokasi (varchar50)</text>
+                    <text class="th-c" x="38" y="160">keterangan (varchar255)</text>
+                    <text class="th-c" x="38" y="176">foto (varchar255)</text>
+                </g>
+
+                <!-- 5. KONTEN (x=480, y=220, w=150, h=165) -->
+                <g transform="translate(480, 220)">
+                    <rect class="th-card" width="150" height="165" />
+                    <rect class="th-head-bg" width="150" height="24" />
+                    <text class="th-title" x="75" y="16">konten</text>
+                    <line class="sep-h" x1="0" y1="24" x2="150" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="165" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="35" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="57">FK1</text><text class="th-c" x="35" y="57">id_user (int)</text>
+                    <text class="th-c" x="35" y="74">jenis_konten (varchar50)</text>
+                    <text class="th-c" x="35" y="91">judul_konten (varchar255)</text>
+                    <text class="th-c" x="35" y="108">deskripsi (longtext)</text>
+                    <text class="th-c" x="35" y="125">tanggal_konten (datetime)</text>
+                    <text class="th-c" x="35" y="142">dokumen (varchar255)</text>
+                    <text class="th-c" x="35" y="158">status (varchar50)</text>
+                </g>
+
+                <!-- 6. ROLE (x=710, y=290, w=140, h=70) -->
+                <g transform="translate(710, 290)">
+                    <rect class="th-card" width="140" height="70" />
+                    <rect class="th-head-bg" width="140" height="24" />
+                    <text class="th-title" x="70" y="16">role</text>
+                    <line class="sep-h" x1="0" y1="24" x2="140" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="70" />
+                    <text class="th-k" x="6" y="42">PK</text><text class="th-c" x="36" y="42">id (int)</text>
+                    <text class="th-c" x="36" y="60">nama_role (varchar50)</text>
+                </g>
+
+                <!-- 7. USER (x=510, y=445, w=160, h=195) -->
+                <g transform="translate(510, 445)">
+                    <rect class="th-card" width="160" height="195" />
+                    <rect class="th-head-bg" width="160" height="24" />
+                    <text class="th-title" x="80" y="16">user</text>
+                    <line class="sep-h" x1="0" y1="24" x2="160" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="195" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="58">FK1</text><text class="th-c" x="36" y="58">id_role (int)</text>
+                    <text class="th-c" x="36" y="76">nama (varchar50)</text>
+                    <text class="th-c" x="36" y="94">username (varchar50)</text>
+                    <text class="th-c" x="36" y="112">password (varchar255)</text>
+                    <text class="th-c" x="36" y="130">email (varchar50)</text>
+                    <text class="th-c" x="36" y="148">no_hp (varchar50)</text>
+                    <text class="th-c" x="36" y="166">alamat (varchar50)</text>
+                    <text class="th-c" x="36" y="184">jenis_kelamin (varchar50)</text>
+                </g>
+
+                <!-- 8. SEKTOR (x=730, y=425, w=145, h=110) -->
+                <g transform="translate(730, 425)" id="cardSektor">
+                    <rect class="th-card" width="145" height="110" />
+                    <rect class="th-head-bg" width="145" height="24" />
+                    <text class="th-title" x="72" y="16">sektor</text>
+                    <line class="sep-h" x1="0" y1="24" x2="145" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="110" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k col-fix" x="6" y="58">FK1</text><text class="th-c col-fix" x="36" y="58">id_phmj (int)</text>
+                    <text class="th-c" x="36" y="76">nama_wilayah (varchar50)</text>
+                    <text class="th-c" x="36" y="94">deskripsi (varchar50)</text>
+                </g>
+
+                <!-- 9. JEMAAT (x=930, y=290, w=180, h=330) [CRITICAL FIX] -->
+                <g transform="translate(930, 290)" id="cardJemaat">
+                    <rect class="th-card" width="180" height="330" />
+                    <rect class="th-head-bg" width="180" height="24" />
+                    <text class="th-title" x="90" y="16">jemaat</text>
+                    <line class="sep-h" x1="0" y1="24" x2="180" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="330" />
+                    <text class="th-k" x="6" y="38">PK</text><text class="th-c" x="38" y="38">id (int)</text>
+                    <text class="th-k" x="6" y="54">FK1</text><text class="th-c" x="38" y="54">id_sektor (int)</text>
+                    <text class="th-k col-fix" x="6" y="70">FK2</text><text class="th-c col-fix" x="38" y="70">id_user (int)</text>
+                    <text class="th-c" x="38" y="86">nik (varchar16)</text>
+                    <text class="th-c" x="38" y="102">nama (varchar50)</text>
+                    <text class="th-c" x="38" y="118">jenis_kelamin (varchar50)</text>
+                    <text class="th-c" x="38" y="134">tempat_lahir (varchar50)</text>
+                    <text class="th-c" x="38" y="150">tanggal_lahir (date)</text>
+                    <text class="th-c" x="38" y="166">alamat (varchar50)</text>
+                    <text class="th-c" x="38" y="182">no_hp (varchar50)</text>
+                    <text class="th-c" x="38" y="198">status_perkawinan (varchar50)</text>
+                    <text class="th-c" x="38" y="214">status_keanggotaan (varchar50)</text>
+                    <text class="th-c" x="38" y="230">tanggal_bergabung (date)</text>
+                    <text class="th-c" x="38" y="246">status_baptis (varchar50)</text>
+                    <text class="th-c col-fix" x="38" y="262">berkas_baptis (varchar255)</text>
+                    <text class="th-c" x="38" y="278">status_sidi (varchar50)</text>
+                    <text class="th-c col-fix" x="38" y="294">berkas_sidi (varchar255)</text>
+                    <text class="th-c" x="38" y="310">pekerjaan (varchar50)</text>
+                    <text class="th-c" x="38" y="324">pendidikan_terakhir (varchar50)</text>
+                </g>
+
+                <!-- 10. JABATAN_PELAYAN / PHMJ_JABATAN (x=1200, y=290, w=170, h=70) -->
+                <g transform="translate(1200, 290)">
+                    <rect class="th-card" width="170" height="70" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">jabatan_pelayan (phmj)</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="70" />
+                    <text class="th-k" x="6" y="42">PK</text><text class="th-c" x="36" y="42">id (int)</text>
+                    <text class="th-c" x="36" y="60">nama_jabatan (varchar50)</text>
+                </g>
+
+                <!-- 11. PELAYAN_GEREJA / PHMJ (x=1200, y=415, w=170, h=165) -->
+                <g transform="translate(1200, 415)">
+                    <rect class="th-card" width="170" height="165" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">pelayan_gereja (phmj)</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="165" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="38" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="58">FK1</text><text class="th-c" x="38" y="58">id_jabatan_pelayan (int)</text>
+                    <text class="th-k" x="6" y="76">FK2</text><text class="th-c" x="38" y="76">id_jemaat (int)</text>
+                    <text class="th-c" x="38" y="94">periode_mulai (date)</text>
+                    <text class="th-c" x="38" y="112">periode_selesai (date)</text>
+                    <text class="th-c" x="38" y="130">deskripsi (longtext)</text>
+                    <text class="th-c" x="38" y="148">foto (varchar255)</text>
+                    <text class="th-c" x="38" y="162">status (varchar50)</text>
+                </g>
+
+                <!-- 12. PENGAJUAN_SAKRAMEN (x=710, y=45, w=175, h=190) -->
+                <g transform="translate(710, 45)" id="cardSakramen">
+                    <rect class="th-card" width="175" height="190" />
+                    <rect class="th-head-bg" width="175" height="24" />
+                    <text class="th-title" x="87" y="16">pengajuan_sakramen</text>
+                    <line class="sep-h" x1="0" y1="24" x2="175" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="190" />
+                    <text class="th-k" x="6" y="39">PK</text><text class="th-c" x="38" y="39">id (int)</text>
+                    <text class="th-k" x="6" y="55">FK1</text><text class="th-c" x="38" y="55">id_jemaat (int)</text>
+                    <text class="th-k" x="6" y="71">FK2</text><text class="th-c" x="38" y="71">id_user (int)</text>
+                    <text class="th-c" x="38" y="87">jenis_sakramen (varchar)</text>
+                    <text class="th-c" x="38" y="103">nama (varchar50)</text>
+                    <text class="th-c" x="38" y="119">tanggal_pengajuan (date)</text>
+                    <text class="th-c" x="38" y="135">tanggal_pelaksanaan (date)</text>
+                    <text class="th-c" x="38" y="151">status (varchar50)</text>
+                    <text class="th-c col-fix" x="38" y="167">nomor_sertifikat (varchar)</text>
+                    <text class="th-c col-fix" x="38" y="183">berkas_resmi (varchar)</text>
+                </g>
+
+                <!-- 13. DETAIL_PERNIKAHAN (x=520, y=55, w=150, h=95) [ADDED FIX] -->
+                <g transform="translate(520, 55)" id="cardNikah" class="card-added-group">
+                    <rect class="th-card" width="150" height="95" />
+                    <rect class="th-head-bg" width="150" height="24" />
+                    <text class="th-title" x="75" y="16">detail_pernikahan</text>
+                    <line class="sep-h" x1="0" y1="24" x2="150" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="95" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k col-fix" x="6" y="57">FK1</text><text class="th-c col-fix" x="36" y="57">id_pengajuan (int)</text>
+                    <text class="th-c" x="36" y="74">nama_pasangan (varchar)</text>
+                    <text class="th-c" x="36" y="90">alamat_pasangan (varchar)</text>
+                </g>
+
+                <!-- 14. DETAIL_PEMAKAMAN (x=325, y=55, w=150, h=95) [ADDED FIX] -->
+                <g transform="translate(325, 55)" id="cardMakam" class="card-added-group">
+                    <rect class="th-card" width="150" height="95" />
+                    <rect class="th-head-bg" width="150" height="24" />
+                    <text class="th-title" x="75" y="16">detail_pemakaman</text>
+                    <line class="sep-h" x1="0" y1="24" x2="150" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="95" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k col-fix" x="6" y="57">FK1</text><text class="th-c col-fix" x="36" y="57">id_pengajuan (int)</text>
+                    <text class="th-c" x="36" y="74">nama_almarhum (varchar)</text>
+                    <text class="th-c" x="36" y="90">tempat_pemakaman (varchar)</text>
+                </g>
+
+                <!-- 15. PERMOHONAN_DOA (x=975, y=55, w=150, h=130) -->
+                <g transform="translate(975, 55)">
+                    <rect class="th-card" width="150" height="130" />
+                    <rect class="th-head-bg" width="150" height="24" />
+                    <text class="th-title" x="75" y="16">permohonan_doa</text>
+                    <line class="sep-h" x1="0" y1="24" x2="150" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="130" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="58">FK1</text><text class="th-c" x="36" y="58">id_jemaat (int)</text>
+                    <text class="th-c" x="36" y="76">nama_pemohon (varchar)</text>
+                    <text class="th-c" x="36" y="94">isi_doa (text)</text>
+                    <text class="th-c" x="36" y="112">tanggal (datetime)</text>
+                    <text class="th-c" x="36" y="126">anonim (varchar50)</text>
+                </g>
+
+                <!-- 16. KATEGORIAL (x=490, y=730, w=160, h=85) -->
+                <g transform="translate(490, 730)">
+                    <rect class="th-card" width="160" height="85" />
+                    <rect class="th-head-bg" width="160" height="24" />
+                    <text class="th-title" x="80" y="16">kategorial</text>
+                    <line class="sep-h" x1="0" y1="24" x2="160" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="85" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-c" x="36" y="58">nama_kategorial (varchar50)</text>
+                    <text class="th-c" x="36" y="76">deskripsi (longtext)</text>
+                </g>
+
+                <!-- 17. JADWAL_KATEGORIAL (x=490, y=865, w=160, h=105) [ADDED FIX] -->
+                <g transform="translate(490, 865)" id="cardJadwalKat" class="card-added-group">
+                    <rect class="th-card" width="160" height="105" />
+                    <rect class="th-head-bg" width="160" height="24" />
+                    <text class="th-title" x="80" y="16">jadwal_kategorial</text>
+                    <line class="sep-h" x1="0" y1="24" x2="160" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="105" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k col-fix" x="6" y="57">FK1</text><text class="th-c col-fix" x="36" y="57">id_kategorial (int)</text>
+                    <text class="th-c" x="36" y="74">sektor (varchar50)</text>
+                    <text class="th-c" x="36" y="91">kategori (varchar20)</text>
+                    <text class="th-c" x="36" y="103">nama_keluarga (varchar)</text>
+                </g>
+
+                <!-- 18. KEBAKTIAN (x=730, y=685, w=170, h=175) -->
+                <g transform="translate(730, 685)">
+                    <rect class="th-card" width="170" height="175" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">kebaktian</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="175" />
+                    <text class="th-k" x="6" y="39">PK</text><text class="th-c" x="38" y="39">id (int)</text>
+                    <text class="th-k" x="6" y="55">FK1</text><text class="th-c" x="38" y="55">id_user (int)</text>
+                    <text class="th-k" x="6" y="71">FK2</text><text class="th-c" x="38" y="71">id_kategorial (int)</text>
+                    <text class="th-k" x="6" y="87">FK3</text><text class="th-c" x="38" y="87">id_sektor (int)</text>
+                    <text class="th-k" x="6" y="103">FK4</text><text class="th-c" x="38" y="103">id_jemaat (int)</text>
+                    <text class="th-c" x="38" y="119">jenis_kebaktian (varchar50)</text>
+                    <text class="th-c" x="38" y="135">tempat_kebaktian (varchar50)</text>
+                    <text class="th-c" x="38" y="151">tanggal_kebaktian (datetime)</text>
+                    <text class="th-c" x="38" y="167">deskripsi (varchar255)</text>
+                </g>
+
+                <!-- 19. KEBAKTIAN_DETAIL (x=960, y=720, w=155, h=135) -->
+                <g transform="translate(960, 720)">
+                    <rect class="th-card" width="155" height="135" />
+                    <rect class="th-head-bg" width="155" height="24" />
+                    <text class="th-title" x="77" y="16">kebaktian_detail</text>
+                    <line class="sep-h" x1="0" y1="24" x2="155" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="135" />
+                    <text class="th-k" x="6" y="39">PK</text><text class="th-c" x="38" y="39">id (int)</text>
+                    <text class="th-k" x="6" y="56">FK1</text><text class="th-c" x="38" y="56">id_kebaktian (int)</text>
+                    <text class="th-c" x="38" y="73">total_jemaat (int)</text>
+                    <text class="th-c" x="38" y="90">jumlah_pria (int)</text>
+                    <text class="th-c" x="38" y="107">jumlah_wanita (int)</text>
+                    <text class="th-c" x="38" y="124">jumlah_anak (int)</text>
+                    <text class="th-c" x="38" y="133">persembahan (int)</text>
+                </g>
+
+                <!-- 20. PETUGAS_KEBAKTIAN (x=1200, y=685, w=170, h=95) -->
+                <g transform="translate(1200, 685)">
+                    <rect class="th-card" width="170" height="95" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">petugas_kebaktian</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="95" />
+                    <text class="th-k" x="6" y="39">PK</text><text class="th-c" x="38" y="39">id (int)</text>
+                    <text class="th-k" x="6" y="56">FK1</text><text class="th-c" x="38" y="56">id_kebaktian (int)</text>
+                    <text class="th-k" x="6" y="73">FK2</text><text class="th-c" x="38" y="73">id_pelayan_gereja / phmj</text>
+                    <text class="th-c" x="38" y="90">pelayanan (varchar50)</text>
+                </g>
+            </svg>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 2: USE CASE DIAGRAM (RAPIS & BEBAS BERTUMPUK)              -->
+        <!-- ============================================================== -->
+        <div id="viewUsecase" class="diagram-view">
+            <svg id="svgUsecase" width="1050" height="1160" viewBox="0 0 1050 1160" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="uc-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffffff" />
+                    </marker>
+                </defs>
+
+                <!-- SYSTEM BOUNDARY -->
+                <rect x="120" y="25" width="800" height="1105" fill="none" stroke="#ffffff" stroke-width="1.5" />
+                <text x="520" y="52" fill="#ffffff" font-size="15" font-weight="bold" text-anchor="middle">Website Gereja Betlehem DOK II Jayapura</text>
+
+                <!-- ACTORS -->
+                <!-- 1. Sekretaris -->
+                <g transform="translate(55, 210)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Sekretaris</text>
+                </g>
+
+                <!-- 2. Admin -->
+                <g transform="translate(55, 755)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Admin</text>
+                </g>
+
+                <!-- 3. Bendahara -->
+                <g transform="translate(980, 175)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Bendahara</text>
+                </g>
+
+                <!-- 4. Jemaat -->
+                <g transform="translate(980, 560)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Jemaat</text>
+                </g>
+
+                <!-- 5. Guest -->
+                <g transform="translate(980, 910)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Guest</text>
+                </g>
+
+                <!-- LINES: SEKRETARIS -->
+                <line x1="75" y1="210" x2="200" y2="95" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="200" y2="155" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="205" y2="215" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="205" y2="275" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="365" y2="115" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="370" y2="175" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="370" y2="235" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="372" y2="295" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="190" y2="335" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="195" y2="395" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="475" y2="615" stroke="#ffffff" stroke-width="1.4" />
+
+                <!-- LINES: ADMIN -->
+                <line x1="75" y1="755" x2="475" y2="615" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="755" x2="195" y2="725" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="755" x2="195" y2="805" stroke="#ffffff" stroke-width="1.4" />
+
+                <!-- LINES: BENDAHARA -->
+                <line x1="960" y1="175" x2="555" y2="615" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="175" x2="820" y2="105" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="175" x2="820" y2="190" stroke="#ffffff" stroke-width="1.4" />
+
+                <!-- LINES: JEMAAT -->
+                <line x1="960" y1="560" x2="555" y2="615" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="560" x2="810" y2="425" stroke="#ffffff" stroke-width="1.4" class="uc-line-added" />
+                <line x1="960" y1="560" x2="810" y2="490" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="560" x2="810" y2="555" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="560" x2="810" y2="640" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="560" x2="810" y2="705" stroke="#ffffff" stroke-width="1.4" class="uc-line-added" />
+
+                <!-- LINES: GUEST -->
+                <line x1="960" y1="910" x2="805" y2="765" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="910" x2="805" y2="830" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="910" x2="805" y2="890" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="910" x2="805" y2="950" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="910" x2="805" y2="1010" stroke="#ffffff" stroke-width="1.4" class="uc-line-added" />
+
+                <!-- INCLUDES (DASHED) -->
+                <line x1="375" y1="340" x2="432" y2="355" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#uc-arrow)" />
+                <text x="395" y="338" fill="#ffffff" font-size="10.5" font-style="italic" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+
+                <line x1="360" y1="405" x2="440" y2="425" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#uc-arrow)" />
+                <text x="395" y="408" fill="#ffffff" font-size="10.5" font-style="italic" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+
+                <path d="M 685 205 Q 645 310 585 415" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="4,3" fill="none" marker-end="url(#uc-arrow)" />
+                <text x="650" y="305" fill="#ffffff" font-size="10.5" font-style="italic" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+
+                <!-- USE CASE OVALS -->
+                <g transform="translate(280, 95)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Kebaktian</text></g>
+                <g transform="translate(280, 155)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Kategorial</text></g>
+                <g transform="translate(280, 215)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Sektor</text></g>
+                <g transform="translate(280, 275)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Konten</text></g>
+                <g transform="translate(450, 115)"><ellipse cx="0" cy="0" rx="85" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Data</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Pelayan (PHMJ)</text></g>
+                <g transform="translate(450, 175)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Data Jemaat</text></g>
+                <g transform="translate(450, 235)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Data</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Inventaris Gereja</text></g>
+                <g transform="translate(450, 295)"><ellipse cx="0" cy="0" rx="78" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Pokok Doa</text></g>
+                <g transform="translate(280, 335)"><ellipse cx="0" cy="0" rx="92" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Memverifikasi Pengajuan</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Sakramen</text></g>
+                <g transform="translate(280, 395)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Laporan</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Kebaktian</text></g>
+                <g transform="translate(510, 360)"><ellipse cx="0" cy="0" rx="76" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mencetak Laporan</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Sakramen</text></g>
+                <g transform="translate(515, 430)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mencetak Laporan</text></g>
+
+                <g transform="translate(740, 105)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Data</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Keuangan</text></g>
+                <g transform="translate(740, 190)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Laporan</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Keuangan</text></g>
+
+                <g transform="translate(270, 725)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Data</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Pengguna</text></g>
+                <g transform="translate(270, 805)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Role &amp;</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Hak Akses</text></g>
+
+                <!-- CENTER LOGIN -->
+                <g transform="translate(515, 615)"><ellipse cx="0" cy="0" rx="42" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Login</text></g>
+
+                <!-- JEMAAT -->
+                <g transform="translate(730, 425)" class="uc-added"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Status</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Keanggotaan</text></g>
+                <g transform="translate(730, 490)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengajukan Formulir</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Sakramen</text></g>
+                <g transform="translate(730, 555)"><ellipse cx="0" cy="0" rx="82" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengunduh Sertifikat</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Digital Sakramen</text></g>
+                <g transform="translate(730, 640)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Upload Berkas Bukti</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Baptis / Sidi</text></g>
+                <g transform="translate(730, 705)" class="uc-added"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengirim Permohonan Doa</text></g>
+
+                <!-- GUEST -->
+                <g transform="translate(720, 765)"><ellipse cx="0" cy="0" rx="82" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Jadwal ibadah</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">dan pelayanan</text></g>
+                <g transform="translate(720, 830)"><ellipse cx="0" cy="0" rx="78" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Informasi</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Gereja</text></g>
+                <g transform="translate(720, 890)"><ellipse cx="0" cy="0" rx="78" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengirim Pokok Doa</text></g>
+                <g transform="translate(720, 950)"><ellipse cx="0" cy="0" rx="78" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengunduh Formulir</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">&amp; Warta</text></g>
+                <g transform="translate(720, 1010)" class="uc-added"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mendaftar Akun Jemaat</text></g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- EXPLANATION PANEL -->
+    <div class="info-panel">
+        <h3>🔍 Penjelasan Perbaikan Tata Letak ERD (Bebas Tumpang Tindih):</h3>
+        <div class="info-grid">
+            <div class="info-box">
+                <b>1. Spasi Antar Tabel (Zero Collision)</b>
+                <p>Kanvas ERD diperluas menjadi <b>1680 × 1060 px</b>. Semua 20 tabel kini memiliki jarak pemisah minimal 40-70px sehingga tidak ada kartu tabel yang berhimpitan atau menutupi kartu lainnya.</p>
+            </div>
+            <div class="info-box">
+                <b>2. Jalur Garis Relasi Orthogonal</b>
+                <p>Seluruh relasi menggunakan garis siku 90 derajat dengan penanda Crow's Foot (<b style="color:#fff;"> cabang tiga = Many</b>, <b style="color:#fff;"> garis ganda = One</b>) yang berjalan di celah antar tabel tanpa memotong isi teks.</p>
+            </div>
+            <div class="info-box">
+                <b>3. Relasi Jemaat ke User (Krusial)</b>
+                <p>Tabel <code>jemaat</code> kini terhubung langsung dan jelas dengan garis lurus ke tabel <code>user</code> melalui <code>FK2 id_user</code>, membuktikan jemaat dapat login ke sistem.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'erd';
+        let isHighlighted = false;
+        let currentScale = 1.0;
+
+        function switchView(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.diagram-view').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.btn-group .btn').forEach(el => {
+                if(el.id === 'btnTabErd' || el.id === 'btnTabUsecase') el.classList.remove('active');
+            });
+
+            if (tab === 'erd') {
+                document.getElementById('viewErd').classList.add('active');
+                document.getElementById('btnTabErd').classList.add('active');
+            } else {
+                document.getElementById('viewUsecase').classList.add('active');
+                document.getElementById('btnTabUsecase').classList.add('active');
+            }
+            resetZoom();
+        }
+
+        function changeZoom(delta) {
+            currentScale = Math.max(0.4, Math.min(2.5, currentScale + delta));
+            applyZoom();
+        }
+
+        function resetZoom() {
+            currentScale = 1.0;
+            applyZoom();
+        }
+
+        function applyZoom() {
+            const activeSvg = currentTab === 'erd' ? document.getElementById('svgErd') : document.getElementById('svgUsecase');
+            activeSvg.style.transform = `scale(${currentScale})`;
+            document.getElementById('zoomLabel').innerText = Math.round(currentScale * 100) + '%';
+        }
+
+        function toggleHighlight() {
+            isHighlighted = !isHighlighted;
+            const btn = document.getElementById('btnHighlight');
+            
+            // ERD highlights
+            const erdFixTexts = document.querySelectorAll('.col-fix');
+            const erdFixLines = document.querySelectorAll('#svgErd .line-added');
+            const erdFixGroups = document.querySelectorAll('.card-added-group .th-card');
+
+            // Use Case highlights
+            const ucAddedOvals = document.querySelectorAll('.uc-added ellipse');
+            const ucAddedTexts = document.querySelectorAll('.uc-added text');
+            const ucAddedLines = document.querySelectorAll('.uc-line-added');
+
+            if (isHighlighted) {
+                btn.classList.add('active');
+                btn.innerText = '⚪ Mode Asli (Putih Polos)';
+                
+                erdFixTexts.forEach(el => { el.style.fill = '#38bdf8'; el.style.fontWeight = 'bold'; });
+                erdFixLines.forEach(el => { el.style.stroke = '#38bdf8'; el.style.strokeWidth = '2'; });
+                erdFixGroups.forEach(el => { el.style.stroke = '#38bdf8'; el.style.strokeWidth = '2'; });
+
+                ucAddedOvals.forEach(el => { el.style.stroke = '#38bdf8'; el.style.strokeWidth = '2'; });
+                ucAddedTexts.forEach(el => { el.style.fill = '#38bdf8'; el.style.fontWeight = 'bold'; });
+                ucAddedLines.forEach(el => { el.style.stroke = '#38bdf8'; el.style.strokeWidth = '2'; });
+            } else {
+                btn.classList.remove('active');
+                btn.innerText = '✨ Sorot Bagian Tambahan / Fix';
+
+                erdFixTexts.forEach(el => { el.style.fill = '#ffffff'; el.style.fontWeight = 'normal'; });
+                erdFixLines.forEach(el => { el.style.stroke = '#ffffff'; el.style.strokeWidth = '1.2'; });
+                erdFixGroups.forEach(el => { el.style.stroke = '#ffffff'; el.style.strokeWidth = '1.2'; });
+
+                ucAddedOvals.forEach(el => { el.style.stroke = '#ffffff'; el.style.strokeWidth = '1.5'; });
+                ucAddedTexts.forEach(el => { el.style.fill = '#ffffff'; el.style.fontWeight = '500'; });
+                ucAddedLines.forEach(el => { el.style.stroke = '#ffffff'; el.style.strokeWidth = '1.4'; });
+            }
+        }
+
+        function downloadCurrentPNG() {
+            const svgId = currentTab === 'erd' ? 'svgErd' : 'svgUsecase';
+            const filename = currentTab === 'erd' ? 'erd_gki_betlehem_fix.png' : 'usecase_gki_betlehem_fix.png';
+            const svg = document.getElementById(svgId);
+
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const canvas = document.createElement("canvas");
+            
+            // 2x scale for print-ready ultra high resolution
+            const scale = 2;
+            const w = svg.viewBox.baseVal.width;
+            const h = svg.viewBox.baseVal.height;
+            canvas.width = w * scale;
+            canvas.height = h * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.scale(scale, scale);
+
+            const img = new Image();
+            img.setAttribute("src", "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData))));
+
+            img.onload = function() {
+                ctx.fillStyle = "#000000";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+                
+                const a = document.createElement("a");
+                a.download = filename;
+                a.href = canvas.toDataURL("image/png");
+                a.click();
+            };
+        }
+    </script>
+</body>
+</html>

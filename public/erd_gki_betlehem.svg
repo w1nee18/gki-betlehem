@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svgErd" width="1680" height="1060" viewBox="0 0 1680 1060" xmlns="http://www.w3.org/2000/svg">
+                <!-- ARROW & CROW DEFINITIONS -->
+                <defs>
+                    <marker id="crow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 6 L 0 11 M 0 6 L 10 6" stroke="#ffffff" stroke-width="1.3" fill="none" />
+                    </marker>
+                    <marker id="one" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <line x1="3" y1="1" x2="3" y2="9" stroke="#ffffff" stroke-width="1.5" />
+                        <line x1="7" y1="1" x2="7" y2="9" stroke="#ffffff" stroke-width="1.5" />
+                    </marker>
+                </defs>
+
+                <!-- ==================== CROW'S FOOT RELATIONSHIP LINES ==================== -->
+                <!-- 1. kategori_keuangan (right: 220, 390) -> keuangan (left: 270, 390) -->
+                <path class="rel-line" d="M 220 390 L 270 390" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 2. user (left: 510, 480) -> keuangan (right: 445, 480) -->
+                <path class="rel-line" d="M 510 480 L 445 480" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 3. kategori_inventaris (right: 220, 660) -> inventaris (left: 270, 660) -->
+                <path class="rel-line" d="M 220 660 L 270 660" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 4. user (left: 510, 615) -> inventaris (right: 445, 615) -->
+                <path class="rel-line" d="M 510 615 L 445 615" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 5. role (left: 710, 325) -> user (top: 590, 445) -->
+                <path class="rel-line" d="M 710 325 L 685 325 L 685 415 L 590 415 L 590 445" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 6. user (top: 550, 445) -> konten (bottom: 550, 385) -->
+                <path class="rel-line" d="M 550 445 L 550 385" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 7. user (right: 670, 560) -> jemaat (left: 930, 560) [CRITICAL FIX!] -->
+                <path class="rel-line line-added" d="M 670 560 L 930 560" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 8. sektor (right: 875, 485) -> jemaat (left: 930, 485) -->
+                <path class="rel-line" d="M 875 485 L 930 485" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 9. sektor (right: 875, 440) -> pelayan_gereja/phmj (left: 1200, 440) -->
+                <path class="rel-line line-added" d="M 875 440 L 910 440 L 910 260 L 1180 260 L 1180 440 L 1200 440" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 10. jabatan_pelayan (bottom: 1285, 360) -> pelayan_gereja (top: 1285, 415) -->
+                <path class="rel-line" d="M 1285 360 L 1285 415" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 11. jemaat (right: 1110, 485) -> pelayan_gereja (left: 1200, 485) -->
+                <path class="rel-line" d="M 1110 485 L 1200 485" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 12. jemaat (top: 980, 290) -> pengajuan_sakramen (right: 885, 150) -->
+                <path class="rel-line" d="M 980 290 L 980 230 L 885 230 L 885 150" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 13. pengajuan_sakramen (left: 710, 110) -> detail_pernikahan (right: 670, 110) -->
+                <path class="rel-line line-added" d="M 710 110 L 670 110" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 14. detail_pernikahan (left: 520, 110) -> detail_pemakaman (right: 475, 110) -->
+                <path class="rel-line line-added" d="M 520 110 L 475 110" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 15. jemaat (top: 1045, 290) -> permohonan_doa (bottom: 1045, 185) -->
+                <path class="rel-line" d="M 1045 290 L 1045 185" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 16. user (bottom: 640, 640) -> kebaktian (left: 730, 720) -->
+                <path class="rel-line" d="M 640 640 L 640 720 L 730 720" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 17. sektor (bottom: 805, 535) -> kebaktian (top: 805, 685) -->
+                <path class="rel-line" d="M 805 535 L 805 685" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 18. kategorial (right: 650, 770) -> kebaktian (left: 730, 770) -->
+                <path class="rel-line" d="M 650 770 L 730 770" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 19. kategorial (bottom: 570, 815) -> jadwal_kategorial (top: 570, 865) -->
+                <path class="rel-line line-added" d="M 570 815 L 570 865" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 20. kebaktian (right: 900, 770) -> kebaktian_detail (left: 960, 770) -->
+                <path class="rel-line" d="M 900 770 L 960 770" marker-start="url(#one)" marker-end="url(#one)" />
+
+                <!-- 21. kebaktian_detail (right: 1115, 740) -> petugas_kebaktian (left: 1200, 740) -->
+                <path class="rel-line" d="M 1115 740 L 1200 740" marker-start="url(#one)" marker-end="url(#crow)" />
+
+                <!-- 22. pelayan_gereja (bottom: 1285, 580) -> petugas_kebaktian (top: 1285, 685) -->
+                <path class="rel-line" d="M 1285 580 L 1285 685" marker-start="url(#one)" marker-end="url(#crow)" />
+
+
+                <!-- ==================== TABLES ==================== -->
+
+                <!-- 1. KATEGORI_KEUANGAN (x=50, y=345, w=170, h=90) -->
+                <g transform="translate(50, 345)">
+                    <rect class="th-card" width="170" height="90" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">kategori_keuangan</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="90" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-c" x="36" y="58">nama_kategori (varchar50)</text>
+                    <text class="th-c" x="36" y="76">jenis (varchar50)</text>
+                </g>
+
+                <!-- 2. KEUANGAN / TRANSAKSI_KEUANGAN (x=270, y=320, w=175, h=175) -->
+                <g transform="translate(270, 320)" id="cardKeuangan">
+                    <rect class="th-card" width="175" height="175" />
+                    <rect class="th-head-bg" width="175" height="24" />
+                    <text class="th-title" x="87" y="16">keuangan</text>
+                    <line class="sep-h" x1="0" y1="24" x2="175" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="175" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="38" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="58">FK1</text><text class="th-c" x="38" y="58">id_user (int)</text>
+                    <text class="th-k" x="6" y="76">FK2</text><text class="th-c" x="38" y="76">id_kategori_keuangan (int)</text>
+                    <text class="th-c" x="38" y="94">jenis_transaksi (varchar50)</text>
+                    <text class="th-c" x="38" y="112">tanggal_transaksi (date)</text>
+                    <text class="th-c col-fix" x="38" y="130">jumlah (decimal)</text>
+                    <text class="th-c" x="38" y="148">keterangan (varchar255)</text>
+                    <text class="th-c col-fix" x="38" y="166">bukti_transaksi (varchar255)</text>
+                </g>
+
+                <!-- 3. KATEGORI_INVENTARIS (x=50, y=615, w=170, h=90) -->
+                <g transform="translate(50, 615)">
+                    <rect class="th-card" width="170" height="90" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">kategori_inventaris</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="90" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-c" x="36" y="58">nama_kategori (varchar50)</text>
+                    <text class="th-c" x="36" y="76">deskripsi (longtext)</text>
+                </g>
+
+                <!-- 4. INVENTARIS (x=270, y=575, w=175, h=185) -->
+                <g transform="translate(270, 575)">
+                    <rect class="th-card" width="175" height="185" />
+                    <rect class="th-head-bg" width="175" height="24" />
+                    <text class="th-title" x="87" y="16">inventaris</text>
+                    <line class="sep-h" x1="0" y1="24" x2="175" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="185" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="38" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="57">FK1</text><text class="th-c" x="38" y="57">id_kategori_inventaris (int)</text>
+                    <text class="th-k" x="6" y="74">FK2</text><text class="th-c" x="38" y="74">id_user (int)</text>
+                    <text class="th-c" x="38" y="92">nama_barang (varchar50)</text>
+                    <text class="th-c" x="38" y="109">jumlah (int)</text>
+                    <text class="th-c" x="38" y="126">kondisi (varchar50)</text>
+                    <text class="th-c" x="38" y="143">lokasi (varchar50)</text>
+                    <text class="th-c" x="38" y="160">keterangan (varchar255)</text>
+                    <text class="th-c" x="38" y="176">foto (varchar255)</text>
+                </g>
+
+                <!-- 5. KONTEN (x=480, y=220, w=150, h=165) -->
+                <g transform="translate(480, 220)">
+                    <rect class="th-card" width="150" height="165" />
+                    <rect class="th-head-bg" width="150" height="24" />
+                    <text class="th-title" x="75" y="16">konten</text>
+                    <line class="sep-h" x1="0" y1="24" x2="150" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="165" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="35" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="57">FK1</text><text class="th-c" x="35" y="57">id_user (int)</text>
+                    <text class="th-c" x="35" y="74">jenis_konten (varchar50)</text>
+                    <text class="th-c" x="35" y="91">judul_konten (varchar255)</text>
+                    <text class="th-c" x="35" y="108">deskripsi (longtext)</text>
+                    <text class="th-c" x="35" y="125">tanggal_konten (datetime)</text>
+                    <text class="th-c" x="35" y="142">dokumen (varchar255)</text>
+                    <text class="th-c" x="35" y="158">status (varchar50)</text>
+                </g>
+
+                <!-- 6. ROLE (x=710, y=290, w=140, h=70) -->
+                <g transform="translate(710, 290)">
+                    <rect class="th-card" width="140" height="70" />
+                    <rect class="th-head-bg" width="140" height="24" />
+                    <text class="th-title" x="70" y="16">role</text>
+                    <line class="sep-h" x1="0" y1="24" x2="140" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="70" />
+                    <text class="th-k" x="6" y="42">PK</text><text class="th-c" x="36" y="42">id (int)</text>
+                    <text class="th-c" x="36" y="60">nama_role (varchar50)</text>
+                </g>
+
+                <!-- 7. USER (x=510, y=445, w=160, h=195) -->
+                <g transform="translate(510, 445)">
+                    <rect class="th-card" width="160" height="195" />
+                    <rect class="th-head-bg" width="160" height="24" />
+                    <text class="th-title" x="80" y="16">user</text>
+                    <line class="sep-h" x1="0" y1="24" x2="160" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="195" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="58">FK1</text><text class="th-c" x="36" y="58">id_role (int)</text>
+                    <text class="th-c" x="36" y="76">nama (varchar50)</text>
+                    <text class="th-c" x="36" y="94">username (varchar50)</text>
+                    <text class="th-c" x="36" y="112">password (varchar255)</text>
+                    <text class="th-c" x="36" y="130">email (varchar50)</text>
+                    <text class="th-c" x="36" y="148">no_hp (varchar50)</text>
+                    <text class="th-c" x="36" y="166">alamat (varchar50)</text>
+                    <text class="th-c" x="36" y="184">jenis_kelamin (varchar50)</text>
+                </g>
+
+                <!-- 8. SEKTOR (x=730, y=425, w=145, h=110) -->
+                <g transform="translate(730, 425)" id="cardSektor">
+                    <rect class="th-card" width="145" height="110" />
+                    <rect class="th-head-bg" width="145" height="24" />
+                    <text class="th-title" x="72" y="16">sektor</text>
+                    <line class="sep-h" x1="0" y1="24" x2="145" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="110" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k col-fix" x="6" y="58">FK1</text><text class="th-c col-fix" x="36" y="58">id_phmj (int)</text>
+                    <text class="th-c" x="36" y="76">nama_wilayah (varchar50)</text>
+                    <text class="th-c" x="36" y="94">deskripsi (varchar50)</text>
+                </g>
+
+                <!-- 9. JEMAAT (x=930, y=290, w=180, h=330) [CRITICAL FIX] -->
+                <g transform="translate(930, 290)" id="cardJemaat">
+                    <rect class="th-card" width="180" height="330" />
+                    <rect class="th-head-bg" width="180" height="24" />
+                    <text class="th-title" x="90" y="16">jemaat</text>
+                    <line class="sep-h" x1="0" y1="24" x2="180" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="330" />
+                    <text class="th-k" x="6" y="38">PK</text><text class="th-c" x="38" y="38">id (int)</text>
+                    <text class="th-k" x="6" y="54">FK1</text><text class="th-c" x="38" y="54">id_sektor (int)</text>
+                    <text class="th-k col-fix" x="6" y="70">FK2</text><text class="th-c col-fix" x="38" y="70">id_user (int)</text>
+                    <text class="th-c" x="38" y="86">nik (varchar16)</text>
+                    <text class="th-c" x="38" y="102">nama (varchar50)</text>
+                    <text class="th-c" x="38" y="118">jenis_kelamin (varchar50)</text>
+                    <text class="th-c" x="38" y="134">tempat_lahir (varchar50)</text>
+                    <text class="th-c" x="38" y="150">tanggal_lahir (date)</text>
+                    <text class="th-c" x="38" y="166">alamat (varchar50)</text>
+                    <text class="th-c" x="38" y="182">no_hp (varchar50)</text>
+                    <text class="th-c" x="38" y="198">status_perkawinan (varchar50)</text>
+                    <text class="th-c" x="38" y="214">status_keanggotaan (varchar50)</text>
+                    <text class="th-c" x="38" y="230">tanggal_bergabung (date)</text>
+                    <text class="th-c" x="38" y="246">status_baptis (varchar50)</text>
+                    <text class="th-c col-fix" x="38" y="262">berkas_baptis (varchar255)</text>
+                    <text class="th-c" x="38" y="278">status_sidi (varchar50)</text>
+                    <text class="th-c col-fix" x="38" y="294">berkas_sidi (varchar255)</text>
+                    <text class="th-c" x="38" y="310">pekerjaan (varchar50)</text>
+                    <text class="th-c" x="38" y="324">pendidikan_terakhir (varchar50)</text>
+                </g>
+
+                <!-- 10. JABATAN_PELAYAN / PHMJ_JABATAN (x=1200, y=290, w=170, h=70) -->
+                <g transform="translate(1200, 290)">
+                    <rect class="th-card" width="170" height="70" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">jabatan_pelayan (phmj)</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="70" />
+                    <text class="th-k" x="6" y="42">PK</text><text class="th-c" x="36" y="42">id (int)</text>
+                    <text class="th-c" x="36" y="60">nama_jabatan (varchar50)</text>
+                </g>
+
+                <!-- 11. PELAYAN_GEREJA / PHMJ (x=1200, y=415, w=170, h=165) -->
+                <g transform="translate(1200, 415)">
+                    <rect class="th-card" width="170" height="165" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">pelayan_gereja (phmj)</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="165" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="38" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="58">FK1</text><text class="th-c" x="38" y="58">id_jabatan_pelayan (int)</text>
+                    <text class="th-k" x="6" y="76">FK2</text><text class="th-c" x="38" y="76">id_jemaat (int)</text>
+                    <text class="th-c" x="38" y="94">periode_mulai (date)</text>
+                    <text class="th-c" x="38" y="112">periode_selesai (date)</text>
+                    <text class="th-c" x="38" y="130">deskripsi (longtext)</text>
+                    <text class="th-c" x="38" y="148">foto (varchar255)</text>
+                    <text class="th-c" x="38" y="162">status (varchar50)</text>
+                </g>
+
+                <!-- 12. PENGAJUAN_SAKRAMEN (x=710, y=45, w=175, h=190) -->
+                <g transform="translate(710, 45)" id="cardSakramen">
+                    <rect class="th-card" width="175" height="190" />
+                    <rect class="th-head-bg" width="175" height="24" />
+                    <text class="th-title" x="87" y="16">pengajuan_sakramen</text>
+                    <line class="sep-h" x1="0" y1="24" x2="175" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="190" />
+                    <text class="th-k" x="6" y="39">PK</text><text class="th-c" x="38" y="39">id (int)</text>
+                    <text class="th-k" x="6" y="55">FK1</text><text class="th-c" x="38" y="55">id_jemaat (int)</text>
+                    <text class="th-k" x="6" y="71">FK2</text><text class="th-c" x="38" y="71">id_user (int)</text>
+                    <text class="th-c" x="38" y="87">jenis_sakramen (varchar)</text>
+                    <text class="th-c" x="38" y="103">nama (varchar50)</text>
+                    <text class="th-c" x="38" y="119">tanggal_pengajuan (date)</text>
+                    <text class="th-c" x="38" y="135">tanggal_pelaksanaan (date)</text>
+                    <text class="th-c" x="38" y="151">status (varchar50)</text>
+                    <text class="th-c col-fix" x="38" y="167">nomor_sertifikat (varchar)</text>
+                    <text class="th-c col-fix" x="38" y="183">berkas_resmi (varchar)</text>
+                </g>
+
+                <!-- 13. DETAIL_PERNIKAHAN (x=520, y=55, w=150, h=95) [ADDED FIX] -->
+                <g transform="translate(520, 55)" id="cardNikah" class="card-added-group">
+                    <rect class="th-card" width="150" height="95" />
+                    <rect class="th-head-bg" width="150" height="24" />
+                    <text class="th-title" x="75" y="16">detail_pernikahan</text>
+                    <line class="sep-h" x1="0" y1="24" x2="150" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="95" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k col-fix" x="6" y="57">FK1</text><text class="th-c col-fix" x="36" y="57">id_pengajuan (int)</text>
+                    <text class="th-c" x="36" y="74">nama_pasangan (varchar)</text>
+                    <text class="th-c" x="36" y="90">alamat_pasangan (varchar)</text>
+                </g>
+
+                <!-- 14. DETAIL_PEMAKAMAN (x=325, y=55, w=150, h=95) [ADDED FIX] -->
+                <g transform="translate(325, 55)" id="cardMakam" class="card-added-group">
+                    <rect class="th-card" width="150" height="95" />
+                    <rect class="th-head-bg" width="150" height="24" />
+                    <text class="th-title" x="75" y="16">detail_pemakaman</text>
+                    <line class="sep-h" x1="0" y1="24" x2="150" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="95" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k col-fix" x="6" y="57">FK1</text><text class="th-c col-fix" x="36" y="57">id_pengajuan (int)</text>
+                    <text class="th-c" x="36" y="74">nama_almarhum (varchar)</text>
+                    <text class="th-c" x="36" y="90">tempat_pemakaman (varchar)</text>
+                </g>
+
+                <!-- 15. PERMOHONAN_DOA (x=975, y=55, w=150, h=130) -->
+                <g transform="translate(975, 55)">
+                    <rect class="th-card" width="150" height="130" />
+                    <rect class="th-head-bg" width="150" height="24" />
+                    <text class="th-title" x="75" y="16">permohonan_doa</text>
+                    <line class="sep-h" x1="0" y1="24" x2="150" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="130" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k" x="6" y="58">FK1</text><text class="th-c" x="36" y="58">id_jemaat (int)</text>
+                    <text class="th-c" x="36" y="76">nama_pemohon (varchar)</text>
+                    <text class="th-c" x="36" y="94">isi_doa (text)</text>
+                    <text class="th-c" x="36" y="112">tanggal (datetime)</text>
+                    <text class="th-c" x="36" y="126">anonim (varchar50)</text>
+                </g>
+
+                <!-- 16. KATEGORIAL (x=490, y=730, w=160, h=85) -->
+                <g transform="translate(490, 730)">
+                    <rect class="th-card" width="160" height="85" />
+                    <rect class="th-head-bg" width="160" height="24" />
+                    <text class="th-title" x="80" y="16">kategorial</text>
+                    <line class="sep-h" x1="0" y1="24" x2="160" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="85" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-c" x="36" y="58">nama_kategorial (varchar50)</text>
+                    <text class="th-c" x="36" y="76">deskripsi (longtext)</text>
+                </g>
+
+                <!-- 17. JADWAL_KATEGORIAL (x=490, y=865, w=160, h=105) [ADDED FIX] -->
+                <g transform="translate(490, 865)" id="cardJadwalKat" class="card-added-group">
+                    <rect class="th-card" width="160" height="105" />
+                    <rect class="th-head-bg" width="160" height="24" />
+                    <text class="th-title" x="80" y="16">jadwal_kategorial</text>
+                    <line class="sep-h" x1="0" y1="24" x2="160" y2="24" />
+                    <line class="sep-v" x1="30" y1="24" x2="30" y2="105" />
+                    <text class="th-k" x="6" y="40">PK</text><text class="th-c" x="36" y="40">id (int)</text>
+                    <text class="th-k col-fix" x="6" y="57">FK1</text><text class="th-c col-fix" x="36" y="57">id_kategorial (int)</text>
+                    <text class="th-c" x="36" y="74">sektor (varchar50)</text>
+                    <text class="th-c" x="36" y="91">kategori (varchar20)</text>
+                    <text class="th-c" x="36" y="103">nama_keluarga (varchar)</text>
+                </g>
+
+                <!-- 18. KEBAKTIAN (x=730, y=685, w=170, h=175) -->
+                <g transform="translate(730, 685)">
+                    <rect class="th-card" width="170" height="175" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">kebaktian</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="175" />
+                    <text class="th-k" x="6" y="39">PK</text><text class="th-c" x="38" y="39">id (int)</text>
+                    <text class="th-k" x="6" y="55">FK1</text><text class="th-c" x="38" y="55">id_user (int)</text>
+                    <text class="th-k" x="6" y="71">FK2</text><text class="th-c" x="38" y="71">id_kategorial (int)</text>
+                    <text class="th-k" x="6" y="87">FK3</text><text class="th-c" x="38" y="87">id_sektor (int)</text>
+                    <text class="th-k" x="6" y="103">FK4</text><text class="th-c" x="38" y="103">id_jemaat (int)</text>
+                    <text class="th-c" x="38" y="119">jenis_kebaktian (varchar50)</text>
+                    <text class="th-c" x="38" y="135">tempat_kebaktian (varchar50)</text>
+                    <text class="th-c" x="38" y="151">tanggal_kebaktian (datetime)</text>
+                    <text class="th-c" x="38" y="167">deskripsi (varchar255)</text>
+                </g>
+
+                <!-- 19. KEBAKTIAN_DETAIL (x=960, y=720, w=155, h=135) -->
+                <g transform="translate(960, 720)">
+                    <rect class="th-card" width="155" height="135" />
+                    <rect class="th-head-bg" width="155" height="24" />
+                    <text class="th-title" x="77" y="16">kebaktian_detail</text>
+                    <line class="sep-h" x1="0" y1="24" x2="155" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="135" />
+                    <text class="th-k" x="6" y="39">PK</text><text class="th-c" x="38" y="39">id (int)</text>
+                    <text class="th-k" x="6" y="56">FK1</text><text class="th-c" x="38" y="56">id_kebaktian (int)</text>
+                    <text class="th-c" x="38" y="73">total_jemaat (int)</text>
+                    <text class="th-c" x="38" y="90">jumlah_pria (int)</text>
+                    <text class="th-c" x="38" y="107">jumlah_wanita (int)</text>
+                    <text class="th-c" x="38" y="124">jumlah_anak (int)</text>
+                    <text class="th-c" x="38" y="133">persembahan (int)</text>
+                </g>
+
+                <!-- 20. PETUGAS_KEBAKTIAN (x=1200, y=685, w=170, h=95) -->
+                <g transform="translate(1200, 685)">
+                    <rect class="th-card" width="170" height="95" />
+                    <rect class="th-head-bg" width="170" height="24" />
+                    <text class="th-title" x="85" y="16">petugas_kebaktian</text>
+                    <line class="sep-h" x1="0" y1="24" x2="170" y2="24" />
+                    <line class="sep-v" x1="32" y1="24" x2="32" y2="95" />
+                    <text class="th-k" x="6" y="39">PK</text><text class="th-c" x="38" y="39">id (int)</text>
+                    <text class="th-k" x="6" y="56">FK1</text><text class="th-c" x="38" y="56">id_kebaktian (int)</text>
+                    <text class="th-k" x="6" y="73">FK2</text><text class="th-c" x="38" y="73">id_pelayan_gereja / phmj</text>
+                    <text class="th-c" x="38" y="90">pelayanan (varchar50)</text>
+                </g>
+            </svg>

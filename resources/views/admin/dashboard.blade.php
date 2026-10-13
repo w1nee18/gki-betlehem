@@ -58,6 +58,44 @@
                 </div>
             </div>
 
+        @elseif($userRole === 'Bendahara')
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #d1fae5; color: #059669;">
+                    <i data-lucide="wallet"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Saldo Kas Gereja</span>
+                    <span class="saas-stat-value" style="color: #059669; font-size: 1.15rem;">Rp {{ number_format($statistik['saldo_kas'], 0, ',', '.') }}</span>
+                </div>
+            </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #dbeafe; color: #2563eb;">
+                    <i data-lucide="arrow-down-left"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Total Pemasukan</span>
+                    <span class="saas-stat-value" style="color: #2563eb; font-size: 1.15rem;">Rp {{ number_format($statistik['total_pemasukan'], 0, ',', '.') }}</span>
+                </div>
+            </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #fee2e2; color: #dc2626;">
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Total Pengeluaran</span>
+                    <span class="saas-stat-value" style="color: #dc2626; font-size: 1.15rem;">Rp {{ number_format($statistik['total_pengeluaran'], 0, ',', '.') }}</span>
+                </div>
+            </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #fef3c7; color: #d97706;">
+                    <i data-lucide="tags"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Pos Kategori Kas</span>
+                    <span class="saas-stat-value">{{ \App\Models\KategoriKeuangan::count() }} Kategori</span>
+                </div>
+            </div>
+
         @elseif($userRole === 'Jemaat')
             <div class="saas-stat-card">
                 <div class="saas-icon-box" style="background: #d1fae5; color: #059669;">
@@ -79,11 +117,20 @@
             </div>
             <div class="saas-stat-card">
                 <div class="saas-icon-box" style="background: #ede9fe; color: #7c3aed;">
-                    <i data-lucide="heart-handshake"></i>
+                    <i data-lucide="file-text"></i>
                 </div>
                 <div class="saas-stat-info">
-                    <span class="saas-stat-label">Pokok Doa Terkirim</span>
-                    <span class="saas-stat-value">{{ $statistik['jemaat_doa'] ?? 0 }} Pokok</span>
+                    <span class="saas-stat-label">Surat Keterangan</span>
+                    <span class="saas-stat-value">{{ $statistik['jemaat_surat'] ?? 0 }} Pengajuan</span>
+                </div>
+            </div>
+            <div class="saas-stat-card">
+                <div class="saas-icon-box" style="background: #dbeafe; color: #2563eb;">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+                <div class="saas-stat-info">
+                    <span class="saas-stat-label">Kegiatan Diikuti</span>
+                    <span class="saas-stat-value">{{ $statistik['jemaat_kegiatan'] ?? 0 }} Kegiatan</span>
                 </div>
             </div>
 
@@ -116,18 +163,105 @@
                 </div>
             </div>
             <div class="saas-stat-card">
-                <div class="saas-icon-box" style="background: #fee2e2; color: #dc2626;">
-                    <i data-lucide="heart-handshake"></i>
+                <div class="saas-icon-box" style="background: #ede9fe; color: #7c3aed;">
+                    <i data-lucide="file-text"></i>
                 </div>
                 <div class="saas-stat-info">
-                    <span class="saas-stat-label">Permohonan Doa Baru</span>
-                    <span class="saas-stat-value">{{ number_format($statistik['total_doa']) }}</span>
+                    <span class="saas-stat-label">Surat Ket. Menunggu</span>
+                    <span class="saas-stat-value">{{ number_format($statistik['total_surat_pending']) }}</span>
                 </div>
             </div>
         @endif
     </div>
 
     {{-- 3. Main Split Layout --}}
+    @if($userRole === 'Bendahara')
+    <div class="saas-main-grid">
+        {{-- Transaksi Terakhir --}}
+        <div class="saas-panel-card">
+            <div class="saas-panel-header">
+                <div class="saas-panel-title-wrapper">
+                    <div class="saas-panel-header-icon" style="background: #d1fae5; color: #059669;">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                    <div>
+                        <h3 class="saas-panel-title">Transaksi Kas Terbaru</h3>
+                        <p class="saas-panel-subtitle">5 pencatatan keuangan terakhir</p>
+                    </div>
+                </div>
+                <a href="{{ route('admin.keuangan.index') }}" class="saas-panel-action-btn">
+                    Kelola Kas <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            @if(isset($transaksiTerbaru) && $transaksiTerbaru->count() > 0)
+                <div class="saas-list-container">
+                    @foreach($transaksiTerbaru as $trx)
+                        <div class="saas-list-row">
+                            <div class="saas-dot-wrapper">
+                                <div class="saas-list-dot" style="background-color: {{ $trx->jenis_transaksi === 'Pemasukan' ? '#10B981' : '#EF4444' }};"></div>
+                            </div>
+                            <div class="saas-list-content-wrapper">
+                                <div class="saas-list-title" title="{{ $trx->keterangan }}">{{ $trx->keterangan }}</div>
+                                <div class="saas-list-meta-info">
+                                    <span class="saas-chip-pill">{{ $trx->kategoriKeuangan->nama_kategori ?? 'Umum' }}</span>
+                                    <span>
+                                        <i data-lucide="calendar-days"></i>
+                                        {{ \Carbon\Carbon::parse($trx->tanggal_transaksi)->format('d M Y') }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div style="font-weight: 700; font-size: 0.92rem; color: {{ $trx->jenis_transaksi === 'Pemasukan' ? '#059669' : '#DC2626' }};">
+                                {{ $trx->jenis_transaksi === 'Pemasukan' ? '+' : '-' }} Rp {{ number_format($trx->jumlah, 0, ',', '.') }}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="saas-empty-state">
+                    <i data-lucide="inbox"></i>
+                    <p>Belum ada catatan transaksi kas.</p>
+                </div>
+            @endif
+        </div>
+
+        {{-- Ringkasan Laporan & Akses Cepat --}}
+        <div class="saas-panel-card">
+            <div class="saas-panel-header">
+                <div class="saas-panel-title-wrapper">
+                    <div class="saas-panel-header-icon" style="background: #e0e7ff; color: #4338ca;">
+                        <i data-lucide="file-spreadsheet"></i>
+                    </div>
+                    <div>
+                        <h3 class="saas-panel-title">Ringkasan Laporan Kas</h3>
+                        <p class="saas-panel-subtitle">Akses cepat laporan dan ekspor</p>
+                    </div>
+                </div>
+                <a href="{{ route('admin.laporan.keuangan') }}" class="saas-panel-action-btn">
+                    Lihat Laporan <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+                <div style="background: #f8fafc; border-radius: 12px; padding: 18px; border: 1px solid #e2e8f0;">
+                    <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 6px;">Posisi Saldo Kas Bersih</div>
+                    <div style="font-size: 1.5rem; font-weight: 800; color: #059669;">
+                        Rp {{ number_format($statistik['saldo_kas'], 0, ',', '.') }}
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="{{ route('admin.keuangan.index') }}" style="flex: 1; min-width: 160px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #8C643E; color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.88rem;">
+                        <i data-lucide="plus-circle"></i> Catat Transaksi
+                    </a>
+                    <a href="{{ route('admin.laporan.keuangan.pdf') }}" target="_blank" style="flex: 1; min-width: 160px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #dc2626; color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.88rem;">
+                        <i data-lucide="file-text"></i> Unduh PDF Laporan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    @else
     <div class="saas-main-grid">
         
         {{-- LEFT COLUMN: Recent Publications --}}
@@ -142,9 +276,15 @@
                         <p class="saas-panel-subtitle">5 publikasi terakhir yang ditambahkan</p>
                     </div>
                 </div>
-                <a href="{{ route('admin.konten.index') }}" class="saas-panel-action-btn">
-                    Lihat Semua <i data-lucide="arrow-right"></i>
-                </a>
+                @if(auth()->user()->role->nama_role === 'Sekretaris')
+                    <a href="{{ route('admin.konten.index') }}" class="saas-panel-action-btn">
+                        Lihat Semua <i data-lucide="arrow-right"></i>
+                    </a>
+                @else
+                    <a href="{{ route('informations.news') }}" class="saas-panel-action-btn">
+                        Lihat Berita <i data-lucide="arrow-right"></i>
+                    </a>
+                @endif
             </div>
 
             @if($kontenTerbaru->count() > 0)
@@ -206,9 +346,15 @@
                         <p class="saas-panel-subtitle">Jadwal kebaktian terdekat</p>
                     </div>
                 </div>
-                <a href="{{ route('admin.kebaktian.index') }}" class="saas-panel-action-btn">
-                    Kelola <i data-lucide="arrow-right"></i>
-                </a>
+                @if(auth()->user()->role->nama_role === 'Sekretaris')
+                    <a href="{{ route('admin.kebaktian.index') }}" class="saas-panel-action-btn">
+                        Kelola <i data-lucide="arrow-right"></i>
+                    </a>
+                @else
+                    <a href="{{ route('informations.schedule') }}" class="saas-panel-action-btn">
+                        Jadwal Lengkap <i data-lucide="arrow-right"></i>
+                    </a>
+                @endif
             </div>
 
             @if($kebaktianTerdekat->count() > 0)
@@ -248,6 +394,7 @@
         </div>
         
     </div>
+    @endif
 
     @push('scripts')
         <script src="{{ asset('js/admin/dashboard.js') }}?v={{ time() }}"></script>

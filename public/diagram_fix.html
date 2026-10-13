@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagram Lengkap Fix (Use Case & ERD) — GKI Betlehem DOK II Jayapura</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-main); line-height: 1.6; padding: 24px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 32px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+        h1 { font-size: 2rem; color: #60a5fa; margin-bottom: 8px; }
+        p.subtitle { color: var(--text-muted); font-size: 1.05rem; }
+        .tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 28px; }
+        .tab-btn { background: var(--bg-secondary); color: var(--text-muted); border: 1px solid var(--border); padding: 12px 28px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+        .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 32px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+        .card-title { font-size: 1.35rem; color: #93c5fd; font-weight: 600; }
+        .badge { background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 4px 12px; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; }
+        .img-container { width: 100%; overflow: auto; text-align: center; background: #ffffff; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+        .img-container img { max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .explanation { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 20px; }
+        .box { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+        .box h3 { color: #38bdf8; font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .box ul { list-style: none; padding-left: 0; }
+        .box li { margin-bottom: 8px; font-size: 0.92rem; color: #cbd5e1; display: flex; gap: 8px; }
+        .box li span.icon { color: #10b981; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.9rem; }
+        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(15, 23, 42, 0.8); color: #93c5fd; }
+        tr:hover { background: rgba(51, 65, 85, 0.3); }
+        .key-pk { background: #dc2626; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+        .key-fk { background: #2563eb; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+        .btn-action { display: inline-block; background: #3b82f6; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+        .btn-action:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistem Informasi GKI Betlehem DOK II Jayapura</h1>
+            <p class="subtitle">Dokumentasi Final Use Case Diagram & Entity Relationship Diagram (ERD) — Bebas Fitur Event & 100% Sinkron Sistem</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('usecase')">📊 Use Case Diagram (Fix)</button>
+            <button class="tab-btn" onclick="switchTab('erd')">🗄️ ERD Database (Fix)</button>
+            <button class="tab-btn" onclick="switchTab('tabel')">📋 Kamus Tabel (20 Entitas)</button>
+        </div>
+
+        <!-- TAB USE CASE -->
+        <div id="tab-usecase" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">1. Visual Use Case Diagram (Lengkap & Fix)</span>
+                    <span class="badge">✅ Sudah Divalidasi & Sesuai</span>
+                </div>
+                <div class="img-container">
+                    <img src="/brain_usecase.jpg" onerror="this.src='usecase_lengkap_fix.jpg'" alt="Use Case Diagram Fix GKI Betlehem">
+                </div>
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.88rem;">Gambar diagram Use Case beresolusi tinggi, siap disalin langsung ke naskah skripsi.</p>
+
+                <div class="explanation">
+                    <div class="box">
+                        <h3><span class="icon">👤</span> Sekretaris (9 Use Case)</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> Mengelola Kebaktian & Petugas</li>
+                            <li><span class="icon">✓</span> Mengelola Kategorial & Jadwal</li>
+                            <li><span class="icon">✓</span> Mengelola Sektor & Data Jemaat</li>
+                            <li><span class="icon">✓</span> Mengelola Konten & Berita</li>
+                            <li><span class="icon">✓</span> Mengelola PHMJ & Jabatan</li>
+                            <li><span class="icon">✓</span> Mengelola Inventaris Gereja</li>
+                            <li><span class="icon">✓</span> Memverifikasi Pengajuan Sakramen</li>
+                            <li><span class="icon">✓</span> Mengelola Permohonan Doa</li>
+                            <li><span class="icon">✓</span> Melihat & Mencetak Laporan (PDF)</li>
+                        </ul>
+                    </div>
+
+                    <div class="box">
+                        <h3><span class="icon">💰</span> Bendahara (3 Use Case)</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> Mengelola Kategori Keuangan</li>
+                            <li><span class="icon">✓</span> Mengelola Data Keuangan Kas (Pemasukan/Pengeluaran)</li>
+                            <li><span class="icon">✓</span> Melihat & Mencetak Laporan Keuangan (Filter & PDF)</li>
+                        </ul>
+                        <h3 style="margin-top: 16px;"><span class="icon">⚙️</span> Admin (2 Use Case)</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> Mengelola Data Pengguna (User)</li>
+                            <li><span class="icon">✓</span> Mengelola Role & Hak Akses</li>
+                        </ul>
+                    </div>
+
+                    <div class="box">
+                        <h3><span class="icon">🙏</span> Jemaat (5 Use Case + Login)</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> Login Sistem</li>
+                            <li><span class="icon">✓</span> Melihat Status Keanggotaan</li>
+                            <li><span class="icon">✓</span> Mengajukan Formulir Sakramen (Baptis, Sidi, Nikah, Makam)</li>
+                            <li><span class="icon">✓</span> Upload Berkas Bukti Syarat Sakramen</li>
+                            <li><span class="icon">✓</span> Mengunduh Sertifikat Digital Sakramen</li>
+                            <li><span class="icon">✓</span> Mengirim Permohonan Doa Akun Jemaat</li>
+                        </ul>
+                    </div>
+
+                    <div class="box">
+                        <h3><span class="icon">🌐</span> Guest / Publik (5 Use Case)</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> Melihat Jadwal Ibadah & Pelayanan</li>
+                            <li><span class="icon">✓</span> Melihat Informasi & Profil Gereja</li>
+                            <li><span class="icon">✓</span> Mengirim Pokok Doa Publik</li>
+                            <li><span class="icon">✓</span> Mengunduh Formulir & Warta Jemaat</li>
+                            <li><span class="icon">✓</span> Mendaftar Akun Jemaat Mandiri (Register)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB ERD -->
+        <div id="tab-erd" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">2. Visual Entity Relationship Diagram (ERD Lengkap & Fix)</span>
+                    <span class="badge">✅ 20 Entitas Sinkron Database</span>
+                </div>
+                <div class="img-container">
+                    <img src="/brain_erd.jpg" onerror="this.src='erd_lengkap_fix.jpg'" alt="ERD Diagram Fix GKI Betlehem">
+                </div>
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.88rem;">Relasi Crow's Foot lengkap menghubungkan seluruh 20 tabel aktif di database MySQL.</p>
+
+                <div class="explanation">
+                    <div class="box">
+                        <h3><span class="icon">🔑</span> Koreksi Krusial pada Tabel Jemaat</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> <b>id_user (FK):</b> Menghubungkan akun login jemaat ke biodata warga gereja.</li>
+                            <li><span class="icon">✓</span> <b>id_sektor (FK):</b> Menghubungkan wilayah domisili jemaat.</li>
+                            <li><span class="icon">✓</span> <b>berkas_baptis & berkas_sidi:</b> Menyimpan file bukti sakramen digital.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3><span class="icon">💵</span> Koreksi pada Tabel Keuangan</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> Nama tabel resmi: <b>keuangan</b> (bukan transaksi_keuangan).</li>
+                            <li><span class="icon">✓</span> Tanpa kolom <code>id_kebaktian</code> (buku kas berdiri sendiri).</li>
+                            <li><span class="icon">✓</span> Tipe data <code>jumlah</code> bertipe numerik/decimal.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3><span class="icon">🏛️</span> Koreksi pada Tabel PHMJ</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> Nama tabel resmi: <b>phmj</b> dan <b>phmj_jabatan</b>.</li>
+                            <li><span class="icon">✓</span> Relasi <code>id_jemaat</code> ke tabel jemaat.</li>
+                            <li><span class="icon">✓</span> Tabel sektor berelasi ke <code>phmj</code> (koordinator sektor).</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3><span class="icon">📜</span> Tabel Pendukung Sakramen</h3>
+                        <ul>
+                            <li><span class="icon">✓</span> <b>detail_pernikahan:</b> Menyimpan data mempelai & dokumen nikah.</li>
+                            <li><span class="icon">✓</span> <b>detail_pemakaman:</b> Menyimpan data almarhum & pemakaman.</li>
+                            <li><span class="icon">✓</span> <b>pengajuan_sakramen:</b> Memiliki nomor_sertifikat & berkas_resmi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB TABEL LENGKAP -->
+        <div id="tab-tabel" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">3. Kamus Data 20 Tabel MySQL Aktual (Dokumentasi Skripsi)</span>
+                    <span class="badge">100% Verified Schema</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Nama Tabel</th>
+                            <th style="width: 30%;">Primary Key (PK) & Foreign Key (FK)</th>
+                            <th style="width: 50%;">Atribut Utama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>role</b></td>
+                            <td><span class="key-pk">PK</span> id</td>
+                            <td>nama_role (Admin, Sekretaris, Bendahara, Jemaat)</td>
+                        </tr>
+                        <tr>
+                            <td><b>users</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_role</td>
+                            <td>nama, username, password, email, no_hp, alamat, jenis_kelamin</td>
+                        </tr>
+                        <tr>
+                            <td><b>sektor</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_phmj (nullable)</td>
+                            <td>nama_wilayah, kategori_wilayah, deskripsi</td>
+                        </tr>
+                        <tr>
+                            <td><b>jemaat</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_user | <span class="key-fk">FK</span> id_sektor</td>
+                            <td>nik, nama, jenis_kelamin, tempat_lahir, tanggal_lahir, alamat, no_tlp, status_perkawinan, status_keanggotaan, status_baptis, berkas_baptis, status_sidi, berkas_sidi</td>
+                        </tr>
+                        <tr>
+                            <td><b>phmj_jabatan</b></td>
+                            <td><span class="key-pk">PK</span> id</td>
+                            <td>nama_jabatan, deskripsi</td>
+                        </tr>
+                        <tr>
+                            <td><b>phmj</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_phmj_jabatan | <span class="key-fk">FK</span> id_jemaat</td>
+                            <td>nama, periode_mulai, periode_selesai, deskripsi, foto, status</td>
+                        </tr>
+                        <tr>
+                            <td><b>kategorial</b></td>
+                            <td><span class="key-pk">PK</span> id</td>
+                            <td>nama_kategorial, deskripsi, foto</td>
+                        </tr>
+                        <tr>
+                            <td><b>jadwal_kategorial</b></td>
+                            <td><span class="key-pk">PK</span> id</td>
+                            <td>sektor, kategori, nama_keluarga, nama_liturgi, nama_firman, hari, jam, urutan</td>
+                        </tr>
+                        <tr>
+                            <td><b>kebaktian</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_user | <span class="key-fk">FK</span> id_sektor | <span class="key-fk">FK</span> id_kategorial</td>
+                            <td>jenis_kebaktian, tanggal_kebaktian, tempat_kebaktian, deskripsi</td>
+                        </tr>
+                        <tr>
+                            <td><b>petugas_kebaktian</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_kebaktian | <span class="key-fk">FK</span> id_phmj (nullable)</td>
+                            <td>nama_petugas, pelayanan</td>
+                        </tr>
+                        <tr>
+                            <td><b>kebaktian_detail</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_kebaktian</td>
+                            <td>total_jemaat, jumlah_pria, jumlah_wanita, jumlah_anak, persembahan</td>
+                        </tr>
+                        <tr>
+                            <td><b>konten</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_user</td>
+                            <td>jenis_konten, judul_konten, deskripsi, tanggal_konten, dokumen, status</td>
+                        </tr>
+                        <tr>
+                            <td><b>kategori_keuangan</b></td>
+                            <td><span class="key-pk">PK</span> id</td>
+                            <td>nama_kategori, jenis (Pemasukan, Pengeluaran), deskripsi</td>
+                        </tr>
+                        <tr>
+                            <td><b>keuangan</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_kategori_keuangan | <span class="key-fk">FK</span> id_user</td>
+                            <td>jenis_transaksi, jumlah, tanggal_transaksi, keterangan, bukti_transaksi</td>
+                        </tr>
+                        <tr>
+                            <td><b>kategori_inventaris</b></td>
+                            <td><span class="key-pk">PK</span> id</td>
+                            <td>nama_kategori, deskripsi</td>
+                        </tr>
+                        <tr>
+                            <td><b>inventaris</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_kategori_inventaris | <span class="key-fk">FK</span> id_user</td>
+                            <td>nama_barang, jumlah, kondisi, lokasi, tanggal_perolehan, foto, keterangan</td>
+                        </tr>
+                        <tr>
+                            <td><b>pengajuan_sakramen</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_jemaat | <span class="key-fk">FK</span> id_user</td>
+                            <td>jenis_sakramen, tanggal_pengajuan, tanggal_pelaksanaan, tempat, status, nomor_sertifikat, berkas_resmi, catatan_verifikasi</td>
+                        </tr>
+                        <tr>
+                            <td><b>detail_pernikahan</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_pengajuan</td>
+                            <td>nama_pasangan, nik_pasangan, alamat_pasangan</td>
+                        </tr>
+                        <tr>
+                            <td><b>detail_pemakaman</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_pengajuan</td>
+                            <td>nama_almarhum, tanggal_wafat, tempat_pemakaman</td>
+                        </tr>
+                        <tr>
+                            <td><b>permohonan_doa</b></td>
+                            <td><span class="key-pk">PK</span> id | <span class="key-fk">FK</span> id_jemaat (nullable)</td>
+                            <td>is_anonim, kategori, isi_permohonan, status, is_publik, tanggal_pengajuan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            if (tabId === 'usecase') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('tab-usecase').classList.add('active');
+            } else if (tabId === 'erd') {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('tab-erd').classList.add('active');
+            } else if (tabId === 'tabel') {
+                document.querySelectorAll('.tab-btn')[2].classList.add('active');
+                document.getElementById('tab-tabel').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

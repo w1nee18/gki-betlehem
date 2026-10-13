@@ -79,15 +79,15 @@ class Jemaat extends Model
         return $this->hasMany(PengajuanSakramen::class, 'id_jemaat');
     }
 
-    /** Pendaftaran event milik jemaat ini */
-    public function pendaftaranEvent(): HasMany
+    /** Surat keterangan milik jemaat ini */
+    public function suratKeterangan(): HasMany
     {
-        return $this->hasMany(PendaftaranEvent::class, 'id_jemaat');
+        return $this->hasMany(SuratKeterangan::class, 'id_jemaat');
     }
 
-    /** Permohonan doa milik jemaat ini */
-    public function permohonanDoa(): HasMany
+    /** Pendaftaran kegiatan milik jemaat ini */
+    public function pendaftaranKegiatan(): HasMany
     {
-        return $this->hasMany(PermohonanDoa::class, 'id_jemaat');
+        return $this->hasMany(PendaftaranKegiatan::class, 'id_jemaat');
     }
 }

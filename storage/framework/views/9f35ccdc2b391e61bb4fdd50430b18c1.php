@@ -192,59 +192,60 @@
         </div>
     </section>
 
-    <!-- Pokok Doa Section (Kotak Permohonan Doa di Bagian Bawah Beranda) -->
-    <section class="section section-prayer" id="pokok-doa" style="background: #FAF7F2; padding: 60px 0 80px; border-top: 1px solid #ebdccb;">
-        <div class="container" style="max-width: 820px; margin: 0 auto; padding: 0 20px;">
-            <div style="text-align: center; margin-bottom: 32px;">
+    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(isset($upcomingKegiatan) && $upcomingKegiatan->count() > 0): ?>
+    <!-- Agenda & Kegiatan Gereja -->
+    <section class="section" id="kegiatan-gereja" style="background: #FAF7F2; padding: 60px 0 80px; border-top: 1px solid #ebdccb;">
+        <div class="container" style="max-width: 1080px; margin: 0 auto; padding: 0 20px;">
+            <div style="text-align: center; margin-bottom: 36px;">
                 <span style="display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #966838; background: #eedfcb; padding: 5px 14px; border-radius: 9999px; margin-bottom: 12px;">
-                    Pelayanan Pastoral & Syafaat
+                    Persekutuan & Pelayanan
                 </span>
                 <h2 style="font-family: var(--font-heading); font-size: 1.85rem; font-weight: 700; color: #1e293b; margin: 0 0 10px 0;">
-                    Kotak Permohonan Doa
+                    Agenda & Kegiatan Gereja
                 </h2>
-                <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6; max-width: 620px; margin: 0 auto;">
-                    <em>"Saling mendoakanlah kamu, supaya kamu sembuh. Doa orang yang benar, bila dengan yakin didoakan, sangat besar kuasanya."</em> <strong>(Yakobus 5:16b)</strong>
-                </p>
-                <p style="color: #64748b; font-size: 0.9rem; margin-top: 8px;">
-                    Apakah Anda atau keluarga membutuhkan dukungan doa? Tuliskan pergumulan atau ucapan syukur Anda di bawah ini agar dapat ditopang dalam doa oleh Majelis & Tim Pelayan Doa Jemaat.
+                <p style="color: #64748b; font-size: 0.95rem; max-width: 600px; margin: 0 auto;">
+                    Ikuti kegiatan persekutuan, pembinaan iman, dan pelayanan bersama jemaat GKI Betlehem.
                 </p>
             </div>
 
-            
-            <div style="background: #ffffff; border-radius: 16px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(150, 104, 56, 0.08); border: 1px solid #ebdccb;">
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(session('success_doa')): ?>
-                    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; font-size: 0.92rem; display: flex; align-items: center; gap: 10px;">
-                        <i class="fas fa-check-circle" style="color: #10b981; font-size: 1.2rem;"></i>
-                        <div><?php echo e(session('success_doa')); ?></div>
-                    </div>
-                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?><?php endif; ?><?php $__currentLoopData = $upcomingKegiatan; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kegiatan): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?><?php endif; ?>
+                    <div style="background: #ffffff; border-radius: 14px; padding: 24px; border: 1px solid #ebdccb; box-shadow: 0 4px 16px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px;">
+                                <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #966838; background: #eedfcb; padding: 4px 10px; border-radius: 6px;">
+                                    <?php echo e($kegiatan->kategori); ?>
 
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($errors->any()): ?>
-                    <div style="background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.88rem;">
-                        <?php echo e($errors->first()); ?>
+                                </span>
+                                <span style="font-size: 0.78rem; font-weight: 600; color: #059669; background: #d1fae5; padding: 4px 10px; border-radius: 6px;">
+                                    <?php echo e($kegiatan->status); ?>
 
-                    </div>
-                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                </span>
+                            </div>
+                            <h3 style="font-size: 1.1rem; font-weight: 700; color: #1e293b; margin: 0 0 10px 0; line-height: 1.4;">
+                                <?php echo e($kegiatan->nama_kegiatan); ?>
 
-                <form method="POST" action="<?php echo e(route('doa.kirim')); ?>" style="display: flex; flex-direction: column; gap: 16px;">
-                    <?php echo csrf_field(); ?>
-                    <div>
-                        <textarea name="isi_permohonan" rows="5" required
-                                  placeholder="Tuliskan pokok permohonan doa atau pergumulan Anda di sini..."
-                                  style="width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; font-size: 0.95rem; font-family: inherit; resize: vertical; line-height: 1.6; color: #1e293b; background: #fafafa; transition: border-color 0.2s;"
-                                  onfocus="this.style.borderColor='#966838'; this.style.background='#fff';"
-                                  onblur="this.style.borderColor='#cbd5e1';"><?php echo e(old('isi_permohonan')); ?></textarea>
-                    </div>
+                            </h3>
+                            <p style="color: #64748b; font-size: 0.88rem; line-height: 1.5; margin: 0 0 16px 0;">
+                                <?php echo e(Str::limit($kegiatan->deskripsi, 110)); ?>
 
-                    <div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px; font-size: 0.95rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; background: #966838; color: #fff; border: none; cursor: pointer; transition: all 0.2s ease;">
-                            <i class="fas fa-paper-plane"></i> Kirimkan Pokok Doa
-                        </button>
+                            </p>
+                        </div>
+                        <div style="border-top: 1px solid #f1f5f9; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: #475569;">
+                            <div><i class="fas fa-calendar-alt" style="color: #966838; width: 18px;"></i> <?php echo e(\Carbon\Carbon::parse($kegiatan->tanggal_mulai)->format('d M Y')); ?></div>
+                            <div><i class="fas fa-map-marker-alt" style="color: #966838; width: 18px;"></i> <?php echo e($kegiatan->lokasi); ?></div>
+                            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(Auth::check() && Auth::user()->role && Auth::user()->role->nama_role === 'Jemaat'): ?>
+                                <a href="<?php echo e(route('jemaat.kegiatan.index')); ?>" style="margin-top: 10px; text-align: center; background: #966838; color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.84rem;">
+                                    Daftar Kegiatan
+                                </a>
+                            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                        </div>
                     </div>
-                </form>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>
             </div>
         </div>
     </section>
+    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 <?php $__env->stopSection(); ?>
 
 <?php $__env->startPush('scripts'); ?>

@@ -158,12 +158,34 @@ class PengajuanSakramenController extends Controller
 
         $sakramen = $query->get();
 
+        // ── Nilai Analitik: Ringkasan per Jenis Sakramen ──
+        $baseQuery = PengajuanSakramen::query();
+        if ($dateStart) $baseQuery->whereDate('tanggal_pengajuan', '>=', $dateStart);
+        if ($dateEnd)   $baseQuery->whereDate('tanggal_pengajuan', '<=', $dateEnd);
+
+        $totalBaptis     = (clone $baseQuery)->where('jenis_sakramen', 'Baptis')->count();
+        $totalSidi       = (clone $baseQuery)->where('jenis_sakramen', 'Sidi')->count();
+        $totalPernikahan = (clone $baseQuery)->where('jenis_sakramen', 'Pernikahan')->count();
+        $totalPemakaman  = (clone $baseQuery)->where('jenis_sakramen', 'Pemakaman')->count();
+        $totalDisetujui  = (clone $baseQuery)->where('status', 'Disetujui')->count();
+        $totalMenunggu   = (clone $baseQuery)->where('status', 'Menunggu Verifikasi')->count();
+        $totalDitolak    = (clone $baseQuery)->where('status', 'Ditolak')->count();
+        $totalSemua      = (clone $baseQuery)->count();
+
         return view('admin.laporan.sakramen', compact(
             'sakramen',
             'jenisSakramen',
             'status',
             'dateStart',
-            'dateEnd'
+            'dateEnd',
+            'totalBaptis',
+            'totalSidi',
+            'totalPernikahan',
+            'totalPemakaman',
+            'totalDisetujui',
+            'totalMenunggu',
+            'totalDitolak',
+            'totalSemua'
         ));
     }
 

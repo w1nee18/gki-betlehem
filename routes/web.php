@@ -26,14 +26,16 @@ use App\Http\Controllers\Admin\KeuanganController;
 use App\Http\Controllers\Admin\KategoriInventarisController;
 use App\Http\Controllers\Admin\InventarisController;
 use App\Http\Controllers\Admin\PengajuanSakramenController;
-use App\Http\Controllers\Admin\PermohonanDoaController;
+use App\Http\Controllers\Admin\SuratKeteranganController;
+use App\Http\Controllers\Admin\KegiatanController;
+use App\Http\Controllers\Admin\VerifikasiJemaatController;
 
 use App\Http\Controllers\Jemaat\SakramenController as JemaatSakramenController;
-use App\Http\Controllers\Jemaat\PermohonanDoaController as JemaatPermohonanDoaController;
+use App\Http\Controllers\Jemaat\SuratKeteranganController as JemaatSuratKeteranganController;
+use App\Http\Controllers\Jemaat\KegiatanController as JemaatKegiatanController;
 
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::post('/kirim-pokok-doa', [HomeController::class, 'kirimDoa'])->name('doa.kirim');
 
 // Authentication & Self Registration
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -64,8 +66,6 @@ Route::prefix('informations')->name('informations.')->group(function () {
     Route::get('/news', [InformationController::class, 'news'])->name('news');
     Route::get('/news/{id}', [InformationController::class, 'showNews'])->name('news.show');
 
-    // Pokok Doa (Dialihkan langsung ke Kotak Doa di Beranda)
-    Route::get('/doa', fn () => redirect('/#pokok-doa'))->name('doa');
 });
 
 // Downloads
@@ -90,10 +90,16 @@ Route::prefix('jemaat')->name('jemaat.')->middleware(['auth', 'role:Jemaat', 'je
     Route::get('/sakramen/{pengajuan_sakramen}/download', [JemaatSakramenController::class, 'downloadSertifikat'])->name('sakramen.download-sertifikat');
     Route::get('/sakramen/download-berkas', [JemaatSakramenController::class, 'downloadBerkas'])->name('sakramen.download-berkas');
 
-    // Permohonan Doa
-    Route::get('/permohonan-doa', [JemaatPermohonanDoaController::class, 'index'])->name('permohonan-doa.index');
-    Route::get('/permohonan-doa/create', [JemaatPermohonanDoaController::class, 'create'])->name('permohonan-doa.create');
-    Route::post('/permohonan-doa', [JemaatPermohonanDoaController::class, 'store'])->name('permohonan-doa.store');
+    // Surat Keterangan & Atestasi
+    Route::get('/surat-keterangan', [JemaatSuratKeteranganController::class, 'index'])->name('surat-keterangan.index');
+    Route::get('/surat-keterangan/create', [JemaatSuratKeteranganController::class, 'create'])->name('surat-keterangan.create');
+    Route::post('/surat-keterangan', [JemaatSuratKeteranganController::class, 'store'])->name('surat-keterangan.store');
+    Route::get('/surat-keterangan/{surat_keterangan}/download', [JemaatSuratKeteranganController::class, 'download'])->name('surat-keterangan.download');
+
+    // Pendaftaran Kegiatan
+    Route::get('/kegiatan', [JemaatKegiatanController::class, 'index'])->name('kegiatan.index');
+    Route::post('/kegiatan/{kegiatan}/daftar', [JemaatKegiatanController::class, 'daftar'])->name('kegiatan.daftar');
+    Route::delete('/kegiatan/{kegiatan}/batal', [JemaatKegiatanController::class, 'batal'])->name('kegiatan.batal');
 });
 
 // Panel Pengelolaan (Dilindungi sistem login)
@@ -119,7 +125,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::get('laporan/keuangan/pdf', [KeuanganController::class, 'exportPdf'])->name('laporan.keuangan.pdf');
     });
 
-    // Khusus Sekretaris — Operasional, Sakramen, Event, & Permohonan Doa
+    // Khusus Sekretaris — Operasional, Sakramen, & Layanan Jemaat
     Route::middleware('role:Sekretaris')->group(function () {
         Route::resource('konten', KontenController::class)->except(['show']);
         Route::patch('konten/{konten}/status', [KontenController::class, 'updateStatus'])->name('konten.updateStatus');
@@ -142,9 +148,20 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::get('laporan/sakramen', [PengajuanSakramenController::class, 'laporan'])->name('laporan.sakramen');
         Route::get('laporan/sakramen/pdf', [PengajuanSakramenController::class, 'exportPdf'])->name('laporan.sakramen.pdf');
 
-        // Permohonan Doa
-        Route::get('permohonan-doa', [PermohonanDoaController::class, 'index'])->name('permohonan-doa.index');
-        Route::delete('permohonan-doa/{permohonan_doa}', [PermohonanDoaController::class, 'destroy'])->name('permohonan-doa.destroy');
+
+        // Surat Keterangan & Atestasi (Admin)
+        Route::get('surat-keterangan', [SuratKeteranganController::class, 'index'])->name('surat-keterangan.index');
+        Route::get('surat-keterangan/{surat_keterangan}', [SuratKeteranganController::class, 'show'])->name('surat-keterangan.show');
+        Route::patch('surat-keterangan/{surat_keterangan}/verifikasi', [SuratKeteranganController::class, 'verifikasi'])->name('surat-keterangan.verifikasi');
+        Route::get('surat-keterangan/{surat_keterangan}/download', [SuratKeteranganController::class, 'download'])->name('surat-keterangan.download');
+        Route::delete('surat-keterangan/{surat_keterangan}', [SuratKeteranganController::class, 'destroy'])->name('surat-keterangan.destroy');
+
+        // Kegiatan Gereja (Admin CRUD)
+        Route::resource('kegiatan', KegiatanController::class);
+
+        // Verifikasi Keanggotaan Jemaat Baru
+        Route::get('verifikasi-jemaat', [VerifikasiJemaatController::class, 'index'])->name('verifikasi-jemaat.index');
+        Route::patch('verifikasi-jemaat/{jemaat}/verifikasi', [VerifikasiJemaatController::class, 'verifikasi'])->name('verifikasi-jemaat.verifikasi');
 
         // Laporan Kebaktian
         Route::get('laporan/kebaktian', [LaporanKebaktianController::class, 'index'])->name('laporan.kebaktian');

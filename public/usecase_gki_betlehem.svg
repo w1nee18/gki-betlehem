@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svgUsecase" width="1050" height="1160" viewBox="0 0 1050 1160" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="uc-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffffff" />
+                    </marker>
+                </defs>
+
+                <!-- SYSTEM BOUNDARY -->
+                <rect x="120" y="25" width="800" height="1105" fill="none" stroke="#ffffff" stroke-width="1.5" />
+                <text x="520" y="52" fill="#ffffff" font-size="15" font-weight="bold" text-anchor="middle">Website Gereja Betlehem DOK II Jayapura</text>
+
+                <!-- ACTORS -->
+                <!-- 1. Sekretaris -->
+                <g transform="translate(55, 210)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Sekretaris</text>
+                </g>
+
+                <!-- 2. Admin -->
+                <g transform="translate(55, 755)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Admin</text>
+                </g>
+
+                <!-- 3. Bendahara -->
+                <g transform="translate(980, 175)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Bendahara</text>
+                </g>
+
+                <!-- 4. Jemaat -->
+                <g transform="translate(980, 560)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Jemaat</text>
+                </g>
+
+                <!-- 5. Guest -->
+                <g transform="translate(980, 910)">
+                    <circle cx="0" cy="-22" r="10" fill="none" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="15" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="-14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <line x1="0" y1="15" x2="14" y2="40" stroke="#ffffff" stroke-width="1.8" />
+                    <text x="0" y="58" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Guest</text>
+                </g>
+
+                <!-- LINES: SEKRETARIS -->
+                <line x1="75" y1="210" x2="200" y2="95" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="200" y2="155" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="205" y2="215" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="205" y2="275" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="365" y2="115" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="370" y2="175" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="370" y2="235" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="372" y2="295" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="190" y2="335" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="195" y2="395" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="210" x2="475" y2="615" stroke="#ffffff" stroke-width="1.4" />
+
+                <!-- LINES: ADMIN -->
+                <line x1="75" y1="755" x2="475" y2="615" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="755" x2="195" y2="725" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="75" y1="755" x2="195" y2="805" stroke="#ffffff" stroke-width="1.4" />
+
+                <!-- LINES: BENDAHARA -->
+                <line x1="960" y1="175" x2="555" y2="615" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="175" x2="820" y2="105" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="175" x2="820" y2="190" stroke="#ffffff" stroke-width="1.4" />
+
+                <!-- LINES: JEMAAT -->
+                <line x1="960" y1="560" x2="555" y2="615" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="560" x2="810" y2="425" stroke="#ffffff" stroke-width="1.4" class="uc-line-added" />
+                <line x1="960" y1="560" x2="810" y2="490" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="560" x2="810" y2="555" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="560" x2="810" y2="640" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="560" x2="810" y2="705" stroke="#ffffff" stroke-width="1.4" class="uc-line-added" />
+
+                <!-- LINES: GUEST -->
+                <line x1="960" y1="910" x2="805" y2="765" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="910" x2="805" y2="830" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="910" x2="805" y2="890" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="910" x2="805" y2="950" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="960" y1="910" x2="805" y2="1010" stroke="#ffffff" stroke-width="1.4" class="uc-line-added" />
+
+                <!-- INCLUDES (DASHED) -->
+                <line x1="375" y1="340" x2="432" y2="355" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#uc-arrow)" />
+                <text x="395" y="338" fill="#ffffff" font-size="10.5" font-style="italic" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+
+                <line x1="360" y1="405" x2="440" y2="425" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#uc-arrow)" />
+                <text x="395" y="408" fill="#ffffff" font-size="10.5" font-style="italic" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+
+                <path d="M 685 205 Q 645 310 585 415" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="4,3" fill="none" marker-end="url(#uc-arrow)" />
+                <text x="650" y="305" fill="#ffffff" font-size="10.5" font-style="italic" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+
+                <!-- USE CASE OVALS -->
+                <g transform="translate(280, 95)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Kebaktian</text></g>
+                <g transform="translate(280, 155)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Kategorial</text></g>
+                <g transform="translate(280, 215)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Sektor</text></g>
+                <g transform="translate(280, 275)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Konten</text></g>
+                <g transform="translate(450, 115)"><ellipse cx="0" cy="0" rx="85" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Data</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Pelayan (PHMJ)</text></g>
+                <g transform="translate(450, 175)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Data Jemaat</text></g>
+                <g transform="translate(450, 235)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Data</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Inventaris Gereja</text></g>
+                <g transform="translate(450, 295)"><ellipse cx="0" cy="0" rx="78" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mengelola Pokok Doa</text></g>
+                <g transform="translate(280, 335)"><ellipse cx="0" cy="0" rx="92" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Memverifikasi Pengajuan</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Sakramen</text></g>
+                <g transform="translate(280, 395)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Laporan</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Kebaktian</text></g>
+                <g transform="translate(510, 360)"><ellipse cx="0" cy="0" rx="76" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mencetak Laporan</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Sakramen</text></g>
+                <g transform="translate(515, 430)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="500" text-anchor="middle">Mencetak Laporan</text></g>
+
+                <g transform="translate(740, 105)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Data</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Keuangan</text></g>
+                <g transform="translate(740, 190)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Laporan</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Keuangan</text></g>
+
+                <g transform="translate(270, 725)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Data</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Pengguna</text></g>
+                <g transform="translate(270, 805)"><ellipse cx="0" cy="0" rx="74" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengelola Role &amp;</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Hak Akses</text></g>
+
+                <!-- CENTER LOGIN -->
+                <g transform="translate(515, 615)"><ellipse cx="0" cy="0" rx="42" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Login</text></g>
+
+                <!-- JEMAAT -->
+                <g transform="translate(730, 425)" class="uc-added"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Status</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Keanggotaan</text></g>
+                <g transform="translate(730, 490)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengajukan Formulir</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Sakramen</text></g>
+                <g transform="translate(730, 555)"><ellipse cx="0" cy="0" rx="82" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengunduh Sertifikat</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Digital Sakramen</text></g>
+                <g transform="translate(730, 640)"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Upload Berkas Bukti</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Baptis / Sidi</text></g>
+                <g transform="translate(730, 705)" class="uc-added"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengirim Permohonan Doa</text></g>
+
+                <!-- GUEST -->
+                <g transform="translate(720, 765)"><ellipse cx="0" cy="0" rx="82" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Jadwal ibadah</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">dan pelayanan</text></g>
+                <g transform="translate(720, 830)"><ellipse cx="0" cy="0" rx="78" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Melihat Informasi</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Gereja</text></g>
+                <g transform="translate(720, 890)"><ellipse cx="0" cy="0" rx="78" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengirim Pokok Doa</text></g>
+                <g transform="translate(720, 950)"><ellipse cx="0" cy="0" rx="78" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="-3" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mengunduh Formulir</text><text x="0" y="11" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">&amp; Warta</text></g>
+                <g transform="translate(720, 1010)" class="uc-added"><ellipse cx="0" cy="0" rx="80" ry="22" fill="#000000" stroke="#ffffff" stroke-width="1.5" /><text x="0" y="4" fill="#ffffff" font-size="11.5" font-weight="500" text-anchor="middle">Mendaftar Akun Jemaat</text></g>
+            </svg>

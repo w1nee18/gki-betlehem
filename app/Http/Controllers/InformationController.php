@@ -59,15 +59,5 @@ class InformationController extends Controller
 
         return view('pages.informations.news.show', compact('news'));
     }
-
-    public function doa(): View
-    {
-        $pokokDoa = \App\Models\PermohonanDoa::with('jemaat.sektor')
-            ->where('is_publik', true)
-            ->where('status', '!=', 'Baru')
-            ->orderBy('tanggal_pengajuan', 'desc')
-            ->paginate(9);
-
-        return view('pages.informations.doa', compact('pokokDoa'));
-    }
 }
+
