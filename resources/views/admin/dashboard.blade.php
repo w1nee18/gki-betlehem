@@ -394,7 +394,8 @@
         </div>
         
     </div>
-    @endif
+
+    @endif {{-- end @else (non-Bendahara) --}}
 
     @push('scripts')
         <script src="{{ asset('js/admin/dashboard.js') }}?v={{ time() }}"></script>

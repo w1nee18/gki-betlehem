@@ -25,6 +25,46 @@
         </div>
 
         <nav class="admin-nav">
+            
+            <?php
+                use App\Models\Jemaat as JemaatModel;
+                use App\Models\SuratKeterangan as SuratModel;
+                use App\Models\PengajuanSakramen as SakramenModel;
+                use Carbon\Carbon;
+
+                $sidebarUser     = Auth::user();
+                $sidebarRole     = $sidebarUser->role->nama_role ?? '';
+
+                // Warning dot untuk Sekretaris
+                $dotSakramen     = false;
+                $dotSurat        = false;
+                $dotVerifikasi   = false;
+
+                if ($sidebarRole === 'Sekretaris') {
+                    $dotSakramen   = SakramenModel::where('status', 'Menunggu Verifikasi')->exists();
+                    $dotSurat      = SuratModel::where('status', 'Menunggu')->exists();
+                    $dotVerifikasi = JemaatModel::whereNotNull('id_user')
+                        ->where('status_keanggotaan', 'Menunggu Verifikasi')->exists();
+                }
+
+                // Warning dot untuk Jemaat (menu pengajuan/surat punya notif belum dibaca)
+                $dotJemaatSakramen = false;
+                $dotJemaatSurat    = false;
+
+                if ($sidebarRole === 'Jemaat') {
+                    $unreadUrls = $sidebarUser->unreadNotifications
+                        ->pluck('data')
+                        ->map(fn($d) => is_array($d) ? ($d['url'] ?? '') : '')
+                        ->toArray();
+
+                    $sakramenUrl = route('jemaat.sakramen.index');
+                    $suratUrl    = route('jemaat.surat-keterangan.index');
+
+                    $dotJemaatSakramen = collect($unreadUrls)->contains(fn($u) => str_contains($u, 'sakramen'));
+                    $dotJemaatSurat    = collect($unreadUrls)->contains(fn($u) => str_contains($u, 'surat-keterangan'));
+                }
+            ?>
+
             <a href="<?php echo e(route('admin.dashboard')); ?>" wire:navigate
                 class="admin-menu-link <?php echo e(request()->routeIs('admin.dashboard') ? 'active' : ''); ?>">
                 <i data-lucide="layout-dashboard"></i> Dashboard
@@ -89,10 +129,16 @@
                 <a href="<?php echo e(route('admin.pengajuan-sakramen.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.pengajuan-sakramen.*') ? 'active' : ''); ?>">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($dotSakramen): ?>
+                        <span class="sidebar-warning-dot" title="Ada pengajuan menunggu"></span>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </a>
                 <a href="<?php echo e(route('admin.surat-keterangan.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.surat-keterangan.*') ? 'active' : ''); ?>">
                     <i data-lucide="file-text"></i> Surat Keterangan
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($dotSurat): ?>
+                        <span class="sidebar-warning-dot" title="Ada surat menunggu diproses"></span>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </a>
                 <a href="<?php echo e(route('admin.kegiatan.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.kegiatan.*') ? 'active' : ''); ?>">
@@ -101,8 +147,10 @@
                 <a href="<?php echo e(route('admin.verifikasi-jemaat.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('admin.verifikasi-jemaat.*') ? 'active' : ''); ?>">
                     <i data-lucide="user-plus"></i> Verifikasi Jemaat
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($dotVerifikasi): ?>
+                        <span class="sidebar-warning-dot" title="Ada pendaftaran menunggu verifikasi"></span>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </a>
-
                 
                 <div class="admin-menu-dropdown <?php echo e(request()->routeIs('admin.laporan.*') ? 'open' : ''); ?>" id="laporanDropdown">
                     <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleLaporanMenu()">
@@ -151,10 +199,16 @@
                 <a href="<?php echo e(route('jemaat.sakramen.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('jemaat.sakramen.*') ? 'active' : ''); ?>">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($dotJemaatSakramen): ?>
+                        <span class="sidebar-warning-dot" title="Ada respons baru dari sekretaris"></span>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </a>
                 <a href="<?php echo e(route('jemaat.surat-keterangan.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('jemaat.surat-keterangan.*') ? 'active' : ''); ?>">
                     <i data-lucide="file-text"></i> Surat Keterangan
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($dotJemaatSurat): ?>
+                        <span class="sidebar-warning-dot" title="Ada respons baru dari sekretaris"></span>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </a>
                 <a href="<?php echo e(route('jemaat.kegiatan.index')); ?>" wire:navigate
                     class="admin-menu-link <?php echo e(request()->routeIs('jemaat.kegiatan.*') ? 'active' : ''); ?>">

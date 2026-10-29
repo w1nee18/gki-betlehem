@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\VerifikasiSuratKeteranganRequest;
 use App\Models\SuratKeterangan;
 use App\Notifications\AdminNotification;
+use App\Notifications\JemaatNotification;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -78,12 +79,36 @@ class SuratKeteranganController extends Controller
             }
         });
 
+        // Notifikasi ke sekretaris (log aktivitas admin)
         Auth::user()->notify(new AdminNotification(
             title:   'Surat Keterangan Diverifikasi',
             message: 'Surat ' . $suratKeterangan->jenis_surat . ' untuk ' . $suratKeterangan->jemaat->nama . ' telah ' . strtolower($validated['status']) . '.',
             icon:    '📋',
             url:     route('admin.surat-keterangan.index'),
         ));
+
+        // Notifikasi ke jemaat yang bersangkutan (jika memiliki akun)
+        $jemaatUser = $suratKeterangan->jemaat->user ?? null;
+        if ($jemaatUser) {
+            $pesanJemaat = match ($validated['status']) {
+                'Disetujui' => 'Permohonan surat ' . $suratKeterangan->jenis_surat . ' Anda telah disetujui. Surat dapat diambil atau diunduh sesuai ketentuan gereja.',
+                'Ditolak'   => 'Permohonan surat ' . $suratKeterangan->jenis_surat . ' Anda belum dapat disetujui. Silakan periksa detail permohonan untuk melihat alasannya.',
+                default     => 'Status permohonan surat ' . $suratKeterangan->jenis_surat . ' Anda telah diperbarui menjadi: ' . $validated['status'] . '.',
+            };
+
+            $ikonJemaat = match ($validated['status']) {
+                'Disetujui' => '✅',
+                'Ditolak'   => '❌',
+                default     => '📋',
+            };
+
+            $jemaatUser->notify(new JemaatNotification(
+                title:   'Permohonan Surat ' . $suratKeterangan->jenis_surat,
+                message: $pesanJemaat,
+                icon:    $ikonJemaat,
+                url:     route('jemaat.surat-keterangan.index'),
+            ));
+        }
 
         return redirect()->route('admin.surat-keterangan.show', $suratKeterangan)
             ->with('success', "Surat keterangan berhasil diverifikasi dengan status '{$validated['status']}'.");

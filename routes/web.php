@@ -29,6 +29,7 @@ use App\Http\Controllers\Admin\PengajuanSakramenController;
 use App\Http\Controllers\Admin\SuratKeteranganController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\VerifikasiJemaatController;
+use App\Http\Controllers\Admin\RekomendasiController;
 
 use App\Http\Controllers\Jemaat\SakramenController as JemaatSakramenController;
 use App\Http\Controllers\Jemaat\SuratKeteranganController as JemaatSuratKeteranganController;
@@ -163,6 +164,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         // Verifikasi Keanggotaan Jemaat Baru
         Route::get('verifikasi-jemaat', [VerifikasiJemaatController::class, 'index'])->name('verifikasi-jemaat.index');
         Route::patch('verifikasi-jemaat/{jemaat}/verifikasi', [VerifikasiJemaatController::class, 'verifikasi'])->name('verifikasi-jemaat.verifikasi');
+
+        // Rekomendasi Sakramen (Baptis & Sidi)
+        Route::get('rekomendasi', [RekomendasiController::class, 'index'])->name('rekomendasi.index');
+        Route::get('rekomendasi/undangan/{jemaat}/pdf', [RekomendasiController::class, 'undanganPdf'])->name('rekomendasi.undangan-pdf');
 
         // Laporan Kebaktian
         Route::get('laporan/kebaktian', [LaporanKebaktianController::class, 'index'])->name('laporan.kebaktian');

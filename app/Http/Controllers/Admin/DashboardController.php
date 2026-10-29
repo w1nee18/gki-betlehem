@@ -15,7 +15,7 @@ use App\Models\PengajuanSakramen;
 use App\Models\SuratKeterangan;
 use App\Models\Phmj;
 use App\Models\User;
-use Illuminate\Http\Request;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -25,10 +25,10 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        $user = Auth::user();
+        $user     = Auth::user();
         $userRole = $user->role->nama_role ?? 'Jemaat';
 
-        $totalPemasukan = Keuangan::where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
+        $totalPemasukan   = Keuangan::where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
         $totalPengeluaran = Keuangan::where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
 
         $statistik = [
@@ -40,7 +40,7 @@ class DashboardController extends Controller
             'total_jemaat'        => Jemaat::count(),
             'total_inventaris'    => Inventaris::sum('jumlah'),
             'total_sakramen'      => PengajuanSakramen::where('status', 'Menunggu Verifikasi')->count(),
-            'total_surat_pending' => SuratKeterangan::where('status', 'Menunggu Verifikasi')->count(),
+            'total_surat_pending' => SuratKeterangan::where('status', 'Menunggu')->count(),
             'total_kegiatan'      => Kegiatan::where('status', 'Dibuka')->count(),
             'total_pemasukan'     => $totalPemasukan,
             'total_pengeluaran'   => $totalPengeluaran,
@@ -69,6 +69,12 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return view('admin.dashboard', compact('statistik', 'kontenTerbaru', 'kebaktianTerdekat', 'transaksiTerbaru', 'userRole'));
+        return view('admin.dashboard', compact(
+            'statistik',
+            'kontenTerbaru',
+            'kebaktianTerdekat',
+            'transaksiTerbaru',
+            'userRole'
+        ));
     }
 }

@@ -24,6 +24,46 @@
         </div>
 
         <nav class="admin-nav">
+            {{-- ── Hitung indikator warning dot sidebar ─────────────────────────── --}}
+            @php
+                use App\Models\Jemaat as JemaatModel;
+                use App\Models\SuratKeterangan as SuratModel;
+                use App\Models\PengajuanSakramen as SakramenModel;
+                use Carbon\Carbon;
+
+                $sidebarUser     = Auth::user();
+                $sidebarRole     = $sidebarUser->role->nama_role ?? '';
+
+                // Warning dot untuk Sekretaris
+                $dotSakramen     = false;
+                $dotSurat        = false;
+                $dotVerifikasi   = false;
+
+                if ($sidebarRole === 'Sekretaris') {
+                    $dotSakramen   = SakramenModel::where('status', 'Menunggu Verifikasi')->exists();
+                    $dotSurat      = SuratModel::where('status', 'Menunggu')->exists();
+                    $dotVerifikasi = JemaatModel::whereNotNull('id_user')
+                        ->where('status_keanggotaan', 'Menunggu Verifikasi')->exists();
+                }
+
+                // Warning dot untuk Jemaat (menu pengajuan/surat punya notif belum dibaca)
+                $dotJemaatSakramen = false;
+                $dotJemaatSurat    = false;
+
+                if ($sidebarRole === 'Jemaat') {
+                    $unreadUrls = $sidebarUser->unreadNotifications
+                        ->pluck('data')
+                        ->map(fn($d) => is_array($d) ? ($d['url'] ?? '') : '')
+                        ->toArray();
+
+                    $sakramenUrl = route('jemaat.sakramen.index');
+                    $suratUrl    = route('jemaat.surat-keterangan.index');
+
+                    $dotJemaatSakramen = collect($unreadUrls)->contains(fn($u) => str_contains($u, 'sakramen'));
+                    $dotJemaatSurat    = collect($unreadUrls)->contains(fn($u) => str_contains($u, 'surat-keterangan'));
+                }
+            @endphp
+
             <a href="{{ route('admin.dashboard') }}" wire:navigate
                 class="admin-menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <i data-lucide="layout-dashboard"></i> Dashboard
@@ -88,10 +128,16 @@
                 <a href="{{ route('admin.pengajuan-sakramen.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.pengajuan-sakramen.*') ? 'active' : '' }}">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
+                    @if($dotSakramen)
+                        <span class="sidebar-warning-dot" title="Ada pengajuan menunggu"></span>
+                    @endif
                 </a>
                 <a href="{{ route('admin.surat-keterangan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.surat-keterangan.*') ? 'active' : '' }}">
                     <i data-lucide="file-text"></i> Surat Keterangan
+                    @if($dotSurat)
+                        <span class="sidebar-warning-dot" title="Ada surat menunggu diproses"></span>
+                    @endif
                 </a>
                 <a href="{{ route('admin.kegiatan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.kegiatan.*') ? 'active' : '' }}">
@@ -100,8 +146,10 @@
                 <a href="{{ route('admin.verifikasi-jemaat.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.verifikasi-jemaat.*') ? 'active' : '' }}">
                     <i data-lucide="user-plus"></i> Verifikasi Jemaat
+                    @if($dotVerifikasi)
+                        <span class="sidebar-warning-dot" title="Ada pendaftaran menunggu verifikasi"></span>
+                    @endif
                 </a>
-
                 {{-- Menu Laporan Dropdown --}}
                 <div class="admin-menu-dropdown {{ request()->routeIs('admin.laporan.*') ? 'open' : '' }}" id="laporanDropdown">
                     <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleLaporanMenu()">
@@ -150,10 +198,16 @@
                 <a href="{{ route('jemaat.sakramen.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.sakramen.*') ? 'active' : '' }}">
                     <i data-lucide="file-check-2"></i> Pengajuan Sakramen
+                    @if($dotJemaatSakramen)
+                        <span class="sidebar-warning-dot" title="Ada respons baru dari sekretaris"></span>
+                    @endif
                 </a>
                 <a href="{{ route('jemaat.surat-keterangan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.surat-keterangan.*') ? 'active' : '' }}">
                     <i data-lucide="file-text"></i> Surat Keterangan
+                    @if($dotJemaatSurat)
+                        <span class="sidebar-warning-dot" title="Ada respons baru dari sekretaris"></span>
+                    @endif
                 </a>
                 <a href="{{ route('jemaat.kegiatan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.kegiatan.*') ? 'active' : '' }}">

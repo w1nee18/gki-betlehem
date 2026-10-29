@@ -1,0 +1,400 @@
+{
+    "detail_pemakaman": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_pengajuan (bigint(20) unsigned)",
+            "nama_almarhum (varchar(255))",
+            "tanggal_wafat (date)",
+            "tempat_pemakaman (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_pengajuan -> pengajuan_sakramen(id)"
+        ]
+    },
+    "detail_pernikahan": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_pengajuan (bigint(20) unsigned)",
+            "nama_pasangan (varchar(255))",
+            "nik_pasangan (varchar(16))",
+            "alamat_pasangan (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_pengajuan -> pengajuan_sakramen(id)"
+        ]
+    },
+    "inventaris": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_kategori_inventaris (bigint(20) unsigned)",
+            "id_user (bigint(20) unsigned)",
+            "nama_barang (varchar(255))",
+            "jumlah (int(11))",
+            "kondisi (enum('Baik','Rusak Ringan','Rusak Berat'))",
+            "lokasi (varchar(255))",
+            "tanggal_perolehan (date)",
+            "foto (varchar(255))",
+            "keterangan (text)",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_kategori_inventaris -> kategori_inventaris(id)",
+            "id_user -> users(id)"
+        ]
+    },
+    "jadwal_kategorial": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "sektor (varchar(50))",
+            "kategori (varchar(20))",
+            "nama_keluarga (varchar(255))",
+            "nama_liturgi (varchar(255))",
+            "nama_firman (varchar(255))",
+            "hari (varchar(20))",
+            "jam (varchar(10))",
+            "urutan (int(11))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": []
+    },
+    "jemaat": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_sektor (bigint(20) unsigned)",
+            "id_user (bigint(20) unsigned)",
+            "nik (varchar(16))",
+            "nama (varchar(100))",
+            "jenis_kelamin (enum('L','P'))",
+            "tempat_lahir (varchar(100))",
+            "tanggal_lahir (date)",
+            "alamat (varchar(255))",
+            "no_tlp (varchar(20))",
+            "email (varchar(100))",
+            "foto (varchar(255))",
+            "status_perkawinan (enum('Belum Menikah','Menikah','Cerai','Janda','Duda'))",
+            "status_keanggotaan (enum('Menunggu Verifikasi','Aktif','Ditolak','Tidak Aktif','Pindah','Meninggal'))",
+            "tanggal_bergabung (date)",
+            "status_baptis (tinyint(1))",
+            "tanggal_baptis (date)",
+            "berkas_baptis (varchar(255))",
+            "status_sidi (tinyint(1))",
+            "tanggal_sidi (date)",
+            "berkas_sidi (varchar(255))",
+            "pekerjaan (varchar(100))",
+            "pendidikan_terakhir (varchar(50))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_sektor -> sektor(id)",
+            "id_user -> users(id)"
+        ]
+    },
+    "kategori_inventaris": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "nama_kategori (varchar(255))",
+            "deskripsi (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": []
+    },
+    "kategori_keuangan": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "nama_kategori (varchar(255))",
+            "jenis (enum('Pemasukan','Pengeluaran'))",
+            "deskripsi (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": []
+    },
+    "kategorial": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "nama_kategorial (varchar(50))",
+            "deskripsi (longtext)",
+            "foto (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": []
+    },
+    "kebaktian": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_user (bigint(20) unsigned)",
+            "id_sektor (bigint(20) unsigned)",
+            "id_jemaat (bigint(20) unsigned)",
+            "jenis_kebaktian (varchar(50))",
+            "tanggal_kebaktian (datetime)",
+            "deskripsi (varchar(255))",
+            "tempat_kebaktian (varchar(50))",
+            "id_kategorial (bigint(20) unsigned)",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_jemaat -> jemaat(id)",
+            "id_kategorial -> kategorial(id)",
+            "id_sektor -> sektor(id)",
+            "id_user -> users(id)"
+        ]
+    },
+    "kebaktian_detail": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_kebaktian (bigint(20) unsigned)",
+            "total_jemaat (int(11))",
+            "jumlah_pria (int(11))",
+            "jumlah_wanita (int(11))",
+            "jumlah_anak (int(11))",
+            "persembahan (int(11))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_kebaktian -> kebaktian(id)"
+        ]
+    },
+    "kegiatan": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_user (bigint(20) unsigned)",
+            "nama_kegiatan (varchar(150))",
+            "deskripsi (text)",
+            "tanggal_mulai (date)",
+            "tanggal_selesai (date)",
+            "tempat (varchar(150))",
+            "kuota (int(10) unsigned)",
+            "status (varchar(30))",
+            "poster (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_user -> users(id)"
+        ]
+    },
+    "keuangan": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_user (bigint(20) unsigned)",
+            "id_kategori_keuangan (bigint(20) unsigned)",
+            "jenis_transaksi (enum('Pemasukan','Pengeluaran'))",
+            "jumlah (decimal(15,2))",
+            "tanggal_transaksi (date)",
+            "keterangan (text)",
+            "bukti_transaksi (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_kategori_keuangan -> kategori_keuangan(id)",
+            "id_user -> users(id)"
+        ]
+    },
+    "konten": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_user (bigint(20) unsigned)",
+            "jenis_konten (varchar(50))",
+            "judul_konten (varchar(255))",
+            "deskripsi (longtext)",
+            "tanggal_konten (datetime)",
+            "dokumen (varchar(255))",
+            "status (varchar(50))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_user -> users(id)"
+        ]
+    },
+    "notifications": {
+        "columns": [
+            "id (char(36)) [PK]",
+            "type (varchar(255))",
+            "notifiable_type (varchar(255))",
+            "notifiable_id (bigint(20) unsigned)",
+            "data (text)",
+            "read_at (timestamp)",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": []
+    },
+    "password_reset_tokens": {
+        "columns": [
+            "email (varchar(255)) [PK]",
+            "token (varchar(255))",
+            "created_at (timestamp)"
+        ],
+        "foreign_keys": []
+    },
+    "pendaftaran_kegiatan": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_kegiatan (bigint(20) unsigned)",
+            "id_jemaat (bigint(20) unsigned)",
+            "tanggal_daftar (date)",
+            "status (varchar(30))",
+            "catatan (text)",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_jemaat -> jemaat(id)",
+            "id_kegiatan -> kegiatan(id)"
+        ]
+    },
+    "pengajuan_sakramen": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_jemaat (bigint(20) unsigned)",
+            "id_user (bigint(20) unsigned)",
+            "jenis_sakramen (enum('Baptis','Sidi','Pernikahan','Pemakaman'))",
+            "tanggal_pengajuan (date)",
+            "tanggal_pelaksanaan (date)",
+            "tempat (varchar(255))",
+            "status (enum('Menunggu Verifikasi','Disetujui','Ditolak'))",
+            "catatan_verifikasi (text)",
+            "nomor_sertifikat (varchar(100))",
+            "berkas_resmi (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_jemaat -> jemaat(id)",
+            "id_user -> users(id)"
+        ]
+    },
+    "petugas_kebaktian": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_kebaktian (bigint(20) unsigned)",
+            "id_phmj (bigint(20) unsigned)",
+            "nama_petugas (varchar(100))",
+            "pelayanan (varchar(50))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_kebaktian -> kebaktian(id)",
+            "id_phmj -> phmj(id)"
+        ]
+    },
+    "phmj": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_jemaat (bigint(20) unsigned)",
+            "nama (varchar(50))",
+            "id_phmj_jabatan (bigint(20) unsigned)",
+            "periode_mulai (date)",
+            "periode_selesai (date)",
+            "deskripsi (longtext)",
+            "foto (varchar(255))",
+            "status (varchar(50))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_jemaat -> jemaat(id)",
+            "id_phmj_jabatan -> phmj_jabatan(id)"
+        ]
+    },
+    "phmj_jabatan": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "nama_jabatan (varchar(50))",
+            "deskripsi (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": []
+    },
+    "role": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "nama_role (varchar(50))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": []
+    },
+    "sektor": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "nama_wilayah (varchar(100))",
+            "kategori_wilayah (varchar(50))",
+            "deskripsi (text)",
+            "id_phmj (bigint(20) unsigned)",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_phmj -> phmj(id)"
+        ]
+    },
+    "sessions": {
+        "columns": [
+            "id (varchar(255)) [PK]",
+            "user_id (bigint(20) unsigned)",
+            "ip_address (varchar(45))",
+            "user_agent (text)",
+            "payload (longtext)",
+            "last_activity (int(11))"
+        ],
+        "foreign_keys": []
+    },
+    "surat_keterangan": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_jemaat (bigint(20) unsigned)",
+            "id_user (bigint(20) unsigned)",
+            "jenis_surat (varchar(50))",
+            "nomor_surat (varchar(100))",
+            "tanggal_pengajuan (date)",
+            "tanggal_terbit (date)",
+            "tujuan_gereja (varchar(150))",
+            "asal_gereja (varchar(150))",
+            "keterangan (text)",
+            "status (varchar(30))",
+            "catatan_verifikasi (varchar(500))",
+            "berkas_surat (varchar(255))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_jemaat -> jemaat(id)",
+            "id_user -> users(id)"
+        ]
+    },
+    "users": {
+        "columns": [
+            "id (bigint(20) unsigned) [PK]",
+            "id_role (bigint(20) unsigned)",
+            "nama (varchar(50))",
+            "username (varchar(50))",
+            "password (varchar(255))",
+            "email (varchar(50))",
+            "no_hp (varchar(50))",
+            "alamat (varchar(50))",
+            "jenis_kelamin (varchar(50))",
+            "remember_token (varchar(100))",
+            "created_at (timestamp)",
+            "updated_at (timestamp)"
+        ],
+        "foreign_keys": [
+            "id_role -> role(id)"
+        ]
+    }
+}

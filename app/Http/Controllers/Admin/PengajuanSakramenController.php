@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\VerifikasiSakramenRequest;
 use App\Models\PengajuanSakramen;
+use App\Notifications\JemaatNotification;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -87,6 +88,31 @@ class PengajuanSakramenController extends Controller
                 if (!empty($validated['nomor_sertifikat'])) {
                     $this->generateSertifikat($pengajuanSakramen->fresh()->load(['jemaat.sektor', 'detailPernikahan', 'detailPemakaman']));
                 }
+            }
+
+            // ── Notifikasi ke jemaat (jika memiliki akun) ─────────────────────
+            $jemaatUser    = $pengajuanSakramen->jemaat->user ?? null;
+            $jenisSakramen = $pengajuanSakramen->jenis_sakramen;
+
+            if ($jemaatUser) {
+                $pesanJemaat = match ($validated['status']) {
+                    'Disetujui' => 'Pengajuan ' . $jenisSakramen . ' Anda telah disetujui. Silakan periksa detail pengajuan untuk informasi jadwal pelaksanaan.',
+                    'Ditolak'   => 'Pengajuan ' . $jenisSakramen . ' Anda belum dapat disetujui. Silakan periksa detail pengajuan untuk melihat catatan dari sekretaris.',
+                    default     => 'Status pengajuan ' . $jenisSakramen . ' Anda telah diperbarui menjadi: ' . $validated['status'] . '.',
+                };
+
+                $ikonJemaat = match ($validated['status']) {
+                    'Disetujui' => '✅',
+                    'Ditolak'   => '❌',
+                    default     => '📄',
+                };
+
+                $jemaatUser->notify(new JemaatNotification(
+                    title:   'Pengajuan Sakramen ' . $jenisSakramen,
+                    message: $pesanJemaat,
+                    icon:    $ikonJemaat,
+                    url:     route('jemaat.sakramen.index'),
+                ));
             }
         });
 

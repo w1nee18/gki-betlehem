@@ -1,0 +1,1658 @@
+{
+    "detail_pemakaman": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_pengajuan",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "nama_almarhum",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_wafat",
+                "type": "date",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tempat_pemakaman",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_pengajuan",
+                "ref_table": "pengajuan_sakramen",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "detail_pernikahan": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_pengajuan",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "nama_pasangan",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "nik_pasangan",
+                "type": "varchar(16)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "alamat_pasangan",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_pengajuan",
+                "ref_table": "pengajuan_sakramen",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "inventaris": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_kategori_inventaris",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_user",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "nama_barang",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "jumlah",
+                "type": "int(11)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "kondisi",
+                "type": "enum('Baik','Rusak Ringan','Rusak Berat')",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "lokasi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tanggal_perolehan",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "foto",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "keterangan",
+                "type": "text",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_kategori_inventaris",
+                "ref_table": "kategori_inventaris",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "jadwal_kategorial": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "sektor",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "kategori",
+                "type": "varchar(20)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "nama_keluarga",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "nama_liturgi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "nama_firman",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "hari",
+                "type": "varchar(20)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "jam",
+                "type": "varchar(10)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "urutan",
+                "type": "int(11)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "jemaat": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_sektor",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_user",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "nik",
+                "type": "varchar(16)",
+                "key": "UNI",
+                "null": "YES"
+            },
+            {
+                "field": "nama",
+                "type": "varchar(100)",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "jenis_kelamin",
+                "type": "enum('L','P')",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tempat_lahir",
+                "type": "varchar(100)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tanggal_lahir",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "alamat",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "no_tlp",
+                "type": "varchar(20)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "email",
+                "type": "varchar(100)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "foto",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status_perkawinan",
+                "type": "enum('Belum Menikah','Menikah','Cerai','Janda','Duda')",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status_keanggotaan",
+                "type": "enum('Menunggu Verifikasi','Aktif','Ditolak','Tidak Aktif','Pindah','Meninggal')",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_bergabung",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status_baptis",
+                "type": "tinyint(1)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_baptis",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "berkas_baptis",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status_sidi",
+                "type": "tinyint(1)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_sidi",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "berkas_sidi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "pekerjaan",
+                "type": "varchar(100)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "pendidikan_terakhir",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_sektor",
+                "ref_table": "sektor",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "kategori_inventaris": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "nama_kategori",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "deskripsi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "kategori_keuangan": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "nama_kategori",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "jenis",
+                "type": "enum('Pemasukan','Pengeluaran')",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "deskripsi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "kategorial": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "nama_kategorial",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "deskripsi",
+                "type": "longtext",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "foto",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "kebaktian": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_user",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_sektor",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "jenis_kebaktian",
+                "type": "varchar(50)",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "tanggal_kebaktian",
+                "type": "datetime",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "deskripsi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tempat_kebaktian",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "id_kategorial",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_kategorial",
+                "ref_table": "kategorial",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_sektor",
+                "ref_table": "sektor",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "kebaktian_detail": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_kebaktian",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "total_jemaat",
+                "type": "int(11)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "jumlah_pria",
+                "type": "int(11)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "jumlah_wanita",
+                "type": "int(11)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "jumlah_anak",
+                "type": "int(11)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "persembahan",
+                "type": "int(11)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_kebaktian",
+                "ref_table": "kebaktian",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "kegiatan": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_user",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "nama_kegiatan",
+                "type": "varchar(150)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "deskripsi",
+                "type": "text",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tanggal_mulai",
+                "type": "date",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_selesai",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tempat",
+                "type": "varchar(150)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "kuota",
+                "type": "int(10) unsigned",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status",
+                "type": "varchar(30)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "poster",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "keuangan": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_user",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_kategori_keuangan",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "jenis_transaksi",
+                "type": "enum('Pemasukan','Pengeluaran')",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "jumlah",
+                "type": "decimal(15,2)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_transaksi",
+                "type": "date",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "keterangan",
+                "type": "text",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "bukti_transaksi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_kategori_keuangan",
+                "ref_table": "kategori_keuangan",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "konten": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_user",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "jenis_konten",
+                "type": "varchar(50)",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "judul_konten",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "deskripsi",
+                "type": "longtext",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tanggal_konten",
+                "type": "datetime",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "dokumen",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status",
+                "type": "varchar(50)",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "notifications": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "char(36)",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "type",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "notifiable_type",
+                "type": "varchar(255)",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "notifiable_id",
+                "type": "bigint(20) unsigned",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "data",
+                "type": "text",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "read_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "password_reset_tokens": {
+        "columns": [
+            {
+                "field": "email",
+                "type": "varchar(255)",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "token",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "pendaftaran_kegiatan": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_kegiatan",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_daftar",
+                "type": "date",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "status",
+                "type": "varchar(30)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "catatan",
+                "type": "text",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_kegiatan",
+                "ref_table": "kegiatan",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "pengajuan_sakramen": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_user",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "jenis_sakramen",
+                "type": "enum('Baptis','Sidi','Pernikahan','Pemakaman')",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_pengajuan",
+                "type": "date",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_pelaksanaan",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tempat",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status",
+                "type": "enum('Menunggu Verifikasi','Disetujui','Ditolak')",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "catatan_verifikasi",
+                "type": "text",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "nomor_sertifikat",
+                "type": "varchar(100)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "berkas_resmi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "petugas_kebaktian": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_kebaktian",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_phmj",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "nama_petugas",
+                "type": "varchar(100)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "pelayanan",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_kebaktian",
+                "ref_table": "kebaktian",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_phmj",
+                "ref_table": "phmj",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "phmj": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "nama",
+                "type": "varchar(50)",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_phmj_jabatan",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "periode_mulai",
+                "type": "date",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "periode_selesai",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "deskripsi",
+                "type": "longtext",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "foto",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status",
+                "type": "varchar(50)",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_phmj_jabatan",
+                "ref_table": "phmj_jabatan",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "phmj_jabatan": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "nama_jabatan",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "deskripsi",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "role": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "nama_role",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "sektor": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "nama_wilayah",
+                "type": "varchar(100)",
+                "key": "UNI",
+                "null": "NO"
+            },
+            {
+                "field": "kategori_wilayah",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "deskripsi",
+                "type": "text",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "id_phmj",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_phmj",
+                "ref_table": "phmj",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "sessions": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "varchar(255)",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "user_id",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "ip_address",
+                "type": "varchar(45)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "user_agent",
+                "type": "text",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "payload",
+                "type": "longtext",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "last_activity",
+                "type": "int(11)",
+                "key": "MUL",
+                "null": "NO"
+            }
+        ],
+        "foreign_keys": []
+    },
+    "surat_keterangan": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "id_user",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "YES"
+            },
+            {
+                "field": "jenis_surat",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "nomor_surat",
+                "type": "varchar(100)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tanggal_pengajuan",
+                "type": "date",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "tanggal_terbit",
+                "type": "date",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "tujuan_gereja",
+                "type": "varchar(150)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "asal_gereja",
+                "type": "varchar(150)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "keterangan",
+                "type": "text",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "status",
+                "type": "varchar(30)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "catatan_verifikasi",
+                "type": "varchar(500)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "berkas_surat",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "users": {
+        "columns": [
+            {
+                "field": "id",
+                "type": "bigint(20) unsigned",
+                "key": "PRI",
+                "null": "NO"
+            },
+            {
+                "field": "id_role",
+                "type": "bigint(20) unsigned",
+                "key": "MUL",
+                "null": "NO"
+            },
+            {
+                "field": "nama",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "username",
+                "type": "varchar(50)",
+                "key": "UNI",
+                "null": "NO"
+            },
+            {
+                "field": "password",
+                "type": "varchar(255)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "email",
+                "type": "varchar(50)",
+                "key": "UNI",
+                "null": "NO"
+            },
+            {
+                "field": "no_hp",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "alamat",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "jenis_kelamin",
+                "type": "varchar(50)",
+                "key": "",
+                "null": "NO"
+            },
+            {
+                "field": "remember_token",
+                "type": "varchar(100)",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "created_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            },
+            {
+                "field": "updated_at",
+                "type": "timestamp",
+                "key": "",
+                "null": "YES"
+            }
+        ],
+        "foreign_keys": [
+            {
+                "column": "id_role",
+                "ref_table": "role",
+                "ref_column": "id"
+            }
+        ]
+    }
+}

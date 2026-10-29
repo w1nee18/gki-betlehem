@@ -1,0 +1,1541 @@
+{
+    "detail_pemakaman": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_pengajuan",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "nama_almarhum",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_wafat",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tempat_pemakaman",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_pengajuan",
+                "ref_table": "pengajuan_sakramen",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "detail_pernikahan": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_pengajuan",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "nama_pasangan",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "nik_pasangan",
+                "type": "varchar(16)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "alamat_pasangan",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_pengajuan",
+                "ref_table": "pengajuan_sakramen",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "inventaris": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_kategori_inventaris",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_user",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "nama_barang",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "jumlah",
+                "type": "int(11)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "kondisi",
+                "type": "enum('Baik','Rusak Ringan','Rusak Berat')",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "lokasi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_perolehan",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "foto",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "keterangan",
+                "type": "text",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_kategori_inventaris",
+                "ref_table": "kategori_inventaris",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "jadwal_kategorial": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "sektor",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "kategori",
+                "type": "varchar(20)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "nama_keluarga",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "nama_liturgi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "nama_firman",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "hari",
+                "type": "varchar(20)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "jam",
+                "type": "varchar(10)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "urutan",
+                "type": "int(11)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": []
+    },
+    "jemaat": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_sektor",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_user",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "nik",
+                "type": "varchar(16)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "nama",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "jenis_kelamin",
+                "type": "enum('L','P')",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tempat_lahir",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_lahir",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "alamat",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "no_tlp",
+                "type": "varchar(20)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "email",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "foto",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status_perkawinan",
+                "type": "enum('Belum Menikah','Menikah','Cerai','Janda','Duda')",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status_keanggotaan",
+                "type": "enum('Menunggu Verifikasi','Aktif','Ditolak','Tidak Aktif','Pindah','Meninggal')",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "tanggal_bergabung",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status_baptis",
+                "type": "tinyint(1)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_baptis",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "berkas_baptis",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status_sidi",
+                "type": "tinyint(1)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_sidi",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "berkas_sidi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "pekerjaan",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "pendidikan_terakhir",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_sektor",
+                "ref_table": "sektor",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "kategori_inventaris": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "nama_kategori",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "deskripsi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": []
+    },
+    "kategori_keuangan": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "nama_kategori",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "jenis",
+                "type": "enum('Pemasukan','Pengeluaran')",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "deskripsi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": []
+    },
+    "kategorial": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "nama_kategorial",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "deskripsi",
+                "type": "longtext",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "foto",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": []
+    },
+    "kebaktian": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_user",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_sektor",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "jenis_kebaktian",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "tanggal_kebaktian",
+                "type": "datetime",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "deskripsi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tempat_kebaktian",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "id_kategorial",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_kategorial",
+                "ref_table": "kategorial",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_sektor",
+                "ref_table": "sektor",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "kebaktian_detail": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_kebaktian",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "total_jemaat",
+                "type": "int(11)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "jumlah_pria",
+                "type": "int(11)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "jumlah_wanita",
+                "type": "int(11)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "jumlah_anak",
+                "type": "int(11)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "persembahan",
+                "type": "int(11)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_kebaktian",
+                "ref_table": "kebaktian",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "kegiatan": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_user",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "nama_kegiatan",
+                "type": "varchar(150)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "deskripsi",
+                "type": "text",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_mulai",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_selesai",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tempat",
+                "type": "varchar(150)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "kuota",
+                "type": "int(10) unsigned",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status",
+                "type": "varchar(30)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "poster",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "keuangan": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_user",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_kategori_keuangan",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "jenis_transaksi",
+                "type": "enum('Pemasukan','Pengeluaran')",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "jumlah",
+                "type": "decimal(15,2)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_transaksi",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "keterangan",
+                "type": "text",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "bukti_transaksi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_kategori_keuangan",
+                "ref_table": "kategori_keuangan",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "konten": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_user",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "jenis_konten",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "judul_konten",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "deskripsi",
+                "type": "longtext",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_konten",
+                "type": "datetime",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "dokumen",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "pendaftaran_kegiatan": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_kegiatan",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "tanggal_daftar",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status",
+                "type": "varchar(30)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "catatan",
+                "type": "text",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_kegiatan",
+                "ref_table": "kegiatan",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "pengajuan_sakramen": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_user",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "jenis_sakramen",
+                "type": "enum('Baptis','Sidi','Pernikahan','Pemakaman')",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_pengajuan",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_pelaksanaan",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tempat",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status",
+                "type": "enum('Menunggu Verifikasi','Disetujui','Ditolak')",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "catatan_verifikasi",
+                "type": "text",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "nomor_sertifikat",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "berkas_resmi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "petugas_kebaktian": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_kebaktian",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_phmj",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "nama_petugas",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "pelayanan",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_kebaktian",
+                "ref_table": "kebaktian",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_phmj",
+                "ref_table": "phmj",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "phmj": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "nama",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_phmj_jabatan",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "periode_mulai",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "periode_selesai",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "deskripsi",
+                "type": "longtext",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "foto",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_phmj_jabatan",
+                "ref_table": "phmj_jabatan",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "phmj_jabatan": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "nama_jabatan",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "deskripsi",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": []
+    },
+    "role": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "nama_role",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": []
+    },
+    "sektor": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "nama_wilayah",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "kategori_wilayah",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "deskripsi",
+                "type": "text",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "id_phmj",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_phmj",
+                "ref_table": "phmj",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "surat_keterangan": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_jemaat",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "id_user",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "jenis_surat",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "nomor_surat",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_pengajuan",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tanggal_terbit",
+                "type": "date",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "tujuan_gereja",
+                "type": "varchar(150)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "asal_gereja",
+                "type": "varchar(150)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "keterangan",
+                "type": "text",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "status",
+                "type": "varchar(30)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "catatan_verifikasi",
+                "type": "varchar(500)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "berkas_surat",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_jemaat",
+                "ref_table": "jemaat",
+                "ref_column": "id"
+            },
+            {
+                "column": "id_user",
+                "ref_table": "users",
+                "ref_column": "id"
+            }
+        ]
+    },
+    "users": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "pk": true,
+                "fk": false
+            },
+            {
+                "name": "id_role",
+                "type": "bigint(20) unsigned",
+                "pk": false,
+                "fk": true
+            },
+            {
+                "name": "nama",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "username",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "password",
+                "type": "varchar(255)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "email",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "no_hp",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "alamat",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "jenis_kelamin",
+                "type": "varchar(50)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "remember_token",
+                "type": "varchar(100)",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "created_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            },
+            {
+                "name": "updated_at",
+                "type": "timestamp",
+                "pk": false,
+                "fk": false
+            }
+        ],
+        "fks": [
+            {
+                "column": "id_role",
+                "ref_table": "role",
+                "ref_column": "id"
+            }
+        ]
+    }
+}

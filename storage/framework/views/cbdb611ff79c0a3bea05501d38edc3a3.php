@@ -1,0 +1,2 @@
+<?php echo $__env->make('admin.rekomendasi.undangan-sertifikat-pdf', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php /**PATH C:\xampp\htdocs\gkibetlehem\resources\views\admin\rekomendasi\undangan-piagam-pdf.blade.php ENDPATH**/ ?>
