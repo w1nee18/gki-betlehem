@@ -83,14 +83,17 @@ class JemaatList extends Component
             'alamat'        => substr($jemaat->alamat ?? '', 0, 50) ?: null,
         ]);
 
-        $jemaat->update(['id_user' => $user->id]);
+        $jemaat->update([
+            'id_user'     => $user->id,
+            'status_akun' => 'Aktif',
+        ]);
 
         session()->flash('success', "Akun login berhasil dibuat untuk {$jemaat->nama}! Username: '{$username}', Password default: '{$defaultPassword}'");
     }
 
     public function render()
     {
-        $query = Jemaat::with(['sektor', 'user'])->orderBy('nama');
+        $query = Jemaat::with(['sektor', 'user', 'pengajuanSakramen'])->orderBy('nama');
 
         if ($this->sektorFilter) {
             $query->where('id_sektor', $this->sektorFilter);
@@ -113,7 +116,10 @@ class JemaatList extends Component
         }
 
         $jemaat = $query->paginate(10);
+        $sektorList = Cache::remember('sektor_all', 86400, function () {
+            return Sektor::orderBy('nama_wilayah')->get();
+        });
 
-        return view('livewire.jemaat-list', compact('jemaat'));
+        return view('livewire.jemaat-list', compact('jemaat', 'sektorList'));
     }
 }

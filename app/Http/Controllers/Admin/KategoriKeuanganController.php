@@ -22,7 +22,10 @@ class KategoriKeuanganController extends Controller
 
     public function store(StoreKategoriKeuanganRequest $request)
     {
-        KategoriKeuangan::create($request->validated());
+        $data = $request->validated();
+        $data['is_persembahan'] = $request->boolean('is_persembahan');
+
+        KategoriKeuangan::create($data);
 
         return redirect()->route('admin.kategori-keuangan.index')
             ->with('success', 'Kategori keuangan berhasil ditambahkan.');
@@ -30,7 +33,10 @@ class KategoriKeuanganController extends Controller
 
     public function update(UpdateKategoriKeuanganRequest $request, KategoriKeuangan $kategoriKeuangan)
     {
-        $kategoriKeuangan->update($request->validated());
+        $data = $request->validated();
+        $data['is_persembahan'] = $request->boolean('is_persembahan');
+
+        $kategoriKeuangan->update($data);
 
         return redirect()->route('admin.kategori-keuangan.index')
             ->with('success', 'Kategori keuangan berhasil diperbarui.');

@@ -91,7 +91,7 @@ class LaporanKebaktianService
             ->selectRaw('
                 COUNT(kebaktian.id)                              AS total_kebaktian,
                 COALESCE(SUM(kebaktian_detail.total_jemaat), 0) AS total_jemaat,
-                COALESCE(SUM(kebaktian_detail.persembahan),  0) AS total_persembahan
+                COALESCE(SUM(COALESCE((SELECT SUM(jumlah) FROM keuangan WHERE keuangan.id_kebaktian = kebaktian.id), kebaktian_detail.persembahan, 0)), 0) AS total_persembahan
             ')
             ->first();
 
@@ -117,7 +117,7 @@ class LaporanKebaktianService
                 COALESCE(SUM(kebaktian_detail.jumlah_pria),   0) AS total_pria,
                 COALESCE(SUM(kebaktian_detail.jumlah_wanita), 0) AS total_wanita,
                 COALESCE(SUM(kebaktian_detail.jumlah_anak),   0) AS total_anak,
-                COALESCE(SUM(kebaktian_detail.persembahan),   0) AS total_persembahan
+                COALESCE(SUM(COALESCE((SELECT SUM(jumlah) FROM keuangan WHERE keuangan.id_kebaktian = kebaktian.id), kebaktian_detail.persembahan, 0)), 0) AS total_persembahan
             ')
             ->first();
 

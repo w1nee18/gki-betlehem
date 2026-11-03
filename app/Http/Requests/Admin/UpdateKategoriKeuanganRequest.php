@@ -14,9 +14,10 @@ class UpdateKategoriKeuanganRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_kategori' => 'required|string|max:100',
-            'jenis'         => 'required|in:Pemasukan,Pengeluaran',
-            'deskripsi'     => 'nullable|string|max:255',
+            'nama_kategori'  => 'required|string|max:100',
+            'jenis'          => 'required|in:Pemasukan,Pengeluaran',
+            'is_persembahan' => 'nullable|boolean',
+            'deskripsi'      => 'nullable|string|max:255',
         ];
     }
 

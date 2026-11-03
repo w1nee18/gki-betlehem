@@ -43,7 +43,9 @@ class KebaktianController extends Controller
     {
         $kebaktian = Kebaktian::create([
             'id_user'           => Auth::id(),
+            'nama_kebaktian'    => $request->nama_kebaktian ?: ($request->jenis_kebaktian ?: ($request->deskripsi ?: 'Kebaktian Jemaat')),
             'jenis_kebaktian'   => $request->jenis_kebaktian,
+            'status'            => $request->status ?? 'Terjadwal',
             'tanggal_kebaktian' => $request->tanggal_kebaktian,
             'tempat_kebaktian'  => $request->tempat_kebaktian,
             'id_sektor'         => $request->id_sektor,
@@ -88,15 +90,17 @@ class KebaktianController extends Controller
 
     public function update(UpdateKebaktianRequest $request, Kebaktian $kebaktian)
     {
-        $kebaktian->update($request->only([
-            'jenis_kebaktian',
-            'tanggal_kebaktian',
-            'tempat_kebaktian',
-            'id_sektor',
-            'id_jemaat',
-            'id_kategorial',
-            'deskripsi',
-        ]));
+        $kebaktian->update([
+            'nama_kebaktian'    => $request->nama_kebaktian ?: ($request->jenis_kebaktian ?: ($request->deskripsi ?: 'Kebaktian Jemaat')),
+            'jenis_kebaktian'   => $request->jenis_kebaktian,
+            'status'            => $request->status ?? $kebaktian->status,
+            'tanggal_kebaktian' => $request->tanggal_kebaktian,
+            'tempat_kebaktian'  => $request->tempat_kebaktian,
+            'id_sektor'         => $request->id_sektor,
+            'id_jemaat'         => $request->id_jemaat,
+            'id_kategorial'     => $request->id_kategorial,
+            'deskripsi'         => $request->deskripsi,
+        ]);
 
         $kebaktian->detail()->updateOrCreate(
             ['id_kebaktian' => $kebaktian->id],
@@ -132,6 +136,17 @@ class KebaktianController extends Controller
 
         return redirect()->route('admin.kebaktian.index')
             ->with('success', 'Data kebaktian berhasil dihapus.');
+    }
+
+    public function updateStatus(\Illuminate\Http\Request $request, Kebaktian $kebaktian)
+    {
+        $status = $request->input('status', 'Selesai');
+        if (!in_array($status, ['Terjadwal', 'Selesai'])) {
+            $status = 'Selesai';
+        }
+        $kebaktian->update(['status' => $status]);
+
+        return back()->with('success', "Status kebaktian berhasil diubah menjadi {$status}.");
     }
 
     // ──────────────────────────────────────────────────────────────

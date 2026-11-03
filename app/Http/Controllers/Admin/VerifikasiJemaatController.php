@@ -13,25 +13,51 @@ use Illuminate\Support\Facades\Auth;
 class VerifikasiJemaatController extends Controller
 {
     /**
-     * Daftar jemaat yang menunggu verifikasi keanggotaan.
+     * Daftar jemaat yang menunggu verifikasi pendaftaran akun.
      */
     public function index(Request $request)
     {
         $status = $request->input('status', 'Menunggu Verifikasi');
 
         $query = Jemaat::with(['sektor', 'user'])
-            ->whereNotNull('id_user') // hanya yang register mandiri
-            ->orderBy('created_at', 'desc');
+            ->whereNotNull('id_user')
+            ->orderBy('updated_at', 'desc');
 
         if ($status) {
-            $query->where('status_keanggotaan', $status);
+            $query->where(function ($q) use ($status) {
+                $q->where('status_akun', $status)
+                  ->orWhere(function ($sub) use ($status) {
+                      $sub->whereNull('status_akun')
+                          ->where('status_keanggotaan', $status);
+                  });
+            });
         }
 
         $jemaatList = $query->paginate(15)->withQueryString();
 
-        $totalMenunggu = Jemaat::whereNotNull('id_user')->where('status_keanggotaan', 'Menunggu Verifikasi')->count();
-        $totalAktif    = Jemaat::whereNotNull('id_user')->where('status_keanggotaan', 'Aktif')->count();
-        $totalDitolak  = Jemaat::whereNotNull('id_user')->where('status_keanggotaan', 'Ditolak')->count();
+        $totalMenunggu = Jemaat::whereNotNull('id_user')
+            ->where(function ($q) {
+                $q->where('status_akun', 'Menunggu Verifikasi')
+                  ->orWhere(function ($sub) {
+                      $sub->whereNull('status_akun')->where('status_keanggotaan', 'Menunggu Verifikasi');
+                  });
+            })->count();
+
+        $totalAktif = Jemaat::whereNotNull('id_user')
+            ->where(function ($q) {
+                $q->where('status_akun', 'Aktif')
+                  ->orWhere(function ($sub) {
+                      $sub->whereNull('status_akun')->where('status_keanggotaan', 'Aktif');
+                  });
+            })->count();
+
+        $totalDitolak = Jemaat::whereNotNull('id_user')
+            ->where(function ($q) {
+                $q->where('status_akun', 'Ditolak')
+                  ->orWhere(function ($sub) {
+                      $sub->whereNull('status_akun')->where('status_keanggotaan', 'Ditolak');
+                  });
+            })->count();
 
         return view('admin.verifikasi-jemaat.index', compact(
             'jemaatList',
@@ -53,41 +79,46 @@ class VerifikasiJemaatController extends Controller
     }
 
     /**
-     * Proses verifikasi keanggotaan jemaat (Approve / Reject).
+     * Proses verifikasi akun jemaat (Approve / Reject).
      */
     public function verifikasi(VerifikasiJemaatRequest $request, Jemaat $jemaat)
     {
-        $validated = $request->validated();
+        $validated    = $request->validated();
+        $targetStatus = $validated['status_akun'] ?? $validated['status_keanggotaan'] ?? 'Aktif';
+        $catatan      = $validated['catatan'] ?? null;
 
         $jemaat->update([
-            'status_keanggotaan' => $validated['status_keanggotaan'],
+            'status_akun'        => $targetStatus,
+            'catatan_verifikasi' => $targetStatus === 'Ditolak' ? $catatan : null,
+            // Kembalikan status_keanggotaan menjadi Aktif jika sebelumnya sempat terisi 'Menunggu Verifikasi'
+            'status_keanggotaan' => $jemaat->status_keanggotaan === 'Menunggu Verifikasi' ? 'Aktif' : $jemaat->status_keanggotaan,
         ]);
 
-        $statusLabel = $validated['status_keanggotaan'] === 'Aktif' ? 'disetujui' : 'ditolak';
+        $statusLabel = $targetStatus === 'Aktif' ? 'disetujui' : 'ditolak';
 
-        // Notifikasi ke sekretaris (log aktivitas admin)
+        // Notifikasi ke sekretaris (log aktivitas)
         Auth::user()->notify(new AdminNotification(
-            title:   'Verifikasi Keanggotaan',
-            message: 'Keanggotaan ' . $jemaat->nama . ' telah ' . $statusLabel . '.',
+            title:   'Verifikasi Akun Jemaat',
+            message: "Pendaftaran akun jemaat {$jemaat->nama} telah {$statusLabel}.",
             icon:    '👤',
             url:     route('admin.verifikasi-jemaat.index'),
         ));
 
-        // Notifikasi ke jemaat yang bersangkutan (jika memiliki akun)
+        // Notifikasi ke jemaat yang bersangkutan
         if ($jemaat->user) {
-            $pesanJemaat = $validated['status_keanggotaan'] === 'Aktif'
-                ? 'Selamat! Pendaftaran keanggotaan Anda di GKI Betlehem telah diverifikasi dan disetujui.'
-                : 'Pendaftaran keanggotaan Anda belum dapat disetujui. Silakan hubungi sekretaris gereja untuk informasi lebih lanjut.';
+            $pesanJemaat = $targetStatus === 'Aktif'
+                ? 'Selamat! Pendaftaran akun Anda di GKI Betlehem telah diverifikasi dan disetujui. Silakan mengakses layanan jemaat.'
+                : 'Pendaftaran akun Anda belum dapat disetujui.' . ($catatan ? ' Alasan: ' . $catatan : ' Silakan hubungi Sekretaris Gereja untuk informasi lebih lanjut.');
 
             $jemaat->user->notify(new JemaatNotification(
-                title:   'Status Pendaftaran Keanggotaan',
+                title:   'Status Verifikasi Akun',
                 message: $pesanJemaat,
-                icon:    $validated['status_keanggotaan'] === 'Aktif' ? '✅' : '❌',
+                icon:    $targetStatus === 'Aktif' ? '✅' : '❌',
                 url:     route('jemaat.status'),
             ));
         }
 
         return redirect()->route('admin.verifikasi-jemaat.index')
-            ->with('success', "Keanggotaan {$jemaat->nama} berhasil {$statusLabel}.");
+            ->with('success', "Pendaftaran akun {$jemaat->nama} berhasil {$statusLabel}.");
     }
 }

@@ -18,19 +18,52 @@ class Kebaktian extends Model
         'id_user',
         'id_sektor',
         'id_jemaat',
+        'nama_kebaktian',
         'jenis_kebaktian',
+        'status',
         'tanggal_kebaktian',
         'deskripsi',
         'tempat_kebaktian',
         'id_kategorial',
     ];
 
-
     protected function casts(): array
     {
         return [
             'tanggal_kebaktian' => 'datetime',
         ];
+    }
+
+    public function scopeSelesai($query)
+    {
+        return $query->where('status', 'Selesai');
+    }
+
+    public function getJudulAttribute(): string
+    {
+        if (!empty($this->nama_kebaktian) && !str_starts_with($this->nama_kebaktian, 'Kebaktian adalah')) {
+            return $this->nama_kebaktian;
+        }
+
+        if (!empty($this->jenis_kebaktian)) {
+            return $this->jenis_kebaktian;
+        }
+
+        if ($this->kategorial) {
+            return 'Ibadah ' . $this->kategorial->nama_kategorial;
+        }
+
+        return 'Kebaktian Jemaat';
+    }
+
+    public function getTotalPersembahanAttribute(): float
+    {
+        $fromKeuangan = (float) $this->keuangan()->sum('jumlah');
+        if ($fromKeuangan > 0) {
+            return $fromKeuangan;
+        }
+
+        return (float) ($this->detail?->persembahan ?? 0);
     }
 
     public function user(): BelongsTo
@@ -58,6 +91,11 @@ class Kebaktian extends Model
     public function detail(): HasOne
     {
         return $this->hasOne(KebaktianDetail::class, 'id_kebaktian');
+    }
+
+    public function keuangan(): HasMany
+    {
+        return $this->hasMany(Keuangan::class, 'id_kebaktian');
     }
 
     public function petugasKebaktian(): HasMany

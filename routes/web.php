@@ -135,6 +135,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::resource('phmj', PhmjController::class)->except(['show']);
         Route::resource('phmj-jabatan', PhmjJabatanController::class)->except(['show']);
         Route::resource('kebaktian', KebaktianController::class)->except(['show']);
+        Route::patch('kebaktian/{kebaktian}/status', [KebaktianController::class, 'updateStatus'])->name('kebaktian.updateStatus');
 
         // Sektor & Jemaat
         Route::resource('sektor', SektorController::class)->except(['show']);
@@ -167,6 +168,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
         // Rekomendasi Sakramen (Baptis & Sidi)
         Route::get('rekomendasi', [RekomendasiController::class, 'index'])->name('rekomendasi.index');
+        Route::patch('rekomendasi/{jemaat}/tindak-lanjuti', [RekomendasiController::class, 'tindakLanjuti'])->name('rekomendasi.tindak-lanjuti');
         Route::get('rekomendasi/undangan/{jemaat}/pdf', [RekomendasiController::class, 'undanganPdf'])->name('rekomendasi.undangan-pdf');
 
         // Laporan Kebaktian

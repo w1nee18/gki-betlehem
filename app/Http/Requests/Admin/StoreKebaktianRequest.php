@@ -15,7 +15,9 @@ class StoreKebaktianRequest extends FormRequest
     {
         return [
             'tanggal_kebaktian' => 'required|date',
+            'nama_kebaktian'    => 'nullable|string|max:150',
             'jenis_kebaktian'   => 'nullable|string|max:50',
+            'status'            => 'nullable|in:Terjadwal,Selesai',
             'tempat_kebaktian'  => 'required|string|max:50',
             'id_sektor'         => 'nullable|exists:sektor,id',
             'id_jemaat'         => 'nullable|exists:jemaat,id',

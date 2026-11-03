@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreKeuanganRequest;
 use App\Http\Requests\Admin\UpdateKeuanganRequest;
 use App\Models\KategoriKeuangan;
+use App\Models\Kebaktian;
 use App\Models\Keuangan;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -17,44 +18,59 @@ class KeuanganController extends Controller
 {
     public function index(Request $request)
     {
-        $bulan = $request->input('bulan', date('m'));
-        $tahun = $request->input('tahun', date('Y'));
-        $jenis = $request->input('jenis');
-        $kategoriId = $request->input('id_kategori');
+        $bulan        = $request->input('bulan', date('m'));
+        $tahun        = $request->input('tahun', date('Y'));
+        $tglMulai     = $request->input('tgl_mulai');
+        $tglSelesai   = $request->input('tgl_selesai');
+        $jenis        = $request->input('jenis');
+        $kategoriId   = $request->input('id_kategori');
+        $kebaktianId  = $request->input('id_kebaktian');
+        $search       = $request->input('q');
 
-        $query = Keuangan::with(['user', 'kategoriKeuangan'])
+        $query = Keuangan::with(['user', 'kategoriKeuangan', 'kebaktian.sektor'])
             ->orderBy('tanggal_transaksi', 'desc')
             ->orderBy('id', 'desc');
 
-        if ($bulan) {
-            $query->whereMonth('tanggal_transaksi', $bulan);
+        // Filter rentang tanggal atau bulan/tahun
+        if ($tglMulai && $tglSelesai) {
+            $query->whereBetween('tanggal_transaksi', [$tglMulai, $tglSelesai]);
+        } else {
+            if ($bulan) {
+                $query->whereMonth('tanggal_transaksi', $bulan);
+            }
+            if ($tahun) {
+                $query->whereYear('tanggal_transaksi', $tahun);
+            }
         }
-        if ($tahun) {
-            $query->whereYear('tanggal_transaksi', $tahun);
-        }
+
         if ($jenis) {
             $query->where('jenis_transaksi', $jenis);
         }
         if ($kategoriId) {
             $query->where('id_kategori_keuangan', $kategoriId);
         }
+        if ($kebaktianId) {
+            $query->where('id_kebaktian', $kebaktianId);
+        }
+        if ($search) {
+            $query->where('keterangan', 'like', "%{$search}%");
+        }
+
+        // Summary query berdasarkan filter aktif yang sama
+        $summaryQuery = clone $query;
+        $totalPemasukan   = (clone $summaryQuery)->where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
+        $totalPengeluaran = (clone $summaryQuery)->where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
+        $saldo            = $totalPemasukan - $totalPengeluaran;
 
         $transaksi = $query->paginate(15)->withQueryString();
 
-        // Hitung total ringkasan untuk filter periode aktif
-        $summaryQuery = Keuangan::query();
-        if ($bulan) {
-            $summaryQuery->whereMonth('tanggal_transaksi', $bulan);
-        }
-        if ($tahun) {
-            $summaryQuery->whereYear('tanggal_transaksi', $tahun);
-        }
+        $kategoriList  = KategoriKeuangan::orderBy('nama_kategori')->get();
+        // Dropdown kebaktian berstatus selesai (FR-04)
+        $kebaktianList = Kebaktian::selesai()
+            ->with('sektor')
+            ->orderBy('tanggal_kebaktian', 'desc')
+            ->get();
 
-        $totalPemasukan = (clone $summaryQuery)->where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
-        $totalPengeluaran = (clone $summaryQuery)->where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
-        $saldo = $totalPemasukan - $totalPengeluaran;
-
-        $kategoriList = KategoriKeuangan::orderBy('nama_kategori')->get();
         $tahunList = Keuangan::selectRaw('YEAR(tanggal_transaksi) as year')
             ->distinct()
             ->orderBy('year', 'desc')
@@ -71,11 +87,16 @@ class KeuanganController extends Controller
             'totalPengeluaran',
             'saldo',
             'kategoriList',
+            'kebaktianList',
             'tahunList',
             'bulan',
             'tahun',
+            'tglMulai',
+            'tglSelesai',
             'jenis',
-            'kategoriId'
+            'kategoriId',
+            'kebaktianId',
+            'search'
         ));
     }
 
@@ -83,6 +104,15 @@ class KeuanganController extends Controller
     {
         $data = $request->validated();
         $data['id_user'] = Auth::id();
+
+        // Ambil jenis dari kategori untuk integritas data (PRD Aturan Bisnis 1)
+        $kategori = KategoriKeuangan::findOrFail($data['id_kategori_keuangan']);
+        $data['jenis_transaksi'] = $kategori->jenis;
+
+        // Kosongkan id_kebaktian jika kategori bukan kategori persembahan
+        if (!$kategori->is_persembahan) {
+            $data['id_kebaktian'] = null;
+        }
 
         if ($request->hasFile('bukti_transaksi')) {
             $data['bukti_transaksi'] = $request->file('bukti_transaksi')->store('keuangan', 'public');
@@ -97,6 +127,13 @@ class KeuanganController extends Controller
     public function update(UpdateKeuanganRequest $request, Keuangan $keuangan)
     {
         $data = $request->validated();
+
+        $kategori = KategoriKeuangan::findOrFail($data['id_kategori_keuangan']);
+        $data['jenis_transaksi'] = $kategori->jenis;
+
+        if (!$kategori->is_persembahan) {
+            $data['id_kebaktian'] = null;
+        }
 
         if ($request->hasFile('bukti_transaksi')) {
             if ($keuangan->bukti_transaksi && Storage::disk('public')->exists($keuangan->bukti_transaksi)) {
@@ -124,22 +161,22 @@ class KeuanganController extends Controller
     }
 
     /**
-     * Halaman laporan rekapitulasi keuangan.
+     * Halaman laporan rekapitulasi keuangan & laporan persembahan per kebaktian.
      */
     public function laporan(Request $request)
     {
+        $tab        = $request->input('tab', 'transaksi');
         $bulan      = $request->input('bulan', date('m'));
         $tahun      = $request->input('tahun', date('Y'));
         $jenis      = $request->input('jenis');
         $kategoriId = $request->input('id_kategori');
 
         // Query dasar berdasarkan periode
-        $periodeQuery = Keuangan::with('kategoriKeuangan')
+        $periodeQuery = Keuangan::with(['kategoriKeuangan', 'kebaktian'])
             ->whereMonth('tanggal_transaksi', $bulan)
             ->whereYear('tanggal_transaksi', $tahun);
 
-        // Query tabel ikut filter jenis & kategori
-        $tabelQuery = (clone $periodeQuery);
+        $tabelQuery = clone $periodeQuery;
         if ($jenis) {
             $tabelQuery->where('jenis_transaksi', $jenis);
         }
@@ -149,10 +186,18 @@ class KeuanganController extends Controller
 
         $transaksi = (clone $tabelQuery)->orderBy('tanggal_transaksi', 'asc')->get();
 
-        // Kartu ringkasan selalu dihitung dari seluruh periode (tidak ikut filter)
+        // Kartu ringkasan selalu dihitung dari seluruh periode
         $totalPemasukan   = (clone $periodeQuery)->where('jenis_transaksi', 'Pemasukan')->sum('jumlah');
         $totalPengeluaran = (clone $periodeQuery)->where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
         $saldo            = $totalPemasukan - $totalPengeluaran;
+
+        // Data laporan persembahan per kebaktian (FR-21)
+        $laporanKebaktian = Kebaktian::with(['sektor', 'kategorial', 'keuangan'])
+            ->withSum('keuangan as total_persembahan_keuangan', 'jumlah')
+            ->whereMonth('tanggal_kebaktian', $bulan)
+            ->whereYear('tanggal_kebaktian', $tahun)
+            ->orderBy('tanggal_kebaktian', 'asc')
+            ->get();
 
         $kategoriList = KategoriKeuangan::orderBy('nama_kategori')->get();
 
@@ -168,6 +213,7 @@ class KeuanganController extends Controller
 
         return view('admin.laporan.keuangan', compact(
             'transaksi',
+            'laporanKebaktian',
             'totalPemasukan',
             'totalPengeluaran',
             'saldo',
@@ -176,7 +222,8 @@ class KeuanganController extends Controller
             'tahun',
             'tahunList',
             'jenis',
-            'kategoriId'
+            'kategoriId',
+            'tab'
         ));
     }
 
@@ -185,16 +232,17 @@ class KeuanganController extends Controller
      */
     public function exportPdf(Request $request)
     {
+        $tab        = $request->input('tab', 'transaksi');
         $bulan      = $request->input('bulan', date('m'));
         $tahun      = $request->input('tahun', date('Y'));
         $jenis      = $request->input('jenis');
         $kategoriId = $request->input('id_kategori');
 
-        $periodeQuery = Keuangan::with('kategoriKeuangan')
+        $periodeQuery = Keuangan::with(['kategoriKeuangan', 'kebaktian'])
             ->whereMonth('tanggal_transaksi', $bulan)
             ->whereYear('tanggal_transaksi', $tahun);
 
-        $tabelQuery = (clone $periodeQuery);
+        $tabelQuery = clone $periodeQuery;
         if ($jenis) {
             $tabelQuery->where('jenis_transaksi', $jenis);
         }
@@ -207,25 +255,37 @@ class KeuanganController extends Controller
         $totalPengeluaran = (clone $periodeQuery)->where('jenis_transaksi', 'Pengeluaran')->sum('jumlah');
         $saldo            = $totalPemasukan - $totalPengeluaran;
 
+        $laporanKebaktian = Kebaktian::with(['sektor', 'kategorial', 'keuangan'])
+            ->withSum('keuangan as total_persembahan_keuangan', 'jumlah')
+            ->whereMonth('tanggal_kebaktian', $bulan)
+            ->whereYear('tanggal_kebaktian', $tahun)
+            ->orderBy('tanggal_kebaktian', 'asc')
+            ->get();
+
         $namaBulan    = Carbon::createFromDate($tahun, $bulan, 1)->translatedFormat('F');
         $jenisLabel   = $jenis ? " — {$jenis}" : '';
         $periodeLabel = "Periode {$namaBulan} {$tahun}{$jenisLabel}";
         $logoPath     = public_path('images/gkiLogo.png');
 
-        $pdf = Pdf::loadView('admin.laporan.keuangan-pdf', compact(
+        $view = ($tab === 'persembahan') ? 'admin.laporan.persembahan-kebaktian-pdf' : 'admin.laporan.keuangan-pdf';
+
+        $pdf = Pdf::loadView($view, compact(
             'transaksi',
+            'laporanKebaktian',
             'totalPemasukan',
             'totalPengeluaran',
             'saldo',
             'periodeLabel',
             'logoPath',
-            'jenis'
+            'jenis',
+            'namaBulan',
+            'tahun'
         ))
-            ->setPaper('a4', 'portrait')
+            ->setPaper('a4', ($tab === 'persembahan') ? 'landscape' : 'portrait')
             ->setOption('defaultFont', 'sans-serif')
             ->setOption('isHtml5ParserEnabled', true);
 
-        $suffix   = ($jenis ? "-{$jenis}" : '') . ($kategoriId ? "-kat{$kategoriId}" : '');
+        $suffix   = ($tab === 'persembahan') ? '-persembahan' : (($jenis ? "-{$jenis}" : '') . ($kategoriId ? "-kat{$kategoriId}" : ''));
         $filename = "laporan-keuangan-{$tahun}-{$bulan}{$suffix}.pdf";
 
         return $pdf->stream($filename);

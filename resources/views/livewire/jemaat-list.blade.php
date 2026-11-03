@@ -76,12 +76,12 @@
                             <td style="text-align:left;">
                                 <div style="font-weight:600; color:#1e293b;">{{ $item->nama }}</div>
                                 @if($item->user)
-                                    <div style="font-size:0.75rem; color:#059669; display:flex; align-items:center; gap:4px; margin-top:2px;">
-                                        <i class="fas fa-user-check"></i> <span>Akun: <strong>{{ $item->user->username }}</strong></span>
+                                    <div style="font-size:0.75rem; color:#059669; margin-top:2px;">
+                                        Akun: {{ $item->user->username }}
                                     </div>
                                 @else
-                                    <div style="font-size:0.75rem; color:#94a3b8; display:flex; align-items:center; gap:4px; margin-top:2px;">
-                                        <i class="fas fa-times-circle"></i> <span>Belum ada akun</span>
+                                    <div style="font-size:0.75rem; color:#94a3b8; margin-top:2px;">
+                                        Belum ada akun
                                     </div>
                                 @endif
                             </td>
@@ -106,14 +106,9 @@
                                 } }}">{{ $item->status_keanggotaan }}</span>
                             </td>
                             <td class="action-cell" style="text-align:center;">
-                                @if(!$item->id_user)
-                                    <button type="button" class="btn-sm" style="background:#e0e7ff; color:#4338ca; border:none; border-radius:6px; padding:6px 8px; margin-right:4px;"
-                                        wire:click="generateAkun({{ $item->id }})"
-                                        wire:confirm="Buatkan akun login website untuk {{ $item->nama }}?"
-                                        title="Buatkan Akun Login">
-                                        <i class="fas fa-key"></i>
-                                    </button>
-                                @endif
+                                <button type="button" class="btn-sm btn-edit" onclick="openModal('modalDetailJemaat{{ $item->id }}')" title="Detail Jemaat">
+                                    <i class="fas fa-eye"></i>
+                                </button>
                                 <button type="button" class="btn-sm btn-edit" onclick="openModal('modalEditJemaat{{ $item->id }}')" title="Edit Data">
                                     <i class="fas fa-edit"></i>
                                 </button>
@@ -301,6 +296,229 @@
             </div>
         </form>
     </x-modal>
+
+    {{-- MODAL DETAIL JEMAAT --}}
+    @foreach($jemaat as $item)
+        <div wire:key="modal-detail-jemaat-{{ $item->id }}">
+            <x-modal id="modalDetailJemaat{{ $item->id }}" title="Detail Jemaat: {{ $item->nama }}" maxWidth="800px">
+                <div class="modal-body" style="padding: 24px;">
+
+                    {{-- Header Profil Singkat --}}
+                    <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid #f1f5f9;">
+                        @if($item->foto)
+                            <img src="{{ Storage::url($item->foto) }}" alt="{{ $item->nama }}"
+                                style="width: 52px; height: 52px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        @endif
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap;">
+                                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 600; color: #0f172a;">{{ $item->nama }}</h3>
+                                <span class="badge {{ match($item->status_keanggotaan) {
+                                    'Aktif' => 'green',
+                                    'Menunggu Verifikasi' => 'yellow',
+                                    'Ditolak' => 'red',
+                                    'Tidak Aktif' => 'gray',
+                                    'Pindah' => 'blue',
+                                    'Meninggal' => 'dark',
+                                    default => 'gray'
+                                } }}">{{ $item->status_keanggotaan }}</span>
+                            </div>
+                            <div style="font-size: 0.82rem; color: #64748b;">
+                                NIK: <span style="font-family: monospace; color: #334155;">{{ $item->nik ?? '-' }}</span> &bull; 
+                                Sektor: {{ $item->sektor?->nama_wilayah ?? 'Jemaat Induk' }} &bull; 
+                                Bergabung: {{ $item->tanggal_bergabung ? $item->tanggal_bergabung->translatedFormat('d F Y') : '-' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 1. Identitas Jemaat --}}
+                    <div style="margin-bottom: 22px;">
+                        <div style="font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9;">
+                            Identitas Jemaat
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px;">
+                            <div>
+                                <span style="display: block; font-size: 0.76rem; color: #64748b; margin-bottom: 2px;">Jenis Kelamin</span>
+                                <span style="font-size: 0.88rem; color: #0f172a; font-weight: 500;">
+                                    {{ $item->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}
+                                </span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.76rem; color: #64748b; margin-bottom: 2px;">Tempat, Tanggal Lahir</span>
+                                <span style="font-size: 0.88rem; color: #0f172a; font-weight: 500;">
+                                    {{ $item->tempat_lahir ?? '-' }}, {{ $item->tanggal_lahir ? $item->tanggal_lahir->translatedFormat('d F Y') : '-' }}
+                                    @if($item->tanggal_lahir)
+                                        <span style="color: #64748b; font-weight: normal;">({{ \Carbon\Carbon::parse($item->tanggal_lahir)->age }} thn)</span>
+                                    @endif
+                                </span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.76rem; color: #64748b; margin-bottom: 2px;">Status Pernikahan</span>
+                                <span style="font-size: 0.88rem; color: #0f172a; font-weight: 500;">
+                                    {{ $item->status_perkawinan ?? '-' }}
+                                </span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.76rem; color: #64748b; margin-bottom: 2px;">No. Telepon / WA</span>
+                                <span style="font-size: 0.88rem; color: #0f172a; font-weight: 500;">
+                                    {{ $item->no_tlp ?? '-' }}
+                                </span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.76rem; color: #64748b; margin-bottom: 2px;">Alamat Email</span>
+                                <span style="font-size: 0.88rem; color: #0f172a; font-weight: 500;">
+                                    {{ $item->email ?? '-' }}
+                                </span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.76rem; color: #64748b; margin-bottom: 2px;">Pekerjaan</span>
+                                <span style="font-size: 0.88rem; color: #0f172a; font-weight: 500;">
+                                    {{ $item->pekerjaan ?? '-' }}
+                                </span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.76rem; color: #64748b; margin-bottom: 2px;">Pendidikan Terakhir</span>
+                                <span style="font-size: 0.88rem; color: #0f172a; font-weight: 500;">
+                                    {{ $item->pendidikan_terakhir ?? '-' }}
+                                </span>
+                            </div>
+                            <div>
+                                <span style="display: block; font-size: 0.76rem; color: #64748b; margin-bottom: 2px;">Alamat Domisili</span>
+                                <span style="font-size: 0.88rem; color: #0f172a; font-weight: 500;">
+                                    {{ $item->alamat ?? '-' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 2. Status Sakramen --}}
+                    <div style="margin-bottom: 22px;">
+                        <div style="font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9;">
+                            Status Sakramen
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                            <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                    <span style="font-size: 0.85rem; font-weight: 600; color: #0f172a;">Pelayanan Baptis</span>
+                                    <span class="badge {{ $item->status_baptis ? 'green' : 'gray' }}">
+                                        {{ $item->status_baptis ? 'Sudah Baptis' : 'Belum Baptis' }}
+                                    </span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: #64748b;">
+                                    Pelaksanaan: <span style="color: #0f172a; font-weight: 500;">{{ $item->tanggal_baptis ? $item->tanggal_baptis->translatedFormat('d F Y') : '-' }}</span>
+                                </div>
+                            </div>
+
+                            <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                    <span style="font-size: 0.85rem; font-weight: 600; color: #0f172a;">Peneguhan Sidi</span>
+                                    <span class="badge {{ $item->status_sidi ? 'blue' : 'gray' }}">
+                                        {{ $item->status_sidi ? 'Sudah Sidi' : 'Belum Sidi' }}
+                                    </span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: #64748b;">
+                                    Pelaksanaan: <span style="color: #0f172a; font-weight: 500;">{{ $item->tanggal_sidi ? $item->tanggal_sidi->translatedFormat('d F Y') : '-' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 3. Riwayat Sakramen --}}
+                    <div style="margin-bottom: 22px;">
+                        <div style="font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9;">
+                            Riwayat Sakramen
+                        </div>
+                        @if($item->pengajuanSakramen && $item->pengajuanSakramen->count() > 0)
+                            <div style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                                <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem;">
+                                    <thead>
+                                        <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; text-align: left; color: #64748b;">
+                                            <th style="padding: 8px 12px; font-weight: 600;">Jenis Sakramen</th>
+                                            <th style="padding: 8px 12px; font-weight: 600;">Tgl Pengajuan</th>
+                                            <th style="padding: 8px 12px; font-weight: 600;">Tgl Pelaksanaan</th>
+                                            <th style="padding: 8px 12px; font-weight: 600;">Tempat</th>
+                                            <th style="padding: 8px 12px; font-weight: 600; text-align: center;">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($item->pengajuanSakramen as $sakramen)
+                                            <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                <td style="padding: 8px 12px; font-weight: 500; color: #0f172a;">{{ $sakramen->jenis_sakramen }}</td>
+                                                <td style="padding: 8px 12px; color: #64748b;">{{ $sakramen->tanggal_pengajuan ? \Carbon\Carbon::parse($sakramen->tanggal_pengajuan)->format('d/m/Y') : '-' }}</td>
+                                                <td style="padding: 8px 12px; color: #0f172a;">{{ $sakramen->tanggal_pelaksanaan ? \Carbon\Carbon::parse($sakramen->tanggal_pelaksanaan)->format('d/m/Y') : '-' }}</td>
+                                                <td style="padding: 8px 12px; color: #64748b;">{{ $sakramen->tempat ?? '-' }}</td>
+                                                <td style="padding: 8px 12px; text-align: center;">
+                                                    <span class="badge {{ match($sakramen->status) {
+                                                        'Disetujui' => 'green',
+                                                        'Menunggu Verifikasi' => 'yellow',
+                                                        'Ditolak' => 'red',
+                                                        default => 'gray'
+                                                    } }}">{{ $sakramen->status }}</span>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        @else
+                            <div style="padding: 12px; background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 8px; color: #94a3b8; font-size: 0.82rem; text-align: center;">
+                                Tidak ada riwayat sakramen yang tercatat.
+                            </div>
+                        @endif
+                    </div>
+
+                    {{-- 4. Akun Login Jemaat --}}
+                    <div>
+                        <div style="font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9;">
+                            Akun Login Jemaat
+                        </div>
+                        @if($item->user)
+                            <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px;">
+                                        <span class="badge green">Akun Sudah Dibuat</span>
+                                        <span style="font-size: 0.88rem; font-weight: 600; color: #0f172a;">{{ $item->user->username }}</span>
+                                    </div>
+                                    <div style="font-size: 0.78rem; color: #64748b;">
+                                        {{ $item->user->email }} &bull; Dibuat: {{ $item->user->created_at ? $item->user->created_at->format('d/m/Y') : '-' }}
+                                    </div>
+                                </div>
+                                <span class="badge {{ $item->status_akun === 'Aktif' || $item->status_keanggotaan === 'Aktif' ? 'green' : 'yellow' }}">
+                                    Status: {{ $item->status_akun ?: 'Aktif' }}
+                                </span>
+                            </div>
+                        @else
+                            <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                                <div>
+                                    <div style="font-size: 0.86rem; font-weight: 500; color: #1e293b; margin-bottom: 2px;">
+                                        Belum Memiliki Akun
+                                    </div>
+                                    <div style="font-size: 0.78rem; color: #64748b;">
+                                        Jemaat belum memiliki akun login untuk layanan mandiri website.
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-admin-primary"
+                                    wire:click="generateAkun({{ $item->id }})"
+                                    wire:confirm="Buatkan akun login website untuk {{ $item->nama }}?"
+                                    style="padding: 7px 16px; font-size: 0.82rem;">
+                                    Buat Akun Jemaat
+                                </button>
+                            </div>
+                        @endif
+                    </div>
+
+                </div>
+
+                <div class="modal-footer" style="padding: 14px 24px; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" class="btn-admin-secondary" onclick="closeModal(this.closest('.modal-overlay'))">
+                        Tutup
+                    </button>
+                    <button type="button" class="btn-admin-primary" onclick="closeModal(this.closest('.modal-overlay')); openModal('modalEditJemaat{{ $item->id }}')">
+                        Edit Data Jemaat
+                    </button>
+                </div>
+            </x-modal>
+        </div>
+    @endforeach
 
     {{-- MODAL EDIT JEMAAT --}}
     @foreach($jemaat as $item)

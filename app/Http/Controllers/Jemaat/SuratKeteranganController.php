@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Jemaat;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Jemaat\StoreSuratKeteranganRequest;
 use App\Models\SuratKeterangan;
+use App\Models\User;
+use App\Notifications\AdminNotification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -19,6 +21,14 @@ class SuratKeteranganController extends Controller
         if (!$jemaat) {
             return redirect()->route('jemaat.status');
         }
+
+        // Tandai notifikasi terkait surat keterangan milik jemaat ini sebagai sudah dibaca
+        Auth::user()->unreadNotifications()
+            ->where(function ($q) {
+                $q->where('data', 'like', '%surat%')
+                  ->orWhere('data', 'like', '%Surat%');
+            })
+            ->update(['read_at' => now()]);
 
         $suratList = SuratKeterangan::where('id_jemaat', $jemaat->id)
             ->orderBy('created_at', 'desc')
@@ -38,7 +48,7 @@ class SuratKeteranganController extends Controller
     }
 
     /**
-     * Simpan pengajuan surat keterangan.
+     * Simpan pengajuan surat keterangan dan kirim notifikasi ke Sekretaris.
      */
     public function store(StoreSuratKeteranganRequest $request)
     {
@@ -49,7 +59,7 @@ class SuratKeteranganController extends Controller
 
         $validated = $request->validated();
 
-        SuratKeterangan::create([
+        $surat = SuratKeterangan::create([
             'id_jemaat'         => $jemaat->id,
             'jenis_surat'       => $validated['jenis_surat'],
             'tanggal_pengajuan' => now()->toDateString(),
@@ -59,8 +69,19 @@ class SuratKeteranganController extends Controller
             'status'            => 'Menunggu',
         ]);
 
+        // Notifikasi ke seluruh Sekretaris Gereja
+        $sekretarisUsers = User::whereHas('role', fn ($q) => $q->where('nama_role', 'Sekretaris'))->get();
+        foreach ($sekretarisUsers as $sekretaris) {
+            $sekretaris->notify(new AdminNotification(
+                title:   'Pengajuan Surat Baru',
+                message: "{$jemaat->nama} mengajukan surat {$validated['jenis_surat']} dan menunggu untuk diproses.",
+                icon:    '📋',
+                url:     route('admin.surat-keterangan.index'),
+            ));
+        }
+
         return redirect()->route('jemaat.surat-keterangan.index')
-            ->with('success', 'Pengajuan surat keterangan berhasil dikirim dan sedang menunggu verifikasi.');
+            ->with('success', 'Pengajuan surat keterangan berhasil dikirim dan sedang menunggu verifikasi Sekretaris.');
     }
 
     /**

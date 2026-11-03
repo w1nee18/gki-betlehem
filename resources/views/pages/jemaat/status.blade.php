@@ -72,80 +72,106 @@
     <div style="width: 100%; max-width: 640px; padding: 0 16px;">
         <div class="status-card">
             <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem" style="max-height: 55px; margin-bottom: 16px;">
-            <h2 style="font-size: 1.4rem; color: #1e293b; margin-bottom: 8px;">Status Keanggotaan Jemaat</h2>
+            <h2 style="font-size: 1.4rem; color: #1e293b; margin-bottom: 8px;">Status Akun & Keanggotaan</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 24px;">
-                Halo, <strong>{{ Auth::user()->nama }}</strong>. Berikut status verifikasi data keanggotaan gereja Anda.
+                Halo, <strong>{{ Auth::user()->nama }}</strong>. Berikut status verifikasi akun pendaftaran mandiri Anda.
             </p>
 
             @php
-                $status = Auth::user()->jemaat?->status_keanggotaan ?? 'Menunggu Verifikasi';
+                $jemaat = Auth::user()->jemaat;
+                $statusAkun = $jemaat?->status_akun ?: ($jemaat?->status_keanggotaan === 'Aktif' ? 'Aktif' : ($jemaat?->status_keanggotaan ?: 'Menunggu Verifikasi'));
+
+                // Tandai notifikasi verifikasi jemaat sebagai sudah dibaca saat membuka halaman ini
+                if (Auth::check()) {
+                    Auth::user()->unreadNotifications()
+                        ->where(function ($q) {
+                            $q->where('data', 'like', '%status%')
+                              ->orWhere('data', 'like', '%verifikasi%')
+                              ->orWhere('data', 'like', '%Keanggotaan%');
+                        })
+                        ->update(['read_at' => now()]);
+                }
             @endphp
 
-            @if($status === 'Menunggu Verifikasi')
+            @if($statusAkun === 'Menunggu Verifikasi')
                 <div class="status-badge-lg warning">
-                    <i class="fas fa-clock"></i> Menunggu Verifikasi
+                    <i class="fas fa-clock"></i> Menunggu Verifikasi Sekretaris
                 </div>
                 <div style="background-color: #fffbeb; border: 1px solid #fef3c7; border-radius: 10px; padding: 16px; margin-bottom: 20px; text-align: left;">
                     <h4 style="margin: 0 0 6px 0; color: #92400e; font-size: 0.95rem;">
-                        <i class="fas fa-info-circle"></i> Pengajuan Sedang Ditinjau
+                        <i class="fas fa-info-circle"></i> Pendaftaran Akun Sedang Ditinjau
                     </h4>
                     <p style="margin: 0; font-size: 0.86rem; color: #78350f; line-height: 1.5;">
-                        Data pendaftaran Anda telah kami terima dan sedang dalam proses peninjauan oleh Sekretaris Jemaat GKI Betlehem DOK II Jayapura. 
-                        Setelah disetujui, Anda dapat menggunakan seluruh layanan jemaat seperti pengajuan sakramen, surat keterangan/atestasi, dan pendaftaran kegiatan gereja.
+                        Pendaftaran akun mandiri Anda telah dicocokkan dengan NIK pada database jemaat dan sedang dalam proses verifikasi akhir oleh Sekretaris Jemaat GKI Betlehem DOK II Jayapura. 
+                        Setelah disetujui, akun Anda akan aktif dan dapat menggunakan seluruh layanan jemaat seperti pengajuan sakramen, permohonan surat keterangan/atestasi, serta kegiatan gereja.
                     </p>
                 </div>
-            @elseif($status === 'Aktif')
+            @elseif($statusAkun === 'Aktif')
                 <div class="status-badge-lg success">
-                    <i class="fas fa-check-circle"></i> Keanggotaan Aktif
+                    <i class="fas fa-check-circle"></i> Akun Terverifikasi & Aktif
                 </div>
                 <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 16px; margin-bottom: 20px; text-align: left;">
                     <h4 style="margin: 0 0 6px 0; color: #166534; font-size: 0.95rem;">
-                        <i class="fas fa-badge-check"></i> Akun Anda Telah Terverifikasi!
+                        <i class="fas fa-badge-check"></i> Selamat, Akun Anda Telah Aktif!
                     </h4>
                     <p style="margin: 0; font-size: 0.86rem; color: #14532d; line-height: 1.5;">
-                        Selamat, akun keanggotaan Anda telah aktif dan diverifikasi oleh Sekretariat GKI Betlehem. Silakan masuk ke panel jemaat.
+                        Pendaftaran akun Anda telah diverifikasi oleh Sekretariat GKI Betlehem. Anda sekarang dapat mengakses dashboard layanan mandiri jemaat.
                     </p>
                 </div>
                 <div style="margin-bottom: 20px;">
                     <a href="{{ route('admin.dashboard') }}" class="btn-submit" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;">
-                        <i class="fas fa-columns"></i> Buka Panel Jemaat
+                        <i class="fas fa-columns"></i> Buka Panel Layanan Jemaat
                     </a>
                 </div>
-            @elseif($status === 'Ditolak')
+            @elseif($statusAkun === 'Ditolak')
                 <div class="status-badge-lg danger">
-                    <i class="fas fa-times-circle"></i> Pendaftaran Ditolak
+                    <i class="fas fa-times-circle"></i> Pendaftaran Akun Ditolak
                 </div>
                 <div style="background-color: #fef2f2; border: 1px solid #fee2e2; border-radius: 10px; padding: 16px; margin-bottom: 20px; text-align: left;">
                     <h4 style="margin: 0 0 6px 0; color: #991b1b; font-size: 0.95rem;">
-                        <i class="fas fa-exclamation-circle"></i> Mohon Maaf
+                        <i class="fas fa-exclamation-circle"></i> Pemberitahuan Verifikasi
                     </h4>
-                    <p style="margin: 0; font-size: 0.86rem; color: #7f1d1d; line-height: 1.5;">
-                        Pengajuan pendaftaran keanggotaan Anda belum dapat disetujui. Silakan hubungi kantor gereja atau sekretariat PHMJ untuk informasi lebih lanjut.
+                    <p style="margin: 0 0 10px 0; font-size: 0.86rem; color: #7f1d1d; line-height: 1.5;">
+                        Pendaftaran akun mandiri Anda belum dapat disetujui oleh Sekretaris Gereja.
                     </p>
+                    @if($jemaat && $jemaat->catatan_verifikasi)
+                        <div style="background: #ffffff; border: 1px solid #fca5a5; border-radius: 6px; padding: 10px 12px; font-size: 0.85rem; color: #991b1b;">
+                            <strong>Alasan Penolakan:</strong><br>
+                            {{ $jemaat->catatan_verifikasi }}
+                        </div>
+                    @else
+                        <p style="margin: 0; font-size: 0.84rem; color: #991b1b;">
+                            Silakan menghubungi Sekretariat PHMJ GKI Betlehem DOK II untuk informasi dan bantuan lebih lanjut.
+                        </p>
+                    @endif
                 </div>
             @else
                 <div class="status-badge-lg warning">
-                    {{ $status }}
+                    {{ $statusAkun }}
                 </div>
             @endif
 
-            @if(Auth::user()->jemaat)
+            @if($jemaat)
                 <table class="info-table">
                     <tr>
-                        <td>Nama Lengkap</td>
-                        <td>{{ Auth::user()->jemaat->nama }}</td>
+                        <td>Nama Jemaat</td>
+                        <td>{{ $jemaat->nama }}</td>
                     </tr>
                     <tr>
                         <td>Wilayah Sektor</td>
-                        <td>{{ Auth::user()->jemaat->sektor?->nama_wilayah ?? '-' }}</td>
+                        <td>{{ $jemaat->sektor?->nama_wilayah ?? 'Jemaat Induk' }}</td>
                     </tr>
                     <tr>
-                        <td>NIK</td>
-                        <td>{{ Auth::user()->jemaat->nik ?? '-' }}</td>
+                        <td>NIK KTP</td>
+                        <td>{{ $jemaat->nik ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Status Keanggotaan</td>
+                        <td><span class="badge green">{{ $jemaat->status_keanggotaan }}</span></td>
                     </tr>
                     <tr>
                         <td>Tanggal Pendaftaran</td>
-                        <td>{{ \Carbon\Carbon::parse(Auth::user()->jemaat->tanggal_bergabung)->translatedFormat('d F Y') }}</td>
+                        <td>{{ Auth::user()->created_at->translatedFormat('d F Y') }}</td>
                     </tr>
                 </table>
             @endif

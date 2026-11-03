@@ -36,7 +36,8 @@ class AuthController extends Controller
             $user = Auth::user();
             if ($user->role && $user->role->nama_role === 'Jemaat') {
                 $jemaat = $user->jemaat;
-                if (!$jemaat || $jemaat->status_keanggotaan !== 'Aktif') {
+                $isAktif = $jemaat && ($jemaat->status_akun === 'Aktif' || (empty($jemaat->status_akun) && $jemaat->status_keanggotaan === 'Aktif'));
+                if (!$isAktif) {
                     return redirect()->route('jemaat.status');
                 }
             }

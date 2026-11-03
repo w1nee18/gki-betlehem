@@ -18,17 +18,19 @@ class CheckJemaatAktif
         $user = Auth::user();
 
         // Hanya berlaku untuk role Jemaat
-        if ($user && $user->role->nama_role === 'Jemaat') {
+        if ($user && $user->role && $user->role->nama_role === 'Jemaat') {
             $jemaat = $user->jemaat;
 
-            if (!$jemaat || $jemaat->status_keanggotaan !== 'Aktif') {
+            $isAktif = $jemaat && ($jemaat->status_akun === 'Aktif' || (empty($jemaat->status_akun) && $jemaat->status_keanggotaan === 'Aktif'));
+
+            if (!$isAktif) {
                 // Izinkan logout dan halaman status itu sendiri
                 if ($request->routeIs('logout') || $request->routeIs('jemaat.status')) {
                     return $next($request);
                 }
 
                 return redirect()->route('jemaat.status')
-                    ->with('warning', 'Akun Anda belum diverifikasi oleh sekretaris. Harap tunggu konfirmasi.');
+                    ->with('warning', 'Akun Anda belum aktif atau belum diverifikasi oleh sekretaris. Harap menunggu konfirmasi.');
             }
         }
 

@@ -8,6 +8,8 @@ use App\Http\Requests\StorePengajuanSakramenRequest;
 use App\Models\DetailPemakaman;
 use App\Models\DetailPernikahan;
 use App\Models\PengajuanSakramen;
+use App\Models\User;
+use App\Notifications\AdminNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +26,14 @@ class SakramenController extends Controller
         if (!$jemaat) {
             return redirect()->route('jemaat.status');
         }
+
+        // Tandai notifikasi pengajuan sakramen milik jemaat ini sebagai sudah dibaca
+        Auth::user()->unreadNotifications()
+            ->where(function ($q) {
+                $q->where('data', 'like', '%sakramen%')
+                  ->orWhere('data', 'like', '%Sakramen%');
+            })
+            ->update(['read_at' => now()]);
 
         $pengajuanList = PengajuanSakramen::with(['detailPernikahan', 'detailPemakaman'])
             ->where('id_jemaat', $jemaat->id)
@@ -82,6 +92,17 @@ class SakramenController extends Controller
                 ]);
             }
         });
+
+        // Notifikasi ke seluruh Sekretaris Gereja
+        $sekretarisUsers = User::whereHas('role', fn ($q) => $q->where('nama_role', 'Sekretaris'))->get();
+        foreach ($sekretarisUsers as $sekretaris) {
+            $sekretaris->notify(new AdminNotification(
+                title:   'Pengajuan Sakramen Baru',
+                message: "{$jemaat->nama} mengajukan pelayanan {$validated['jenis_sakramen']} dan menunggu verifikasi.",
+                icon:    '⛪',
+                url:     route('admin.pengajuan-sakramen.index'),
+            ));
+        }
 
         return redirect()->route('jemaat.sakramen.index')
             ->with('success', 'Pengajuan sakramen berhasil dikirim dan sedang menunggu verifikasi.');

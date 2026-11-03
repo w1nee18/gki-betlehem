@@ -62,10 +62,12 @@
                 </div>
             </div>
 
-            {{-- Tombol buka modal --}}
-            <button type="button" class="btn-admin-primary" id="btnTambahKebaktian" onclick="openModal('modalTambahKebaktian')" style="height:36px; padding: 0 12px; font-size: 0.85rem; display:inline-flex; align-items:center; gap:6px;">
-                <i class="fas fa-plus"></i> Tambah Kebaktian
-            </button>
+            {{-- Tombol buka modal (khusus Sekretaris) --}}
+            @if(Auth::user()->role->nama_role === 'Sekretaris')
+                <button type="button" class="btn-admin-primary" id="btnTambahKebaktian" onclick="openModal('modalTambahKebaktian')" style="height:36px; padding: 0 12px; font-size: 0.85rem; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fas fa-plus"></i> Tambah Kebaktian
+                </button>
+            @endif
         </div>
     </div>
 
@@ -75,13 +77,13 @@
             <table class="admin-table">
                 <thead>
                     <tr>
-                        <th style="width: 60px; text-align: center;">No</th>
-                        <th style="width: 160px; text-align: center; white-space: nowrap;">Tanggal</th>
-                        <th style="text-align: left;">Kategorial</th>
-                        <th style="text-align: left;">Tempat</th>
-                        <th style="width: 120px; text-align: center;">Sektor</th>
-                        <th style="width: 100px; text-align: center;">Jemaat</th>
-                        <th style="width: 150px; text-align: center;">Aksi</th>
+                        <th style="width: 50px; text-align: center;">No</th>
+                        <th style="width: 135px; text-align: center; white-space: nowrap;">Tanggal</th>
+                        <th style="text-align: left;">Nama / Jenis Kebaktian</th>
+                        <th style="text-align: left;">Tempat &amp; Sektor</th>
+                        <th style="width: 100px; text-align: center;">Status</th>
+                        <th style="width: 125px; text-align: right;">Persembahan</th>
+                        <th style="width: 130px; text-align: center;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -89,25 +91,62 @@
                         <tr wire:key="kebaktian-row-{{ $item->id }}">
                             <td style="text-align: center;">{{ $kebaktian->firstItem() + $i }}</td>
                             <td style="text-align: center;">{{ \Carbon\Carbon::parse($item->tanggal_kebaktian)->format('d M Y H:i') }}</td>
-                            <td style="text-align: left;">{{ $item->kategorial->nama_kategorial ?? '-' }}</td>
-                            <td style="text-align: left;">{{ $item->tempat_kebaktian }}</td>
-                            <td style="text-align: center;">{{ $item->sektor?->nama_wilayah ?? '-' }}</td>
-                            <td style="text-align: center;">{{ $item->detail->total_jemaat ?? 0 }}</td>
+                            <td style="text-align: left;">
+                                <div style="font-weight: 600; color: #1e293b;">
+                                    {{ $item->nama_kebaktian ?: ($item->jenis_kebaktian ?: ($item->kategorial->nama_kategorial ?? 'Kebaktian')) }}
+                                </div>
+                                @if($item->kategorial || $item->jenis_kebaktian)
+                                    <div style="font-size: 0.75rem; color: #64748b;">
+                                        {{ $item->kategorial->nama_kategorial ?? '' }} {{ $item->jenis_kebaktian ? '• ' . $item->jenis_kebaktian : '' }}
+                                    </div>
+                                @endif
+                            </td>
+                            <td style="text-align: left;">
+                                <div>{{ $item->tempat_kebaktian }}</div>
+                                @if($item->sektor)
+                                    <div style="font-size: 0.75rem; color: #64748b;">Sektor {{ $item->sektor->nama_wilayah }}</div>
+                                @endif
+                            </td>
+                            <td style="text-align: center;">
+                                @if(($item->status ?? 'Terjadwal') === 'Selesai')
+                                    <span style="display:inline-block; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:600; background:#dcfce7; color:#15803d;">
+                                        Selesai
+                                    </span>
+                                @else
+                                    <div style="display:inline-flex; flex-direction:column; align-items:center; gap:4px;">
+                                        <span style="display:inline-block; padding:2px 6px; border-radius:4px; font-size:0.72rem; font-weight:600; background:#fef3c7; color:#b45309;">
+                                            Terjadwal
+                                        </span>
+                                        @if(Auth::user()->role->nama_role === 'Sekretaris')
+                                            <button type="button" wire:click="updateStatus({{ $item->id }}, 'Selesai')"
+                                                style="border:1px solid #bbf7d0; background:#f0fdf4; color:#15803d; border-radius:4px; font-size:0.7rem; padding:2px 6px; cursor:pointer;"
+                                                title="Ubah status menjadi Selesai">
+                                                <i class="fas fa-check"></i> Selesai
+                                            </button>
+                                        @endif
+                                    </div>
+                                @endif
+                            </td>
+                            <td style="text-align: right; font-weight: 600; color: #15803d;">
+                                Rp {{ number_format($item->total_persembahan, 0, ',', '.') }}
+                            </td>
                             <td class="action-cell" style="text-align: center;">
                                 <button type="button" class="btn-sm btn-read"
                                     onclick="openModal('modalShowKebaktian{{ $item->id }}')" title="Detail Kebaktian">
                                     <i class="fas fa-eye"></i>
                                 </button>
-                                <button type="button" class="btn-sm btn-edit"
-                                    onclick="openModal('modalEditKebaktian{{ $item->id }}')">
-                                    <i class="fas fa-edit"></i>
-                                </button>
-                                <form action="{{ route('admin.kebaktian.destroy', $item) }}" method="POST"
-                                    style="display:inline;">
-                                    @csrf @method('DELETE')
-                                    <button type="button" class="btn-sm btn-delete"
-                                        onclick="confirmDelete(this.closest('form'))"><i class="fas fa-trash"></i></button>
-                                </form>
+                                @if(Auth::user()->role->nama_role === 'Sekretaris')
+                                    <button type="button" class="btn-sm btn-edit"
+                                        onclick="openModal('modalEditKebaktian{{ $item->id }}')" title="Edit Kebaktian">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <form action="{{ route('admin.kebaktian.destroy', $item) }}" method="POST"
+                                        style="display:inline;">
+                                        @csrf @method('DELETE')
+                                        <button type="button" class="btn-sm btn-delete"
+                                            onclick="confirmDelete(this.closest('form'))" title="Hapus Kebaktian"><i class="fas fa-trash"></i></button>
+                                    </form>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -130,6 +169,21 @@
                 <form action="{{ route('admin.kebaktian.update', $item) }}" method="POST">
                     @csrf @method('PUT')
                     <div class="modal-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nama Kebaktian <span class="required">*</span></label>
+                                <input type="text" name="nama_kebaktian" class="form-control"
+                                    value="{{ old('nama_kebaktian', $item->nama_kebaktian ?: ($item->jenis_kebaktian ?: '')) }}"
+                                    placeholder="cth: Kebaktian Minggu Pagi / HUT PW" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Status Kebaktian <span class="required">*</span></label>
+                                <select name="status" class="form-control" required>
+                                    <option value="Terjadwal" {{ old('status', $item->status ?? 'Terjadwal') == 'Terjadwal' ? 'selected' : '' }}>Terjadwal</option>
+                                    <option value="Selesai" {{ old('status', $item->status) == 'Selesai' ? 'selected' : '' }}>Selesai</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Tanggal Kebaktian <span class="required">*</span></label>
@@ -276,6 +330,27 @@
                     {{-- Row 1: Informasi Utama --}}
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
                         <div>
+                            <span style="display:block; font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#64748b; margin-bottom:6px; letter-spacing:0.5px;">Nama Kebaktian</span>
+                            <span style="font-size:0.95rem; font-weight:700; color:#1e293b;">
+                                {{ $item->nama_kebaktian ?: ($item->jenis_kebaktian ?: 'Kebaktian Jemaat') }}
+                            </span>
+                        </div>
+                        <div>
+                            <span style="display:block; font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#64748b; margin-bottom:6px; letter-spacing:0.5px;">Status Kebaktian</span>
+                            @if(($item->status ?? 'Terjadwal') === 'Selesai')
+                                <span style="display:inline-block; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:600; background:#dcfce7; color:#15803d;">
+                                    Selesai
+                                </span>
+                            @else
+                                <span style="display:inline-block; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:600; background:#fef3c7; color:#b45309;">
+                                    Terjadwal
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
+                        <div>
                             <span style="display:block; font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#64748b; margin-bottom:6px; letter-spacing:0.5px;">Tanggal Kebaktian</span>
                             <span style="font-size:0.925rem; font-weight:600; color:#1e293b;">
                                 {{ \Carbon\Carbon::parse($item->tanggal_kebaktian)->format('d M Y, H:i') }} WIT
@@ -293,6 +368,12 @@
                             <span style="display:block; font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#64748b; margin-bottom:6px; letter-spacing:0.5px;">Jenis Kebaktian</span>
                             <span style="font-size:0.925rem; font-weight:600; color:#1e293b;">
                                 {{ $item->jenis_kebaktian ?? '-' }}
+                            </span>
+                        </div>
+                        <div>
+                            <span style="display:block; font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#64748b; margin-bottom:6px; letter-spacing:0.5px;">Tuan Rumah</span>
+                            <span style="font-size:0.925rem; font-weight:600; color:#1e293b;">
+                                {{ $item->jemaatTuanRumah->nama ?? '-' }}
                             </span>
                         </div>
                     </div>
@@ -343,9 +424,26 @@
                             </div>
                         </div>
 
-                        <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; padding:12px 18px; border-radius:8px;">
-                            <span style="font-size:0.875rem; font-weight:600; color:#475569;"><i class="fas fa-money-bill-wave" style="margin-right:8px; color:#94a3b8;"></i>Total Persembahan</span>
-                            <span style="font-size:1.1rem; font-weight:700; color:var(--admin-primary);">Rp {{ number_format($detail->persembahan ?? 0, 0, ',', '.') }}</span>
+                        <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:12px 18px; border-radius:8px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-size:0.875rem; font-weight:600; color:#475569;">
+                                    <i class="fas fa-money-bill-wave" style="margin-right:8px; color:#94a3b8;"></i>Total Persembahan
+                                </span>
+                                <span style="font-size:1.1rem; font-weight:700; color:var(--admin-primary);">
+                                    Rp {{ number_format($item->total_persembahan, 0, ',', '.') }}
+                                </span>
+                            </div>
+                            @if($item->keuangan && $item->keuangan->count() > 0)
+                                <div style="margin-top:10px; padding-top:8px; border-top:1px dashed #cbd5e1; font-size:0.8rem;">
+                                    <span style="font-weight:600; color:#64748b; display:block; margin-bottom:4px;">Catatan Bendahara:</span>
+                                    @foreach($item->keuangan as $kTrx)
+                                        <div style="display:flex; justify-content:space-between; color:#334155; padding:2px 0;">
+                                            <span>{{ $kTrx->kategoriKeuangan->nama_kategori ?? 'Persembahan' }}</span>
+                                            <span style="font-weight:600;">Rp {{ number_format($kTrx->jumlah, 0, ',', '.') }}</span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     </div>
 

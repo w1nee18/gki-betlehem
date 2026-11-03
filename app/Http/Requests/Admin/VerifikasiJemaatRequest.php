@@ -14,7 +14,8 @@ class VerifikasiJemaatRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status_keanggotaan' => 'required|in:Aktif,Ditolak',
+            'status_akun'        => 'nullable|in:Aktif,Ditolak',
+            'status_keanggotaan' => 'nullable|in:Aktif,Ditolak',
             'catatan'            => 'nullable|string|max:500',
         ];
     }
@@ -22,8 +23,8 @@ class VerifikasiJemaatRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'status_keanggotaan.required' => 'Status keanggotaan wajib dipilih.',
-            'status_keanggotaan.in'       => 'Status harus Aktif atau Ditolak.',
+            'status_akun.in' => 'Status verifikasi harus berupa Disetujui (Aktif) atau Ditolak.',
+            'catatan.max'    => 'Catatan alasan maksimal 500 karakter.',
         ];
     }
 }

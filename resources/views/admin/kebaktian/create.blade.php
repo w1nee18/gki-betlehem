@@ -18,6 +18,23 @@
 
                 <div class="form-row">
                     <div class="form-group">
+                        <label>Nama Kebaktian <span class="required">*</span></label>
+                        <input type="text" name="nama_kebaktian" class="form-control"
+                            value="{{ old('nama_kebaktian') }}"
+                            placeholder="cth: Kebaktian Minggu Pagi / HUT PW" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status Kebaktian <span class="required">*</span></label>
+                        <select name="status" class="form-control" required>
+                            <option value="Terjadwal" {{ old('status', 'Terjadwal') == 'Terjadwal' ? 'selected' : '' }}>Terjadwal</option>
+                            <option value="Selesai" {{ old('status') == 'Selesai' ? 'selected' : '' }}>Selesai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
                         <label>Tanggal Kebaktian <span class="required">*</span></label>
                         <input type="datetime-local" name="tanggal_kebaktian" class="form-control"
                             value="{{ old('tanggal_kebaktian') }}" required>
@@ -55,31 +72,32 @@
                             value="{{ old('jenis_kebaktian') }}"
                             placeholder="cth: Kebaktian Minggu, Kebaktian Pemuda, Kebaktian Anak">
                     </div>
+                </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Tempat Kebaktian <span class="required">*</span></label>
-                            <input type="text" name="tempat_kebaktian" class="form-control"
-                                value="{{ old('tempat_kebaktian') }}" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Sektor</label>
-                            <select name="id_sektor" class="form-control">
-                                <option value="">-- Pilih Sektor --</option>
-                                @foreach($sektorList as $s)
-                                    <option value="{{ $s->id }}" {{ old('id_sektor') == $s->id ? 'selected' : '' }}>
-                                        {{ $s->nama_wilayah }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tempat Kebaktian <span class="required">*</span></label>
+                        <input type="text" name="tempat_kebaktian" class="form-control"
+                            value="{{ old('tempat_kebaktian') }}" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Deskripsi</label>
-                        <textarea name="deskripsi" class="form-control" rows="3">{{ old('deskripsi') }}</textarea>
+                        <label>Sektor</label>
+                        <select name="id_sektor" class="form-control">
+                            <option value="">-- Pilih Sektor --</option>
+                            @foreach($sektorList as $s)
+                                <option value="{{ $s->id }}" {{ old('id_sektor') == $s->id ? 'selected' : '' }}>
+                                    {{ $s->nama_wilayah }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea name="deskripsi" class="form-control" rows="3">{{ old('deskripsi') }}</textarea>
+                </div>
 
                 <hr style="margin:24px 0; border:0; border-top:1px solid #e2e8f0;">
 

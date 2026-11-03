@@ -16,8 +16,16 @@ class KategoriKeuangan extends Model
     protected $fillable = [
         'nama_kategori',
         'jenis',
+        'is_persembahan',
         'deskripsi',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_persembahan' => 'boolean',
+        ];
+    }
 
     public function keuangan(): HasMany
     {

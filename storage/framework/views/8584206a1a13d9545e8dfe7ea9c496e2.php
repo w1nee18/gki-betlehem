@@ -13,24 +13,65 @@
 
     if ($userRole === 'Sekretaris') {
         $totalBaptis = Jemaat::where('status_keanggotaan', 'Aktif')
-            ->where('status_baptis', false)->count();
+            ->where('status_baptis', false)
+            ->whereNull('tindak_lanjut_baptis')
+            ->whereDoesntHave('pengajuanSakramen', fn($q) => $q->where('jenis_sakramen', 'Baptis')->whereIn('status', ['Menunggu Verifikasi', 'Disetujui']))
+            ->count();
 
         $totalSidi = Jemaat::where('status_keanggotaan', 'Aktif')
             ->where('status_baptis', true)
             ->where('status_sidi', false)
             ->whereNotNull('tanggal_lahir')
             ->whereDate('tanggal_lahir', '<=', Carbon::now()->subYears(17)->toDateString())
+            ->whereNull('tindak_lanjut_sidi')
+            ->whereDoesntHave('pengajuanSakramen', fn($q) => $q->where('jenis_sakramen', 'Sidi')->whereIn('status', ['Menunggu Verifikasi', 'Disetujui']))
             ->count();
 
         $totalVerifikasi = Jemaat::whereNotNull('id_user')
-            ->where('status_keanggotaan', 'Menunggu Verifikasi')->count();
+            ->where(function ($q) {
+                $q->where('status_akun', 'Menunggu Verifikasi')
+                  ->orWhere(function ($sub) {
+                      $sub->whereNull('status_akun')->where('status_keanggotaan', 'Menunggu Verifikasi');
+                  });
+            })->count();
 
         $totalSuratMenunggu = SuratKeterangan::where('status', 'Menunggu')->count();
+        $totalSakramenMenunggu = \App\Models\PengajuanSakramen::where('status', 'Menunggu Verifikasi')->count();
+
+        if ($totalVerifikasi > 0) {
+            $rekomendasiItems[] = [
+                'type'    => 'verifikasi',
+                'title'   => 'Verifikasi Akun Jemaat',
+                'message' => "{$totalVerifikasi} pendaftaran akun mandiri menunggu verifikasi.",
+                'url'     => route('admin.verifikasi-jemaat.index'),
+                'count'   => $totalVerifikasi,
+            ];
+        }
+
+        if ($totalSuratMenunggu > 0) {
+            $rekomendasiItems[] = [
+                'type'    => 'surat',
+                'title'   => 'Pengajuan Surat',
+                'message' => "{$totalSuratMenunggu} permohonan surat belum selesai diproses.",
+                'url'     => route('admin.surat-keterangan.index'),
+                'count'   => $totalSuratMenunggu,
+            ];
+        }
+
+        if ($totalSakramenMenunggu > 0) {
+            $rekomendasiItems[] = [
+                'type'    => 'sakramen',
+                'title'   => 'Pengajuan Sakramen',
+                'message' => "{$totalSakramenMenunggu} pengajuan sakramen menunggu verifikasi.",
+                'url'     => route('admin.pengajuan-sakramen.index'),
+                'count'   => $totalSakramenMenunggu,
+            ];
+        }
 
         if ($totalBaptis > 0) {
             $rekomendasiItems[] = [
                 'type'    => 'baptis',
-                'title'   => 'Tindak Lanjut Baptis',
+                'title'   => 'Rekomendasi Baptis',
                 'message' => "{$totalBaptis} jemaat aktif belum menerima Baptis Kudus.",
                 'url'     => route('admin.rekomendasi.index', ['tab' => 'baptis']),
                 'count'   => $totalBaptis,
@@ -40,30 +81,10 @@
         if ($totalSidi > 0) {
             $rekomendasiItems[] = [
                 'type'    => 'sidi',
-                'title'   => 'Tindak Lanjut Sidi',
+                'title'   => 'Rekomendasi Sidi',
                 'message' => "{$totalSidi} jemaat (usia ≥17 tahun) belum mengikuti Sidi.",
                 'url'     => route('admin.rekomendasi.index', ['tab' => 'sidi']),
                 'count'   => $totalSidi,
-            ];
-        }
-
-        if ($totalVerifikasi > 0) {
-            $rekomendasiItems[] = [
-                'type'    => 'verifikasi',
-                'title'   => 'Verifikasi Jemaat',
-                'message' => "{$totalVerifikasi} pendaftaran jemaat menunggu verifikasi.",
-                'url'     => route('admin.verifikasi-jemaat.index'),
-                'count'   => $totalVerifikasi,
-            ];
-        }
-
-        if ($totalSuratMenunggu > 0) {
-            $rekomendasiItems[] = [
-                'type'    => 'surat',
-                'title'   => 'Tindak Lanjut Surat',
-                'message' => "{$totalSuratMenunggu} permohonan surat belum selesai diproses.",
-                'url'     => route('admin.surat-keterangan.index'),
-                'count'   => $totalSuratMenunggu,
             ];
         }
     }

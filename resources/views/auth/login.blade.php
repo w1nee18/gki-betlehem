@@ -60,7 +60,14 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="password" class="form-label">Password</label>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <label for="password" class="form-label" style="margin-bottom: 0;">Password</label>
+                        <a href="javascript:void(0)" onclick="openForgotModal()"
+                            style="font-size: 0.8125rem; color: #64748b; text-decoration: none; font-weight: 500; transition: color 0.2s;"
+                            onmouseover="this.style.color='#8C643E'" onmouseout="this.style.color='#64748b'">
+                            Lupa Password?
+                        </a>
+                    </div>
                     <div class="input-wrapper">
                         <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -82,9 +89,13 @@
                 </button>
             </form>
 
-            <div class="footer-links" style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
-                <a href="{{ route('register') }}" style="color:#8C643E; font-weight:600; font-size:0.875rem;">Daftar Akun Jemaat</a>
-                <a href="#" style="color:#64748b; font-size:0.875rem;">Lupa Password?</a>
+            <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #f1f5f9; text-align: center;">
+                <span style="font-size: 0.875rem; color: #64748b;">Belum memiliki akun?</span>
+                <a href="{{ route('register') }}"
+                    style="font-size: 0.875rem; color: #8C643E; font-weight: 600; text-decoration: none; margin-left: 4px; transition: color 0.2s;"
+                    onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+                    Daftar Akun Jemaat
+                </a>
             </div>
         </div>
 
@@ -98,6 +109,37 @@
             </a>
         </div>
     </div>
+
+    {{-- Modal Bantuan Lupa Password --}}
+    <div id="forgotPasswordModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); z-index: 999; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #ffffff; border-radius: 14px; max-width: 400px; width: 100%; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); text-align: center;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: #fdf8f6; color: #8C643E; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+            </div>
+            <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; font-weight: 600; color: #0f172a;">Lupa Password Akun?</h3>
+            <p style="margin: 0 0 20px 0; font-size: 0.86rem; color: #64748b; line-height: 1.5;">
+                Untuk menjaga keamanan data jemaat, permohonan reset kata sandi dapat diajukan langsung kepada <strong>Sekretariat PHMJ GKI Betlehem DOK II</strong> atau melalui Koordinator Sektor Anda.
+            </p>
+            <button type="button" onclick="closeForgotModal()" style="width: 100%; padding: 10px; background: #8C643E; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#755232'" onmouseout="this.style.background='#8C643E'">
+                Mengerti
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function openForgotModal() {
+            document.getElementById('forgotPasswordModal').style.display = 'flex';
+        }
+        function closeForgotModal() {
+            document.getElementById('forgotPasswordModal').style.display = 'none';
+        }
+        document.getElementById('forgotPasswordModal')?.addEventListener('click', function(e) {
+            if (e.target === this) closeForgotModal();
+        });
+    </script>
 </body>
 
 </html>

@@ -16,14 +16,31 @@
                 {{-- Info Dasar --}}
                 <div class="form-row">
                     <div class="form-group">
+                        <label>Nama Kebaktian <span class="required">*</span></label>
+                        <input type="text" name="nama_kebaktian" class="form-control"
+                            value="{{ old('nama_kebaktian') }}"
+                            placeholder="cth: Kebaktian Minggu Pagi / HUT PW" required>
+                        @error('nama_kebaktian') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="form-group">
+                        <label>Status Kebaktian <span class="required">*</span></label>
+                        <select name="status" class="form-control" required>
+                            <option value="Terjadwal" {{ old('status', 'Terjadwal') == 'Terjadwal' ? 'selected' : '' }}>Terjadwal</option>
+                            <option value="Selesai" {{ old('status') == 'Selesai' ? 'selected' : '' }}>Selesai</option>
+                        </select>
+                        @error('status') <span class="form-error">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
                         <label>Tanggal Kebaktian <span class="required">*</span></label>
                         <input type="datetime-local" name="tanggal_kebaktian" class="form-control"
-                            value="{{ old('tanggal_kebaktian') }}">
+                            value="{{ old('tanggal_kebaktian') }}" required>
                         @error('tanggal_kebaktian') <span class="form-error">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
                         <label>Kategorial <span class="required">*</span></label>
-                        <select name="id_kategorial" class="form-control">
+                        <select name="id_kategorial" class="form-control" required>
                             <option value="">-- Pilih --</option>
                             @foreach($kategorial as $kat)
                                 <option value="{{ $kat->id }}" {{ old('id_kategorial') == $kat->id ? 'selected' : '' }}>

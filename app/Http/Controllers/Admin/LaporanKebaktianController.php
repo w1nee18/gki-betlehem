@@ -38,11 +38,12 @@ class LaporanKebaktianController extends Controller
 
         // Query data kebaktian dengan eager loading
         $query = Kebaktian::select([
-                'id', 'tanggal_kebaktian', 'id_kategorial', 'tempat_kebaktian', 'sektor', 'deskripsi',
+                'id', 'tanggal_kebaktian', 'id_kategorial', 'tempat_kebaktian', 'id_sektor', 'deskripsi',
             ])
             ->with([
                 'kategorial:id,nama_kategorial',
                 'detail:id_kebaktian,total_jemaat,jumlah_pria,jumlah_wanita,jumlah_anak,persembahan',
+                'sektor:id,nama_wilayah',
             ])
             ->orderBy('tanggal_kebaktian', 'asc');
 

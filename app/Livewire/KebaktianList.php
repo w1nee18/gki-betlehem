@@ -54,6 +54,14 @@ class KebaktianList extends Component
         $this->resetPage();
     }
 
+    public function updateStatus(int $id, string $status): void
+    {
+        if (in_array($status, ['Terjadwal', 'Selesai'])) {
+            Kebaktian::where('id', $id)->update(['status' => $status]);
+            session()->flash('success', "Status kebaktian berhasil diubah menjadi {$status}.");
+        }
+    }
+
     public function render()
     {
         $query = Kebaktian::with([
@@ -63,6 +71,7 @@ class KebaktianList extends Component
             'jemaatTuanRumah.sektor',
             'detail',
             'petugasKebaktian.phmj',
+            'keuangan',
         ]);
 
         if ($this->sektorFilter) {

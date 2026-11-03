@@ -1,16 +1,31 @@
 @extends('layouts.admin')
 @section('title', 'Verifikasi Sakramen')
 @section('content')
-<div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+<div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
     <div>
-        <h2 class="page-greeting" style="margin-bottom: 4px;">Daftar Pengajuan Sakramen</h2>
-        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Verifikasi dan peninjauan pengajuan baptisan, sidi, pernikahan, dan pemakaman</p>
+        <h2 class="page-greeting" style="margin-bottom: 4px;">Data Pelayanan Sakramen</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Kelola pengajuan sakramen jemaat dan rekomendasi pelayanan Baptis serta Sidi</p>
     </div>
     <div style="display: flex; gap: 10px;">
         <a href="{{ route('admin.laporan.sakramen') }}" class="btn-admin-secondary" style="padding: 9px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #334155; background: #fff;">
             <i class="fas fa-file-invoice"></i> Laporan Sakramen
         </a>
     </div>
+</div>
+
+{{-- Tab Navigasi Modul Sakramen --}}
+<div style="display: flex; gap: 8px; margin-bottom: 22px; border-bottom: 2px solid #e2e8f0; padding-bottom: 2px;">
+    <a href="{{ route('admin.pengajuan-sakramen.index') }}"
+       style="padding: 10px 18px; font-size: 0.92rem; font-weight: 600; text-decoration: none; border-bottom: 3px solid #8C643E; color: #8C643E; margin-bottom: -3px; display: inline-flex; align-items: center; gap: 8px;">
+        <i class="fas fa-file-signature"></i> Pengajuan Sakramen Jemaat
+        @if($totalMenunggu > 0)
+            <span class="badge yellow" style="font-size: 0.75rem; padding: 2px 7px;">{{ $totalMenunggu }}</span>
+        @endif
+    </a>
+    <a href="{{ route('admin.rekomendasi.index') }}"
+       style="padding: 10px 18px; font-size: 0.92rem; font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; color: #64748b; margin-bottom: -3px; display: inline-flex; align-items: center; gap: 8px;">
+        <i class="fas fa-hand-holding-heart"></i> Rekomendasi Pelayanan Sakramen
+    </a>
 </div>
 
 {{-- Kartu Ringkasan Status --}}

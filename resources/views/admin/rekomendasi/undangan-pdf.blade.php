@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <title>Surat Undangan {{ $jenis === 'baptis' ? 'Baptis Kudus' : 'Peneguhan Sidi' }} - {{ $jemaat->nama }}</title>
@@ -38,7 +39,8 @@
         .kop-text {
             vertical-align: middle;
             text-align: center;
-            padding-right: 25px; /* Kompensasi visual agar simetris dengan logo */
+            padding-right: 25px;
+            /* Kompensasi visual agar simetris dengan logo */
         }
 
         .kop-sinode {
@@ -204,6 +206,7 @@
         }
     </style>
 </head>
+
 <body>
 
     @php
@@ -222,8 +225,7 @@
             </td>
             <td class="kop-text">
                 <div class="kop-sinode">Gereja Kristen Injili Di Tanah Papua</div>
-                <div class="kop-sub">(Anggota Persekutuan Gereja-Gereja di Indonesia / PGI)</div>
-                <div class="kop-jemaat">Klasis Jayapura &bull; Jemaat GKI Betlehem Dok II</div>
+                <div class="kop-jemaat">Jemaat GKI Betlehem Dok II</div>
                 <div class="kop-alamat">Jl. Dr. Sam Ratulangi Dok II, Jayapura - Papua &bull; Telp. (0967) 533471</div>
             </td>
         </tr>
@@ -273,10 +275,13 @@
     <div class="salutation">Salam sejahtera dalam kasih Tuhan Yesus Kristus,</div>
 
     <p class="paragraph">
-        Sehubungan dengan program pelayanan sakramen dan pembinaan warga jemaat di lingkungan GKI Betlehem Dok II, kami menyampaikan bahwa berdasarkan catatan data kependudukan jemaat, Saudara/i telah memenuhi kriteria dan persyaratan usia untuk menerima pelayanan <strong>{{ $namaSakramen }}</strong>.
+        Sehubungan dengan program pelayanan sakramen dan pembinaan warga jemaat di lingkungan GKI Betlehem Dok II, kami
+        menyampaikan bahwa berdasarkan catatan data kependudukan jemaat, Saudara/i telah memenuhi kriteria dan
+        persyaratan usia untuk menerima pelayanan <strong>{{ $namaSakramen }}</strong>.
     </p>
 
-    <div style="font-size: 9.5pt; margin: 4px 0 2px 0;">Adapun data warga jemaat yang tercatat dalam sistem gereja:</div>
+    <div style="font-size: 9.5pt; margin: 4px 0 2px 0;">Adapun data warga jemaat yang tercatat dalam sistem gereja:
+    </div>
 
     {{-- DATA LIST BERSIH DAN ELEGAN --}}
     <table class="data-table">
@@ -289,8 +294,8 @@
             <td class="data-lbl">Tempat, Tanggal Lahir</td>
             <td class="data-sep">:</td>
             <td class="data-val">
-                {{ $jemaat->tempat_lahir ?? '-' }}, 
-                {{ $jemaat->tanggal_lahir ? $jemaat->tanggal_lahir->locale('id')->isoFormat('D MMMM Y') : '-' }} 
+                {{ $jemaat->tempat_lahir ?? '-' }},
+                {{ $jemaat->tanggal_lahir ? $jemaat->tanggal_lahir->locale('id')->isoFormat('D MMMM Y') : '-' }}
                 (Usia: {{ $usia }} tahun)
             </td>
         </tr>
@@ -300,11 +305,13 @@
             <td class="data-val">{{ $jemaat->sektor->nama_wilayah ?? 'Jemaat Induk' }}</td>
         </tr>
         @if($jenis === 'sidi' && $jemaat->tanggal_baptis)
-        <tr>
-            <td class="data-lbl">Tanggal Baptis</td>
-            <td class="data-sep">:</td>
-            <td class="data-val">{{ \Carbon\Carbon::parse($jemaat->tanggal_baptis)->locale('id')->isoFormat('D MMMM Y') }}</td>
-        </tr>
+            <tr>
+                <td class="data-lbl">Tanggal Baptis</td>
+                <td class="data-sep">:</td>
+                <td class="data-val">
+                    {{ \Carbon\Carbon::parse($jemaat->tanggal_baptis)->locale('id')->isoFormat('D MMMM Y') }}
+                </td>
+            </tr>
         @endif
         <tr>
             <td class="data-lbl">Status Pelayanan</td>
@@ -320,11 +327,15 @@
     </table>
 
     <p class="paragraph">
-        Melalui surat ini, Majelis Jemaat mengundang Saudara/i untuk dapat hadir mengikuti kegiatan katekisasi dan pembekalan khusus, serta melakukan konfirmasi pendaftaran melalui Sekretariat Gereja atau Koordinator Sektor setempat.
+        Melalui surat ini, Majelis Jemaat mengundang Saudara/i untuk dapat hadir mengikuti kegiatan katekisasi dan
+        pembekalan khusus, serta melakukan konfirmasi pendaftaran melalui Sekretariat Gereja atau Koordinator Sektor
+        setempat.
     </p>
 
     <p class="paragraph">
-        Demikian surat undangan ini kami sampaikan dengan sukacita iman. Atas perhatian, kesiapan, dan kehadiran Saudara/i, kami ucapkan terima kasih. Kiranya Tuhan Yesus Kristus, Sang Kepala Gereja, senantiasa menyertai dan memberkati langkah kehidupan kita sekalian.
+        Demikian surat undangan ini kami sampaikan dengan sukacita iman. Atas perhatian, kesiapan, dan kehadiran
+        Saudara/i, kami ucapkan terima kasih. Kiranya Tuhan Yesus Kristus, Sang Kepala Gereja, senantiasa menyertai dan
+        memberkati langkah kehidupan kita sekalian.
     </p>
 
     {{-- ── 5. TANDA TANGAN MAJELIS JEMAAT ── --}}
@@ -354,13 +365,16 @@
     {{-- ── 6. AYAT ALKITAB PENUTUP (SUBTLE & ELEGAN) ── --}}
     <div class="verse-footer">
         @if($jenis === 'baptis')
-            <div class="verse-quote">"Karena itu pergilah, jadikanlah semua bangsa murid-Ku dan baptislah mereka dalam nama Bapa dan Anak dan Roh Kudus."</div>
+            <div class="verse-quote">"Karena itu pergilah, jadikanlah semua bangsa murid-Ku dan baptislah mereka dalam nama
+                Bapa dan Anak dan Roh Kudus."</div>
             <div class="verse-ref">— Matius 28 : 19 —</div>
         @else
-            <div class="verse-quote">"Karena itu, saudara-saudaraku, berusahalah sungguh-sungguh, supaya panggilan dan pilihanmu makin teguh."</div>
+            <div class="verse-quote">"Karena itu, saudara-saudaraku, berusahalah sungguh-sungguh, supaya panggilan dan
+                pilihanmu makin teguh."</div>
             <div class="verse-ref">— 2 Petrus 1 : 10 —</div>
         @endif
     </div>
 
 </body>
+
 </html>
