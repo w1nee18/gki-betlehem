@@ -46,6 +46,13 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterJemaatController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [RegisterJemaatController::class, 'register'])->name('register.post');
 
+// Verifikasi Email OTP Jemaat
+Route::middleware('auth')->group(function () {
+    Route::get('/email/verify', [RegisterJemaatController::class, 'showVerifyEmailForm'])->name('verification.notice');
+    Route::post('/email/verify', [RegisterJemaatController::class, 'verifyEmailOtp'])->name('verification.verify');
+    Route::post('/email/verify/resend', [RegisterJemaatController::class, 'resendEmailOtp'])->name('verification.resend');
+});
+
 // About
 Route::prefix('about')->name('about.')->group(function () {
     Route::get('/history', [AboutController::class, 'history'])->name('history');
@@ -77,8 +84,13 @@ Route::prefix('downloads')->name('downloads.')->group(function () {
     Route::get('/worship', [DownloadController::class, 'worship'])->name('worship');
 });
 
-// Halaman Status Keanggotaan Jemaat (bisa diakses jemaat berstatus apapun)
+// Halaman Status Keanggotaan Jemaat (bisa diakses jemaat setelah verifikasi email)
 Route::middleware('auth')->get('/jemaat/status', function () {
+    $user = \Illuminate\Support\Facades\Auth::user();
+    if ($user && $user->role?->nama_role === 'Jemaat' && is_null($user->email_verified_at)) {
+        return redirect()->route('verification.notice');
+    }
+
     return view('pages.jemaat.status');
 })->name('jemaat.status');
 
@@ -164,6 +176,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
         // Verifikasi Keanggotaan Jemaat Baru
         Route::get('verifikasi-jemaat', [VerifikasiJemaatController::class, 'index'])->name('verifikasi-jemaat.index');
+        Route::get('verifikasi-jemaat/{jemaat}', [VerifikasiJemaatController::class, 'show'])->name('verifikasi-jemaat.show');
         Route::patch('verifikasi-jemaat/{jemaat}/verifikasi', [VerifikasiJemaatController::class, 'verifikasi'])->name('verifikasi-jemaat.verifikasi');
 
         // Rekomendasi Sakramen (Baptis & Sidi)

@@ -22,6 +22,7 @@ class User extends Authenticatable
         'username',
         'password',
         'email',
+        'email_verified_at',
         'no_hp',
         'alamat',
         'jenis_kelamin',
@@ -35,7 +36,8 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'password' => 'hashed',
+            'password'          => 'hashed',
+            'email_verified_at' => 'datetime',
         ];
     }
 
@@ -58,5 +60,10 @@ class User extends Authenticatable
     public function jemaat(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(Jemaat::class, 'id_user');
+    }
+
+    public function emailVerifications(): HasMany
+    {
+        return $this->hasMany(EmailVerification::class, 'id_user');
     }
 }

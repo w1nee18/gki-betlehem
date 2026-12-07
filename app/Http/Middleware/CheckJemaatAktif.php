@@ -19,6 +19,15 @@ class CheckJemaatAktif
 
         // Hanya berlaku untuk role Jemaat
         if ($user && $user->role && $user->role->nama_role === 'Jemaat') {
+            if (is_null($user->email_verified_at)) {
+                if ($request->routeIs('logout') || $request->routeIs('verification.*')) {
+                    return $next($request);
+                }
+
+                return redirect()->route('verification.notice')
+                    ->with('error', 'Harap verifikasi alamat email Anda terlebih dahulu.');
+            }
+
             $jemaat = $user->jemaat;
 
             $isAktif = $jemaat && ($jemaat->status_akun === 'Aktif' || (empty($jemaat->status_akun) && $jemaat->status_keanggotaan === 'Aktif'));

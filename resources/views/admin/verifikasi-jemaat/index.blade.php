@@ -67,6 +67,9 @@
                                     &bull; <i class="fas fa-phone"></i> {{ $item->user?->no_hp ?? $item->no_tlp }}
                                 @endif
                             </div>
+                            <div style="font-size: 0.75rem; margin-top: 2px; color: {{ $item->user?->email_verified_at ? '#059669' : '#d97706' }};">
+                                {{ $item->user?->email_verified_at ? 'Email Terverifikasi' : 'Belum Verifikasi Email (OTP)' }}
+                            </div>
                         </td>
                         <td style="font-size: 0.85rem; font-family: monospace; color: #475569; font-weight: 600;">{{ $item->nik ?? '-' }}</td>
                         <td style="font-size: 0.85rem; color: #475569;">{{ $item->sektor?->nama_wilayah ?? 'Jemaat Induk' }}</td>
@@ -95,6 +98,11 @@
                                             <i class="fas fa-check"></i>
                                         </button>
                                     </form>
+                                    <button type="button" class="btn-sm btn-delete" title="Tolak Pendaftaran"
+                                        onclick="openRejectModal('{{ route('admin.verifikasi-jemaat.verifikasi', $item) }}', '{{ addslashes($item->nama) }}')"
+                                        style="padding: 5px 9px;">
+                                        <i class="fas fa-times"></i>
+                                    </button>
                                 @endif
                             </div>
                         </td>
@@ -115,4 +123,36 @@
         <div class="pagination-wrapper" style="padding: 16px;">{{ $jemaatList->links() }}</div>
     @endif
 </div>
+
+{{-- Modal Tolak Pendaftaran --}}
+<x-modal id="modalTolakJemaat" title="Tolak Pendaftaran Akun" icon="fas fa-times-circle" maxWidth="480px">
+    <form id="formTolakJemaat" method="POST" action="">
+        @csrf @method('PATCH')
+        <input type="hidden" name="status_akun" value="Ditolak">
+        <div class="modal-body">
+            <p style="font-size: 0.9rem; color: #334155; margin-bottom: 12px;">
+                Anda akan menolak pendaftaran akun untuk <strong id="rejectJemaatNama"></strong>.
+            </p>
+            <div class="form-group">
+                <label>Alasan Penolakan <span class="required">*</span></label>
+                <textarea name="catatan" class="form-control" rows="3" required
+                    placeholder="Tuliskan alasan penolakan secara jelas untuk disampaikan kepada jemaat..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-admin-secondary" onclick="closeModal('modalTolakJemaat')">Batal</button>
+            <button type="submit" class="btn-sm btn-hapus" style="padding: 9px 18px; border-radius: 8px;">Kirim Penolakan</button>
+        </div>
+    </form>
+</x-modal>
+
+@push('scripts')
+<script>
+    function openRejectModal(actionUrl, nama) {
+        document.getElementById('formTolakJemaat').action = actionUrl;
+        document.getElementById('rejectJemaatNama').textContent = nama;
+        openModal('modalTolakJemaat');
+    }
+</script>
+@endpush
 @endsection

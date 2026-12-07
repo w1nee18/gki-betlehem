@@ -92,9 +92,9 @@
             </form>
 
             <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #f1f5f9; text-align: center;">
-                <span style="font-size: 0.875rem; color: #64748b;">Belum memiliki akun?</span>
+                <div style="font-size: 0.875rem; color: #64748b; margin-bottom: 6px;">Belum memiliki akun?</div>
                 <a href="<?php echo e(route('register')); ?>"
-                    style="font-size: 0.875rem; color: #8C643E; font-weight: 600; text-decoration: none; margin-left: 4px; transition: color 0.2s;"
+                    style="display: inline-block; font-size: 0.9rem; color: #8C643E; font-weight: 600; text-decoration: none; transition: color 0.2s;"
                     onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
                     Daftar Akun Jemaat
                 </a>

@@ -40,7 +40,14 @@
             </tr>
             <tr style="border-bottom: 1px solid #f8fafc;">
                 <td style="padding: 8px 0; color: #64748b; font-size: 0.88rem;">Email Login</td>
-                <td style="padding: 8px 0; color: #1e293b; font-size: 0.9rem;">{{ $jemaat->user->email ?? '-' }}</td>
+                <td style="padding: 8px 0; color: #1e293b; font-size: 0.9rem;">
+                    {{ $jemaat->user->email ?? '-' }}
+                    @if($jemaat->user?->email_verified_at)
+                        <span class="badge green" style="margin-left: 6px; font-size: 0.72rem;">Terverifikasi OTP</span>
+                    @else
+                        <span class="badge yellow" style="margin-left: 6px; font-size: 0.72rem;">Belum Verifikasi Email</span>
+                    @endif
+                </td>
             </tr>
             <tr style="border-bottom: 1px solid #f8fafc;">
                 <td style="padding: 8px 0; color: #64748b; font-size: 0.88rem;">No. Telepon Akun</td>

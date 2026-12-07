@@ -90,16 +90,19 @@ class JemaatSeeder extends Seeder
                 ? $firstName . ' ' . $lastName1 . '/' . $lastNames[array_rand($lastNames)]
                 : $firstName . ' ' . $lastName1;
 
-            do {
-                $nik = '9171' . str_pad((string)rand(101, 999), 3, '0', STR_PAD_LEFT) . str_pad((string)rand(1, 31), 2, '0', STR_PAD_LEFT) . str_pad((string)rand(1, 12), 2, '0', STR_PAD_LEFT) . str_pad((string)rand(0, 9999), 4, '0', STR_PAD_LEFT);
-            } while (in_array($nik, $existingNiks));
-            $existingNiks[] = $nik;
-
             $birthYear = rand(1955, 2018);
             $birthMonth = rand(1, 12);
             $birthDay = rand(1, 28);
             $birthDate = Carbon::create($birthYear, $birthMonth, $birthDay)->format('Y-m-d');
             $age = Carbon::now()->year - $birthYear;
+
+            do {
+                $nikDay = str_pad((string) ($gender === 'P' ? $birthDay + 40 : $birthDay), 2, '0', STR_PAD_LEFT);
+                $nikMonth = str_pad((string) $birthMonth, 2, '0', STR_PAD_LEFT);
+                $nikYear = substr((string) $birthYear, -2);
+                $nik = '917101' . $nikDay . $nikMonth . $nikYear . str_pad((string) rand(1, 9999), 4, '0', STR_PAD_LEFT);
+            } while (in_array($nik, $existingNiks));
+            $existingNiks[] = $nik;
 
             $sektor = $sektors->random();
             $address = $streets[array_rand($streets)] . rand(1, 120) . ', Jayapura';

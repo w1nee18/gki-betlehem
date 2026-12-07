@@ -76,8 +76,16 @@
                             <td style="text-align:left;">
                                 <div style="font-weight:600; color:#1e293b;">{{ $item->nama }}</div>
                                 @if($item->user)
-                                    <div style="font-size:0.75rem; color:#059669; margin-top:2px;">
-                                        Akun: {{ $item->user->username }}
+                                    @php
+                                        $akunSt = $item->status_akun ?: 'Aktif';
+                                        $akunColor = match($akunSt) {
+                                            'Menunggu Verifikasi' => '#d97706',
+                                            'Ditolak'             => '#dc2626',
+                                            default               => '#059669',
+                                        };
+                                    @endphp
+                                    <div style="font-size:0.75rem; color:{{ $akunColor }}; margin-top:2px;">
+                                        Akun: {{ $item->user->username }} ({{ $akunSt }})
                                     </div>
                                 @else
                                     <div style="font-size:0.75rem; color:#94a3b8; margin-top:2px;">

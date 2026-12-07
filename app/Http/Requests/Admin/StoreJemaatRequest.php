@@ -15,7 +15,7 @@ class StoreJemaatRequest extends FormRequest
     {
         return [
             'id_sektor'          => 'required|exists:sektor,id',
-            'nik'                => 'nullable|string|size:16|unique:jemaat,nik',
+            'nik'                => 'nullable|digits:16|unique:jemaat,nik',
             'nama'               => 'required|string|max:100',
             'jenis_kelamin'      => 'required|in:L,P',
             'tempat_lahir'       => 'nullable|string|max:100',
@@ -47,7 +47,7 @@ class StoreJemaatRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nik.size'        => 'NIK harus 16 digit.',
+            'nik.digits'      => 'NIK harus terdiri dari 16 angka.',
             'nik.unique'      => 'NIK sudah terdaftar.',
             'jenis_kelamin.in'=> 'Jenis kelamin tidak valid.',
         ];

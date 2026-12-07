@@ -35,6 +35,11 @@ class AuthController extends Controller
 
             $user = Auth::user();
             if ($user->role && $user->role->nama_role === 'Jemaat') {
+                if (is_null($user->email_verified_at)) {
+                    return redirect()->route('verification.notice')
+                        ->with('error', 'Email Anda belum diverifikasi. Silakan masukkan kode OTP yang dikirim ke email Anda.');
+                }
+
                 $jemaat = $user->jemaat;
                 $isAktif = $jemaat && ($jemaat->status_akun === 'Aktif' || (empty($jemaat->status_akun) && $jemaat->status_keanggotaan === 'Aktif'));
                 if (!$isAktif) {

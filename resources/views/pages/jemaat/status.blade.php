@@ -68,7 +68,7 @@
     </style>
 </head>
 
-<body class="login-page" style="height: auto; min-height: 100vh; padding: 20px 0;">
+<body class="login-page" style="height: auto; min-height: 100vh; overflow-y: auto; padding: 24px 0;">
     <div style="width: 100%; max-width: 640px; padding: 0 16px;">
         <div class="status-card">
             <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem" style="max-height: 55px; margin-bottom: 16px;">
@@ -76,6 +76,17 @@
             <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 24px;">
                 Halo, <strong>{{ Auth::user()->nama }}</strong>. Berikut status verifikasi akun pendaftaran mandiri Anda.
             </p>
+
+            @if(session('success'))
+                <div class="alert alert-success" style="text-align: left; margin-bottom: 18px;">
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if(session('warning') || session('info'))
+                <div style="background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 12px 14px; border-radius: 8px; margin-bottom: 18px; font-size: 0.86rem; text-align: left;">
+                    {{ session('warning') ?? session('info') }}
+                </div>
+            @endif
 
             @php
                 $jemaat = Auth::user()->jemaat;

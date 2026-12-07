@@ -73,14 +73,15 @@ class JemaatList extends Component
         $defaultPassword = 'jemaat' . date('Y');
 
         $user = User::create([
-            'id_role'       => $roleJemaat->id,
-            'nama'          => substr($jemaat->nama, 0, 50),
-            'username'      => substr($username, 0, 50),
-            'email'         => substr($email, 0, 50),
-            'password'      => Hash::make($defaultPassword),
-            'jenis_kelamin' => $jemaat->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan',
-            'no_hp'         => substr($jemaat->no_tlp ?? '', 0, 50) ?: null,
-            'alamat'        => substr($jemaat->alamat ?? '', 0, 50) ?: null,
+            'id_role'           => $roleJemaat->id,
+            'nama'              => substr($jemaat->nama, 0, 50),
+            'username'          => substr($username, 0, 50),
+            'email'             => substr($email, 0, 50),
+            'email_verified_at' => now(),
+            'password'          => Hash::make($defaultPassword),
+            'jenis_kelamin'     => $jemaat->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan',
+            'no_hp'             => substr($jemaat->no_tlp ?? '', 0, 50) ?: null,
+            'alamat'            => substr($jemaat->alamat ?? '', 0, 50) ?: null,
         ]);
 
         $jemaat->update([
