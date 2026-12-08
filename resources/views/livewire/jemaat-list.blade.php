@@ -94,7 +94,7 @@
                                 @endif
                             </td>
                             <td style="text-align:left; font-family:monospace; font-size:0.85rem; color:#64748b;">
-                                {{ $item->nik ?? '-' }}
+                                <x-masked-nik :nik="$item->nik" />
                             </td>
                             <td style="text-align:left;">{{ $item->sektor?->nama_wilayah ?? '-' }}</td>
                             <td style="text-align:center;">
@@ -331,7 +331,7 @@
                                 } }}">{{ $item->status_keanggotaan }}</span>
                             </div>
                             <div style="font-size: 0.82rem; color: #64748b;">
-                                NIK: <span style="font-family: monospace; color: #334155;">{{ $item->nik ?? '-' }}</span> &bull; 
+                                NIK: <span style="font-family: monospace; color: #334155;"><x-masked-nik :nik="$item->nik" /></span> &bull; 
                                 Sektor: {{ $item->sektor?->nama_wilayah ?? 'Jemaat Induk' }} &bull; 
                                 Bergabung: {{ $item->tanggal_bergabung ? $item->tanggal_bergabung->translatedFormat('d F Y') : '-' }}
                             </div>

@@ -30,6 +30,7 @@ use App\Http\Controllers\Admin\SuratKeteranganController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\VerifikasiJemaatController;
 use App\Http\Controllers\Admin\RekomendasiController;
+use App\Http\Controllers\Admin\DataMigrationController;
 
 use App\Http\Controllers\Jemaat\SakramenController as JemaatSakramenController;
 use App\Http\Controllers\Jemaat\SuratKeteranganController as JemaatSuratKeteranganController;
@@ -39,12 +40,12 @@ use App\Http\Controllers\Jemaat\KegiatanController as JemaatKegiatanController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Authentication & Self Registration
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::get('/login', [AuthController::class, 'showLoginForm'])->middleware(\App\Http\Middleware\AuthSecurityShieldMiddleware::class)->name('login');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->middleware(\App\Http\Middleware\AuthSecurityShieldMiddleware::class)->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/register', [RegisterJemaatController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [RegisterJemaatController::class, 'register'])->name('register.post');
+Route::get('/register', [RegisterJemaatController::class, 'showRegistrationForm'])->middleware(\App\Http\Middleware\AuthSecurityShieldMiddleware::class)->name('register');
+Route::post('/register', [RegisterJemaatController::class, 'register'])->middleware(\App\Http\Middleware\AuthSecurityShieldMiddleware::class)->name('register.post');
 
 // Verifikasi Email OTP Jemaat
 Route::middleware('auth')->group(function () {
@@ -122,6 +123,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Notification Routes — bisa diakses semua role
+    Route::get('/notifications/poll', [NotificationController::class, 'poll'])->name('notifications.poll');
+    Route::get('/notifications/{id}/visit', [NotificationController::class, 'visit'])->name('notifications.visit');
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
 
@@ -183,6 +186,13 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::get('rekomendasi', [RekomendasiController::class, 'index'])->name('rekomendasi.index');
         Route::patch('rekomendasi/{jemaat}/tindak-lanjuti', [RekomendasiController::class, 'tindakLanjuti'])->name('rekomendasi.tindak-lanjuti');
         Route::get('rekomendasi/undangan/{jemaat}/pdf', [RekomendasiController::class, 'undanganPdf'])->name('rekomendasi.undangan-pdf');
+
+        // Migrasi Data Excel
+        Route::get('migrasi-data', [DataMigrationController::class, 'index'])->name('migrasi.index');
+        Route::get('migrasi-data/{modul}/template', [DataMigrationController::class, 'downloadTemplate'])->name('migrasi.template');
+        Route::post('migrasi-data/{modul}/upload', [DataMigrationController::class, 'upload'])->middleware('throttle:migrasi-upload')->name('migrasi.upload');
+        Route::get('migrasi-data/log/{migrationLog}/error', [DataMigrationController::class, 'downloadError'])->name('migrasi.download-error');
+        Route::get('migrasi-data/log/{migrationLog}/source', [DataMigrationController::class, 'downloadSource'])->name('migrasi.download-source');
 
         // Laporan Kebaktian
         Route::get('laporan/kebaktian', [LaporanKebaktianController::class, 'index'])->name('laporan.kebaktian');

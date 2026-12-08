@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Jemaat;
 use App\Http\Controllers\Controller;
 use App\Models\Kegiatan;
 use App\Models\PendaftaranKegiatan;
+use App\Models\User;
+use App\Notifications\AdminNotification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -26,7 +28,6 @@ class KegiatanController extends Controller
            ->orderBy('tanggal_mulai', 'asc')
            ->paginate(12);
 
-        // ID kegiatan yang sudah didaftarkan oleh jemaat ini
         $sudahDaftar = PendaftaranKegiatan::where('id_jemaat', $jemaat->id)
             ->where('status', 'Terdaftar')
             ->pluck('id_kegiatan')
@@ -45,7 +46,6 @@ class KegiatanController extends Controller
             abort(403);
         }
 
-        // Cek sudah terdaftar
         $existing = PendaftaranKegiatan::where('id_kegiatan', $kegiatan->id)
             ->where('id_jemaat', $jemaat->id)
             ->where('status', 'Terdaftar')
@@ -55,24 +55,32 @@ class KegiatanController extends Controller
             return back()->with('error', 'Anda sudah terdaftar pada kegiatan ini.');
         }
 
-        // Cek status kegiatan
         if ($kegiatan->status !== 'Pendaftaran Dibuka') {
             return back()->with('error', 'Pendaftaran kegiatan ini sudah ditutup.');
         }
 
-        // Cek kuota
         if (!$kegiatan->kuotaTersedia()) {
             return back()->with('error', 'Kuota kegiatan ini sudah penuh.');
         }
 
         DB::transaction(function () use ($kegiatan, $jemaat) {
             PendaftaranKegiatan::create([
-                'id_kegiatan'   => $kegiatan->id,
-                'id_jemaat'     => $jemaat->id,
+                'id_kegiatan'    => $kegiatan->id,
+                'id_jemaat'      => $jemaat->id,
                 'tanggal_daftar' => now()->toDateString(),
-                'status'        => 'Terdaftar',
+                'status'         => 'Terdaftar',
             ]);
         });
+
+        $sekretarisUsers = User::whereHas('role', fn ($q) => $q->where('nama_role', 'Sekretaris'))->get();
+        foreach ($sekretarisUsers as $sekretaris) {
+            $sekretaris->notify(new AdminNotification(
+                title:   'Pendaftaran Kegiatan Baru',
+                message: "{$jemaat->nama} mendaftar pada kegiatan \"{$kegiatan->nama_kegiatan}\".",
+                icon:    '📅',
+                url:     route('admin.kegiatan.show', $kegiatan->id),
+            ));
+        }
 
         return back()->with('success', 'Berhasil mendaftar kegiatan "' . $kegiatan->nama_kegiatan . '".');
     }
@@ -97,6 +105,16 @@ class KegiatanController extends Controller
         }
 
         $pendaftaran->update(['status' => 'Dibatalkan']);
+
+        $sekretarisUsers = User::whereHas('role', fn ($q) => $q->where('nama_role', 'Sekretaris'))->get();
+        foreach ($sekretarisUsers as $sekretaris) {
+            $sekretaris->notify(new AdminNotification(
+                title:   'Pembatalan Pendaftaran Kegiatan',
+                message: "{$jemaat->nama} membatalkan pendaftaran pada kegiatan \"{$kegiatan->nama_kegiatan}\".",
+                icon:    '⚠️',
+                url:     route('admin.kegiatan.show', $kegiatan->id),
+            ));
+        }
 
         return back()->with('success', 'Pendaftaran kegiatan berhasil dibatalkan.');
     }

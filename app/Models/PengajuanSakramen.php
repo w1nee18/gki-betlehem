@@ -20,6 +20,8 @@ class PengajuanSakramen extends Model
         'tanggal_pengajuan',
         'tanggal_pelaksanaan',
         'tempat',
+        'detail_data',
+        'dokumen_lampiran',
         'status',
         'catatan_verifikasi',
         'nomor_sertifikat',
@@ -57,4 +59,9 @@ class PengajuanSakramen extends Model
     {
         return $this->hasOne(DetailPemakaman::class, 'id_pengajuan');
     }
+
+    protected $casts = [
+        'detail_data'      => 'array',
+        'dokumen_lampiran' => 'array',
+    ];
 }

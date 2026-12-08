@@ -265,7 +265,7 @@
                         <td>
                             <div style="font-weight: 600; font-size: 0.92rem; color: #1e293b;">{{ $jemaat->nama }}</div>
                             <div style="font-size: 0.78rem; color: #94a3b8;">
-                                NIK: {{ $jemaat->nik ?? '-' }}
+                                NIK: <x-masked-nik :nik="$jemaat->nik" />
                                 @if($jemaat->no_tlp) &bull; {{ $jemaat->no_tlp }} @endif
                             </div>
                         </td>

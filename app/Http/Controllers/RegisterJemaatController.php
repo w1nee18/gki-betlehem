@@ -28,6 +28,17 @@ class RegisterJemaatController extends Controller
     public function showRegistrationForm()
     {
         if (Auth::check()) {
+            $user = Auth::user();
+            if ($user->role?->nama_role === 'Jemaat') {
+                if (is_null($user->email_verified_at)) {
+                    return redirect()->route('verification.notice');
+                }
+                $jemaat  = $user->jemaat;
+                $isAktif = $jemaat && ($jemaat->status_akun === 'Aktif' || (empty($jemaat->status_akun) && $jemaat->status_keanggotaan === 'Aktif'));
+                if (!$isAktif) {
+                    return redirect()->route('jemaat.status');
+                }
+            }
             return redirect()->route('admin.dashboard');
         }
 
@@ -47,14 +58,19 @@ class RegisterJemaatController extends Controller
         $roleJemaat = Role::where('nama_role', 'Jemaat')->firstOrCreate(['nama_role' => 'Jemaat']);
         $existingJemaat = Jemaat::where('nik', $validated['nik'])->firstOrFail();
 
+        $rejectedUser = ($existingJemaat->status_akun === 'Ditolak' && $existingJemaat->id_user)
+            ? User::find($existingJemaat->id_user)
+            : null;
+
         $username = $this->generateUniqueUsername(
-            $validated['username'] ?? null,
+            $validated['username'] ?? ($rejectedUser?->username),
             $validated['email'],
-            $validated['nik']
+            $validated['nik'],
+            $rejectedUser?->id
         );
 
-        $user = DB::transaction(function () use ($validated, $roleJemaat, $existingJemaat, $username) {
-            $newUser = User::create([
+        $user = DB::transaction(function () use ($validated, $roleJemaat, $existingJemaat, $username, $rejectedUser) {
+            $userData = [
                 'id_role'           => $roleJemaat->id,
                 'nama'              => substr($validated['nama'], 0, 50),
                 'username'          => substr($username, 0, 50),
@@ -64,17 +80,24 @@ class RegisterJemaatController extends Controller
                 'jenis_kelamin'     => $existingJemaat->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan',
                 'no_hp'             => substr($validated['no_hp'], 0, 50),
                 'alamat'            => substr($existingJemaat->alamat ?? '', 0, 50) ?: null,
-            ]);
+            ];
+
+            if ($rejectedUser) {
+                $rejectedUser->update($userData);
+                $targetUser = $rejectedUser;
+            } else {
+                $targetUser = User::create($userData);
+            }
 
             $existingJemaat->update([
-                'id_user'            => $newUser->id,
+                'id_user'            => $targetUser->id,
                 'status_akun'        => 'Menunggu Verifikasi',
                 'catatan_verifikasi' => null,
-                'no_tlp'             => $existingJemaat->no_tlp ?: $validated['no_hp'],
-                'email'              => $existingJemaat->email ?: $validated['email'],
+                'no_tlp'             => $validated['no_hp'],
+                'email'              => $validated['email'],
             ]);
 
-            return $newUser;
+            return $targetUser;
         });
 
         $mailSent = $this->issueAndSendOtp($user);
@@ -120,60 +143,81 @@ class RegisterJemaatController extends Controller
 
     /**
      * Validasi kode OTP email yang diinputkan jemaat.
+     * Auto-approve jika status keanggotaan induk Aktif; selain itu masuk antrean verifikasi Sekretaris.
      */
     public function verifyEmailOtp(Request $request)
     {
         $request->validate([
-            'otp_code' => ['required', 'digits:6'],
+            'otp_code' => 'required|string|size:6',
         ], [
             'otp_code.required' => 'Kode OTP wajib diisi.',
-            'otp_code.digits'   => 'Kode OTP harus berupa 6 digit angka.',
+            'otp_code.size'     => 'Kode OTP harus terdiri dari 6 digit angka.',
         ]);
 
         $user = Auth::user();
-
-        if ($user->email_verified_at) {
-            return redirect()->route('jemaat.status');
+        if (!$user) {
+            return redirect()->route('login');
         }
 
         $verification = EmailVerification::where('id_user', $user->id)
-            ->where('email', $user->email)
             ->whereNull('verified_at')
             ->latest('id')
             ->first();
 
-        if (!$verification || $verification->otp_code !== $request->input('otp_code')) {
-            return back()->withErrors([
-                'otp_code' => 'Kode OTP tidak valid. Periksa kembali kode pada email Anda.',
-            ]);
+        if (!$verification || $verification->otp_code !== trim($request->otp_code)) {
+            return back()->withErrors(['otp_code' => 'Kode OTP tidak valid atau sudah digunakan.']);
         }
 
-        if ($verification->isExpired()) {
-            return back()->withErrors([
-                'otp_code' => 'Kode OTP telah kedaluwarsa. Silakan klik Kirim Ulang Kode OTP.',
-            ]);
+        if ($verification->expires_at && now()->gt($verification->expires_at)) {
+            return back()->withErrors(['otp_code' => 'Kode OTP telah kedaluwarsa. Silakan kirim ulang kode baru.']);
         }
 
-        DB::transaction(function () use ($verification, $user) {
-            $now = now();
-            $verification->update(['verified_at' => $now]);
-            $user->update(['email_verified_at' => $now]);
+        $jemaat = $user->jemaat;
+        $isAutoApproved = $jemaat && $jemaat->status_keanggotaan === 'Aktif';
+
+        DB::transaction(function () use ($user, $verification, $jemaat, $isAutoApproved) {
+            $verification->update(['verified_at' => now()]);
+            $user->update(['email_verified_at' => now()]);
+
+            if ($jemaat) {
+                $jemaat->update([
+                    'status_akun'        => $isAutoApproved ? 'Aktif' : 'Menunggu Verifikasi',
+                    'catatan_verifikasi' => null,
+                ]);
+            }
         });
 
-        // Kirim notifikasi ke Sekretaris setelah email terverifikasi
-        $jemaat = $user->jemaat;
+        // Kirim notifikasi ke seluruh Sekretaris sesuai jalur aktivasi
         $sekretarisUsers = User::whereHas('role', fn ($q) => $q->where('nama_role', 'Sekretaris'))->get();
-        foreach ($sekretarisUsers as $sekretaris) {
-            $sekretaris->notify(new AdminNotification(
-                title:   'Pendaftaran Akun Jemaat Baru',
-                message: "{$user->nama} (NIK: " . ($jemaat?->nik ?? '-') . ") telah memverifikasi email dan menunggu verifikasi Anda.",
-                icon:    '👤',
-                url:     route('admin.verifikasi-jemaat.index'),
-            ));
+        if ($jemaat && $sekretarisUsers->isNotEmpty()) {
+            if ($isAutoApproved) {
+                foreach ($sekretarisUsers as $sekretaris) {
+                    $sekretaris->notify(new AdminNotification(
+                        title:   'Akun Jemaat Aktif Otomatis',
+                        message: "{$jemaat->nama} (NIK: {$jemaat->nik}) telah memverifikasi email dan langsung aktif via pencocokan NIK.",
+                        icon:    '✅',
+                        url:     route('admin.jemaat.index'),
+                    ));
+                }
+            } else {
+                foreach ($sekretarisUsers as $sekretaris) {
+                    $sekretaris->notify(new AdminNotification(
+                        title:   'Pendaftaran Akun Jemaat Baru',
+                        message: "{$jemaat->nama} (NIK: {$jemaat->nik}) telah memverifikasi email dan menunggu verifikasi Anda (status induk: {$jemaat->status_keanggotaan}).",
+                        icon:    '👤',
+                        url:     route('admin.verifikasi-jemaat.index'),
+                    ));
+                }
+            }
+        }
+
+        if ($isAutoApproved) {
+            return redirect()->route('admin.dashboard')
+                ->with('success', 'Email berhasil diverifikasi dan data keanggotaan Anda cocok! Akun jemaat Anda kini telah aktif.');
         }
 
         return redirect()->route('jemaat.status')
-            ->with('success', 'Email berhasil diverifikasi! Pendaftaran akun Anda kini sedang menunggu persetujuan Sekretaris Gereja.');
+            ->with('info', 'Email berhasil diverifikasi. Karena status keanggotaan induk Anda memerlukan peninjauan, akun sedang menunggu verifikasi Sekretaris.');
     }
 
     /**
@@ -236,7 +280,7 @@ class RegisterJemaatController extends Controller
         }
     }
 
-    private function generateUniqueUsername(?string $requestedUsername, string $email, string $nik): string
+    private function generateUniqueUsername(?string $requestedUsername, string $email, string $nik, ?int $ignoreUserId = null): string
     {
         $baseUsername = !empty($requestedUsername)
             ? $requestedUsername
@@ -248,7 +292,7 @@ class RegisterJemaatController extends Controller
 
         $username = $baseUsername;
         $counter  = 1;
-        while (User::where('username', $username)->exists()) {
+        while (User::where('username', $username)->when($ignoreUserId, fn($q) => $q->where('id', '!=', $ignoreUserId))->exists()) {
             $username = $baseUsername . $counter;
             $counter++;
         }

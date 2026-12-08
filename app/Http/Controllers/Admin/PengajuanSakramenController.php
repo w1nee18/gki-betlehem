@@ -84,9 +84,40 @@ class PengajuanSakramenController extends Controller
                     ]);
                 }
 
-                // Generate PDF sertifikat resmi jika nomor sertifikat diisi
-                if (!empty($validated['nomor_sertifikat'])) {
+                $uploadedPath = null;
+                if (request()->hasFile('berkas_resmi')) {
+                    if ($pengajuanSakramen->berkas_resmi && Storage::disk('public')->exists($pengajuanSakramen->berkas_resmi)) {
+                        Storage::disk('public')->delete($pengajuanSakramen->berkas_resmi);
+                    }
+                    $fileResmi = request()->file('berkas_resmi');
+                    $ext = strtolower($fileResmi->getClientOriginalExtension());
+                    if (in_array($ext, ['jpg', 'jpeg', 'png'])) {
+                        [$imgW, $imgH] = getimagesize($fileResmi->getRealPath());
+                        $isLandscape = $imgW > $imgH;
+                        $pageW = $isLandscape ? 285 : 198;
+                        $pageH = $isLandscape ? 198 : 285;
+                        $ratio = min($pageW / max($imgW, 1), $pageH / max($imgH, 1));
+                        $finalW = round($imgW * $ratio, 2);
+                        $finalH = round($imgH * $ratio, 2);
+                        $orientation = $isLandscape ? 'landscape' : 'portrait';
+                        $imgBase64 = 'data:image/' . ($ext === 'jpg' ? 'jpeg' : $ext) . ';base64,' . base64_encode(file_get_contents($fileResmi->getRealPath()));
+                        $htmlWrap = '<!DOCTYPE html><html><head><style>@page{size:A4 ' . $orientation . ';margin:6mm;}body{margin:0;padding:0;text-align:center;}img{width:' . $finalW . 'mm;height:' . $finalH . 'mm;}</style></head><body><img src="' . $imgBase64 . '"></body></html>';
+                        $pdfImg = Pdf::loadHTML($htmlWrap)->setPaper('a4', $orientation);
+                        $uploadedPath = 'sakramen/sertifikat/sertifikat-' . strtolower($pengajuanSakramen->jenis_sakramen) . '-' . $pengajuanSakramen->id . '.pdf';
+                        Storage::disk('public')->put($uploadedPath, $pdfImg->output());
+                    } else {
+                        $uploadedPath = $fileResmi->store('sakramen/sertifikat', 'public');
+                    }
+                    $pengajuanSakramen->update(['berkas_resmi' => $uploadedPath]);
+                } elseif (!empty($validated['nomor_sertifikat'])) {
                     $this->generateSertifikat($pengajuanSakramen->fresh()->load(['jemaat.sektor', 'detailPernikahan', 'detailPemakaman']));
+                    $uploadedPath = $pengajuanSakramen->fresh()->berkas_resmi;
+                }
+
+                if ($uploadedPath && $pengajuanSakramen->jenis_sakramen === 'Baptis') {
+                    $jemaat->update(['berkas_baptis' => $uploadedPath]);
+                } elseif ($uploadedPath && $pengajuanSakramen->jenis_sakramen === 'Sidi') {
+                    $jemaat->update(['berkas_sidi' => $uploadedPath]);
                 }
             }
 

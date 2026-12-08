@@ -44,7 +44,7 @@
 </div>
 
 {{-- Data Pemohon --}}
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px;">
     <div class="admin-card" style="padding: 20px;">
         <div style="font-size: 0.75rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">Identitas Pemohon</div>
         <table style="width: 100%; font-size: 0.88rem; border-collapse: collapse;">
@@ -58,7 +58,7 @@
             </tr>
             <tr>
                 <td style="padding: 6px 0; color: #64748b;">NIK</td>
-                <td style="padding: 6px 0; font-family: monospace; color: #334155;">{{ $pengajuanSakramen->jemaat->nik ?? '-' }}</td>
+                <td style="padding: 6px 0; font-family: monospace; color: #334155;"><x-masked-nik :nik="$pengajuanSakramen->jemaat->nik ?? null" /></td>
             </tr>
             <tr>
                 <td style="padding: 6px 0; color: #64748b;">No. Telepon/WA</td>
@@ -95,7 +95,7 @@
                     </tr>
                     <tr>
                         <td style="padding: 6px 0; color: #64748b;">NIK Pasangan</td>
-                        <td style="padding: 6px 0; font-family: monospace;">{{ $pengajuanSakramen->detailPernikahan->nik_pasangan ?? '-' }}</td>
+                        <td style="padding: 6px 0; font-family: monospace;"><x-masked-nik :nik="$pengajuanSakramen->detailPernikahan->nik_pasangan ?? null" /></td>
                     </tr>
                     <tr>
                         <td style="padding: 6px 0; color: #64748b;">Alamat Pasangan</td>
@@ -183,7 +183,7 @@
         </div>
 
         {{-- Modal Body --}}
-        <form action="{{ route('admin.pengajuan-sakramen.verifikasi', $pengajuanSakramen) }}" method="POST">
+        <form action="{{ route('admin.pengajuan-sakramen.verifikasi', $pengajuanSakramen) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PATCH')
 
@@ -199,7 +199,7 @@
                     </select>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 16px;">
                     <div>
                         <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #475569; margin-bottom: 6px;">Tanggal Pelaksanaan</label>
                         <input type="date" name="tanggal_pelaksanaan" class="form-control"
@@ -220,7 +220,13 @@
                     <input type="text" name="nomor_sertifikat" class="form-control"
                         placeholder="Contoh: GKI-BTL/BAP/2026/001"
                         value="{{ old('nomor_sertifikat', $pengajuanSakramen->nomor_sertifikat) }}">
-                    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">Isi nomor sertifikat untuk otomatis generate PDF berkas resmi.</div>
+                    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">Isi nomor sertifikat untuk otomatis generate PDF, atau unggah scan berkas resmi di bawah.</div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #475569; margin-bottom: 6px;">Upload Sertifikat / Surat Resmi (Opsional)</label>
+                    <input type="file" name="berkas_resmi" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">Format PDF, JPG, atau PNG (Maks. 5 MB).</div>
                 </div>
 
                 <div style="margin-bottom: 16px;">
@@ -253,4 +259,53 @@
     </div>
 </div>
 
+
+{{-- Rincian Data Pelayanan & Berkas Lampiran Persyaratan --}}
+@if(!empty($pengajuanSakramen->detail_data) || !empty($pengajuanSakramen->dokumen_lampiran))
+<div class="admin-card" style="margin-top: 20px; padding: 24px;">
+    <h3 style="font-size: 1.02rem; font-weight: 600; color: #8C643E; margin: 0 0 16px 0; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+        Rincian Data Pelayanan &amp; Berkas Persyaratan ({{ $pengajuanSakramen->jenis_sakramen }})
+    </h3>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+        @if(!empty($pengajuanSakramen->detail_data))
+        <div>
+            <div style="font-size: 0.82rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px;">Data Isian Pemohon</div>
+            <table style="width: 100%; border-collapse: collapse;">
+                @foreach($pengajuanSakramen->detail_data as $key => $val)
+                    <tr style="border-bottom: 1px solid #f8fafc;">
+                        <td style="padding: 7px 0; color: #64748b; font-size: 0.86rem; width: 44%;">{{ $key }}</td>
+                        <td style="padding: 7px 0; color: #1e293b; font-weight: 600; font-size: 0.88rem;">{{ $val ?: "-" }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        </div>
+        @endif
+
+        @if(!empty($pengajuanSakramen->dokumen_lampiran))
+        <div>
+            <div style="font-size: 0.82rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px;">Dokumen Persyaratan Terlampir</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                @foreach($pengajuanSakramen->dokumen_lampiran as $doc)
+                    @php
+                        $docPath = $doc["path"] ?? "";
+                        $docLabel = $doc["label"] ?? "Dokumen Lampiran";
+                    @endphp
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; gap: 10px;">
+                        <span style="font-size: 0.85rem; color: #334155; font-weight: 500;">{{ $docLabel }}</span>
+                        @if($docPath && \Illuminate\Support\Facades\Storage::disk("public")->exists($docPath))
+                            <a href="{{ asset("storage/" . $docPath) }}" target="_blank" class="btn-sm btn-info" style="padding: 4px 10px; font-size: 0.78rem; text-decoration: none; white-space: nowrap;">
+                                Lihat Berkas
+                            </a>
+                        @else
+                            <span class="badge gray" style="font-size: 0.75rem;">Tidak ditemukan</span>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        </div>
+        @endif
+    </div>
+</div>
+@endif
 @endsection

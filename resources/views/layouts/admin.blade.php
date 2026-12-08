@@ -7,9 +7,198 @@
     <title>@yield('title', 'Admin Dashboard') - GKI Betlehem</title>
     <link rel="icon" type="image/png" href="{{ asset('images/gkiLogo.png') }}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ file_exists(public_path('css/admin.css')) ? filemtime(public_path('css/admin.css')) : 1 }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <style>
+        /* ── Penyempurnaan UI/UX Sidebar GKI Betlehem ── */
+        .admin-sidebar {
+            background: #ffffff;
+            border-right: 1px solid #ece5dc;
+            display: flex;
+            flex-direction: column;
+        }
+        .admin-sidebar-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f2ece4;
+        }
+        .admin-nav {
+            padding: 12px 12px 20px 12px;
+            flex: 1;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #dfd5c8 transparent;
+        }
+        .admin-nav::-webkit-scrollbar {
+            width: 5px;
+        }
+        .admin-nav::-webkit-scrollbar-thumb {
+            background: #dfd5c8;
+            border-radius: 999px;
+        }
+        .nav-group-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 14px 10px 6px 10px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #9a8d7e;
+        }
+        .nav-group-header::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #f0e9e0;
+        }
+        .admin-menu-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            margin-bottom: 2px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: #334155;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            position: relative;
+        }
+        .admin-menu-link-main {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+        .admin-menu-link svg,
+        .admin-menu-link i {
+            width: 17px;
+            height: 17px;
+            color: #64748b;
+            flex-shrink: 0;
+            transition: color 0.18s ease;
+        }
+        .admin-menu-link:hover {
+            background: #faf7f2;
+            color: #7c5832;
+        }
+        .admin-menu-link:hover svg,
+        .admin-menu-link:hover i {
+            color: #7c5832;
+        }
+        .admin-menu-link.active {
+            background: #f5efe6;
+            color: #7c5832;
+            font-weight: 700;
+            box-shadow: inset 3px 0 0 #7c5832;
+        }
+        .admin-menu-link.active svg,
+        .admin-menu-link.active i {
+            color: #7c5832;
+        }
+
+        /* Badge Angka & Indikator Peringatan */
+        .nav-count-pill {
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            line-height: 1.4;
+        }
+        .sidebar-warning-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+            flex-shrink: 0;
+        }
+
+        /* Submenu Accordion */
+        .admin-menu-dropdown {
+            margin-bottom: 2px;
+        }
+        .admin-menu-dropdown-header .chevron-icon {
+            width: 15px;
+            height: 15px;
+            transition: transform 0.2s ease;
+        }
+        .admin-menu-dropdown.open .admin-menu-dropdown-header .chevron-icon {
+            transform: rotate(180deg);
+        }
+        .admin-menu-dropdown.open > .admin-menu-dropdown-header {
+            color: #7c5832;
+            font-weight: 600;
+        }
+        .admin-submenu {
+            display: none;
+            margin: 2px 0 4px 20px;
+            padding-left: 12px;
+            border-left: 1.5px solid #e6dfd5;
+        }
+        .admin-menu-dropdown.open .admin-submenu {
+            display: block;
+        }
+        .admin-submenu-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            margin-bottom: 2px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #5b6472;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .admin-submenu-link::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            transition: background 0.15s ease;
+        }
+        .admin-submenu-link:hover {
+            color: #7c5832;
+            background: #faf7f2;
+        }
+        .admin-submenu-link.active {
+            color: #7c5832;
+            background: #f5efe6;
+            font-weight: 700;
+        }
+        .admin-submenu-link.active::before {
+            background: #7c5832;
+        }
+
+        /* Footer Role Sidebar */
+        .admin-sidebar-footer {
+            padding: 10px 14px;
+            border-top: 1px solid #f2ece4;
+            background: #faf7f2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        .role-chip {
+            background: #f5efe6;
+            color: #7c5832;
+            border: 1px solid #e6dfd5;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+        }
+    </style>
     @stack('styles')
     @livewireStyles
 </head>
@@ -24,23 +213,22 @@
         </div>
 
         <nav class="admin-nav">
-            {{-- ── Hitung indikator warning dot sidebar ─────────────────────────── --}}
+            {{-- ── Hitung indikator & badge counter sidebar ─────────────────────────── --}}
             @php
                 use App\Models\Jemaat as JemaatModel;
                 use App\Models\SuratKeterangan as SuratModel;
                 use App\Models\PengajuanSakramen as SakramenModel;
                 use Carbon\Carbon;
 
-                $sidebarUser     = Auth::user();
-                $sidebarRole     = $sidebarUser->role->nama_role ?? '';
+                $sidebarUser = Auth::user();
+                $sidebarRole = $sidebarUser->role->nama_role ?? '';
 
-                // Warning dot untuk Sekretaris
-                $dotSakramen     = false;
-                $dotSurat        = false;
-                $dotVerifikasi   = false;
+                $dotSakramen      = false;
+                $countSurat       = 0;
+                $countVerifikasi  = 0;
 
                 if ($sidebarRole === 'Sekretaris') {
-                    // Dot Sakramen: pengajuan sakramen menunggu ATAU ada rekomendasi sakramen baru yang belum ditindaklanjuti
+                    [$dotSakramen, $countSurat, $countVerifikasi] = \Illuminate\Support\Facades\Cache::remember('sidebar_badges_sekretaris', 30, function () {
                     $hasPengajuanSakramen = SakramenModel::where('status', 'Menunggu Verifikasi')->exists();
                     $hasRekomendasiBaptis = JemaatModel::where('status_keanggotaan', 'Aktif')
                         ->where('status_baptis', false)
@@ -56,18 +244,19 @@
                         ->whereDoesntHave('pengajuanSakramen', fn($q) => $q->where('jenis_sakramen', 'Sidi')->whereIn('status', ['Menunggu Verifikasi', 'Disetujui']))
                         ->exists();
 
-                    $dotSakramen   = $hasPengajuanSakramen || $hasRekomendasiBaptis || $hasRekomendasiSidi;
-                    $dotSurat      = SuratModel::where('status', 'Menunggu')->exists();
-                    $dotVerifikasi = JemaatModel::whereNotNull('id_user')
+                    $dotSakramen     = $hasPengajuanSakramen || $hasRekomendasiBaptis || $hasRekomendasiSidi;
+                    $countSurat      = SuratModel::where('status', 'Menunggu')->count();
+                    $countVerifikasi = JemaatModel::whereNotNull('id_user')
                         ->where(function ($q) {
                             $q->where('status_akun', 'Menunggu Verifikasi')
                               ->orWhere(function ($sub) {
                                   $sub->whereNull('status_akun')->where('status_keanggotaan', 'Menunggu Verifikasi');
                               });
-                        })->exists();
+                        })->count();
+                    return [$dotSakramen, $countSurat, $countVerifikasi];
+                    });
                 }
 
-                // Warning dot untuk Jemaat (notifikasi belum dibaca)
                 $dotJemaatStatus   = false;
                 $dotJemaatSakramen = false;
                 $dotJemaatSurat    = false;
@@ -77,7 +266,6 @@
                         return [
                             'url'   => $n->data['url'] ?? '',
                             'title' => $n->data['title'] ?? '',
-                            'msg'   => $n->data['message'] ?? '',
                         ];
                     });
 
@@ -89,95 +277,170 @@
 
             <a href="{{ route('admin.dashboard') }}" wire:navigate
                 class="admin-menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i data-lucide="layout-dashboard"></i> Dashboard
+                <span class="admin-menu-link-main">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </span>
             </a>
 
-            {{-- Menu khusus Admin --}}
-            @if(Auth::user()->role->nama_role === 'Admin')
-                <div class="nav-label">Manajemen Akun</div>
+            {{-- ══ MENU KHUSUS ADMIN ══ --}}
+            @if($sidebarRole === 'Admin')
+                <div class="nav-group-header">Manajemen Akun</div>
                 <a href="{{ route('admin.user.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.user.*') ? 'active' : '' }}">
-                    <i data-lucide="users"></i> Manajemen User
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="users"></i>
+                        <span>Manajemen User</span>
+                    </span>
                 </a>
                 <a href="{{ route('admin.role.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.role.*') ? 'active' : '' }}">
-                    <i data-lucide="shield"></i> Role Akses
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="shield"></i>
+                        <span>Role Akses</span>
+                    </span>
                 </a>
             @endif
 
-            {{-- Menu khusus Sekretaris --}}
-            @if(Auth::user()->role->nama_role === 'Sekretaris')
-                <div class="nav-label">Manajemen Utama</div>
-                <a href="{{ route('admin.konten.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.konten.*') ? 'active' : '' }}">
-                    <i data-lucide="newspaper"></i> Publikasi Konten
+            {{-- ══ MENU KHUSUS SEKRETARIS (TERSTRUKTUR & RINGKAS) ══ --}}
+            @if($sidebarRole === 'Sekretaris')
+                {{-- Grup 1: Keanggotaan & Organisasi --}}
+                <div class="nav-group-header">Jemaat &amp; Organisasi</div>
+                <a href="{{ route('admin.jemaat.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.jemaat.*') ? 'active' : '' }}">
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="users"></i>
+                        <span>Data Jemaat</span>
+                    </span>
                 </a>
-                <a href="{{ route('admin.kebaktian.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.kebaktian.*') ? 'active' : '' }}">
-                    <i data-lucide="calendar-days"></i> Jadwal Kebaktian
-                </a>
-                <a href="{{ route('admin.kategorial.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.kategorial.*') ? 'active' : '' }}">
-                    <i data-lucide="layers-3"></i> Kategorial
-                </a>
-                <a href="{{ route('admin.phmj.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.phmj.*') ? 'active' : '' }}">
-                    <i data-lucide="users"></i> Data PHMJ
-                </a>
-                <a href="{{ route('admin.phmj-jabatan.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.phmj-jabatan.*') ? 'active' : '' }}">
-                    <i data-lucide="briefcase"></i> Jabatan PHMJ
+                <a href="{{ route('admin.verifikasi-jemaat.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.verifikasi-jemaat.*') ? 'active' : '' }}">
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="user-check"></i>
+                        <span>Verifikasi Akun</span>
+                    </span>
+                    @if($countVerifikasi > 0)
+                        <span class="nav-count-pill" title="{{ $countVerifikasi }} akun menunggu verifikasi">{{ $countVerifikasi }}</span>
+                    @endif
                 </a>
                 <a href="{{ route('admin.sektor.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.sektor.*') ? 'active' : '' }}">
-                    <i data-lucide="map-pin"></i> Data Sektor
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="map-pin"></i>
+                        <span>Data Sektor</span>
+                    </span>
                 </a>
-                <a href="{{ route('admin.jemaat.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.jemaat.*') ? 'active' : '' }}">
-                    <i data-lucide="user-check"></i> Data Jemaat
-                </a>
-
-                <div class="nav-label">Inventaris Gereja</div>
-                <a href="{{ route('admin.inventaris.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.inventaris.*') ? 'active' : '' }}">
-                    <i data-lucide="package"></i> Data Inventaris
-                </a>
-                <a href="{{ route('admin.kategori-inventaris.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.kategori-inventaris.*') ? 'active' : '' }}">
-                    <i data-lucide="boxes"></i> Kategori Inventaris
+                <a href="{{ route('admin.kategorial.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.kategorial.*') ? 'active' : '' }}">
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="layers-3"></i>
+                        <span>Kategorial</span>
+                    </span>
                 </a>
 
-                <div class="nav-label">Pelayanan & Kegiatan</div>
+                @php $isPhmjOpen = request()->routeIs('admin.phmj.*') || request()->routeIs('admin.phmj-jabatan.*'); @endphp
+                <div class="admin-menu-dropdown {{ $isPhmjOpen ? 'open' : '' }}">
+                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleSidebarDropdown(this)">
+                        <span class="admin-menu-link-main">
+                            <i data-lucide="briefcase"></i>
+                            <span>Majelis PHMJ</span>
+                        </span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </a>
+                    <div class="admin-submenu">
+                        <a href="{{ route('admin.phmj.index') }}" wire:navigate
+                           class="admin-submenu-link {{ request()->routeIs('admin.phmj.*') ? 'active' : '' }}">
+                            Pengurus PHMJ
+                        </a>
+                        <a href="{{ route('admin.phmj-jabatan.index') }}" wire:navigate
+                           class="admin-submenu-link {{ request()->routeIs('admin.phmj-jabatan.*') ? 'active' : '' }}">
+                            Jabatan PHMJ
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Grup 2: Ibadah & Publikasi --}}
+                <div class="nav-group-header">Ibadah &amp; Publikasi</div>
+                <a href="{{ route('admin.kebaktian.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.kebaktian.*') ? 'active' : '' }}">
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="calendar-days"></i>
+                        <span>Jadwal Kebaktian</span>
+                    </span>
+                </a>
+                <a href="{{ route('admin.kegiatan.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.kegiatan.*') ? 'active' : '' }}">
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="calendar-check"></i>
+                        <span>Kegiatan Gereja</span>
+                    </span>
+                </a>
+                <a href="{{ route('admin.konten.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.konten.*') ? 'active' : '' }}">
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="newspaper"></i>
+                        <span>Publikasi Konten</span>
+                    </span>
+                </a>
+
+                {{-- Grup 3: Pelayanan & Aset --}}
+                <div class="nav-group-header">Pelayanan &amp; Aset</div>
                 <a href="{{ route('admin.pengajuan-sakramen.index') }}" wire:navigate
                     class="admin-menu-link {{ (request()->routeIs('admin.pengajuan-sakramen.*') || request()->routeIs('admin.rekomendasi.*')) ? 'active' : '' }}">
-                    <i data-lucide="file-check-2"></i> Data Sakramen
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="file-check-2"></i>
+                        <span>Data Sakramen</span>
+                    </span>
                     @if($dotSakramen)
-                        <span class="sidebar-warning-dot" title="Ada pengajuan menunggu atau rekomendasi belum ditindaklanjuti"></span>
+                        <span class="sidebar-warning-dot" title="Ada pengajuan menunggu atau rekomendasi baru"></span>
                     @endif
                 </a>
                 <a href="{{ route('admin.surat-keterangan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.surat-keterangan.*') ? 'active' : '' }}">
-                    <i data-lucide="file-text"></i> Pengajuan Surat
-                    @if($dotSurat)
-                        <span class="sidebar-warning-dot" title="Ada surat menunggu diproses"></span>
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="file-text"></i>
+                        <span>Pengajuan Surat</span>
+                    </span>
+                    @if($countSurat > 0)
+                        <span class="nav-count-pill" title="{{ $countSurat }} surat menunggu diproses">{{ $countSurat }}</span>
                     @endif
                 </a>
-                <a href="{{ route('admin.kegiatan.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.kegiatan.*') ? 'active' : '' }}">
-                    <i data-lucide="calendar-check"></i> Kegiatan Gereja
+
+                @php $isInvOpen = request()->routeIs('admin.inventaris.*') || request()->routeIs('admin.kategori-inventaris.*'); @endphp
+                <div class="admin-menu-dropdown {{ $isInvOpen ? 'open' : '' }}">
+                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleSidebarDropdown(this)">
+                        <span class="admin-menu-link-main">
+                            <i data-lucide="package"></i>
+                            <span>Inventaris Gereja</span>
+                        </span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </a>
+                    <div class="admin-submenu">
+                        <a href="{{ route('admin.inventaris.index') }}" wire:navigate
+                           class="admin-submenu-link {{ request()->routeIs('admin.inventaris.*') ? 'active' : '' }}">
+                            Data Barang
+                        </a>
+                        <a href="{{ route('admin.kategori-inventaris.index') }}" wire:navigate
+                           class="admin-submenu-link {{ request()->routeIs('admin.kategori-inventaris.*') ? 'active' : '' }}">
+                            Kategori Barang
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Grup 4: Sistem & Laporan --}}
+                <div class="nav-group-header">Sistem &amp; Laporan</div>
+                <a href="{{ route('admin.migrasi.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('admin.migrasi.*') ? 'active' : '' }}">
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="cloud-upload"></i>
+                        <span>Migrasi Data</span>
+                    </span>
                 </a>
-                <a href="{{ route('admin.verifikasi-jemaat.index') }}" wire:navigate
-                    class="admin-menu-link {{ request()->routeIs('admin.verifikasi-jemaat.*') ? 'active' : '' }}">
-                    <i data-lucide="user-plus"></i> Verifikasi Jemaat
-                    @if($dotVerifikasi)
-                        <span class="sidebar-warning-dot" title="Ada pendaftaran menunggu verifikasi"></span>
-                    @endif
-                </a>
-                {{-- Menu Laporan Dropdown --}}
                 <div class="admin-menu-dropdown {{ request()->routeIs('admin.laporan.*') ? 'open' : '' }}" id="laporanDropdown">
-                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleLaporanMenu()">
-                        <span style="display:flex; align-items:center; gap:12px;">
-                            <i data-lucide="file-bar-chart"></i> Laporan
+                    <a href="javascript:void(0)" class="admin-menu-link admin-menu-dropdown-header" onclick="toggleSidebarDropdown(this)">
+                        <span class="admin-menu-link-main">
+                            <i data-lucide="file-bar-chart"></i>
+                            <span>Laporan</span>
                         </span>
                         <i data-lucide="chevron-down" class="chevron-icon"></i>
                     </a>
@@ -194,53 +457,79 @@
                 </div>
             @endif
 
-            {{-- Menu khusus Bendahara --}}
-            @if(Auth::user()->role->nama_role === 'Bendahara')
-                <div class="nav-label">Keuangan Gereja</div>
+            {{-- ══ MENU KHUSUS BENDAHARA ══ --}}
+            @if($sidebarRole === 'Bendahara')
+                <div class="nav-group-header">Keuangan Gereja</div>
                 <a href="{{ route('admin.keuangan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.keuangan.*') ? 'active' : '' }}">
-                    <i data-lucide="wallet"></i> Transaksi Keuangan
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="wallet"></i>
+                        <span>Transaksi Keuangan</span>
+                    </span>
                 </a>
                 <a href="{{ route('admin.kategori-keuangan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.kategori-keuangan.*') ? 'active' : '' }}">
-                    <i data-lucide="tags"></i> Kategori Keuangan
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="tags"></i>
+                        <span>Kategori Keuangan</span>
+                    </span>
                 </a>
                 <a href="{{ route('admin.laporan.keuangan') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.laporan.keuangan*') ? 'active' : '' }}">
-                    <i data-lucide="file-spreadsheet"></i> Laporan Keuangan
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="file-spreadsheet"></i>
+                        <span>Laporan Keuangan</span>
+                    </span>
                 </a>
             @endif
 
-            {{-- Menu khusus Jemaat --}}
-            @if(Auth::user()->role->nama_role === 'Jemaat')
-                <div class="nav-label">Layanan Jemaat</div>
-                <a href="{{ route('jemaat.status') }}"
+            {{-- ══ MENU KHUSUS JEMAAT ══ --}}
+            @if($sidebarRole === 'Jemaat')
+                <div class="nav-group-header">Layanan Jemaat</div>
+                <a href="{{ route('jemaat.status') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.status') ? 'active' : '' }}">
-                    <i data-lucide="badge-check"></i> Status Keanggotaan
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="badge-check"></i>
+                        <span>Status Keanggotaan</span>
+                    </span>
                     @if($dotJemaatStatus)
                         <span class="sidebar-warning-dot" title="Ada informasi verifikasi belum dibaca"></span>
                     @endif
                 </a>
                 <a href="{{ route('jemaat.sakramen.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.sakramen.*') ? 'active' : '' }}">
-                    <i data-lucide="file-check-2"></i> Pengajuan Sakramen
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="file-check-2"></i>
+                        <span>Pengajuan Sakramen</span>
+                    </span>
                     @if($dotJemaatSakramen)
                         <span class="sidebar-warning-dot" title="Ada tanggapan belum dibaca"></span>
                     @endif
                 </a>
                 <a href="{{ route('jemaat.surat-keterangan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.surat-keterangan.*') ? 'active' : '' }}">
-                    <i data-lucide="file-text"></i> Pengajuan Surat
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="file-text"></i>
+                        <span>Pengajuan Surat</span>
+                    </span>
                     @if($dotJemaatSurat)
                         <span class="sidebar-warning-dot" title="Ada tanggapan belum dibaca"></span>
                     @endif
                 </a>
                 <a href="{{ route('jemaat.kegiatan.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.kegiatan.*') ? 'active' : '' }}">
-                    <i data-lucide="calendar-check"></i> Kegiatan Gereja
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="calendar-check"></i>
+                        <span>Kegiatan Gereja</span>
+                    </span>
                 </a>
             @endif
         </nav>
+
+        <div class="admin-sidebar-footer">
+            <span>Hak Akses</span>
+            <span class="role-chip">{{ $sidebarRole }}</span>
+        </div>
     </aside>
 
     <!-- Main Content -->
@@ -281,9 +570,20 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="{{ asset('js/admin/layout.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/admin/layout.js') }}?v={{ file_exists(public_path('js/admin/layout.js')) ? filemtime(public_path('js/admin/layout.js')) : 1 }}"></script>
     @livewireScripts
     <script>
+        window.toggleSidebarDropdown = function (el) {
+            const parent = el.closest('.admin-menu-dropdown');
+            if (parent) {
+                parent.classList.toggle('open');
+            }
+        };
+        window.toggleLaporanMenu = function () {
+            const el = document.getElementById('laporanDropdown');
+            if (el) el.classList.toggle('open');
+        };
+
         // ===== SweetAlert Flash Messages =====
         @if(session('success'))
             Swal.fire({
@@ -326,5 +626,6 @@
         lucide.createIcons();
     </script>
     @stack('scripts')
+<script>window.toggleMaskedNik=function(b){const x=b.closest(".nik-mask-box");if(!x)return;const v=x.querySelector(".nik-value"),o=b.querySelector(".eye-open"),f=b.querySelector(".eye-off"),s=v.getAttribute("data-shown")==="1";v.textContent=s?v.getAttribute("data-masked"):v.getAttribute("data-full");v.setAttribute("data-shown",s?"0":"1");if(o)o.style.display=s?"inline":"none";if(f)f.style.display=s?"none":"inline";};</script>
 </body>
 </html>

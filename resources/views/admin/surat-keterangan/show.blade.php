@@ -57,7 +57,7 @@
             </tr>
             <tr>
                 <td style="padding: 6px 0; color: #64748b;">NIK</td>
-                <td style="padding: 6px 0; font-family: monospace; color: #334155;">{{ $suratKeterangan->jemaat->nik ?? '-' }}</td>
+                <td style="padding: 6px 0; font-family: monospace; color: #334155;"><x-masked-nik :nik="$suratKeterangan->jemaat->nik ?? null" /></td>
             </tr>
             <tr>
                 <td style="padding: 6px 0; color: #64748b;">No. Telepon</td>

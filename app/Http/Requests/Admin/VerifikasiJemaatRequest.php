@@ -16,15 +16,16 @@ class VerifikasiJemaatRequest extends FormRequest
         return [
             'status_akun'        => 'nullable|in:Aktif,Ditolak',
             'status_keanggotaan' => 'nullable|in:Aktif,Ditolak',
-            'catatan'            => 'nullable|string|max:500',
+            'catatan'            => 'required_if:status_akun,Ditolak|nullable|string|max:500',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'status_akun.in' => 'Status verifikasi harus berupa Disetujui (Aktif) atau Ditolak.',
-            'catatan.max'    => 'Catatan alasan maksimal 500 karakter.',
+            'status_akun.in'      => 'Status verifikasi harus berupa Disetujui (Aktif) atau Ditolak.',
+            'catatan.required_if' => 'Alasan penolakan wajib diisi jika pendaftaran ditolak.',
+            'catatan.max'         => 'Catatan alasan maksimal 500 karakter.',
         ];
     }
 }

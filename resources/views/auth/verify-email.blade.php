@@ -43,7 +43,17 @@
                 </div>
             @endif
 
-            <form action="{{ route('verification.verify') }}" method="POST">
+            @if(app()->environment('local'))
+    @php
+        $devOtp = \App\Models\EmailVerification::where('id_user', Auth::id())->whereNull('verified_at')->latest('id')->first()?->otp_code;
+    @endphp
+    @if($devOtp)
+        <div style="background:#eff6ff; border:1px dashed #3b82f6; color:#1e40af; padding:10px 14px; border-radius:8px; margin-bottom:16px; font-size:0.85rem; text-align:center;">
+            <strong>[Mode Development]</strong> Kode OTP Anda: <span style="font-family:monospace; font-size:1.05rem; font-weight:700; letter-spacing:2px;">{{ $devOtp }}</span>
+        </div>
+    @endif
+@endif
+<form action="{{ route('verification.verify') }}" method="POST">
                 @csrf
 
                 <div class="form-group">

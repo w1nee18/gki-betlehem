@@ -71,7 +71,7 @@
                                 {{ $item->user?->email_verified_at ? 'Email Terverifikasi' : 'Belum Verifikasi Email (OTP)' }}
                             </div>
                         </td>
-                        <td style="font-size: 0.85rem; font-family: monospace; color: #475569; font-weight: 600;">{{ $item->nik ?? '-' }}</td>
+                        <td style="font-size: 0.85rem; font-family: monospace; color: #475569; font-weight: 600;"><x-masked-nik :nik="$item->nik" /></td>
                         <td style="font-size: 0.85rem; color: #475569;">{{ $item->sektor?->nama_wilayah ?? 'Jemaat Induk' }}</td>
                         <td style="font-size: 0.85rem; color: #64748b;">
                             {{ $item->user ? $item->user->created_at->format('d/m/Y H:i') : ($item->tanggal_bergabung ? \Carbon\Carbon::parse($item->tanggal_bergabung)->format('d/m/Y') : '-') }}

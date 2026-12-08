@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias(['auth.shield' => \App\Http\Middleware\AuthSecurityShieldMiddleware::class]);
+        $middleware->append(\App\Http\Middleware\SecurityShieldMiddleware::class);
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
             'jemaat.aktif' => \App\Http\Middleware\CheckJemaatAktif::class,

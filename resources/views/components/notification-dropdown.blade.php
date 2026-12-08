@@ -7,8 +7,8 @@
     $userRole      = $user->role->nama_role ?? '';
     $unreadCount   = $user->unreadNotifications()->count();
     $notifications = $user->notifications()->latest()->take(5)->get();
+    $latestUnread  = $user->unreadNotifications()->latest()->first();
 
-    // ── Rekomendasi aktif (hanya Sekretaris, dihitung langsung dari DB) ─────
     $rekomendasiItems = [];
 
     if ($userRole === 'Sekretaris') {
@@ -93,9 +93,9 @@
     $bellBadge = $unreadCount + $totalRekomendasiAktif;
 @endphp
 
-<div class="notif-wrapper">
+<div class="notif-wrapper" id="notifWrapper" data-poll-url="{{ route('admin.notifications.poll') }}" data-latest-id="{{ $latestUnread?->id ?? '' }}">
 
-    {{-- Tombol Lonceng Bersih & Proporsional --}}
+    {{-- Tombol Lonceng --}}
     <button
         type="button"
         class="notification-btn"
@@ -109,121 +109,129 @@
             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
         </svg>
 
-        @if($bellBadge > 0)
-            <span class="notification-badge">
-                {{ $bellBadge > 9 ? '9+' : $bellBadge }}
-            </span>
-        @endif
+        <span class="notification-badge" id="notifBellBadge" style="{{ $bellBadge > 0 ? '' : 'display: none;' }}">
+            {{ $bellBadge > 9 ? '9+' : $bellBadge }}
+        </span>
     </button>
 
     {{-- Dropdown Notifikasi --}}
     <div class="notif-dropdown-menu" id="notifDropdownMenu">
-
-        {{-- Header Bersih --}}
-        <div class="notif-dropdown-header">
-            <div class="notif-dropdown-title">
-                <span>Notifikasi</span>
-                @if($bellBadge > 0)
-                    <span class="notif-count-badge">{{ $bellBadge }}</span>
-                @endif
-            </div>
-
-            @if($unreadCount > 0)
-                <form method="POST" action="{{ route('admin.notifications.readAll') }}" style="margin: 0;">
-                    @csrf
-                    <button type="submit" class="notif-mark-all-btn" title="Tandai semua sudah dibaca">
-                        Tandai semua dibaca
-                    </button>
-                </form>
-            @endif
-        </div>
-
-        <div class="notif-dropdown-list">
-
-            {{-- ── Section: Perlu Tindak Lanjut (Sekretaris) — Bersih, Tanpa Emoji ── --}}
-            @if($totalRekomendasiAktif > 0)
-                <div class="notif-section-header notif-section-rekomendasi">
-                    <span>Perlu Tindak Lanjut</span>
-                </div>
-
-                @foreach($rekomendasiItems as $item)
-                    <a href="{{ $item['url'] }}" class="notif-item-rekomendasi">
-                        <span class="notif-dot-rekomendasi"></span>
-                        <div class="notif-content-wrap">
-                            <div class="notif-row-title">
-                                <span class="notif-title-text">{{ $item['title'] }}</span>
-                                <span class="notif-count-pill">{{ $item['count'] }}</span>
-                            </div>
-                            <p class="notif-desc-text">{{ $item['message'] }}</p>
-                        </div>
-                        <i class="fas fa-chevron-right notif-arrow-icon"></i>
-                    </a>
-                @endforeach
-            @endif
-
-            {{-- ── Section: Notifikasi Terbaru — Bersih, Tanpa Emoji ─────────────── --}}
-            @if($notifications->count() > 0)
-                @if($totalRekomendasiAktif > 0)
-                    <div class="notif-section-header notif-section-history">
-                        <span>Notifikasi Terbaru</span>
-                    </div>
-                @endif
-
-                @foreach($notifications as $notif)
-                    @php
-                        $data     = $notif->data;
-                        $isUnread = is_null($notif->read_at);
-                        $url      = $data['url'] ?? route('admin.dashboard');
-                    @endphp
-                    <div class="notif-item {{ $isUnread ? 'notif-unread' : '' }}">
-                        <div class="notif-status-col">
-                            @if($isUnread)
-                                <span class="notif-unread-dot" title="Belum dibaca"></span>
-                            @else
-                                <span class="notif-read-dot"></span>
-                            @endif
-                        </div>
-
-                        <a href="{{ $url }}" class="notif-item-link">
-                            <div class="notif-item-body">
-                                <p class="notif-item-title">{{ $data['title'] ?? 'Pemberitahuan' }}</p>
-                                <p class="notif-item-message">{{ $data['message'] ?? '' }}</p>
-                                <span class="notif-item-time">
-                                    {{ $notif->created_at->diffForHumans() }}
-                                </span>
-                            </div>
-                        </a>
-
-                        @if($isUnread)
-                            <form method="POST" action="{{ route('admin.notifications.read', $notif->id) }}" style="margin: 0;">
-                                @csrf
-                                <button type="submit" class="notif-read-btn" title="Tandai sudah dibaca">
-                                    <i class="fas fa-check"></i>
-                                </button>
-                            </form>
-                        @endif
-                    </div>
-                @endforeach
-            @endif
-
-            @if($totalRekomendasiAktif === 0 && $notifications->count() === 0)
-                <div class="notif-empty-state">
-                    <p>Tidak ada notifikasi baru</p>
-                </div>
-            @endif
-
-        </div>
-
-        {{-- Footer Bersih --}}
-        @if($notifications->count() > 0 || $totalRekomendasiAktif > 0)
-            <div class="notif-dropdown-footer">
-                @if($totalRekomendasiAktif > 0)
-                    <span>{{ $totalRekomendasiAktif }} data perlu tindak lanjut</span>
-                @else
-                    <span>Semua notifikasi ditampilkan</span>
-                @endif
-            </div>
-        @endif
-
+        @include('components.notification-dropdown-content', compact('unreadCount', 'notifications', 'rekomendasiItems', 'totalRekomendasiAktif', 'bellBadge'))
     </div>
 </div>
+
+<style>
+    .notif-live-toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        max-width: 340px;
+        background: #ffffff;
+        border-left: 4px solid #7c5832;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+        padding: 14px 16px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        animation: notifSlideUp 0.28s ease-out;
+        text-decoration: none;
+        color: #1e293b;
+    }
+    .notif-live-toast:hover {
+        background: #fdfbf7;
+    }
+    .notif-live-toast-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #14305a;
+        margin: 0 0 3px 0;
+    }
+    .notif-live-toast-msg {
+        font-size: 0.78rem;
+        color: #475569;
+        margin: 0;
+        line-height: 1.35;
+    }
+    @keyframes notifSlideUp {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<script>
+(function () {
+    if (window.__notifRealtimeInit) return;
+    window.__notifRealtimeInit = true;
+
+    const wrapper = document.getElementById('notifWrapper');
+    if (!wrapper) return;
+
+    const pollUrl = wrapper.dataset.pollUrl;
+    let lastSeenId = wrapper.dataset.latestId || '';
+
+    function showLiveToast(title, message, url) {
+        const oldToast = document.getElementById('notifLiveToast');
+        if (oldToast) oldToast.remove();
+
+        const toast = document.createElement('a');
+        toast.id = 'notifLiveToast';
+        toast.className = 'notif-live-toast';
+        toast.href = url || '#';
+        toast.innerHTML = `
+            <div style="width: 10px; height: 10px; border-radius: 50%; background: #dc2626; margin-top: 4px; flex-shrink: 0;"></div>
+            <div style="flex: 1;">
+                <p class="notif-live-toast-title">${title || 'Notifikasi Baru'}</p>
+                <p class="notif-live-toast-msg">${message || ''}</p>
+            </div>
+        `;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            if (toast && toast.parentNode) toast.remove();
+        }, 6500);
+    }
+
+    async function fetchNotifications() {
+        if (document.visibilityState !== 'visible') return;
+
+        try {
+            const res = await fetch(pollUrl, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                credentials: 'same-origin'
+            });
+            if (!res.ok) return;
+
+            const data = await res.json();
+            const badge = document.getElementById('notifBellBadge');
+            const menu = document.getElementById('notifDropdownMenu');
+
+            if (badge) {
+                if (data.bellBadge > 0) {
+                    badge.textContent = data.bellBadge > 9 ? '9+' : data.bellBadge;
+                    badge.style.display = '';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+
+            if (menu && data.html) {
+                menu.innerHTML = data.html;
+            }
+
+            if (data.latestId && data.latestId !== lastSeenId) {
+                lastSeenId = data.latestId;
+                showLiveToast(data.latestTitle, data.latestMsg, data.latestUrl);
+            }
+        } catch (err) {
+            // Abaikan error jaringan sementara
+        }
+    }
+
+    setInterval(fetchNotifications, 5000);
+})();
+</script>

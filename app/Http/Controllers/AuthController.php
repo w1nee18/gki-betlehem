@@ -12,9 +12,8 @@ class AuthController extends Controller
      */
     public function showLoginForm()
     {
-        // Jika sudah login, redirect ke admin
         if (Auth::check()) {
-            return redirect()->route('admin.dashboard');
+            return $this->redirectAfterAuthenticated(Auth::user());
         }
 
         return view('auth.login');
@@ -26,7 +25,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email'    => ['required', 'email'],
             'password' => ['required'],
         ]);
 
@@ -40,7 +39,7 @@ class AuthController extends Controller
                         ->with('error', 'Email Anda belum diverifikasi. Silakan masukkan kode OTP yang dikirim ke email Anda.');
                 }
 
-                $jemaat = $user->jemaat;
+                $jemaat  = $user->jemaat;
                 $isAktif = $jemaat && ($jemaat->status_akun === 'Aktif' || (empty($jemaat->status_akun) && $jemaat->status_keanggotaan === 'Aktif'));
                 if (!$isAktif) {
                     return redirect()->route('jemaat.status');
@@ -66,5 +65,22 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    private function redirectAfterAuthenticated($user)
+    {
+        if ($user->role && $user->role->nama_role === 'Jemaat') {
+            if (is_null($user->email_verified_at)) {
+                return redirect()->route('verification.notice');
+            }
+
+            $jemaat  = $user->jemaat;
+            $isAktif = $jemaat && ($jemaat->status_akun === 'Aktif' || (empty($jemaat->status_akun) && $jemaat->status_keanggotaan === 'Aktif'));
+            if (!$isAktif) {
+                return redirect()->route('jemaat.status');
+            }
+        }
+
+        return redirect()->route('admin.dashboard');
     }
 }

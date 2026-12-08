@@ -5,10 +5,9 @@
     <meta charset="UTF-8">
     <title>{{ $pengajuan->jenis_sakramen }} - GKI Betlehem Dok II</title>
     <style>
-        /* Dirancang untuk DomPDF: tabel, border, dan font bawaan (tanpa flexbox/transform/CSS variable) */
         @page {
             size: A4 portrait;
-            margin: 8mm;
+            margin: 0;
         }
 
         * {
@@ -21,41 +20,53 @@
             font-family: 'DejaVu Sans', Arial, sans-serif;
             font-size: 9pt;
             color: #1f2937;
-            line-height: 1.4;
+            line-height: 1.38;
         }
 
-        .serif {
-            font-family: 'Times New Roman', 'DejaVu Serif', serif;
-        }
-
-        /* ---------- BINGKAI: biru tua tebal + garis emas tipis ---------- */
-        .frame-navy {
+        /* Bingkai penuh 1 halaman A4 (210mm x 297mm) memakai position fixed agar 100% pas tanpa page 2 */
+        .border-outer {
+            position: fixed;
+            top: 7mm;
+            left: 7mm;
+            width: 196mm;
+            height: 283mm;
             border: 3px solid #14305a;
-            padding: 4px;
         }
 
-        .frame-gold {
-            border: 1px solid #b8975a;
-            padding: 4px;
+        .border-mid {
+            position: fixed;
+            top: 9mm;
+            left: 9mm;
+            width: 192mm;
+            height: 279mm;
+            border: 1.2px solid #b8975a;
         }
 
-        .frame-body {
+        .border-inner {
+            position: fixed;
+            top: 10.5mm;
+            left: 10.5mm;
+            width: 189mm;
+            height: 276mm;
             border: 1px solid #14305a;
-            padding: 18px 26px 16px;
+        }
+
+        /* Area konten di dalam bingkai */
+        .content-wrap {
+            padding: 15mm 16mm 12mm 16mm;
             position: relative;
         }
 
         .watermark {
-            position: absolute;
-            top: 300px;
-            left: 50%;
-            margin-left: -150px;
-            width: 300px;
-            height: 300px;
+            position: fixed;
+            top: 95mm;
+            left: 55mm;
+            width: 100mm;
+            height: 100mm;
             opacity: 0.05;
         }
 
-        /* ---------- KOP ---------- */
+        /* KOP */
         .header-table {
             width: 100%;
             border-collapse: collapse;
@@ -66,83 +77,83 @@
         }
 
         .logo-cell {
-            width: 70px;
+            width: 64px;
             text-align: center;
         }
 
         .logo-cell img {
-            width: 62px;
-            height: 62px;
+            width: 58px;
+            height: 58px;
         }
 
         .header-text {
             text-align: center;
-            padding: 0 6px;
+            padding: 0 4px;
         }
 
         .org-name {
             font-family: 'Times New Roman', 'DejaVu Serif', serif;
-            font-size: 15pt;
+            font-size: 14.5pt;
             font-weight: bold;
             color: #14305a;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
         }
 
         .org-sub {
-            font-size: 7.4pt;
+            font-size: 7.5pt;
             color: #374a66;
             margin-top: 2px;
         }
 
         .org-addr {
-            font-size: 6.9pt;
+            font-size: 7pt;
             color: #6b7280;
             margin-top: 1px;
         }
 
         .rule-thick {
             border-top: 2px solid #14305a;
-            margin-top: 8px;
+            margin-top: 7px;
         }
 
         .rule-thin {
             border-top: 1px solid #b8975a;
             margin-top: 2px;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
         }
 
-        /* ---------- JUDUL ---------- */
+        /* JUDUL */
         .doc-title {
             text-align: center;
             font-family: 'Times New Roman', 'DejaVu Serif', serif;
-            font-size: 27pt;
+            font-size: 24pt;
             font-weight: bold;
             color: #14305a;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
         }
 
         .title-ornament {
             text-align: center;
-            margin: 5px 0 12px;
+            margin: 4px 0 10px;
             color: #b8975a;
             font-size: 9pt;
-            letter-spacing: 6px;
+            letter-spacing: 5px;
         }
 
-        /* ---------- NATS ---------- */
+        /* NATS */
         .verse {
-            width: 84%;
-            margin: 0 auto 14px;
+            width: 88%;
+            margin: 0 auto 12px;
             text-align: center;
         }
 
         .verse-text {
             font-family: 'Times New Roman', 'DejaVu Serif', serif;
-            font-size: 9.6pt;
+            font-size: 9.5pt;
             font-style: italic;
-            line-height: 1.5;
+            line-height: 1.45;
             color: #374151;
         }
 
@@ -153,7 +164,7 @@
             color: #8a6d2f;
         }
 
-        /* ---------- NOMOR & JEMAAT ---------- */
+        /* NOMOR & JEMAAT */
         .meta-table {
             width: 100%;
             border-collapse: collapse;
@@ -168,7 +179,7 @@
         }
 
         .meta-label {
-            width: 50px;
+            width: 52px;
             color: #6b7280;
         }
 
@@ -182,28 +193,28 @@
             font-weight: bold;
         }
 
-        /* ---------- FORMULA ---------- */
+        /* FORMULA */
         .formula {
             text-align: center;
-            margin: 12px 0 10px;
+            margin: 10px 0;
         }
 
         .formula-1 {
             font-family: 'Times New Roman', 'DejaVu Serif', serif;
-            font-size: 11pt;
+            font-size: 10.8pt;
             color: #374151;
         }
 
         .formula-2 {
             margin-top: 2px;
-            font-size: 8.6pt;
+            font-size: 8.5pt;
             font-weight: bold;
             color: #8a6d2f;
             letter-spacing: 1px;
         }
 
         .formula-3 {
-            margin-top: 3px;
+            margin-top: 2px;
             font-family: 'Times New Roman', 'DejaVu Serif', serif;
             font-size: 13pt;
             font-weight: bold;
@@ -211,19 +222,21 @@
             color: #14305a;
         }
 
-        /* ---------- WAKTU & TEMPAT ---------- */
+        /* WAKTU & TEMPAT */
         .schedule {
             width: 100%;
             border-collapse: collapse;
-            margin: 6px 0 12px;
+            margin: 8px 0 12px;
+            table-layout: fixed;
         }
 
         .schedule td {
             width: 33.33%;
             text-align: center;
-            padding: 6px 4px;
+            padding: 6px 5px;
             border: 1px solid #d9d4c3;
-            vertical-align: top;
+            vertical-align: middle;
+            word-wrap: break-word;
         }
 
         .sch-lbl {
@@ -233,48 +246,48 @@
 
         .sch-val {
             margin-top: 2px;
-            font-size: 10.5pt;
+            font-size: 9.8pt;
             font-weight: bold;
             color: #14305a;
         }
 
-        /* ---------- PERNYATAAN ---------- */
+        /* PERNYATAAN */
         .statement {
             text-align: center;
-            font-size: 8.4pt;
+            font-size: 8.2pt;
             font-weight: bold;
             color: #374a66;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.7px;
             margin: 10px 0 8px;
         }
 
-        /* ---------- NAMA PENERIMA ---------- */
+        /* NAMA PENERIMA */
         .recipient-wrap {
             margin: 4px 0 12px;
-            padding: 9px 0;
-            border-top: 1px solid #b8975a;
-            border-bottom: 1px solid #b8975a;
+            padding: 9px 4px;
+            border-top: 1.5px solid #b8975a;
+            border-bottom: 1.5px solid #b8975a;
             text-align: center;
         }
 
         .recipient-name {
             font-family: 'Times New Roman', 'DejaVu Serif', serif;
-            font-size: 20pt;
+            font-size: 19pt;
             font-weight: bold;
             color: #14305a;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
         }
 
-        /* ---------- BIODATA ---------- */
+        /* BIODATA */
         .biodata {
-            width: 80%;
+            width: 86%;
             margin: 0 auto 14px;
             border-collapse: collapse;
         }
 
         .biodata td {
-            padding: 4px 3px;
+            padding: 4.5px 3px;
             font-size: 8.8pt;
             vertical-align: top;
             border-bottom: 1px dotted #cfc8b0;
@@ -285,7 +298,7 @@
         }
 
         .bio-lbl {
-            width: 34%;
+            width: 36%;
             color: #6b7280;
         }
 
@@ -296,16 +309,16 @@
         }
 
         .bio-val {
-            width: 62%;
+            width: 60%;
             font-weight: bold;
             color: #14305a;
         }
 
-        /* ---------- TANDA TANGAN ---------- */
+        /* TANDA TANGAN */
         .sig {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 6px;
+            margin-top: 14px;
         }
 
         .sig td {
@@ -317,7 +330,7 @@
 
         .sig-date {
             color: #6b7280;
-            min-height: 12px;
+            min-height: 13px;
             margin-bottom: 2px;
         }
 
@@ -328,13 +341,13 @@
         }
 
         .sig-space {
-            height: 46px;
+            height: 44px;
         }
 
         .sig-name {
             display: inline-block;
-            min-width: 160px;
-            padding-bottom: 1px;
+            min-width: 165px;
+            padding-bottom: 2px;
             border-bottom: 1px solid #14305a;
             font-weight: bold;
             color: #14305a;
@@ -342,7 +355,7 @@
 
         .sig-role {
             margin-top: 2px;
-            font-size: 7.6pt;
+            font-size: 7.5pt;
             color: #6b7280;
         }
     </style>
@@ -406,181 +419,177 @@
         ];
 
         $tglObj = $pengajuan->tanggal_pelaksanaan
-            ? \Carbon\Carbon::parse($pengajuan->tanggal_pelaksanaan)
-            : \Carbon\Carbon::parse($pengajuan->tanggal_pengajuan);
+            ? \Carbon\Carbon::parse($pengajuan->tanggal_pelaksanaan)->locale('id')
+            : \Carbon\Carbon::parse($pengajuan->tanggal_pengajuan)->locale('id');
 
-        $namaHari = $tglObj->translatedFormat('l');
+        $hariMap = [
+            'Sunday' => 'Minggu', 'Monday' => 'Senin', 'Tuesday' => 'Selasa',
+            'Wednesday' => 'Rabu', 'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu',
+        ];
+        $namaHari = $hariMap[$tglObj->format('l')] ?? $tglObj->translatedFormat('l');
         $tglBulanTahun = strtoupper($tglObj->translatedFormat('d F Y'));
         $tglSurat = $tglObj->translatedFormat('d F Y');
         $hasLogo = !empty($logoPath) && file_exists($logoPath);
     @endphp
 
-    <div class="frame-navy">
-        <div class="frame-gold">
-            <div class="frame-body">
+    {{-- Bingkai Full A4 --}}
+    <div class="border-outer"></div>
+    <div class="border-mid"></div>
+    <div class="border-inner"></div>
 
-                @if($hasLogo)
-                    <img class="watermark" src="{{ $logoPath }}" alt="">
-                @endif
+    @if($hasLogo)
+        <img class="watermark" src="{{ $logoPath }}" alt="">
+    @endif
 
-                {{-- KOP --}}
-                <table class="header-table">
-                    <tr>
-                        <td class="logo-cell">
-                            @if($hasLogo)<img src="{{ $logoPath }}" alt="Logo GKI">@endif
-                        </td>
-                        <td class="header-text">
-                            <div class="org-name">Gereja Kristen Injili Di Tanah Papua</div>
-                            <div class="org-sub">Lembaga Keagamaan Gereja &bull; Anggota PGI</div>
-                            <div class="org-sub">Klasis Jayapura &bull; Jemaat GKI Betlehem Dok II Jayapura</div>
-                            <div class="org-addr">Jl. Dr. Sam Ratulangi Dok II, Jayapura, Papua &bull; Telp. (0967)
-                                533471</div>
-                        </td>
-                        <td class="logo-cell">&nbsp;</td>
-                    </tr>
-                </table>
-                <div class="rule-thick"></div>
-                <div class="rule-thin"></div>
+    <div class="content-wrap">
+        {{-- KOP --}}
+        <table class="header-table">
+            <tr>
+                <td class="logo-cell">
+                    @if($hasLogo)<img src="{{ $logoPath }}" alt="Logo GKI">@endif
+                </td>
+                <td class="header-text">
+                    <div class="org-name">Gereja Kristen Injili Di Tanah Papua</div>
+                    <div class="org-sub">Lembaga Keagamaan Gereja &bull; Anggota PGI</div>
+                    <div class="org-sub">Klasis Jayapura &bull; Jemaat GKI Betlehem Dok II Jayapura</div>
+                    <div class="org-addr">Jl. Dr. Sam Ratulangi Dok II, Jayapura, Papua &bull; Telp. (0967) 533471</div>
+                </td>
+                <td class="logo-cell">&nbsp;</td>
+            </tr>
+        </table>
+        <div class="rule-thick"></div>
+        <div class="rule-thin"></div>
 
-                {{-- JUDUL --}}
-                <div class="doc-title">{{ $cfg['title'] }}</div>
-                <div class="title-ornament">&#9472;&#9472;&#9472; &#10022; &#9472;&#9472;&#9472;</div>
+        {{-- JUDUL --}}
+        <div class="doc-title">{{ $cfg['title'] }}</div>
+        <div class="title-ornament">&#9472;&#9472;&#9472; &#10022; &#9472;&#9472;&#9472;</div>
 
-                {{-- NATS --}}
-                <div class="verse">
-                    <div class="verse-text">{{ $cfg['verse'] }}</div>
-                    <div class="verse-ref">{{ $cfg['ref'] }}</div>
-                </div>
-
-                {{-- NOMOR & JEMAAT --}}
-                <table class="meta-table">
-                    <tr>
-                        <td class="meta-label">No.</td>
-                        <td class="meta-sep">:</td>
-                        <td class="meta-val">{{ $pengajuan->nomor_sertifikat ?? ('03 / SB / GKI-BTL / ' . date('Y')) }}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="meta-label">Jemaat</td>
-                        <td class="meta-sep">:</td>
-                        <td class="meta-val">
-                            GKI Betlehem Dok II Jayapura (Sektor:
-                            {{ $pengajuan->jemaat->sektor?->nama_wilayah ?? 'Galilea' }})
-                        </td>
-                    </tr>
-                </table>
-
-                {{-- FORMULA --}}
-                <div class="formula">
-                    <div class="formula-1">{{ $cfg['formula_1'] }}</div>
-                    <div class="formula-2">{{ $cfg['formula_2'] }}</div>
-                    <div class="formula-3">{{ $cfg['formula_3'] }}</div>
-                </div>
-
-                {{-- HARI, TANGGAL, TEMPAT --}}
-                <table class="schedule">
-                    <tr>
-                        <td>
-                            <div class="sch-lbl">Pada hari</div>
-                            <div class="sch-val">{{ $namaHari }}</div>
-                        </td>
-                        <td>
-                            <div class="sch-lbl">Tanggal</div>
-                            <div class="sch-val">{{ $tglBulanTahun }}</div>
-                        </td>
-                        <td>
-                            <div class="sch-lbl">Bertempat di</div>
-                            <div class="sch-val" style="font-size: 9pt;">
-                                {{ strtoupper($pengajuan->tempat ?? 'GKI Betlehem Dok II Jayapura') }}</div>
-                        </td>
-                    </tr>
-                </table>
-
-                {{-- PERNYATAAN --}}
-                <div class="statement">{{ $cfg['statement'] }}</div>
-
-                {{-- NAMA PENERIMA --}}
-                <div class="recipient-wrap">
-                    <span class="recipient-name">{{ $pengajuan->jemaat->nama }}</span>
-                </div>
-
-                {{-- BIODATA --}}
-                <table class="biodata">
-                    <tr>
-                        <td class="bio-lbl">Tempat / Tgl. Lahir</td>
-                        <td class="bio-sep">:</td>
-                        <td class="bio-val">
-                            {{ strtoupper($pengajuan->jemaat->tempat_lahir ?? 'JAYAPURA') }},
-                            {{ $pengajuan->jemaat->tanggal_lahir ? strtoupper(\Carbon\Carbon::parse($pengajuan->jemaat->tanggal_lahir)->translatedFormat('d F Y')) : '-' }}
-                        </td>
-                    </tr>
-
-                    @if($pengajuan->jenis_sakramen === 'Pernikahan' && $pengajuan->detailPernikahan)
-                        <tr>
-                            <td class="bio-lbl">Nama Pasangan</td>
-                            <td class="bio-sep">:</td>
-                            <td class="bio-val">{{ strtoupper($pengajuan->detailPernikahan->nama_pasangan) }}</td>
-                        </tr>
-                    @elseif($pengajuan->jenis_sakramen === 'Pemakaman' && $pengajuan->detailPemakaman)
-                        <tr>
-                            <td class="bio-lbl">Nama Almarhum/ah</td>
-                            <td class="bio-sep">:</td>
-                            <td class="bio-val">{{ strtoupper($pengajuan->detailPemakaman->nama_almarhum) }}</td>
-                        </tr>
-                        <tr>
-                            <td class="bio-lbl">Tempat Pemakaman</td>
-                            <td class="bio-sep">:</td>
-                            <td class="bio-val">
-                                {{ strtoupper($pengajuan->detailPemakaman->tempat_pemakaman ?? 'TPU JAYAPURA') }}</td>
-                        </tr>
-                    @else
-                        <tr>
-                            <td class="bio-lbl">Jenis Kelamin</td>
-                            <td class="bio-sep">:</td>
-                            <td class="bio-val">{{ strtoupper($pengajuan->jemaat->jenis_kelamin ?? '-') }}</td>
-                        </tr>
-                        <tr>
-                            <td class="bio-lbl">Wilayah / Sektor</td>
-                            <td class="bio-sep">:</td>
-                            <td class="bio-val">
-                                {{ strtoupper($pengajuan->jemaat->sektor?->nama_wilayah ?? 'GKI BETLEHEM DOK II') }}</td>
-                        </tr>
-                    @endif
-
-                    <tr>
-                        <td class="bio-lbl">{{ $cfg['pelayan_label'] }}</td>
-                        <td class="bio-sep">:</td>
-                        <td class="bio-val">Pdt. S. TARIGAN, S.Th</td>
-                    </tr>
-                </table>
-
-                {{-- TANDA TANGAN --}}
-                <table class="sig">
-                    <tr>
-                        <td>
-                            <div class="sig-date">&nbsp;</div>
-                            <div class="sig-org">Pelayan Firman &amp; Sakramen</div>
-                            <div class="sig-space"></div>
-                            <div class="sig-name">Pdt. S. TARIGAN, S.Th</div>
-                            <div class="sig-role">Pendeta Jemaat</div>
-                        </td>
-                        <td>
-                            <div class="sig-date">Jayapura, {{ $tglSurat }}</div>
-                            <div class="sig-org">
-                                Gereja Kristen Injili Di Tanah Papua<br>
-                                Jemaat Betlehem Dok II Jayapura
-                            </div>
-                            <div class="sig-space"></div>
-                            <div class="sig-name">{{ $pengajuan->verifikator?->nama ?? 'Sekretaris Majelis' }}</div>
-                            <div class="sig-role">Sekretaris Jemaat</div>
-                        </td>
-                    </tr>
-                </table>
-
-            </div>
+        {{-- NATS --}}
+        <div class="verse">
+            <div class="verse-text">{{ $cfg['verse'] }}</div>
+            <div class="verse-ref">{{ $cfg['ref'] }}</div>
         </div>
+
+        {{-- NOMOR & JEMAAT --}}
+        <table class="meta-table">
+            <tr>
+                <td class="meta-label">No.</td>
+                <td class="meta-sep">:</td>
+                <td class="meta-val">{{ $pengajuan->nomor_sertifikat ?? ('03 / SB / GKI-BTL / ' . date('Y')) }}</td>
+            </tr>
+            <tr>
+                <td class="meta-label">Jemaat</td>
+                <td class="meta-sep">:</td>
+                <td class="meta-val">
+                    GKI Betlehem Dok II Jayapura (Sektor: {{ $pengajuan->jemaat->sektor?->nama_wilayah ?? 'Galilea' }})
+                </td>
+            </tr>
+        </table>
+
+        {{-- FORMULA --}}
+        <div class="formula">
+            <div class="formula-1">{{ $cfg['formula_1'] }}</div>
+            <div class="formula-2">{{ $cfg['formula_2'] }}</div>
+            <div class="formula-3">{{ $cfg['formula_3'] }}</div>
+        </div>
+
+        {{-- HARI, TANGGAL, TEMPAT --}}
+        <table class="schedule">
+            <tr>
+                <td>
+                    <div class="sch-lbl">Pada hari</div>
+                    <div class="sch-val">{{ $namaHari }}</div>
+                </td>
+                <td>
+                    <div class="sch-lbl">Tanggal</div>
+                    <div class="sch-val">{{ $tglBulanTahun }}</div>
+                </td>
+                <td>
+                    <div class="sch-lbl">Bertempat di</div>
+                    <div class="sch-val" style="font-size: 8.3pt;">{{ strtoupper($pengajuan->tempat ?? 'GKI Betlehem Dok II Jayapura') }}</div>
+                </td>
+            </tr>
+        </table>
+
+        {{-- PERNYATAAN --}}
+        <div class="statement">{{ $cfg['statement'] }}</div>
+
+        {{-- NAMA PENERIMA --}}
+        <div class="recipient-wrap">
+            <span class="recipient-name">{{ $pengajuan->jemaat->nama }}</span>
+        </div>
+
+        {{-- BIODATA --}}
+        <table class="biodata">
+            <tr>
+                <td class="bio-lbl">Tempat / Tgl. Lahir</td>
+                <td class="bio-sep">:</td>
+                <td class="bio-val">
+                    {{ strtoupper($pengajuan->jemaat->tempat_lahir ?? 'JAYAPURA') }},
+                    {{ $pengajuan->jemaat->tanggal_lahir ? strtoupper(\Carbon\Carbon::parse($pengajuan->jemaat->tanggal_lahir)->locale('id')->translatedFormat('d F Y')) : '-' }}
+                </td>
+            </tr>
+
+            @if($pengajuan->jenis_sakramen === 'Pernikahan' && $pengajuan->detailPernikahan)
+                <tr>
+                    <td class="bio-lbl">Nama Pasangan</td>
+                    <td class="bio-sep">:</td>
+                    <td class="bio-val">{{ strtoupper($pengajuan->detailPernikahan->nama_pasangan) }}</td>
+                </tr>
+            @elseif($pengajuan->jenis_sakramen === 'Pemakaman' && $pengajuan->detailPemakaman)
+                <tr>
+                    <td class="bio-lbl">Nama Almarhum/ah</td>
+                    <td class="bio-sep">:</td>
+                    <td class="bio-val">{{ strtoupper($pengajuan->detailPemakaman->nama_almarhum) }}</td>
+                </tr>
+                <tr>
+                    <td class="bio-lbl">Tempat Pemakaman</td>
+                    <td class="bio-sep">:</td>
+                    <td class="bio-val">{{ strtoupper($pengajuan->detailPemakaman->tempat_pemakaman ?? 'TPU JAYAPURA') }}</td>
+                </tr>
+            @else
+                <tr>
+                    <td class="bio-lbl">Jenis Kelamin</td>
+                    <td class="bio-sep">:</td>
+                    <td class="bio-val">{{ strtoupper($pengajuan->jemaat->jenis_kelamin ?? '-') }}</td>
+                </tr>
+                <tr>
+                    <td class="bio-lbl">Wilayah / Sektor</td>
+                    <td class="bio-sep">:</td>
+                    <td class="bio-val">{{ strtoupper($pengajuan->jemaat->sektor?->nama_wilayah ?? 'GKI BETLEHEM DOK II') }}</td>
+                </tr>
+            @endif
+
+            <tr>
+                <td class="bio-lbl">{{ $cfg['pelayan_label'] }}</td>
+                <td class="bio-sep">:</td>
+                <td class="bio-val">Pdt. S. TARIGAN, S.Th</td>
+            </tr>
+        </table>
+
+        {{-- TANDA TANGAN --}}
+        <table class="sig">
+            <tr>
+                <td>
+                    <div class="sig-date">&nbsp;</div>
+                    <div class="sig-org">Pelayan Firman &amp; Sakramen</div>
+                    <div class="sig-space"></div>
+                    <div class="sig-name">Pdt. S. TARIGAN, S.Th</div>
+                    <div class="sig-role">Pendeta Jemaat</div>
+                </td>
+                <td>
+                    <div class="sig-date">Jayapura, {{ $tglSurat }}</div>
+                    <div class="sig-org">
+                        Gereja Kristen Injili Di Tanah Papua<br>
+                        Jemaat Betlehem Dok II Jayapura
+                    </div>
+                    <div class="sig-space"></div>
+                    <div class="sig-name">{{ $pengajuan->verifikator?->nama ?? 'Sekretaris Majelis' }}</div>
+                    <div class="sig-role">Sekretaris Jemaat</div>
+                </td>
+            </tr>
+        </table>
     </div>
 
 </body>
-
 </html>

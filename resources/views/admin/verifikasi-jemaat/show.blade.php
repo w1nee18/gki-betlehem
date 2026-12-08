@@ -79,7 +79,7 @@
         <table style="width: 100%; border-collapse: collapse;">
             <tr style="border-bottom: 1px solid #f8fafc;">
                 <td style="padding: 8px 0; color: #64748b; font-size: 0.88rem; width: 38%;">NIK KTP</td>
-                <td style="padding: 8px 0; font-family: monospace; font-weight: 600; color: #1e293b; font-size: 0.9rem;">{{ $jemaat->nik ?? '-' }}</td>
+                <td style="padding: 8px 0; font-family: monospace; font-weight: 600; color: #1e293b; font-size: 0.9rem;"><x-masked-nik :nik="$jemaat->nik" /></td>
             </tr>
             <tr style="border-bottom: 1px solid #f8fafc;">
                 <td style="padding: 8px 0; color: #64748b; font-size: 0.88rem;">Nama Tercatat</td>

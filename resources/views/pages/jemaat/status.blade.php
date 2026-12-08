@@ -1,205 +1,335 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.admin')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Keanggotaan Jemaat - GKI Betlehem</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/gkiLogo.png') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ time() }}">
-    <style>
-        .status-card {
-            max-width: 600px;
-            width: 100%;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            padding: 36px;
-            margin: 40px auto;
-            text-align: center;
-        }
-        .status-badge-lg {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 18px;
-            border-radius: 9999px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-        .status-badge-lg.warning {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-        .status-badge-lg.success {
-            background-color: #d1fae5;
-            color: #065f46;
-        }
-        .status-badge-lg.danger {
-            background-color: #fee2e2;
-            color: #991b1b;
-        }
-        .info-table {
-            width: 100%;
-            text-align: left;
-            margin: 24px 0;
-            border-top: 1px solid #e2e8f0;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 12px 0;
-        }
-        .info-table tr td {
-            padding: 8px 12px;
-            font-size: 0.9rem;
-        }
-        .info-table tr td:first-child {
-            color: #64748b;
-            font-weight: 500;
-            width: 40%;
-        }
-        .info-table tr td:last-child {
-            color: #1e293b;
-            font-weight: 600;
-        }
-    </style>
-</head>
+@section('title', 'Status Keanggotaan - GKI Betlehem DOK II')
 
-<body class="login-page" style="height: auto; min-height: 100vh; overflow-y: auto; padding: 24px 0;">
-    <div style="width: 100%; max-width: 640px; padding: 0 16px;">
-        <div class="status-card">
-            <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem" style="max-height: 55px; margin-bottom: 16px;">
-            <h2 style="font-size: 1.4rem; color: #1e293b; margin-bottom: 8px;">Status Akun & Keanggotaan</h2>
-            <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 24px;">
-                Halo, <strong>{{ Auth::user()->nama }}</strong>. Berikut status verifikasi akun pendaftaran mandiri Anda.
-            </p>
+@section('content')
+@php
+    $user = Auth::user();
+    $jemaatData = $jemaat ?? $user->jemaat ?? null;
+    $statusAkun = strtolower((string) ($user->status_akun ?? $jemaatData->status_keanggotaan ?? 'aktif'));
+    $isAktif = in_array($statusAkun, ['aktif', 'terverifikasi', 'disetujui'], true);
+    $isDitolak = in_array($statusAkun, ['ditolak', 'nonaktif'], true);
 
-            @if(session('success'))
-                <div class="alert alert-success" style="text-align: left; margin-bottom: 18px;">
-                    {{ session('success') }}
-                </div>
-            @endif
-            @if(session('warning') || session('info'))
-                <div style="background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 12px 14px; border-radius: 8px; margin-bottom: 18px; font-size: 0.86rem; text-align: left;">
-                    {{ session('warning') ?? session('info') }}
-                </div>
-            @endif
+    $namaSektor = $jemaatData?->sektor?->nama_wilayah
+        ?? $jemaatData?->sektor?->nama_sektor
+        ?? '-';
 
-            @php
-                $jemaat = Auth::user()->jemaat;
-                $statusAkun = $jemaat?->status_akun ?: ($jemaat?->status_keanggotaan === 'Aktif' ? 'Aktif' : ($jemaat?->status_keanggotaan ?: 'Menunggu Verifikasi'));
+    $tglDaftar = $jemaatData?->created_at ?? $user->created_at;
+@endphp
 
-                // Tandai notifikasi verifikasi jemaat sebagai sudah dibaca saat membuka halaman ini
-                if (Auth::check()) {
-                    Auth::user()->unreadNotifications()
-                        ->where(function ($q) {
-                            $q->where('data', 'like', '%status%')
-                              ->orWhere('data', 'like', '%verifikasi%')
-                              ->orWhere('data', 'like', '%Keanggotaan%');
-                        })
-                        ->update(['read_at' => now()]);
-                }
-            @endphp
+<style>
+    .status-page-wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+    }
+    .status-hero-banner {
+        background: linear-gradient(135deg, #6E4D2B 0%, #8C643E 65%, #A2784E 100%);
+        color: #FFFFFF;
+        border-radius: 16px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        box-shadow: 0 12px 26px -12px rgba(94, 65, 35, 0.45);
+    }
+    .status-hero-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .status-hero-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 5px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+    .status-hero-title {
+        margin: 0 0 3px 0;
+        font-size: 1.22rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+    }
+    .status-hero-sub {
+        margin: 0;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.9);
+    }
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .status-pill.aktif {
+        background: #DCFCE7;
+        color: #166534;
+        border: 1px solid #86EFAC;
+    }
+    .status-pill.menunggu {
+        background: #FEF3C7;
+        color: #92400E;
+        border: 1px solid #FCD34D;
+    }
+    .status-pill.ditolak {
+        background: #FEE2E2;
+        color: #991B1B;
+        border: 1px solid #FCA5A5;
+    }
 
-            @if($statusAkun === 'Menunggu Verifikasi')
-                <div class="status-badge-lg warning">
-                    <i class="fas fa-clock"></i> Menunggu Verifikasi Sekretaris
-                </div>
-                <div style="background-color: #fffbeb; border: 1px solid #fef3c7; border-radius: 10px; padding: 16px; margin-bottom: 20px; text-align: left;">
-                    <h4 style="margin: 0 0 6px 0; color: #92400e; font-size: 0.95rem;">
-                        <i class="fas fa-info-circle"></i> Pendaftaran Akun Sedang Ditinjau
-                    </h4>
-                    <p style="margin: 0; font-size: 0.86rem; color: #78350f; line-height: 1.5;">
-                        Pendaftaran akun mandiri Anda telah dicocokkan dengan NIK pada database jemaat dan sedang dalam proses verifikasi akhir oleh Sekretaris Jemaat GKI Betlehem DOK II Jayapura. 
-                        Setelah disetujui, akun Anda akan aktif dan dapat menggunakan seluruh layanan jemaat seperti pengajuan sakramen, permohonan surat keterangan/atestasi, serta kegiatan gereja.
-                    </p>
-                </div>
-            @elseif($statusAkun === 'Aktif')
-                <div class="status-badge-lg success">
-                    <i class="fas fa-check-circle"></i> Akun Terverifikasi & Aktif
-                </div>
-                <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 16px; margin-bottom: 20px; text-align: left;">
-                    <h4 style="margin: 0 0 6px 0; color: #166534; font-size: 0.95rem;">
-                        <i class="fas fa-badge-check"></i> Selamat, Akun Anda Telah Aktif!
-                    </h4>
-                    <p style="margin: 0; font-size: 0.86rem; color: #14532d; line-height: 1.5;">
-                        Pendaftaran akun Anda telah diverifikasi oleh Sekretariat GKI Betlehem. Anda sekarang dapat mengakses dashboard layanan mandiri jemaat.
-                    </p>
-                </div>
-                <div style="margin-bottom: 20px;">
-                    <a href="{{ route('admin.dashboard') }}" class="btn-submit" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;">
-                        <i class="fas fa-columns"></i> Buka Panel Layanan Jemaat
-                    </a>
-                </div>
-            @elseif($statusAkun === 'Ditolak')
-                <div class="status-badge-lg danger">
-                    <i class="fas fa-times-circle"></i> Pendaftaran Akun Ditolak
-                </div>
-                <div style="background-color: #fef2f2; border: 1px solid #fee2e2; border-radius: 10px; padding: 16px; margin-bottom: 20px; text-align: left;">
-                    <h4 style="margin: 0 0 6px 0; color: #991b1b; font-size: 0.95rem;">
-                        <i class="fas fa-exclamation-circle"></i> Pemberitahuan Verifikasi
-                    </h4>
-                    <p style="margin: 0 0 10px 0; font-size: 0.86rem; color: #7f1d1d; line-height: 1.5;">
-                        Pendaftaran akun mandiri Anda belum dapat disetujui oleh Sekretaris Gereja.
-                    </p>
-                    @if($jemaat && $jemaat->catatan_verifikasi)
-                        <div style="background: #ffffff; border: 1px solid #fca5a5; border-radius: 6px; padding: 10px 12px; font-size: 0.85rem; color: #991b1b;">
-                            <strong>Alasan Penolakan:</strong><br>
-                            {{ $jemaat->catatan_verifikasi }}
-                        </div>
-                    @else
-                        <p style="margin: 0; font-size: 0.84rem; color: #991b1b;">
-                            Silakan menghubungi Sekretariat PHMJ GKI Betlehem DOK II untuk informasi dan bantuan lebih lanjut.
-                        </p>
-                    @endif
-                </div>
-            @else
-                <div class="status-badge-lg warning">
-                    {{ $statusAkun }}
-                </div>
-            @endif
+    .status-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+    }
+    .status-card {
+        background: #FFFFFF;
+        border: 1px solid #E5DDD2;
+        border-radius: 16px;
+        padding: 20px 22px;
+        box-shadow: 0 6px 18px -8px rgba(60, 42, 24, 0.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .status-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #F1ECE4;
+    }
+    .status-card-title {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #7C5832;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .info-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .info-table tr {
+        border-bottom: 1px dashed #EFECE6;
+    }
+    .info-table tr:last-child {
+        border-bottom: none;
+    }
+    .info-table th {
+        text-align: left;
+        padding: 9px 8px 9px 0;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: #64748B;
+        width: 42%;
+    }
+    .info-table td {
+        padding: 9px 0;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #1E293B;
+    }
 
-            @if($jemaat)
-                <table class="info-table">
-                    <tr>
-                        <td>Nama Jemaat</td>
-                        <td>{{ $jemaat->nama }}</td>
-                    </tr>
-                    <tr>
-                        <td>Wilayah Sektor</td>
-                        <td>{{ $jemaat->sektor?->nama_wilayah ?? 'Jemaat Induk' }}</td>
-                    </tr>
-                    <tr>
-                        <td>NIK KTP</td>
-                        <td>{{ $jemaat->nik ?? '-' }}</td>
-                    </tr>
-                    <tr>
-                        <td>Status Keanggotaan</td>
-                        <td><span class="badge green">{{ $jemaat->status_keanggotaan }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>Tanggal Pendaftaran</td>
-                        <td>{{ Auth::user()->created_at->translatedFormat('d F Y') }}</td>
-                    </tr>
-                </table>
-            @endif
+    .notice-box {
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 0.84rem;
+        line-height: 1.55;
+        margin-bottom: 16px;
+    }
+    .notice-box.aktif {
+        background: #F0FDF4;
+        border: 1px solid #BBF7D0;
+        color: #166534;
+    }
+    .notice-box.menunggu {
+        background: #FFFBEB;
+        border: 1px solid #FDE68A;
+        color: #92400E;
+    }
+    .notice-box.ditolak {
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        color: #991B1B;
+    }
+    .notice-box strong {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+    }
 
-            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 24px;">
-                <a href="{{ url('/') }}" style="padding: 10px 18px; border-radius: 8px; border: 1px solid #cbd5e1; color: #475569; text-decoration: none; font-size: 0.88rem; font-weight: 500;">
-                    <i class="fas fa-home"></i> Beranda
-                </a>
-                <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
-                    @csrf
-                    <button type="submit" style="padding: 10px 18px; border-radius: 8px; border: 1px solid #e2e8f0; background-color: #f8fafc; color: #dc2626; font-size: 0.88rem; font-weight: 500; cursor: pointer;">
-                        <i class="fas fa-sign-out-alt"></i> Keluar (Logout)
-                    </button>
-                </form>
+    .quick-links {
+        display: grid;
+        gap: 9px;
+    }
+    .quick-link-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 14px;
+        border-radius: 11px;
+        background: #FAF7F2;
+        border: 1px solid #E5DDD2;
+        color: #1E293B;
+        text-decoration: none;
+        font-size: 0.84rem;
+        font-weight: 600;
+        transition: all 0.16s ease;
+    }
+    .quick-link-btn:hover {
+        background: #F3ECE2;
+        border-color: #8C643E;
+        color: #7C5832;
+        transform: translateX(2px);
+    }
+
+    @media (max-width: 860px) {
+        .status-hero-banner {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .status-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="status-page-wrap">
+    {{-- Banner Header Ringkas --}}
+    <div class="status-hero-banner">
+        <div class="status-hero-left">
+            <img src="{{ asset('images/gkiLogo.png') }}" alt="Logo GKI" class="status-hero-logo">
+            <div>
+                <h1 class="status-hero-title">Status Akun &amp; Keanggotaan</h1>
+                <p class="status-hero-sub">
+                    Halo, <strong>{{ $jemaatData->nama ?? $user->nama }}</strong> — GKI Betlehem RSUD DOK II Jayapura
+                </p>
             </div>
         </div>
-    </div>
-</body>
 
-</html>
+        @if($isAktif)
+            <span class="status-pill aktif">
+                <i data-lucide="check-circle-2" style="width:16px; height:16px;"></i>
+                Akun Terverifikasi &amp; Aktif
+            </span>
+        @elseif($isDitolak)
+            <span class="status-pill ditolak">
+                <i data-lucide="x-circle" style="width:16px; height:16px;"></i>
+                Pendaftaran Ditolak
+            </span>
+        @else
+            <span class="status-pill menunggu">
+                <i data-lucide="clock" style="width:16px; height:16px;"></i>
+                Menunggu Verifikasi
+            </span>
+        @endif
+    </div>
+
+    {{-- Konten 2 Kolom Sejajar (Tanpa Scroll) --}}
+    <div class="status-grid">
+        {{-- Kolom Kiri: Identitas Keanggotaan --}}
+        <div class="status-card">
+            <div>
+                <div class="status-card-header">
+                    <h2 class="status-card-title">
+                        <i data-lucide="id-card" style="width:18px; height:18px;"></i>
+                        Rincian Data Keanggotaan
+                    </h2>
+                    <span style="font-size:0.76rem; color:#64748B;">Data Induk Jemaat</span>
+                </div>
+
+                <table class="info-table">
+                    <tr>
+                        <th>Nama Lengkap</th>
+                        <td>{{ $jemaatData->nama ?? $user->nama ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Wilayah Sektor</th>
+                        <td>{{ $namaSektor }}</td>
+                    </tr>
+                    <tr>
+                        <th>NIK KTP</th>
+                        <td><x-masked-nik :nik="$jemaatData->nik ?? null" /></td>
+                    </tr>
+                    <tr>
+                        <th>Alamat Email</th>
+                        <td>{{ $user->email ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Status Keanggotaan</th>
+                        <td>
+                            <span style="color: {{ $isAktif ? '#15803D' : ($isDitolak ? '#B91C1C' : '#B45309') }};">
+                                {{ ucfirst($jemaatData->status_keanggotaan ?? $user->status_akun ?? 'Aktif') }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Tanggal Pendaftaran</th>
+                        <td>{{ $tglDaftar ? \Carbon\Carbon::parse($tglDaftar)->translatedFormat('d F Y') : '-' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        {{-- Kolom Kanan: Keterangan Status & Akses Cepat Layanan --}}
+        <div class="status-card">
+            <div>
+                <div class="status-card-header">
+                    <h2 class="status-card-title">
+                        <i data-lucide="shield-check" style="width:18px; height:18px;"></i>
+                        Keterangan &amp; Layanan
+                    </h2>
+                </div>
+
+                @if($isAktif)
+                    <div class="notice-box aktif">
+                        <strong>Selamat, Akun Anda Telah Aktif!</strong>
+                        Pendaftaran akun Anda telah terverifikasi dengan data induk jemaat GKI Betlehem. Seluruh layanan mandiri jemaat kini dapat digunakan sepenuhnya.
+                    </div>
+                @elseif($isDitolak)
+                    <div class="notice-box ditolak">
+                        <strong>Pendaftaran Memerlukan Perbaikan</strong>
+                        {{ $user->alasan_penolakan ?? 'Silakan hubungi Sekretariat PHMJ GKI Betlehem DOK II untuk pembaruan data induk Anda.' }}
+                    </div>
+                @else
+                    <div class="notice-box menunggu">
+                        <strong>Sedang Dalam Proses Verifikasi</strong>
+                        Data pendaftaran Anda sedang diperiksa oleh Sekretariat GKI Betlehem. Anda akan menerima notifikasi setelah akun diaktifkan.
+                    </div>
+                @endif
+            </div>
+
+            @if($isAktif)
+                <div class="quick-links">
+                    <a href="{{ route('jemaat.sakramen.index') }}" wire:navigate class="quick-link-btn">
+                        <span>Pengajuan Sakramen (Baptis / Sidi)</span>
+                        <i data-lucide="arrow-right" style="width:16px; height:16px; color:#8C643E;"></i>
+                    </a>
+                    <a href="{{ route('jemaat.surat-keterangan.index') }}" wire:navigate class="quick-link-btn">
+                        <span>Pengajuan Surat Keterangan</span>
+                        <i data-lucide="arrow-right" style="width:16px; height:16px; color:#8C643E;"></i>
+                    </a>
+                    <a href="{{ route('jemaat.kegiatan.index') }}" wire:navigate class="quick-link-btn">
+                        <span>Kegiatan &amp; Pelayanan Gereja</span>
+                        <i data-lucide="arrow-right" style="width:16px; height:16px; color:#8C643E;"></i>
+                    </a>
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
+@endsection

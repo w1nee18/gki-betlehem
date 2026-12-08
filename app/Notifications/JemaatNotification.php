@@ -63,7 +63,7 @@ class JemaatNotification extends Notification
             'title'   => $this->title,
             'message' => $this->message,
             'icon'    => $this->icon,
-            'url'     => $this->url ?: route('admin.dashboard'),
+            'url'     => $this->url ?: route('jemaat.status'),
         ];
     }
 }
