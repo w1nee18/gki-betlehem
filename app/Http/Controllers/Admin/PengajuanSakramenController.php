@@ -147,7 +147,7 @@ class PengajuanSakramenController extends Controller
             }
         });
 
-        return redirect()->route('admin.pengajuan-sakramen.show', $pengajuanSakramen)
+        return redirect()->route('admin.pengajuan-sakramen.index')
             ->with('success', "Pengajuan sakramen berhasil diverifikasi dengan status '{$validated['status']}'.");
     }
 

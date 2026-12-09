@@ -11,6 +11,45 @@
 
     $rekomendasiItems = [];
 
+    if ($userRole === 'Jemaat' && $user->jemaat) {
+        $jemaat = $user->jemaat;
+        $umur = $jemaat->tanggal_lahir ? Carbon::parse($jemaat->tanggal_lahir)->age : null;
+
+        $adaPengajuanBaptis = \App\Models\PengajuanSakramen::where('id_jemaat', $jemaat->id)
+            ->where('jenis_sakramen', 'Baptis')
+            ->whereIn('status', ['Menunggu Verifikasi', 'Disetujui'])
+            ->exists();
+
+        $adaPengajuanSidi = \App\Models\PengajuanSakramen::where('id_jemaat', $jemaat->id)
+            ->where('jenis_sakramen', 'Sidi')
+            ->whereIn('status', ['Menunggu Verifikasi', 'Disetujui'])
+            ->exists();
+
+        if (!$jemaat->status_baptis && !$adaPengajuanBaptis) {
+            $ketUmur = $umur !== null ? " (usia Anda saat ini {$umur} tahun)" : "";
+            $rekomendasiItems[] = [
+                'type'    => 'baptis',
+                'title'   => 'Rekomendasi Sakramen Baptis',
+                'message' => "Anda belum terdaftar menerima Sakramen Baptis Kudus{$ketUmur}. Silakan ajukan pelayanan Baptis.",
+                'url'     => route('jemaat.sakramen.create', ['jenis' => 'Baptis']),
+                'count'   => 1,
+            ];
+        }
+
+        if (!$jemaat->status_sidi && !$adaPengajuanSidi && ($umur === null || $umur >= 17)) {
+            $ketSidi = !$jemaat->status_baptis
+                ? "Anda sudah memasuki usia Peneguhan Sidi ({$umur} tahun). Harap menyelesaikan Baptis Kudus terlebih dahulu sebelum Sidi."
+                : "Usia Anda ({$umur} tahun) telah memenuhi syarat Peneguhan Sidi. Silakan ajukan pelayanan Sidi.";
+            $rekomendasiItems[] = [
+                'type'    => 'sidi',
+                'title'   => 'Rekomendasi Peneguhan Sidi',
+                'message' => $ketSidi,
+                'url'     => route('jemaat.sakramen.create', ['jenis' => $jemaat->status_baptis ? 'Sidi' : 'Baptis']),
+                'count'   => 1,
+            ];
+        }
+    }
+
     if ($userRole === 'Sekretaris') {
         $totalBaptis = Jemaat::where('status_keanggotaan', 'Aktif')
             ->where('status_baptis', false)

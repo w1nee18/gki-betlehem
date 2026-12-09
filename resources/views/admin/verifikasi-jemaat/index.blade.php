@@ -2,8 +2,8 @@
 @section('title', 'Verifikasi Akun Jemaat')
 @section('content')
 <div style="margin-bottom: 24px;">
-    <h2 class="page-greeting" style="margin-bottom: 4px;">Verifikasi Pendaftaran Akun Jemaat</h2>
-    <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Tinjau kecocokan data pendaftaran mandiri dengan data keanggotaan warga jemaat</p>
+    <h2 class="page-greeting" style="margin-bottom: 4px;">Verifikasi Akun &amp; Keanggotaan Jemaat</h2>
+    <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Tinjau kecocokan data pendaftaran mandiri dengan data keanggotaan warga jemaat dalam satu popup</p>
 </div>
 
 {{-- Ringkasan --}}
@@ -49,13 +49,26 @@
                     <th style="width: 130px;">Sektor</th>
                     <th style="width: 130px;">Tgl Daftar</th>
                     <th style="width: 140px; text-align: center;">Status Akun</th>
-                    <th style="width: 160px; text-align: center;">Aksi</th>
+                    <th style="width: 180px; text-align: center;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($jemaatList as $i => $item)
                     @php
                         $stAkun = $item->status_akun ?: $item->status_keanggotaan;
+                        $jemaatModalData = [
+                            'action_url'    => route('admin.verifikasi-jemaat.verifikasi', $item),
+                            'nama'          => $item->nama,
+                            'nik'           => $item->nik ?? '-',
+                            'jenis_kelamin' => $item->jenis_kelamin === 'L' ? 'Laki-laki' : ($item->jenis_kelamin === 'P' ? 'Perempuan' : ($item->jenis_kelamin ?? '-')),
+                            'ttl'           => ($item->tempat_lahir ?? '-') . ', ' . ($item->tanggal_lahir ? \Carbon\Carbon::parse($item->tanggal_lahir)->format('d/m/Y') : '-'),
+                            'email'         => $item->user->email ?? $item->email ?? '-',
+                            'no_hp'         => $item->user?->no_hp ?? $item->no_tlp ?? '-',
+                            'alamat'        => $item->alamat ?? '-',
+                            'sektor'        => $item->sektor?->nama_wilayah ?? 'Jemaat Induk',
+                            'status_email'  => $item->user?->email_verified_at ? 'Terverifikasi OTP' : 'Belum Verifikasi OTP',
+                            'status_akun'   => $stAkun,
+                        ];
                     @endphp
                     <tr>
                         <td style="text-align: center;">{{ $jemaatList->firstItem() + $i }}</td>
@@ -86,9 +99,9 @@
                         </td>
                         <td style="text-align: center;">
                             <div style="display: inline-flex; gap: 6px; align-items: center; justify-content: center;">
-                                <a href="{{ route('admin.verifikasi-jemaat.show', $item) }}" class="btn-sm btn-info" title="Periksa Detail Pendaftaran" style="padding: 5px 10px; font-size: 0.8rem; text-decoration: none;">
+                                <button type="button" class="btn-sm btn-info" title="Periksa Detail Pendaftaran" onclick='openDetailJemaatModal(@json($jemaatModalData))' style="padding: 5px 10px; font-size: 0.8rem;">
                                     <i class="fas fa-eye"></i> Detail
-                                </a>
+                                </button>
 
                                 @if($stAkun === 'Menunggu Verifikasi')
                                     <form action="{{ route('admin.verifikasi-jemaat.verifikasi', $item) }}" method="POST" style="display: inline;">
@@ -124,6 +137,43 @@
     @endif
 </div>
 
+{{-- Modal Detail & Verifikasi Akun Jemaat --}}
+<x-modal id="modalDetailJemaat" title="Detail & Verifikasi Akun Jemaat" icon="fas fa-user-check" maxWidth="600px">
+    <form id="formDetailJemaat" method="POST" action="">
+        @csrf
+        @method('PATCH')
+        <div class="modal-body">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; background: #faf7f4; border: 1px solid #efe6dc; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;">
+                <div><div style="font-size: 0.72rem; color: #64748b;">Nama Lengkap</div><strong id="mdlVjNama" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">NIK</div><strong id="mdlVjNik" style="font-size: 0.88rem; color: #1e293b; font-family: monospace;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Jenis Kelamin</div><strong id="mdlVjJk" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Tempat, Tanggal Lahir</div><strong id="mdlVjTtl" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Email &amp; Status OTP</div><strong id="mdlVjEmail" style="font-size: 0.85rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Nomor HP &amp; Sektor</div><strong id="mdlVjKontak" style="font-size: 0.85rem; color: #1e293b;">-</strong></div>
+                <div style="grid-column: span 2;"><div style="font-size: 0.72rem; color: #64748b;">Alamat Domisili</div><strong id="mdlVjAlamat" style="font-size: 0.85rem; color: #1e293b;">-</strong></div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label>Keputusan Status Keanggotaan <span class="required">*</span></label>
+                <select name="status_akun" id="mdlVjStatus" class="form-control" required>
+                    <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                    <option value="Aktif">Setujui &amp; Aktifkan Akun</option>
+                    <option value="Ditolak">Tolak Pendaftaran</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin: 0;">
+                <label>Catatan Verifikasi (Opsional)</label>
+                <textarea name="catatan" class="form-control" rows="2" placeholder="Tuliskan catatan untuk jemaat..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-admin-secondary" onclick="closeModal('modalDetailJemaat')">Tutup</button>
+            <button type="submit" class="btn-admin-primary">Simpan Status Akun</button>
+        </div>
+    </form>
+</x-modal>
+
 {{-- Modal Tolak Pendaftaran --}}
 <x-modal id="modalTolakJemaat" title="Tolak Pendaftaran Akun" icon="fas fa-times-circle" maxWidth="480px">
     <form id="formTolakJemaat" method="POST" action="">
@@ -148,6 +198,19 @@
 
 @push('scripts')
 <script>
+    function openDetailJemaatModal(data) {
+        document.getElementById('formDetailJemaat').action = data.action_url;
+        document.getElementById('mdlVjNama').textContent = data.nama;
+        document.getElementById('mdlVjNik').textContent = data.nik;
+        document.getElementById('mdlVjJk').textContent = data.jenis_kelamin;
+        document.getElementById('mdlVjTtl').textContent = data.ttl;
+        document.getElementById('mdlVjEmail').textContent = data.email + ' (' + data.status_email + ')';
+        document.getElementById('mdlVjKontak').textContent = data.no_hp + ' • ' + data.sektor;
+        document.getElementById('mdlVjAlamat').textContent = data.alamat;
+        document.getElementById('mdlVjStatus').value = data.status_akun || 'Menunggu Verifikasi';
+        openModal('modalDetailJemaat');
+    }
+
     function openRejectModal(actionUrl, nama) {
         document.getElementById('formTolakJemaat').action = actionUrl;
         document.getElementById('rejectJemaatNama').textContent = nama;

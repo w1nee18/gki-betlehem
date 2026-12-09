@@ -110,7 +110,7 @@ class SuratKeteranganController extends Controller
             ));
         }
 
-        return redirect()->route('admin.surat-keterangan.show', $suratKeterangan)
+        return redirect()->route('admin.surat-keterangan.index')
             ->with('success', "Surat keterangan berhasil diverifikasi dengan status '{$validated['status']}'.");
     }
 

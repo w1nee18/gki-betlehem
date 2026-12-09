@@ -3,8 +3,8 @@
 @section('content')
 <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
     <div>
-        <h2 class="page-greeting" style="margin-bottom: 4px;">Surat Keterangan & Atestasi</h2>
-        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Kelola permohonan surat keterangan dan atestasi pindah jemaat</p>
+        <h2 class="page-greeting" style="margin-bottom: 4px;">Surat Keterangan &amp; Atestasi</h2>
+        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Kelola permohonan surat keterangan dan atestasi pindah jemaat secara langsung</p>
     </div>
 </div>
 
@@ -67,15 +67,34 @@
                     <th style="width: 120px;">Tgl Pengajuan</th>
                     <th>Gereja Terkait</th>
                     <th style="width: 120px; text-align: center;">Status</th>
-                    <th style="width: 90px; text-align: center;">Aksi</th>
+                    <th style="width: 150px; text-align: center;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($suratList as $i => $item)
+                    @php
+                        $suratPayload = [
+                            'action_url'   => route('admin.surat-keterangan.verifikasi', $item),
+                            'download_url' => $item->status === 'Disetujui' ? route('admin.surat-keterangan.download', $item) : null,
+                            'jenis_surat'  => $item->jenis_surat,
+                            'nama'         => $item->jemaat->nama ?? '-',
+                            'sektor'       => $item->jemaat?->sektor?->nama_wilayah ?? '-',
+                            'tgl'          => \Carbon\Carbon::parse($item->tanggal_pengajuan)->format('d/m/Y'),
+                            'tujuan'       => $item->tujuan_gereja ?? '-',
+                            'asal'         => $item->asal_gereja ?? '-',
+                            'keperluan'    => $item->keperluan ?? $item->keterangan ?? '-',
+                            'nomor_surat'  => $item->nomor_surat ?? '',
+                            'status'       => $item->status,
+                            'catatan'      => $item->catatan_admin ?? $item->catatan ?? '',
+                        ];
+                    @endphp
                     <tr>
                         <td style="text-align: center;">{{ $suratList->firstItem() + $i }}</td>
                         <td>
                             <span style="font-weight: 600; color: #8C643E; font-size: 0.9rem;">{{ $item->jenis_surat }}</span>
+                            @if($item->nomor_surat)
+                                <div style="font-size: 0.74rem; color: #64748b; font-family: monospace;">{{ $item->nomor_surat }}</div>
+                            @endif
                         </td>
                         <td>
                             <div style="font-weight: 600; font-size: 0.92rem; color: #1e293b;">{{ $item->jemaat->nama ?? '-' }}</div>
@@ -100,9 +119,16 @@
                             } }}">{{ $item->status }}</span>
                         </td>
                         <td class="action-cell" style="text-align: center;">
-                            <a href="{{ route('admin.surat-keterangan.show', $item) }}" class="btn-sm btn-edit" title="Tinjau">
-                                <i class="fas fa-eye"></i>
-                            </a>
+                            <div style="display: inline-flex; gap: 6px; align-items: center;">
+                                <button type="button" class="btn-sm btn-edit" title="Tinjau & Proses" onclick='openSuratModal(@json($suratPayload))'>
+                                    <i class="fas fa-eye"></i> Tinjau
+                                </button>
+                                @if($item->status === 'Disetujui')
+                                    <a href="{{ route('admin.surat-keterangan.download', $item) }}" class="btn-sm btn-info" title="Unduh PDF" style="text-decoration: none;">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </a>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty
@@ -123,4 +149,64 @@
         </div>
     @endif
 </div>
+
+{{-- Modal Tinjau & Verifikasi Surat Keterangan --}}
+<x-modal id="modalVerifikasiSurat" title="Tinjau Permohonan Surat Keterangan" icon="fas fa-file-signature" maxWidth="620px">
+    <form id="formVerifikasiSurat" method="POST" action="">
+        @csrf
+        @method('PATCH')
+        <div class="modal-body">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; background: #faf7f4; border: 1px solid #efe6dc; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;">
+                <div><div style="font-size: 0.72rem; color: #64748b;">Nama Pemohon</div><strong id="mdlSkNama" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Sektor Pelayanan</div><strong id="mdlSkSektor" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Jenis Surat</div><strong id="mdlSkJenis" style="font-size: 0.88rem; color: #8C643E;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Tanggal Pengajuan</div><strong id="mdlSkTgl" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Gereja Tujuan / Asal</div><strong id="mdlSkGereja" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">Keperluan</div><strong id="mdlSkKeperluan" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px;">
+                <div class="form-group" style="margin: 0;">
+                    <label>Status Keputusan <span class="required">*</span></label>
+                    <select name="status" id="mdlSkStatus" class="form-control" required>
+                        <option value="Menunggu">Menunggu</option>
+                        <option value="Disetujui">Disetujui &amp; Terbitkan Surat</option>
+                        <option value="Ditolak">Ditolak</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label>Nomor Surat Resmi</label>
+                    <input type="text" name="nomor_surat" id="mdlSkNomor" class="form-control" placeholder="Contoh: 015/SK/GKI-BTL/2026">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin: 0;">
+                <label>Catatan Sekretaris untuk Jemaat</label>
+                <textarea name="catatan" id="mdlSkCatatan" class="form-control" rows="3" placeholder="Tuliskan catatan persetujuan atau alasan penolakan..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-admin-secondary" onclick="closeModal('modalVerifikasiSurat')">Tutup</button>
+            <button type="submit" class="btn-admin-primary">Simpan Keputusan</button>
+        </div>
+    </form>
+</x-modal>
+
+@push('scripts')
+<script>
+    function openSuratModal(data) {
+        document.getElementById('formVerifikasiSurat').action = data.action_url;
+        document.getElementById('mdlSkNama').textContent = data.nama;
+        document.getElementById('mdlSkSektor').textContent = data.sektor;
+        document.getElementById('mdlSkJenis').textContent = data.jenis_surat;
+        document.getElementById('mdlSkTgl').textContent = data.tgl;
+        document.getElementById('mdlSkGereja').textContent = data.jenis_surat === 'Atestasi Keluar' ? data.tujuan : (data.jenis_surat === 'Atestasi Masuk' ? data.asal : '-');
+        document.getElementById('mdlSkKeperluan').textContent = data.keperluan || '-';
+        document.getElementById('mdlSkStatus').value = data.status || 'Menunggu';
+        document.getElementById('mdlSkNomor').value = data.nomor_surat || '';
+        document.getElementById('mdlSkCatatan').value = data.catatan || '';
+        openModal('modalVerifikasiSurat');
+    }
+</script>
+@endpush
 @endsection

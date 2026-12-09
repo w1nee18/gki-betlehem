@@ -194,6 +194,7 @@ class SakramenController extends Controller
 
         $jenis = $request->input('jenis');
         $field = 'berkas_' . $jenis;
+        $jenisSakramen = ucfirst($jenis); // Baptis atau Sidi
 
         if ($jemaat->$field && Storage::disk('public')->exists($jemaat->$field)) {
             Storage::disk('public')->delete($jemaat->$field);
@@ -202,17 +203,51 @@ class SakramenController extends Controller
         $path = $request->file('berkas')->store('sakramen/berkas-jemaat', 'public');
         $jemaat->update([$field => $path]);
 
+        // Sinkronkan ke antrean PengajuanSakramen agar wajib ditinjau & disetujui Sekretaris
+        $pengajuan = PengajuanSakramen::where('id_jemaat', $jemaat->id)
+            ->where('jenis_sakramen', $jenisSakramen)
+            ->where('status', 'Menunggu Verifikasi')
+            ->latest()
+            ->first();
+
+        $lampiranBaru = [
+            'berkas_syarat_' . $jenis => [
+                'label' => 'Dokumen Syarat ' . $jenisSakramen . ' (Unggahan Jemaat)',
+                'path'  => $path,
+            ],
+        ];
+
+        if ($pengajuan) {
+            $existing = is_array($pengajuan->dokumen_lampiran) ? $pengajuan->dokumen_lampiran : [];
+            $pengajuan->update([
+                'dokumen_lampiran' => array_merge($existing, $lampiranBaru),
+            ]);
+        } else {
+            PengajuanSakramen::create([
+                'id_jemaat'         => $jemaat->id,
+                'id_user'           => Auth::id(),
+                'jenis_sakramen'    => $jenisSakramen,
+                'tanggal_pengajuan' => now()->toDateString(),
+                'detail_data'       => [
+                    'Nama Jemaat'       => $jemaat->nama,
+                    'Keterangan'        => 'Unggah dokumen persyaratan ' . $jenisSakramen . ' untuk ditinjau Sekretaris',
+                ],
+                'dokumen_lampiran'  => $lampiranBaru,
+                'status'            => 'Menunggu Verifikasi',
+            ]);
+        }
+
         $sekretarisUsers = User::whereHas('role', fn ($q) => $q->where('nama_role', 'Sekretaris'))->get();
         foreach ($sekretarisUsers as $sekretaris) {
             $sekretaris->notify(new AdminNotification(
-                title:   'Unggah Berkas Syarat ' . ucfirst($jenis),
-                message: $jemaat->nama . ' mengunggah berkas persyaratan ' . ucfirst($jenis) . '.',
+                title:   'Dokumen Syarat ' . $jenisSakramen . ' Menunggu Persetujuan',
+                message: $jemaat->nama . ' mengunggah berkas persyaratan ' . $jenisSakramen . ' dan menunggu tinjauan Sekretaris.',
                 icon:    '📎',
-                url:     route('admin.jemaat.index'),
+                url:     route('admin.pengajuan-sakramen.index'),
             ));
         }
 
-        return back()->with('success', 'Berkas ' . ucfirst($jenis) . ' berhasil diunggah.');
+        return back()->with('success', 'Berkas ' . $jenisSakramen . ' berhasil diunggah dan masuk antrean peninjauan Sekretaris.');
     }
 
     public function downloadSertifikat(PengajuanSakramen $pengajuanSakramen)
