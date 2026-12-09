@@ -6,6 +6,7 @@ use App\Models\Kebaktian;
 use App\Models\Kegiatan;
 use App\Models\Konten;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class InformationController extends Controller
@@ -17,43 +18,52 @@ class InformationController extends Controller
 
     public function schedule(): View
     {
-        $kebaktianList = Kebaktian::with(['kategorial', 'sektor', 'petugasKebaktian.phmj'])
-            ->orderBy('tanggal_kebaktian', 'asc')
-            ->get();
+        [$jadwalBySektor, $jadwalByKategorial, $jadwalUmum] = Cache::remember('public_schedule_data', 300, function () {
+            $kebaktianList = Kebaktian::with(['kategorial:id,nama_kategorial', 'sektor:id,nama_wilayah', 'petugasKebaktian.phmj:id,nama'])
+                ->orderBy('tanggal_kebaktian', 'asc')
+                ->get();
 
-        $jadwalByKategorial = $kebaktianList->groupBy(
-            fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
-        );
+            $byKategorial = $kebaktianList->groupBy(
+                fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
+            );
 
-        $jadwalUmum = $kebaktianList
-            ->filter(fn ($item) => $item->sektor === null)
-            ->groupBy(fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum');
+            $umum = $kebaktianList
+                ->filter(fn ($item) => $item->sektor === null)
+                ->groupBy(fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum');
 
-        $jadwalBySektor = $kebaktianList
-            ->filter(fn ($item) => $item->sektor !== null)
-            ->groupBy(fn ($item) => $item->sektor->nama_wilayah)
-            ->map(function ($sektorItems) {
-                return $sektorItems->groupBy(
-                    fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
-                );
-            });
+            $bySektor = $kebaktianList
+                ->filter(fn ($item) => $item->sektor !== null)
+                ->groupBy(fn ($item) => $item->sektor->nama_wilayah)
+                ->map(function ($sektorItems) {
+                    return $sektorItems->groupBy(
+                        fn ($item) => $item->kategorial->nama_kategorial ?? 'Umum'
+                    );
+                });
+
+            return [$bySektor, $byKategorial, $umum];
+        });
 
         return view('pages.informations.schedule', compact('jadwalBySektor', 'jadwalByKategorial', 'jadwalUmum'));
     }
 
     public function news(): View
     {
-        $newsList = Konten::where('jenis_konten', 'Berita')
-            ->where('status', 'publish')
-            ->orderBy('tanggal_konten', 'desc')
-            ->paginate(6);
+        $page = request()->integer('page', 1);
+        $newsList = Cache::remember("public_news_page_{$page}", 300, function () {
+            return Konten::where('jenis_konten', 'Berita')
+                ->where('status', 'publish')
+                ->orderBy('tanggal_konten', 'desc')
+                ->paginate(6);
+        });
 
         return view('pages.informations.news.index', compact('newsList'));
     }
 
     public function showNews(int $id): View
     {
-        $news = Konten::findOrFail($id);
+        $news = Cache::remember("public_news_detail_{$id}", 300, function () use ($id) {
+            return Konten::findOrFail($id);
+        });
 
         if ($news->jenis_konten !== 'Berita' || $news->status !== 'publish') {
             abort(404);
@@ -88,4 +98,3 @@ class InformationController extends Controller
         return view('pages.informations.kegiatan', compact('kegiatanList', 'status', 'search'));
     }
 }
-

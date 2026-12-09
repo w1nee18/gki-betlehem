@@ -36,7 +36,7 @@
                 </div>
                 <div class="saas-stat-info">
                     <span class="saas-stat-label">Role Akses Sistem</span>
-                    <span class="saas-stat-value">{{ \App\Models\Role::count() }} Role</span>
+                    <span class="saas-stat-value">{{ \Illuminate\Support\Facades\Cache::remember('dash_role_count', 300, fn() => \App\Models\Role::count()) }} Role</span>
                 </div>
             </div>
             <div class="saas-stat-card">
@@ -54,7 +54,7 @@
                 </div>
                 <div class="saas-stat-info">
                     <span class="saas-stat-label">Kategori Inventaris</span>
-                    <span class="saas-stat-value">{{ \App\Models\KategoriInventaris::count() }} Kategori</span>
+                    <span class="saas-stat-value">{{ \Illuminate\Support\Facades\Cache::remember('dash_kat_inv_count', 300, fn() => \App\Models\KategoriInventaris::count()) }} Kategori</span>
                 </div>
             </div>
 
@@ -92,7 +92,7 @@
                 </div>
                 <div class="saas-stat-info">
                     <span class="saas-stat-label">Pos Kategori Kas</span>
-                    <span class="saas-stat-value">{{ \App\Models\KategoriKeuangan::count() }} Kategori</span>
+                    <span class="saas-stat-value">{{ \Illuminate\Support\Facades\Cache::remember('dash_kat_keu_count', 300, fn() => \App\Models\KategoriKeuangan::count()) }} Kategori</span>
                 </div>
             </div>
 

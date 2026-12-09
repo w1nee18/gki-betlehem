@@ -32,9 +32,14 @@ class SuratKeteranganController extends Controller
 
         $suratList = $query->paginate(15)->withQueryString();
 
-        $totalMenunggu  = SuratKeterangan::where('status', 'Menunggu')->count();
-        $totalDisetujui = SuratKeterangan::where('status', 'Disetujui')->count();
-        $totalDitolak   = SuratKeterangan::where('status', 'Ditolak')->count();
+        $rekapStatus = SuratKeterangan::selectRaw("
+            SUM(CASE WHEN status = 'Menunggu' THEN 1 ELSE 0 END) AS menunggu,
+            SUM(CASE WHEN status = 'Disetujui' THEN 1 ELSE 0 END) AS disetujui,
+            SUM(CASE WHEN status = 'Ditolak' THEN 1 ELSE 0 END) AS ditolak
+        ")->first();
+        $totalMenunggu  = (int) ($rekapStatus->menunggu ?? 0);
+        $totalDisetujui = (int) ($rekapStatus->disetujui ?? 0);
+        $totalDitolak   = (int) ($rekapStatus->ditolak ?? 0);
 
         return view('admin.surat-keterangan.index', compact(
             'suratList',
@@ -58,12 +63,17 @@ class SuratKeteranganController extends Controller
         $validated = $request->validated();
 
         DB::transaction(function () use ($validated, $suratKeterangan) {
+            if ($validated['status'] === 'Ditolak' && $suratKeterangan->berkas_surat && Storage::disk('public')->exists($suratKeterangan->berkas_surat)) {
+                Storage::disk('public')->delete($suratKeterangan->berkas_surat);
+            }
+
             $suratKeterangan->update([
                 'id_user'             => Auth::id(),
                 'status'              => $validated['status'],
                 'catatan_verifikasi'  => $validated['catatan_verifikasi'] ?? null,
-                'nomor_surat'         => $validated['nomor_surat'] ?? null,
+                'nomor_surat'         => $validated['status'] === 'Disetujui' ? ($validated['nomor_surat'] ?? null) : null,
                 'tanggal_terbit'      => $validated['status'] === 'Disetujui' ? ($validated['tanggal_terbit'] ?? now()->toDateString()) : null,
+                'berkas_surat'        => $validated['status'] === 'Disetujui' ? $suratKeterangan->berkas_surat : null,
             ]);
 
             // Jika Atestasi Keluar disetujui → nonaktifkan jemaat

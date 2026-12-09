@@ -5094,3 +5094,67 @@ body.login-page * {
     color: #734A23;
     text-decoration: underline;
 }
+
+/* ==========================================================================
+   CLIENT PERFORMANCE & GPU COMPOSITING OPTIMIZATION (WINDOWS / LOW-SPEC SAFE)
+   ========================================================================== */
+html {
+    scroll-behavior: auto !important;
+}
+
+/* Ganti backdrop-filter blur yang berat di GPU Windows dengan background solid transparan */
+.navbar,
+.hero-badge,
+.glass-card,
+[style*="backdrop-filter"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Ganti filter: drop-shadow (CPU/GPU intensive) menjadi box-shadow atau shadow ringan */
+img[style*="drop-shadow"],
+.hero-logo,
+.categorical-logo {
+    filter: none !important;
+}
+
+/* Batasi transition: all agar browser tidak memantau perubahan layout (width/height/top/left) */
+.btn,
+.btn-primary,
+.btn-secondary,
+.card,
+.admin-card,
+.nav-link,
+.sidebar-link,
+.stat-card,
+.jadwal-card,
+.warta-card,
+.renungan-card {
+    transition-property: transform, opacity, background-color, border-color, color, box-shadow !important;
+    transition-duration: 0.2s !important;
+    transition-timing-function: ease-out !important;
+}
+
+/* Aktifkan GPU layer promotion hanya pada elemen yang bergerak saat hover */
+.card:hover,
+.stat-card:hover,
+.jadwal-card:hover,
+.warta-card:hover,
+.renungan-card:hover {
+    will-change: transform;
+}
+
+/* Optimasi render tabel panjang & section di bawah lipatan layar */
+.table-responsive,
+.admin-table tbody tr {
+    contain: layout style;
+}
+
+/* Hormati pengaturan Reduce Motion di Windows / macOS */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

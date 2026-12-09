@@ -12,6 +12,7 @@ use App\Models\Phmj;
 use App\Models\Sektor;
 use App\Notifications\AdminNotification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class KebaktianController extends Controller
 {
@@ -21,20 +22,14 @@ class KebaktianController extends Controller
             ->orderBy('tanggal_kebaktian', 'desc')
             ->paginate(10);
 
-        $kategorial  = Kategorial::all();
-        $phmjList    = Phmj::with('jabatan')->where('status', 'Aktif')->get();
-        $sektorList  = Sektor::orderBy('nama_wilayah')->get();
-        $jemaatList  = Jemaat::with('sektor')->where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
+[$kategorial, $phmjList, $sektorList, $jemaatList] = $this->getFormReferences();
 
         return view('admin.kebaktian.index', compact('kebaktian', 'kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }
 
     public function create()
     {
-        $kategorial  = Kategorial::all();
-        $phmjList    = Phmj::with('jabatan')->where('status', 'Aktif')->get();
-        $sektorList  = Sektor::orderBy('nama_wilayah')->get();
-        $jemaatList  = Jemaat::with('sektor')->where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
+[$kategorial, $phmjList, $sektorList, $jemaatList] = $this->getFormReferences();
 
         return view('admin.kebaktian.create', compact('kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }
@@ -80,10 +75,7 @@ class KebaktianController extends Controller
     public function edit(Kebaktian $kebaktian)
     {
         $kebaktian->load(['detail', 'petugasKebaktian.phmj']);
-        $kategorial  = Kategorial::all();
-        $phmjList    = Phmj::with('jabatan')->where('status', 'Aktif')->get();
-        $sektorList  = Sektor::orderBy('nama_wilayah')->get();
-        $jemaatList  = Jemaat::with('sektor')->where('status_keanggotaan', 'Aktif')->orderBy('nama')->get();
+[$kategorial, $phmjList, $sektorList, $jemaatList] = $this->getFormReferences();
 
         return view('admin.kebaktian.edit', compact('kebaktian', 'kategorial', 'phmjList', 'sektorList', 'jemaatList'));
     }
@@ -178,5 +170,17 @@ class KebaktianController extends Controller
                 ]);
             }
         }
+    }
+
+    private function getFormReferences(): array
+    {
+        return Cache::remember('admin_kebaktian_form_refs', 120, function () {
+            return [
+                Kategorial::select(['id', 'nama_kategorial'])->orderBy('nama_kategorial')->get(),
+                Phmj::with('jabatan:id,nama_jabatan')->where('status', 'Aktif')->select(['id', 'nama', 'id_jabatan'])->get(),
+                Sektor::select(['id', 'nama_wilayah'])->orderBy('nama_wilayah')->get(),
+                Jemaat::with('sektor:id,nama_wilayah')->where('status_keanggotaan', 'Aktif')->select(['id', 'nama', 'id_sektor'])->orderBy('nama')->get(),
+            ];
+        });
     }
 }

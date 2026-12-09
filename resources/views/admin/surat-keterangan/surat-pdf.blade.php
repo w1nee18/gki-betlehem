@@ -53,12 +53,19 @@
             @elseif($surat->jenis_surat === 'Atestasi Masuk')
                 <p>Adalah benar telah diterima sebagai anggota jemaat GKI Betlehem DOK II Jayapura, yang sebelumnya berasal dari <strong>{{ $surat->asal_gereja }}</strong>.</p>
             @elseif($surat->jenis_surat === 'Keterangan Aktif')
-                <p>Adalah benar merupakan anggota jemaat aktif GKI Betlehem DOK II Jayapura. Surat keterangan ini diterbitkan untuk keperluan yang bersangkutan.</p>
+                <p>Adalah benar merupakan anggota jemaat aktif GKI Betlehem DOK II Jayapura. Surat keterangan ini diterbitkan untuk keperluan administrasi yang bersangkutan.</p>
+            @elseif($surat->jenis_surat === 'Keterangan Belum Menikah')
+                <p>Adalah benar anggota jemaat aktif GKI Betlehem DOK II Jayapura dan sepanjang catatan administrasi Majelis Jemaat hingga surat ini diterbitkan, yang bersangkutan berstatus <strong>Belum Pernah Menikah</strong>. Surat keterangan ini diterbitkan sebagai syarat administrasi pemberkatan pernikahan / catatan sipil.</p>
+            @elseif($surat->jenis_surat === 'Keterangan Baptis / Sidi')
+                <p>Adalah benar anggota jemaat GKI Betlehem DOK II Jayapura yang telah menerima pelayanan sakramen <strong>{{ $surat->jemaat->status_baptis ? 'Baptis Kudus' : '-' }}</strong> dan pengakuan percaya <strong>{{ $surat->jemaat->status_sidi ? 'Sidi' : 'Belum Sidi' }}</strong> sesuai buku induk register jemaat.</p>
+            @elseif($surat->jenis_surat === 'Keterangan Aktif Pelayanan')
+                <p>Adalah benar merupakan anggota jemaat GKI Betlehem DOK II Jayapura yang aktif melayani dalam kegiatan pelayanan gerejawi (Komisi / Kategorial / Majelis Jemaat).</p>
             @else
                 <p>Adalah benar merupakan anggota jemaat GKI Betlehem DOK II Jayapura.</p>
-                @if($surat->keterangan)
-                    <p>Keterangan: {{ $surat->keterangan }}</p>
-                @endif
+            @endif
+
+            @if($surat->keterangan)
+                <p><strong>Keperluan / Keterangan:</strong> {{ $surat->keterangan }}</p>
             @endif
 
             <p>Demikian surat keterangan ini dibuat untuk dapat dipergunakan sebagaimana mestinya.</p>

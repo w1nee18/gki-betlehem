@@ -1165,8 +1165,7 @@ select.form-control {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(3px);
+    background: rgba(15, 23, 42, 0.65);
     z-index: 1000;
     display: flex;
     align-items: center;
@@ -1174,7 +1173,8 @@ select.form-control {
     padding: 20px;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    will-change: opacity;
 }
 
 .modal-overlay.active {
@@ -1185,15 +1185,17 @@ select.form-control {
 .modal-box {
     background: var(--admin-white);
     border-radius: 14px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
     width: 100%;
     max-width: 660px;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transform: translateY(20px) scale(0.97);
-    transition: transform 0.25s ease;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+    transition: transform 0.2s ease;
+    will-change: transform;
+    contain: layout paint;
 }
 
 .modal-box form {
@@ -1204,7 +1206,7 @@ select.form-control {
 }
 
 .modal-overlay.active .modal-box {
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 .modal-header {
@@ -1258,6 +1260,8 @@ select.form-control {
     padding: 24px;
     flex: 1;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 .modal-footer {
@@ -3169,9 +3173,8 @@ select.form-control {
 }
 
 @keyframes dot-pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
-    70%  { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.55; transform: scale(1.15); }
 }
 
 /* ============================================================
@@ -3539,4 +3542,68 @@ select.form-control {
     text-align: center;
     background: #ffffff;
     flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CLIENT PERFORMANCE & GPU COMPOSITING OPTIMIZATION (WINDOWS / LOW-SPEC SAFE)
+   ========================================================================== */
+html {
+    scroll-behavior: auto !important;
+}
+
+/* Ganti backdrop-filter blur yang berat di GPU Windows dengan background solid transparan */
+.navbar,
+.hero-badge,
+.glass-card,
+[style*="backdrop-filter"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Ganti filter: drop-shadow (CPU/GPU intensive) menjadi box-shadow atau shadow ringan */
+img[style*="drop-shadow"],
+.hero-logo,
+.categorical-logo {
+    filter: none !important;
+}
+
+/* Batasi transition: all agar browser tidak memantau perubahan layout (width/height/top/left) */
+.btn,
+.btn-primary,
+.btn-secondary,
+.card,
+.admin-card,
+.nav-link,
+.sidebar-link,
+.stat-card,
+.jadwal-card,
+.warta-card,
+.renungan-card {
+    transition-property: transform, opacity, background-color, border-color, color, box-shadow !important;
+    transition-duration: 0.2s !important;
+    transition-timing-function: ease-out !important;
+}
+
+/* Aktifkan GPU layer promotion hanya pada elemen yang bergerak saat hover */
+.card:hover,
+.stat-card:hover,
+.jadwal-card:hover,
+.warta-card:hover,
+.renungan-card:hover {
+    will-change: transform;
+}
+
+/* Optimasi render tabel panjang & section di bawah lipatan layar */
+.table-responsive,
+.admin-table tbody tr {
+    contain: layout style;
+}
+
+/* Hormati pengaturan Reduce Motion di Windows / macOS */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

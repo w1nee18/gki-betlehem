@@ -15,15 +15,18 @@
         $jemaat = $user->jemaat;
         $umur = $jemaat->tanggal_lahir ? Carbon::parse($jemaat->tanggal_lahir)->age : null;
 
-        $adaPengajuanBaptis = \App\Models\PengajuanSakramen::where('id_jemaat', $jemaat->id)
-            ->where('jenis_sakramen', 'Baptis')
-            ->whereIn('status', ['Menunggu Verifikasi', 'Disetujui'])
-            ->exists();
-
-        $adaPengajuanSidi = \App\Models\PengajuanSakramen::where('id_jemaat', $jemaat->id)
-            ->where('jenis_sakramen', 'Sidi')
-            ->whereIn('status', ['Menunggu Verifikasi', 'Disetujui'])
-            ->exists();
+        [$adaPengajuanBaptis, $adaPengajuanSidi] = \Illuminate\Support\Facades\Cache::remember("notif_jemaat_{$jemaat->id}", 30, function () use ($jemaat) {
+            return [
+                \App\Models\PengajuanSakramen::where('id_jemaat', $jemaat->id)
+                    ->where('jenis_sakramen', 'Baptis')
+                    ->whereIn('status', ['Menunggu Verifikasi', 'Disetujui'])
+                    ->exists(),
+                \App\Models\PengajuanSakramen::where('id_jemaat', $jemaat->id)
+                    ->where('jenis_sakramen', 'Sidi')
+                    ->whereIn('status', ['Menunggu Verifikasi', 'Disetujui'])
+                    ->exists(),
+            ];
+        });
 
         if (!$jemaat->status_baptis && !$adaPengajuanBaptis) {
             $ketUmur = $umur !== null ? " (usia Anda saat ini {$umur} tahun)" : "";
@@ -51,31 +54,35 @@
     }
 
     if ($userRole === 'Sekretaris') {
-        $totalBaptis = Jemaat::where('status_keanggotaan', 'Aktif')
-            ->where('status_baptis', false)
-            ->whereNull('tindak_lanjut_baptis')
-            ->whereDoesntHave('pengajuanSakramen', fn($q) => $q->where('jenis_sakramen', 'Baptis')->whereIn('status', ['Menunggu Verifikasi', 'Disetujui']))
-            ->count();
+        [$totalBaptis, $totalSidi, $totalVerifikasi, $totalSuratMenunggu, $totalSakramenMenunggu] = \Illuminate\Support\Facades\Cache::remember('notif_dropdown_sekretaris', 30, function () {
+            $baptis = Jemaat::where('status_keanggotaan', 'Aktif')
+                ->where('status_baptis', false)
+                ->whereNull('tindak_lanjut_baptis')
+                ->whereDoesntHave('pengajuanSakramen', fn($q) => $q->where('jenis_sakramen', 'Baptis')->whereIn('status', ['Menunggu Verifikasi', 'Disetujui']))
+                ->count();
 
-        $totalSidi = Jemaat::where('status_keanggotaan', 'Aktif')
-            ->where('status_baptis', true)
-            ->where('status_sidi', false)
-            ->whereNotNull('tanggal_lahir')
-            ->whereDate('tanggal_lahir', '<=', Carbon::now()->subYears(17)->toDateString())
-            ->whereNull('tindak_lanjut_sidi')
-            ->whereDoesntHave('pengajuanSakramen', fn($q) => $q->where('jenis_sakramen', 'Sidi')->whereIn('status', ['Menunggu Verifikasi', 'Disetujui']))
-            ->count();
+            $sidi = Jemaat::where('status_keanggotaan', 'Aktif')
+                ->where('status_baptis', true)
+                ->where('status_sidi', false)
+                ->whereNotNull('tanggal_lahir')
+                ->whereDate('tanggal_lahir', '<=', Carbon::now()->subYears(17)->toDateString())
+                ->whereNull('tindak_lanjut_sidi')
+                ->whereDoesntHave('pengajuanSakramen', fn($q) => $q->where('jenis_sakramen', 'Sidi')->whereIn('status', ['Menunggu Verifikasi', 'Disetujui']))
+                ->count();
 
-        $totalVerifikasi = Jemaat::whereNotNull('id_user')
-            ->where(function ($q) {
-                $q->where('status_akun', 'Menunggu Verifikasi')
-                  ->orWhere(function ($sub) {
-                      $sub->whereNull('status_akun')->where('status_keanggotaan', 'Menunggu Verifikasi');
-                  });
-            })->count();
+            $verifikasi = Jemaat::whereNotNull('id_user')
+                ->where(function ($q) {
+                    $q->where('status_akun', 'Menunggu Verifikasi')
+                      ->orWhere(function ($sub) {
+                          $sub->whereNull('status_akun')->where('status_keanggotaan', 'Menunggu Verifikasi');
+                      });
+                })->count();
 
-        $totalSuratMenunggu = SuratKeterangan::where('status', 'Menunggu')->count();
-        $totalSakramenMenunggu = \App\Models\PengajuanSakramen::where('status', 'Menunggu Verifikasi')->count();
+            $surat = SuratKeterangan::where('status', 'Menunggu')->count();
+            $sakramen = \App\Models\PengajuanSakramen::where('status', 'Menunggu Verifikasi')->count();
+
+            return [$baptis, $sidi, $verifikasi, $surat, $sakramen];
+        });
 
         if ($totalVerifikasi > 0) {
             $rekomendasiItems[] = [

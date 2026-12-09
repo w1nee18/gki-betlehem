@@ -48,6 +48,54 @@
         font-size: 0.88rem;
         color: #64748B;
     }
+    .sk-flow-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+    .sk-flow-step {
+        background: #FFFFFF;
+        border: 1px solid #E5DDD2;
+        border-radius: 12px;
+        padding: 11px 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .sk-flow-step.active {
+        background: #FAF7F2;
+        border-color: #8C643E;
+    }
+    .sk-flow-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        background: #E2E8F0;
+        color: #475569;
+        font-size: 0.78rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+    .sk-flow-step.active .sk-flow-num {
+        background: #7C5832;
+        color: #FFFFFF;
+    }
+    .sk-flow-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #1E293B;
+        margin-bottom: 2px;
+    }
+    .sk-flow-desc {
+        font-size: 0.75rem;
+        color: #64748B;
+        line-height: 1.4;
+    }
     .sk-card {
         background: #FFFFFF;
         border: 1px solid #E5DDD2;
@@ -111,6 +159,7 @@
     .sk-label .req {
         color: #DC2626;
     }
+    .sk-input,
     .sk-select,
     .sk-textarea {
         width: 100%;
@@ -123,9 +172,12 @@
         transition: border-color 0.18s ease, box-shadow 0.18s ease;
         box-sizing: border-box;
     }
+    .sk-input,
     .sk-select {
         height: 44px;
         padding: 0 14px;
+    }
+    .sk-select {
         cursor: pointer;
     }
     .sk-textarea {
@@ -134,6 +186,7 @@
         line-height: 1.55;
         resize: vertical;
     }
+    .sk-input:focus,
     .sk-select:focus,
     .sk-textarea:focus {
         outline: none;
@@ -152,6 +205,16 @@
         font-size: 0.8rem;
         font-weight: 600;
         color: #DC2626;
+    }
+    .sk-alert-info {
+        background: #FFFBEB;
+        border: 1px solid #FDE68A;
+        color: #92400E;
+        padding: 11px 14px;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        margin-bottom: 18px;
     }
     .sk-actions {
         display: flex;
@@ -213,6 +276,9 @@
         .applicant-grid {
             grid-template-columns: repeat(2, 1fr);
         }
+        .sk-flow-bar {
+            grid-template-columns: 1fr;
+        }
     }
     @media (max-width: 540px) {
         .sk-card {
@@ -233,7 +299,7 @@
 
 <div class="sk-create-wrap">
     <div class="sk-top-bar">
-        <a href="{{ route('jemaat.surat-keterangan.index') }}" wire:navigate class="sk-back-link">
+        <a href="{{ route('jemaat.surat-keterangan.index') }}" class="sk-back-link">
             <i data-lucide="arrow-left" style="width:15px; height:15px;"></i>
             Kembali ke Riwayat
         </a>
@@ -241,7 +307,32 @@
 
     <div class="sk-header">
         <h1>Formulir Pengajuan Surat Keterangan</h1>
-        <p>Isi formulir berikut untuk ditinjau dan diterbitkan oleh Sekretariat GKI Betlehem DOK II</p>
+        <p>Lengkapi jenis surat dan kebutuhan Anda untuk diverifikasi oleh Sekretariat GKI Betlehem DOK II</p>
+    </div>
+
+    {{-- Alur Pengajuan 3 Langkah --}}
+    <div class="sk-flow-bar">
+        <div class="sk-flow-step active">
+            <span class="sk-flow-num">1</span>
+            <div>
+                <div class="sk-flow-title">Isi &amp; Kirim Permohonan</div>
+                <div class="sk-flow-desc">Pilih jenis surat dan lengkapi gereja terkait atau keperluan.</div>
+            </div>
+        </div>
+        <div class="sk-flow-step">
+            <span class="sk-flow-num">2</span>
+            <div>
+                <div class="sk-flow-title">Verifikasi Sekretariat</div>
+                <div class="sk-flow-desc">Sekretaris memeriksa data keanggotaan dan memberi nomor surat resmi.</div>
+            </div>
+        </div>
+        <div class="sk-flow-step">
+            <span class="sk-flow-num">3</span>
+            <div>
+                <div class="sk-flow-title">Surat Terbit (PDF)</div>
+                <div class="sk-flow-desc">Setelah disetujui, surat resmi langsung dapat diunduh dari riwayat.</div>
+            </div>
+        </div>
     </div>
 
     @if($errors->any())
@@ -255,7 +346,6 @@
     @endif
 
     <div class="sk-card">
-        {{-- Kartu Identitas Pemohon 4 Kolom Sejajar --}}
         <div class="applicant-box">
             <div class="applicant-box-title">
                 <i data-lucide="user-check" style="width:15px; height:15px;"></i>
@@ -288,34 +378,68 @@
                 <label for="jenis_surat" class="sk-label">
                     Jenis Surat Keterangan <span class="req">*</span>
                 </label>
-                <select id="jenis_surat" name="jenis_surat" class="sk-select" required>
-                    
-                <option value="">— Pilih Jenis Surat —</option>
-                <option value="Atestasi Keluar" {{ old('jenis_surat') == 'Atestasi Keluar' ? 'selected' : '' }}>Surat Atestasi Keluar (Pindah Gereja)</option>
-                <option value="Atestasi Masuk" {{ old('jenis_surat') == 'Atestasi Masuk' ? 'selected' : '' }}>Surat Atestasi Masuk (Dari Gereja Lain)</option>
-                <option value="Keterangan Aktif" {{ old('jenis_surat') == 'Keterangan Aktif' ? 'selected' : '' }}>Surat Keterangan Anggota Aktif</option>
-                <option value="Keterangan Lain" {{ old('jenis_surat') == 'Keterangan Lain' ? 'selected' : '' }}>Surat Keterangan Lainnya</option>
-            
+                <select id="jenis_surat" name="jenis_surat" class="sk-select" required onchange="toggleGerejaFields()">
+                    <option value="">— Pilih Jenis Surat —</option>
+                    <option value="Keterangan Aktif" {{ old('jenis_surat') == 'Keterangan Aktif' ? 'selected' : '' }}>Surat Keterangan Anggota Aktif</option>
+                    <option value="Atestasi Keluar" {{ old('jenis_surat') == 'Atestasi Keluar' ? 'selected' : '' }}>Surat Atestasi Keluar (Pindah Gereja)</option>
+                    <option value="Atestasi Masuk" {{ old('jenis_surat') == 'Atestasi Masuk' ? 'selected' : '' }}>Surat Atestasi Masuk (Dari Gereja Lain)</option>
+                    <option value="Keterangan Belum Menikah" {{ old('jenis_surat') == 'Keterangan Belum Menikah' ? 'selected' : '' }}>Surat Keterangan Belum Menikah / Numpang Nikah</option>
+                    <option value="Keterangan Baptis / Sidi" {{ old('jenis_surat') == 'Keterangan Baptis / Sidi' ? 'selected' : '' }}>Surat Keterangan Telah Dibaptis / Sidi</option>
+                    <option value="Keterangan Aktif Pelayanan" {{ old('jenis_surat') == 'Keterangan Aktif Pelayanan' ? 'selected' : '' }}>Surat Keterangan Aktif Pelayanan (Komisi / Majelis)</option>
+                    <option value="Keterangan Lain" {{ old('jenis_surat') == 'Keterangan Lain' ? 'selected' : '' }}>Surat Keterangan Lainnya (RT / Dukcapil / Pilkada / Umum)</option>
                 </select>
+                <span class="sk-hint" id="jenisSuratGuide">Pilih jenis surat yang sesuai dengan kebutuhan administrasi gerejawi maupun instansi Anda.</span>
                 @error('jenis_surat')
                     <span class="sk-error">{{ $message }}</span>
                 @enderror
             </div>
 
+            {{-- Field Dinamis Atestasi Keluar --}}
+            <div class="sk-field" id="wrapTujuanGereja" style="display: none;">
+                <label for="tujuan_gereja" class="sk-label">
+                    Nama Gereja Tujuan <span class="req">*</span>
+                </label>
+                <input type="text" id="tujuan_gereja" name="tujuan_gereja" class="sk-input"
+                    value="{{ old('tujuan_gereja') }}"
+                    placeholder="Contoh: GKI Klasis Kota Jayapura / GKI Pondok Indah Jakarta">
+                <span class="sk-hint">Tuliskan nama lengkap gereja tujuan perpindahan keanggotaan jemaat.</span>
+                @error('tujuan_gereja')
+                    <span class="sk-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="sk-alert-info" id="alertAtestasiKeluar" style="display: none;">
+                <strong>Catatan Atestasi Keluar:</strong> Apabila permohonan Atestasi Keluar disetujui dan surat diterbitkan oleh Sekretariat, status keanggotaan Anda di GKI Betlehem DOK II akan otomatis berubah menjadi <strong>Non-Aktif</strong>.
+            </div>
+
+            {{-- Field Dinamis Atestasi Masuk --}}
+            <div class="sk-field" id="wrapAsalGereja" style="display: none;">
+                <label for="asal_gereja" class="sk-label">
+                    Nama Gereja Asal <span class="req">*</span>
+                </label>
+                <input type="text" id="asal_gereja" name="asal_gereja" class="sk-input"
+                    value="{{ old('asal_gereja') }}"
+                    placeholder="Contoh: GKI Sion Sentani / HKBP Ressort Jayapura">
+                <span class="sk-hint">Tuliskan nama gereja asal tempat Anda terdaftar sebelumnya.</span>
+                @error('asal_gereja')
+                    <span class="sk-error">{{ $message }}</span>
+                @enderror
+            </div>
+
             <div class="sk-field">
-                <label for="keterangan" class="sk-label">
+                <label for="keterangan" class="sk-label" id="labelKeterangan">
                     Keterangan / Keperluan Pengajuan
                 </label>
                 <textarea id="keterangan" name="keterangan" class="sk-textarea"
-                    placeholder="Jelaskan tujuan atau keperluan penggunaan surat keterangan ini (opsional)...">{{ old('keterangan') }}</textarea>
-                <span class="sk-hint">Contoh: Untuk keperluan administrasi pernikahan, pindah domisili gereja, atau persyaratan instansi.</span>
+                    placeholder="Jelaskan tujuan atau keperluan penggunaan surat keterangan ini...">{{ old('keterangan') }}</textarea>
+                <span class="sk-hint" id="keteranganHint">Contoh: Untuk keperluan administrasi RT/Dukcapil, Pilkada, persyaratan sekolah/instansi, atau detail posisi pelayanan.</span>
                 @error('keterangan')
                     <span class="sk-error">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="sk-actions">
-                <a href="{{ route('jemaat.surat-keterangan.index') }}" wire:navigate class="btn-sk-cancel">
+                <a href="{{ route('jemaat.surat-keterangan.index') }}" class="btn-sk-cancel">
                     Batal
                 </a>
                 <button type="submit" class="btn-sk-submit">
@@ -326,4 +450,59 @@
         </form>
     </div>
 </div>
+
+<script>
+    function toggleGerejaFields() {
+        const jenis = document.getElementById('jenis_surat').value;
+        const wrapTujuan = document.getElementById('wrapTujuanGereja');
+        const inputTujuan = document.getElementById('tujuan_gereja');
+        const alertKeluar = document.getElementById('alertAtestasiKeluar');
+        const wrapAsal = document.getElementById('wrapAsalGereja');
+        const inputAsal = document.getElementById('asal_gereja');
+        const labelKet = document.getElementById('labelKeterangan');
+        const inputKet = document.getElementById('keterangan');
+        const hintKet = document.getElementById('keteranganHint');
+        const guideEl = document.getElementById('jenisSuratGuide');
+
+        const isKeluar = jenis === 'Atestasi Keluar';
+        const isMasuk  = jenis === 'Atestasi Masuk';
+        const isLain   = jenis === 'Keterangan Lain';
+
+        wrapTujuan.style.display  = isKeluar ? 'block' : 'none';
+        alertKeluar.style.display = isKeluar ? 'block' : 'none';
+        inputTujuan.required      = isKeluar;
+
+        wrapAsal.style.display    = isMasuk ? 'block' : 'none';
+        inputAsal.required        = isMasuk;
+
+        inputKet.required = isLain;
+        labelKet.innerHTML = isLain
+            ? 'Keterangan / Keperluan Pengajuan <span class="req">*</span>'
+            : 'Keterangan / Keperluan Pengajuan';
+
+        const guides = {
+            'Keterangan Aktif': 'Digunakan untuk bukti keanggotaan jemaat aktif (syarat beasiswa, sekolah, atau instansi).',
+            'Atestasi Keluar': 'Digunakan untuk perpindahan keanggotaan resmi dari GKI Betlehem DOK II ke gereja tujuan.',
+            'Atestasi Masuk': 'Digunakan untuk pendaftaran/penerimaan anggota jemaat pindahan dari gereja asal.',
+            'Keterangan Belum Menikah': 'Digunakan sebagai syarat administrasi pemberkatan nikah di gereja lain atau catatan sipil.',
+            'Keterangan Baptis / Sidi': 'Digunakan sebagai surat keterangan resmi status Baptis/Sidi untuk syarat nikah atau administrasi gerejawi.',
+            'Keterangan Aktif Pelayanan': 'Digunakan untuk menerangkan keaktifan sebagai pengurus komisi, pemuda, atau majelis jemaat.',
+            'Keterangan Lain': 'Wajib jelaskan keperluan spesifik surat (misal: pengantar RT, Dukcapil, Pilkada, atau keperluan umum).'
+        };
+        guideEl.textContent = guides[jenis] || 'Pilih jenis surat yang sesuai dengan kebutuhan administrasi gerejawi maupun instansi Anda.';
+
+        const placeholders = {
+            'Keterangan Belum Menikah': 'Contoh: Untuk syarat pemberkatan pernikahan di GKI Sion / pengurusan Catatan Sipil.',
+            'Keterangan Baptis / Sidi': 'Contoh: Untuk melengkapi berkas administrasi pernikahan / piagam fisik sedang dalam pengurusan.',
+            'Keterangan Aktif Pelayanan': 'Contoh: Aktif melayani sebagai Pengurus Komisi Pemuda / Majelis Jemaat periode 2024–2027.',
+            'Keterangan Lain': 'Contoh: Surat pengantar keterangan domisili jemaat untuk keperluan RT / Dukcapil / Pilkada.'
+        };
+        inputKet.placeholder = placeholders[jenis] || 'Jelaskan tujuan atau keperluan penggunaan surat keterangan ini...';
+        if (hintKet && placeholders[jenis]) {
+            hintKet.textContent = placeholders[jenis];
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', toggleGerejaFields);
+</script>
 @endsection

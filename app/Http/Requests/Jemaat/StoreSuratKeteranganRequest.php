@@ -14,20 +14,21 @@ class StoreSuratKeteranganRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'jenis_surat'    => 'required|in:Atestasi Keluar,Atestasi Masuk,Keterangan Aktif,Keterangan Lain',
+            'jenis_surat'    => 'required|in:Keterangan Aktif,Atestasi Keluar,Atestasi Masuk,Keterangan Belum Menikah,Keterangan Baptis / Sidi,Keterangan Aktif Pelayanan,Keterangan Lain',
             'tujuan_gereja'  => 'nullable|required_if:jenis_surat,Atestasi Keluar|string|max:150',
             'asal_gereja'    => 'nullable|required_if:jenis_surat,Atestasi Masuk|string|max:150',
-            'keterangan'     => 'nullable|string|max:500',
+            'keterangan'     => 'nullable|required_if:jenis_surat,Keterangan Lain|string|max:500',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'jenis_surat.required'     => 'Jenis surat wajib dipilih.',
-            'jenis_surat.in'           => 'Jenis surat tidak valid.',
+            'jenis_surat.required'      => 'Jenis surat wajib dipilih.',
+            'jenis_surat.in'            => 'Jenis surat tidak valid.',
             'tujuan_gereja.required_if' => 'Gereja tujuan wajib diisi untuk Atestasi Keluar.',
             'asal_gereja.required_if'   => 'Gereja asal wajib diisi untuk Atestasi Masuk.',
+            'keterangan.required_if'    => 'Keterangan keperluan wajib diisi untuk Surat Keterangan Lainnya.',
         ];
     }
 }
