@@ -296,7 +296,7 @@
                         <td style="text-align: center;">
                             @if($isFollowedUp)
                                 <span class="badge green" title="Sudah ditindaklanjuti">
-                                    <i class="fas fa-check"></i> Selesai
+                                    <i class="fas fa-check"></i>
                                 </span>
                             @else
                                 <span class="badge yellow" title="Belum ditindaklanjuti">
@@ -311,7 +311,7 @@
                                    target="_blank"
                                    class="btn-rekom-surat"
                                    title="Cetak Surat Undangan Resmi PHMJ">
-                                    <i class="fas fa-envelope-open-text"></i> Undangan
+                                    <i class="fas fa-envelope-open-text"></i>
                                 </a>
 
                                 {{-- Cetak Dokumen Sertifikat --}}
@@ -319,7 +319,7 @@
                                    target="_blank"
                                    class="btn-rekom-sertifikat"
                                    title="Cetak Format Sertifikat">
-                                    <i class="fas fa-certificate"></i> Sertifikat
+                                    <i class="fas fa-certificate"></i>
                                 </a>
 
                                 {{-- Tombol Tindak Lanjut --}}
@@ -329,7 +329,7 @@
                                         <input type="hidden" name="jenis" value="{{ $tab }}">
                                         <input type="hidden" name="action" value="selesai">
                                         <button type="submit" class="btn-rekom-tindak finish" title="Tandai sudah ditindaklanjuti">
-                                            <i class="fas fa-check"></i> Selesai
+                                            <i class="fas fa-check"></i>
                                         </button>
                                     </form>
                                 @else
@@ -338,7 +338,7 @@
                                         <input type="hidden" name="jenis" value="{{ $tab }}">
                                         <input type="hidden" name="action" value="batal">
                                         <button type="submit" class="btn-rekom-tindak undo" title="Batalkan status tindak lanjut">
-                                            <i class="fas fa-undo"></i> Batal
+                                            <i class="fas fa-undo"></i>
                                         </button>
                                     </form>
                                 @endif

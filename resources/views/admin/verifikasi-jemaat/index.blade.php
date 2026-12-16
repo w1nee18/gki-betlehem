@@ -152,7 +152,7 @@
                                     title="Detail & Status Akun"
                                     style="display: inline-flex; align-items: center; gap: 5px; width: auto; height: auto; padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap;">
                                     <i class="fas fa-eye" style="font-size: 0.75rem;"></i>
-                                    <span>Detail</span>
+                                    
                                 </button>
                                 <form action="{{ route('admin.verifikasi-jemaat.reset-password', $item) }}" method="POST" style="display: inline; margin: 0;">
                                     @csrf
@@ -162,7 +162,7 @@
                                         onclick="return confirm('Generate password sementara baru untuk {{ addslashes($item->nama) }}?')"
                                         style="display: inline-flex; align-items: center; gap: 5px; width: auto; height: auto; padding: 5px 10px; border-radius: 7px; border: 1px solid #fde68a; background: #fffbeb; color: #b45309; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap;">
                                         <i class="fas fa-key" style="font-size: 0.75rem;"></i>
-                                        <span>Reset PW</span>
+                                        
                                     </button>
                                 </form>
                             </div>

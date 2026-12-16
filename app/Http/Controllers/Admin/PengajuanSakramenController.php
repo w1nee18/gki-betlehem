@@ -75,13 +75,28 @@ class PengajuanSakramenController extends Controller
                 ];
             }
 
+            $nomorSertifikat = $validated['nomor_sertifikat'] ?? null;
+            if ($validated['status'] === 'Disetujui' && empty($nomorSertifikat)) {
+                $kodeJenis = match ($pengajuanSakramen->jenis_sakramen) {
+                    'Baptis'     => 'SB',
+                    'Sidi'       => 'SS',
+                    'Pernikahan' => 'SN',
+                    'Pemakaman'  => 'SP',
+                    default      => 'SK',
+                };
+                $urutan = PengajuanSakramen::whereYear('created_at', now()->year)
+                    ->whereNotNull('nomor_sertifikat')
+                    ->count() + 1;
+                $nomorSertifikat = sprintf('%03d/%s/GKI-BTL/%s', $urutan, $kodeJenis, now()->format('Y'));
+            }
+
             $pengajuanSakramen->update([
                 'id_user'             => Auth::id(),
                 'status'              => $validated['status'],
                 'catatan_verifikasi'  => $validated['catatan_verifikasi'] ?? null,
                 'tanggal_pelaksanaan' => $validated['tanggal_pelaksanaan'] ?? $pengajuanSakramen->tanggal_pelaksanaan,
                 'tempat'              => $validated['tempat'] ?? $pengajuanSakramen->tempat,
-                'nomor_sertifikat'    => $validated['nomor_sertifikat'] ?? null,
+                'nomor_sertifikat'    => $validated['status'] === 'Disetujui' ? $nomorSertifikat : null,
                 'dokumen_lampiran'    => $dokumenLampiran,
             ]);
 
@@ -148,7 +163,7 @@ class PengajuanSakramenController extends Controller
                         $uploadedPath = $fileResmi->store('sakramen/sertifikat', 'public');
                     }
                     $pengajuanSakramen->update(['berkas_resmi' => $uploadedPath]);
-                } elseif (!empty($validated['nomor_sertifikat'])) {
+                } else {
                     $this->generateSertifikat($pengajuanSakramen->fresh()->load(['jemaat.sektor', 'detailPernikahan', 'detailPemakaman']));
                     $uploadedPath = $pengajuanSakramen->fresh()->berkas_resmi;
                 }

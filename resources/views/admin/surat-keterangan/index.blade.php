@@ -81,26 +81,32 @@
                     <th style="width: 115px;">Tgl Pengajuan</th>
                     <th>Gereja / Keperluan</th>
                     <th style="width: 115px; text-align: center;">Status</th>
-                    <th style="width: 185px; text-align: center;">Aksi</th>
+                    <th style="width: 110px; text-align: center;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($suratList as $i => $item)
                     @php
+                        $rawNik = $item->jemaat->nik ?? null;
+                        $maskedNik = $rawNik ? (substr($rawNik, 0, 6) . str_repeat('*', max(strlen($rawNik) - 10, 4)) . substr($rawNik, -4)) : '-';
                         $suratPayload = [
-                            'action_url'     => route('admin.surat-keterangan.verifikasi', $item),
-                            'detail_url'     => route('admin.surat-keterangan.show', $item),
-                            'jenis_surat'    => $item->jenis_surat,
-                            'nama'           => $item->jemaat->nama ?? '-',
-                            'sektor'         => $item->jemaat?->sektor?->nama_wilayah ?? '-',
-                            'tgl'            => \Carbon\Carbon::parse($item->tanggal_pengajuan)->format('d/m/Y'),
-                            'tujuan'         => $item->tujuan_gereja ?? '-',
-                            'asal'           => $item->asal_gereja ?? '-',
-                            'keperluan'      => $item->keterangan ?? '-',
-                            'nomor_surat'    => $item->nomor_surat ?? '',
-                            'tanggal_terbit' => $item->tanggal_terbit ? \Carbon\Carbon::parse($item->tanggal_terbit)->format('Y-m-d') : now()->format('Y-m-d'),
-                            'status'         => $item->status,
-                            'catatan'        => $item->catatan_verifikasi ?? '',
+                            'action_url'        => route('admin.surat-keterangan.verifikasi', $item),
+                            'jenis_surat'       => $item->jenis_surat,
+                            'nama'              => $item->jemaat->nama ?? '-',
+                            'nik'               => $maskedNik,
+                            'no_tlp'            => $item->jemaat->no_tlp ?? '-',
+                            'status_anggota'    => $item->jemaat->status_keanggotaan ?? '-',
+                            'sektor'            => $item->jemaat?->sektor?->nama_wilayah ?? '-',
+                            'tgl'               => \Carbon\Carbon::parse($item->tanggal_pengajuan)->translatedFormat('d F Y'),
+                            'tujuan'            => $item->tujuan_gereja ?? '-',
+                            'asal'              => $item->asal_gereja ?? '-',
+                            'keperluan'         => $item->keterangan ?? '-',
+                            'nomor_surat'       => $item->nomor_surat ?? '',
+                            'tanggal_terbit'    => $item->tanggal_terbit ? \Carbon\Carbon::parse($item->tanggal_terbit)->format('Y-m-d') : now()->format('Y-m-d'),
+                            'status'            => $item->status,
+                            'catatan'           => $item->catatan_verifikasi ?? '',
+                            'diproses_oleh'     => $item->user->nama ?? 'Sekretariat',
+                            'waktu_verifikasi'  => $item->updated_at ? $item->updated_at->translatedFormat('d F Y, H:i') . ' WIT' : '-',
                         ];
                     @endphp
                     <tr>
@@ -138,12 +144,9 @@
                         </td>
                         <td class="action-cell" style="text-align: center;">
                             <div style="display: inline-flex; gap: 6px; align-items: center;">
-                                <button type="button" class="btn-sm btn-edit" title="Tinjau & Verifikasi" onclick='openSuratModal(@json($suratPayload))'>
-                                    <i class="fas fa-check-circle"></i> Tinjau
-                                </button>
-                                <a href="{{ route('admin.surat-keterangan.show', $item) }}" class="btn-sm btn-secondary" title="Halaman Detail" style="text-decoration: none;">
+                                <button type="button" class="btn-sm btn-edit" title="Detail & Verifikasi" onclick='openSuratModal(@json($suratPayload))'>
                                     <i class="fas fa-eye"></i>
-                                </a>
+                                </button>
                                 @if($item->status === 'Disetujui' && $item->berkas_surat)
                                     <a href="{{ route('admin.surat-keterangan.download', $item) }}" class="btn-sm btn-info" title="Unduh PDF" style="text-decoration: none;">
                                         <i class="fas fa-file-pdf"></i>
@@ -180,14 +183,20 @@
             <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; background: #faf7f4; border: 1px solid #efe6dc; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
                 <div><div style="font-size: 0.72rem; color: #64748b;">Nama Pemohon</div><strong id="mdlSkNama" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
                 <div><div style="font-size: 0.72rem; color: #64748b;">Sektor Pelayanan</div><strong id="mdlSkSektor" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">NIK</div><strong id="mdlSkNik" style="font-size: 0.85rem; font-family: monospace; color: #1e293b;">-</strong></div>
+                <div><div style="font-size: 0.72rem; color: #64748b;">No. Telepon &amp; Status</div><strong id="mdlSkKontakStatus" style="font-size: 0.85rem; color: #1e293b;">-</strong></div>
                 <div><div style="font-size: 0.72rem; color: #64748b;">Jenis Surat</div><strong id="mdlSkJenis" style="font-size: 0.88rem; color: #8C643E;">-</strong></div>
                 <div><div style="font-size: 0.72rem; color: #64748b;">Tanggal Pengajuan</div><strong id="mdlSkTgl" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
                 <div><div style="font-size: 0.72rem; color: #64748b;">Gereja Tujuan / Asal</div><strong id="mdlSkGereja" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
                 <div><div style="font-size: 0.72rem; color: #64748b;">Keperluan / Keterangan</div><strong id="mdlSkKeperluan" style="font-size: 0.88rem; color: #1e293b;">-</strong></div>
             </div>
 
+            <div id="mdlSkHistoryBox" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.8rem; color: #166534; line-height: 1.45;">
+                <strong>Riwayat Verifikasi:</strong> Diproses oleh <strong id="mdlSkOleh">-</strong> pada <span id="mdlSkWaktu">-</span>
+            </div>
+
             <div id="mdlSkAtestasiWarn" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.8rem; color: #1e40af; line-height: 1.45;">
-                <strong>Perhatian Atestasi Keluar:</strong> Menyetujui permohonan ini akan otomatis mengubah status keanggotaan jemaat menjadi <strong>Non-Aktif</strong>.
+                <strong>Perhatian Atestasi Keluar:</strong> Menyetujui permohonan ini akan otomatis mengubah status keanggotaan jemaat menjadi <strong>Pindah</strong>.
             </div>
 
             <div class="form-group" style="margin-bottom: 12px;">
@@ -215,9 +224,6 @@
             </div>
         </div>
         <div class="modal-footer">
-            <a id="mdlSkDetailLink" href="#" style="margin-right: auto; font-size: 0.84rem; color: #8C643E; text-decoration: none; font-weight: 600;">
-                Buka Detail Lengkap &rarr;
-            </a>
             <button type="button" class="btn-admin-secondary" onclick="closeModal('modalVerifikasiSurat')">Tutup</button>
             <button type="submit" class="btn-admin-primary">Simpan Keputusan</button>
         </div>
@@ -256,11 +262,21 @@
 
     function openSuratModal(data) {
         document.getElementById('formVerifikasiSurat').action = data.action_url;
-        document.getElementById('mdlSkDetailLink').href = data.detail_url;
         document.getElementById('mdlSkNama').textContent = data.nama;
+        document.getElementById('mdlSkNik').textContent = data.nik || '-';
+        document.getElementById('mdlSkKontakStatus').textContent = (data.no_tlp || '-') + ' • ' + (data.status_anggota || '-');
         document.getElementById('mdlSkSektor').textContent = data.sektor;
         document.getElementById('mdlSkJenis').textContent = data.jenis_surat;
         document.getElementById('mdlSkTgl').textContent = data.tgl;
+
+        const historyBox = document.getElementById('mdlSkHistoryBox');
+        if (data.status && data.status !== 'Menunggu') {
+            document.getElementById('mdlSkOleh').textContent = data.diproses_oleh || 'Sekretariat';
+            document.getElementById('mdlSkWaktu').textContent = data.waktu_verifikasi || '-';
+            historyBox.style.display = 'block';
+        } else {
+            historyBox.style.display = 'none';
+        }
         document.getElementById('mdlSkGereja').textContent = data.jenis_surat === 'Atestasi Keluar' ? data.tujuan : (data.jenis_surat === 'Atestasi Masuk' ? data.asal : '-');
         document.getElementById('mdlSkKeperluan').textContent = data.keperluan || '-';
 

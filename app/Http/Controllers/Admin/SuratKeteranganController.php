@@ -79,7 +79,7 @@ class SuratKeteranganController extends Controller
             // Jika Atestasi Keluar disetujui → nonaktifkan jemaat
             if ($validated['status'] === 'Disetujui' && $suratKeterangan->jenis_surat === 'Atestasi Keluar') {
                 $suratKeterangan->jemaat->update([
-                    'status_keanggotaan' => 'Non-Aktif',
+                    'status_keanggotaan' => 'Pindah',
                 ]);
             }
 

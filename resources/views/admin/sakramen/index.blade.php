@@ -312,7 +312,7 @@
                             <td style="text-align: center;">
                                 <div style="display: inline-flex; gap: 6px; align-items: center;">
                                     <button type="button" class="adm-btn-aksi" onclick='openSakramenModal(@json($modalPayload))'>
-                                        <i class="fas fa-eye"></i> Tinjau &amp; Verifikasi
+                                        <i class="fas fa-eye"></i>
                                     </button>
                                     @if($item->berkas_resmi)
                                         <a href="{{ route('admin.pengajuan-sakramen.download', $item) }}" class="adm-btn-pdf" title="Unduh Sertifikat">
