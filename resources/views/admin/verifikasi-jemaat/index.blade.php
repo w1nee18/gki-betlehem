@@ -1,30 +1,36 @@
 @extends('layouts.admin')
 @section('title', 'Pendaftaran Akun Jemaat')
 @section('content')
-<div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
-    <div>
-        <h2 class="page-greeting" style="margin-bottom: 4px;">Pendaftaran &amp; Manajemen Akun Jemaat</h2>
-        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Daftarkan akun portal secara langsung bagi warga jemaat yang melapor ke Sekretariat Gereja (tanpa OTP, password sementara otomatis)</p>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; flex-wrap: nowrap;">
+    <div style="flex: 1; min-width: 0;">
+        <h2 class="page-greeting" style="margin: 0 0 4px 0;">Pendaftaran &amp; Manajemen Akun Jemaat</h2>
+        <p style="color: #64748b; font-size: 0.88rem; margin: 0; line-height: 1.4;">
+            Daftarkan akun portal secara langsung bagi warga jemaat yang melapor ke Sekretariat Gereja (tanpa OTP, password sementara otomatis).
+        </p>
     </div>
-    <button type="button" onclick="openModal('modalBuatAkunJemaat')" class="btn-admin-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 600;">
-        <i class="fas fa-user-plus"></i> Daftarkan Akun Jemaat
+    <button type="button" onclick="openModal('modalBuatAkunJemaat')" class="btn-admin-primary"
+        style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.88rem; white-space: nowrap;">
+        <i class="fas fa-user-plus"></i>
+        <span>Daftarkan Akun Jemaat</span>
     </button>
 </div>
 
 @if(session('success'))
-    <div style="margin-bottom: 18px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 14px 18px; border-radius: 10px; font-size: 0.9rem;">
+    <div style="margin-bottom: 18px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 14px 18px; border-radius: 12px; font-size: 0.9rem;">
         <div style="font-weight: 700; margin-bottom: 2px;">{{ session('success') }}</div>
         @if(session('akun_baru_kredensial'))
             @php $kred = session('akun_baru_kredensial'); @endphp
             <div style="margin-top: 10px; background: #ffffff; border: 1px dashed #10b981; border-radius: 8px; padding: 12px 14px; color: #1e293b;">
-                <div style="font-size: 0.78rem; color: #059669; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">Kredensial Login Jemaat (Berikan kepada Jemaat):</div>
+                <div style="font-size: 0.78rem; color: #059669; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">
+                    Kredensial Login Jemaat (Berikan kepada Jemaat):
+                </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.88rem;">
                     <div><strong>Nama:</strong> {{ $kred['nama'] }}</div>
                     <div><strong>Email Login:</strong> <span style="font-family: monospace; background: #f1f5f9; padding: 2px 6px; border-radius: 4px;">{{ $kred['email'] }}</span></div>
                     <div><strong>Password Sementara:</strong> <span style="font-family: monospace; font-weight: 700; color: #b45309; background: #fef3c7; padding: 2px 8px; border-radius: 4px;">{{ $kred['password'] }}</span></div>
                 </div>
                 <div style="font-size: 0.78rem; color: #64748b; margin-top: 6px;">
-                    Kredensial ini juga dikirimkan ke email jemaat. Arahkan jemaat untuk mengganti password melalui menu <strong>Profil Saya &rarr; Ubah Password</strong> setelah login pertama kali.
+                    Kredensial ini juga dikirimkan ke email jemaat. Arahkan jemaat untuk mengganti password melalui menu <strong>Profil &amp; Password</strong> setelah login pertama kali.
                 </div>
             </div>
         @endif
@@ -48,53 +54,53 @@
     </div>
 @endif
 
-{{-- Ringkasan --}}
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
-    <div style="background: #ffffff; padding: 18px; border-radius: 12px; border-left: 4px solid #10b981; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+{{-- Ringkasan Statistik --}}
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px;">
+    <div style="background: #ffffff; padding: 16px 20px; border-radius: 12px; border-left: 4px solid #10b981; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
         <div style="font-size: 0.82rem; color: #64748b; font-weight: 500; margin-bottom: 4px;">Akun Jemaat Aktif</div>
-        <div style="font-size: 1.4rem; font-weight: 700; color: #059669;">{{ $totalAktif }}</div>
+        <div style="font-size: 1.5rem; font-weight: 700; color: #059669;">{{ $totalAktif }}</div>
     </div>
-    <div style="background: #ffffff; padding: 18px; border-radius: 12px; border-left: 4px solid #3b82f6; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+    <div style="background: #ffffff; padding: 16px 20px; border-radius: 12px; border-left: 4px solid #3b82f6; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
         <div style="font-size: 0.82rem; color: #64748b; font-weight: 500; margin-bottom: 4px;">Warga Jemaat Belum Punya Akun</div>
-        <div style="font-size: 1.4rem; font-weight: 700; color: #2563eb;">{{ $totalBelumPunyaAkun }}</div>
+        <div style="font-size: 1.5rem; font-weight: 700; color: #2563eb;">{{ $totalBelumPunyaAkun }}</div>
     </div>
-    <div style="background: #ffffff; padding: 18px; border-radius: 12px; border-left: 4px solid #ef4444; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+    <div style="background: #ffffff; padding: 16px 20px; border-radius: 12px; border-left: 4px solid #ef4444; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
         <div style="font-size: 0.82rem; color: #64748b; font-weight: 500; margin-bottom: 4px;">Akun Non-Aktif / Ditolak</div>
-        <div style="font-size: 1.4rem; font-weight: 700; color: #dc2626;">{{ $totalNonAktif }}</div>
+        <div style="font-size: 1.5rem; font-weight: 700; color: #dc2626;">{{ $totalNonAktif }}</div>
     </div>
 </div>
 
 {{-- Filter & Pencarian --}}
-<div class="admin-card" style="margin-bottom: 20px; padding: 16px 20px;">
-    <form method="GET" action="{{ route('admin.verifikasi-jemaat.index') }}" style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
-        <div style="display: flex; align-items: center; gap: 6px;">
-            <label style="font-size: 0.85rem; color: #475569; font-weight: 600;">Status Akun:</label>
-            <select name="status" class="form-control" style="height: 36px; padding: 4px 10px; font-size: 0.85rem;" onchange="this.form.submit()">
+<div class="admin-card" style="margin-bottom: 20px; padding: 14px 18px;">
+    <form method="GET" action="{{ route('admin.verifikasi-jemaat.index') }}" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+            <label style="font-size: 0.84rem; color: #475569; font-weight: 600; white-space: nowrap; margin: 0;">Status Akun:</label>
+            <select name="status" class="form-control" style="height: 38px; width: 200px; padding: 4px 10px; font-size: 0.85rem;" onchange="this.form.submit()">
                 <option value="" {{ $status == '' ? 'selected' : '' }}>Semua Akun Terdaftar</option>
                 <option value="Aktif" {{ $status == 'Aktif' ? 'selected' : '' }}>Aktif</option>
                 <option value="Non-Aktif" {{ $status == 'Non-Aktif' ? 'selected' : '' }}>Non-Aktif</option>
             </select>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 240px;">
-            <input type="text" name="search" value="{{ $search }}" class="form-control" style="height: 36px; font-size: 0.85rem;" placeholder="Cari nama, NIK, atau email jemaat...">
-            <button type="submit" class="btn-admin-secondary" style="height: 36px; padding: 0 14px; font-size: 0.85rem;">Cari</button>
+            <input type="text" name="search" value="{{ $search }}" class="form-control" style="height: 38px; font-size: 0.85rem; flex: 1;" placeholder="Cari nama, NIK, atau email jemaat...">
+            <button type="submit" class="btn-admin-secondary" style="height: 38px; padding: 0 18px; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;">Cari</button>
         </div>
     </form>
 </div>
 
 {{-- Tabel Akun Jemaat --}}
-<div class="admin-card">
+<div class="admin-card" style="padding: 0; overflow: hidden;">
     <div class="table-responsive">
-        <table class="admin-table">
+        <table class="admin-table" style="width: 100%; border-collapse: collapse;">
             <thead>
                 <tr>
-                    <th style="width: 50px; text-align: center;">No</th>
+                    <th style="width: 48px; text-align: center;">No</th>
                     <th>Nama &amp; Email Jemaat</th>
-                    <th style="width: 140px;">NIK</th>
-                    <th style="width: 130px;">Sektor</th>
-                    <th style="width: 130px;">Tgl Dibuat</th>
-                    <th style="width: 130px; text-align: center;">Status Akun</th>
-                    <th style="width: 220px; text-align: center;">Aksi</th>
+                    <th style="width: 185px;">NIK</th>
+                    <th style="width: 110px;">Sektor</th>
+                    <th style="width: 135px;">Tgl Dibuat</th>
+                    <th style="width: 110px; text-align: center;">Status Akun</th>
+                    <th style="width: 195px; text-align: center;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -117,17 +123,19 @@
                     <tr>
                         <td style="text-align: center;">{{ $jemaatList->firstItem() + $i }}</td>
                         <td>
-                            <div style="font-weight: 600; font-size: 0.92rem; color: #1e293b;">{{ $item->nama }}</div>
-                            <div style="font-size: 0.8rem; color: #64748b;">
+                            <div style="font-weight: 600; font-size: 0.9rem; color: #1e293b;">{{ $item->nama }}</div>
+                            <div style="font-size: 0.79rem; color: #64748b; margin-top: 2px;">
                                 <i class="fas fa-envelope"></i> {{ $item->user->email ?? $item->email ?? '-' }}
                                 @if($item->user?->no_hp || $item->no_tlp)
                                     &bull; <i class="fas fa-phone"></i> {{ $item->user?->no_hp ?? $item->no_tlp }}
                                 @endif
                             </div>
                         </td>
-                        <td style="font-size: 0.85rem; font-family: monospace; color: #475569; font-weight: 600;"><x-masked-nik :nik="$item->nik" /></td>
+                        <td style="font-size: 0.84rem; font-family: monospace; color: #475569; font-weight: 600; white-space: nowrap;">
+                            <x-masked-nik :nik="$item->nik" />
+                        </td>
                         <td style="font-size: 0.85rem; color: #475569;">{{ $item->sektor?->nama_wilayah ?? 'Jemaat Induk' }}</td>
-                        <td style="font-size: 0.85rem; color: #64748b;">
+                        <td style="font-size: 0.83rem; color: #64748b; white-space: nowrap;">
                             {{ $item->user ? $item->user->created_at->format('d/m/Y H:i') : '-' }}
                         </td>
                         <td style="text-align: center;">
@@ -137,17 +145,24 @@
                                 default => 'red'
                             } }}">{{ $stAkun }}</span>
                         </td>
-                        <td style="text-align: center;">
-                            <div style="display: inline-flex; gap: 6px; align-items: center; justify-content: center;">
-                                <button type="button" class="btn-sm btn-info" title="Detail & Status Akun" onclick='openDetailJemaatModal(@json($jemaatModalData))' style="padding: 5px 10px; font-size: 0.78rem;">
-                                    <i class="fas fa-eye"></i> Detail
+                        <td style="text-align: center; white-space: nowrap;">
+                            <div style="display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                                <button type="button"
+                                    onclick='openDetailJemaatModal(@json($jemaatModalData))'
+                                    title="Detail & Status Akun"
+                                    style="display: inline-flex; align-items: center; gap: 5px; width: auto; height: auto; padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap;">
+                                    <i class="fas fa-eye" style="font-size: 0.75rem;"></i>
+                                    <span>Detail</span>
                                 </button>
-                                <form action="{{ route('admin.verifikasi-jemaat.reset-password', $item) }}" method="POST" style="display: inline;">
-                                    @csrf @method('PATCH')
-                                    <button type="submit" class="btn-sm btn-edit" title="Buat Ulang Password Sementara"
+                                <form action="{{ route('admin.verifikasi-jemaat.reset-password', $item) }}" method="POST" style="display: inline; margin: 0;">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit"
+                                        title="Buat Ulang Password Sementara"
                                         onclick="return confirm('Generate password sementara baru untuk {{ addslashes($item->nama) }}?')"
-                                        style="padding: 5px 9px; font-size: 0.78rem;">
-                                        <i class="fas fa-key"></i> Reset PW
+                                        style="display: inline-flex; align-items: center; gap: 5px; width: auto; height: auto; padding: 5px 10px; border-radius: 7px; border: 1px solid #fde68a; background: #fffbeb; color: #b45309; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap;">
+                                        <i class="fas fa-key" style="font-size: 0.75rem;"></i>
+                                        <span>Reset PW</span>
                                     </button>
                                 </form>
                             </div>
