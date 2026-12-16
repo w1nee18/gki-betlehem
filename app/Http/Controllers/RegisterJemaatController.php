@@ -42,9 +42,7 @@ class RegisterJemaatController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        $sektorList = Sektor::orderBy('nama_wilayah')->get();
-
-        return view('auth.register', compact('sektorList'));
+        return view('auth.register');
     }
 
     /**

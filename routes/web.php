@@ -45,7 +45,7 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:lo
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/register', [RegisterJemaatController::class, 'showRegistrationForm'])->middleware(\App\Http\Middleware\AuthSecurityShieldMiddleware::class)->name('register');
-Route::post('/register', [RegisterJemaatController::class, 'register'])->middleware(\App\Http\Middleware\AuthSecurityShieldMiddleware::class)->name('register.post');
+// Route::post('/register', [RegisterJemaatController::class, 'register'])->middleware(\App\Http\Middleware\AuthSecurityShieldMiddleware::class)->name('register.post'); // Dinonaktifkan: /register hanya halaman informasi
 
 // Verifikasi Email OTP Jemaat
 Route::middleware('auth')->group(function () {

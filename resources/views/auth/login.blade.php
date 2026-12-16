@@ -617,7 +617,7 @@
 
                 <div class="register-footer">
                     <div>Belum memiliki akun pelayanan jemaat?</div>
-                    <a href="{{ route('register') }}">Daftar Akun Jemaat Baru →</a>
+                    <a href="{{ route('register') }}">Informasi Pembuatan Akun ke Gereja →</a>
                 </div>
             </section>
         </div>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Akun Jemaat - GKI Betlehem DOK II</title>
+    <title>Informasi Pembuatan Akun Jemaat - GKI Betlehem DOK II</title>
     <link rel="icon" type="image/png" href="{{ asset('images/gkiLogo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 14px 16px;
+            padding: 16px;
             background:
                 radial-gradient(circle at 10% 15%, rgba(124, 88, 50, 0.08) 0%, transparent 42%),
                 radial-gradient(circle at 90% 85%, rgba(124, 88, 50, 0.07) 0%, transparent 40%),
@@ -49,21 +49,21 @@
 
         .reg-card {
             width: 100%;
-            max-width: 1140px;
+            max-width: 1020px;
             background: #FFFFFF;
             border: 1px solid var(--border);
             border-radius: 20px;
             box-shadow: 0 22px 48px -16px rgba(60, 42, 24, 0.14);
             display: grid;
-            grid-template-columns: 330px 1fr;
+            grid-template-columns: 340px 1fr;
             overflow: hidden;
         }
 
-        /* ── Panel Kiri (Panduan & Identitas) ── */
+        /* ── Panel Kiri (Identitas & Layanan) ── */
         .reg-brand-panel {
             background: linear-gradient(160deg, #6E4D2B 0%, #8C643E 58%, #A2784E 100%);
             color: #FFFFFF;
-            padding: 30px 26px;
+            padding: 32px 26px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -111,14 +111,14 @@
         }
 
         .brand-hero {
-            margin: 18px 0;
+            margin: 22px 0;
             position: relative;
             z-index: 1;
         }
 
         .brand-hero h2 {
-            margin: 0 0 8px 0;
-            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+            font-size: 1.42rem;
             font-weight: 800;
             line-height: 1.25;
             letter-spacing: -0.02em;
@@ -126,9 +126,9 @@
 
         .brand-hero p {
             margin: 0;
-            font-size: 0.84rem;
-            line-height: 1.55;
-            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
         }
 
         .step-list {
@@ -144,17 +144,17 @@
             gap: 10px;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 10px 12px;
+            padding: 11px 12px;
             border-radius: 12px;
         }
 
         .step-num {
-            width: 23px;
-            height: 23px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             background: #FFFFFF;
             color: var(--bronze-dark);
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
@@ -165,20 +165,20 @@
 
         .step-text strong {
             display: block;
-            font-size: 0.8rem;
-            margin-bottom: 1px;
+            font-size: 0.81rem;
+            margin-bottom: 2px;
         }
 
         .step-text span {
             display: block;
-            font-size: 0.74rem;
-            line-height: 1.4;
-            color: rgba(255, 255, 255, 0.84);
+            font-size: 0.75rem;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.86);
         }
 
-        /* ── Panel Kanan (Form Pendaftaran Ringkas) ── */
+        /* ── Panel Kanan (Informasi Layanan ke Gereja) ── */
         .reg-form-panel {
-            padding: 20px 32px;
+            padding: 28px 34px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -189,18 +189,18 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 12px;
+            margin-bottom: 18px;
         }
 
         .back-home-pill {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.78rem;
+            font-size: 0.79rem;
             font-weight: 600;
             color: var(--muted);
             text-decoration: none;
-            padding: 5px 11px;
+            padding: 6px 12px;
             border-radius: 999px;
             background: var(--linen);
             border: 1px solid var(--border);
@@ -217,32 +217,32 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.72rem;
+            font-size: 0.73rem;
             font-weight: 600;
-            color: #15803D;
-            background: #F0FDF4;
-            border: 1px solid #BBF7D0;
-            padding: 4px 10px;
+            color: var(--bronze-dark);
+            background: var(--sand);
+            border: 1px solid var(--border);
+            padding: 5px 11px;
             border-radius: 999px;
         }
 
         .reg-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 14px;
+            margin-bottom: 16px;
         }
 
         .reg-header img {
-            height: 40px;
+            height: 44px;
             width: auto;
             object-fit: contain;
             flex-shrink: 0;
         }
 
         .reg-header h1 {
-            margin: 0 0 2px 0;
-            font-size: 1.26rem;
+            margin: 0 0 3px 0;
+            font-size: 1.32rem;
             font-weight: 800;
             color: var(--ink);
             letter-spacing: -0.02em;
@@ -250,165 +250,93 @@
 
         .reg-header p {
             margin: 0;
-            font-size: 0.81rem;
+            font-size: 0.84rem;
             color: var(--muted);
         }
 
         .info-banner {
             display: flex;
-            align-items: center;
-            gap: 9px;
+            align-items: flex-start;
+            gap: 11px;
             background: var(--linen);
             border: 1px solid var(--border);
-            border-left: 3.5px solid var(--bronze);
-            border-radius: 10px;
-            padding: 8px 12px;
-            font-size: 0.78rem;
-            color: #5B4229;
-            line-height: 1.4;
-            margin-bottom: 12px;
+            border-left: 4px solid var(--bronze);
+            border-radius: 12px;
+            padding: 13px 15px;
+            font-size: 0.85rem;
+            color: #4E3721;
+            line-height: 1.55;
+            margin-bottom: 16px;
         }
 
-        .alert-danger {
-            background: #FEF2F2;
-            border: 1px solid #FECACA;
-            color: #991B1B;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 0.79rem;
-            margin-bottom: 12px;
-        }
-
-        .alert-danger ul {
-            margin: 0;
-            padding-left: 16px;
-        }
-
-        .form-section {
+        .info-section {
             background: #FCFAF7;
             border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 12px 16px 4px;
-            margin-bottom: 12px;
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
         }
 
-        .form-section-title {
+        .info-section-title {
             display: flex;
             align-items: center;
-            gap: 7px;
-            font-size: 0.81rem;
+            gap: 8px;
+            font-size: 0.86rem;
             font-weight: 700;
             color: var(--bronze);
-            margin: 0 0 10px 0;
-            padding-bottom: 6px;
+            margin: 0 0 12px 0;
+            padding-bottom: 8px;
             border-bottom: 1px solid var(--border);
         }
 
-        .section-badge {
-            background: var(--bronze);
-            color: #FFFFFF;
-            font-size: 0.68rem;
-            font-weight: 800;
-            width: 18px;
-            height: 18px;
-            border-radius: 5px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .guide-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.84rem;
+            color: #334155;
+            line-height: 1.65;
         }
 
-        .grid-2 {
+        .guide-list li {
+            margin-bottom: 8px;
+        }
+
+        .guide-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .secretariat-box {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
+            margin-top: 12px;
         }
 
-        .grid-3 {
-            display: grid;
-            grid-template-columns: 1.15fr 1fr 0.95fr;
-            gap: 12px;
+        .sec-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 13px;
         }
 
-        .field-group {
-            margin-bottom: 9px;
-        }
-
-        .field-group label {
+        .sec-card strong {
             display: block;
             font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 4px;
+            color: var(--bronze-dark);
+            margin-bottom: 3px;
         }
 
-        .req {
-            color: #DC2626;
-        }
-
-        .input-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .field-control {
-            width: 100%;
-            height: 38px;
-            padding: 0 11px;
-            border: 1.5px solid #CBD5E1;
-            border-radius: 9px;
-            font-family: inherit;
-            font-size: 0.86rem;
-            color: var(--ink);
-            background: #FFFFFF;
-            transition: all 0.18s ease;
-        }
-
-        .field-control.has-toggle {
-            padding-right: 36px;
-        }
-
-        .field-control::placeholder {
-            color: #94A3B8;
-        }
-
-        .field-control:focus {
-            outline: none;
-            border-color: var(--bronze);
-            box-shadow: 0 0 0 3px rgba(124, 88, 50, 0.14);
-        }
-
-        .toggle-pass-btn {
-            position: absolute;
-            right: 8px;
-            background: transparent;
-            border: none;
-            color: #64748B;
-            cursor: pointer;
-            padding: 3px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 6px;
-        }
-
-        .toggle-pass-btn:hover {
-            color: var(--bronze);
-            background: var(--linen);
-        }
-
-        .error-msg {
-            color: #DC2626;
-            font-size: 0.74rem;
-            font-weight: 500;
-            margin-top: 3px;
+        .sec-card span {
             display: block;
+            font-size: 0.8rem;
+            color: #475569;
+            line-height: 1.45;
         }
 
         .btn-register {
             width: 100%;
-            height: 42px;
-            margin-top: 2px;
+            height: 44px;
+            margin-top: 4px;
             background: linear-gradient(135deg, var(--bronze) 0%, var(--bronze-dark) 100%);
             color: #FFFFFF;
             border: none;
@@ -416,8 +344,8 @@
             font-family: inherit;
             font-size: 0.9rem;
             font-weight: 700;
-            letter-spacing: 0.03em;
-            cursor: pointer;
+            letter-spacing: 0.02em;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -432,13 +360,9 @@
             box-shadow: 0 14px 24px -8px rgba(124, 88, 50, 0.65);
         }
 
-        .btn-register:active {
-            transform: translateY(0);
-        }
-
         .login-footer {
-            margin-top: 12px;
-            padding-top: 10px;
+            margin-top: 14px;
+            padding-top: 12px;
             border-top: 1px solid #F1F5F9;
             text-align: center;
             font-size: 0.83rem;
@@ -457,10 +381,10 @@
         }
 
         /* ── Responsif Tablet & Ponsel ── */
-        @media (max-width: 980px) {
+        @media (max-width: 920px) {
             .reg-card {
                 grid-template-columns: 1fr;
-                max-width: 680px;
+                max-width: 640px;
             }
             .reg-brand-panel {
                 display: none;
@@ -468,29 +392,22 @@
             .reg-form-panel {
                 padding: 26px 24px;
             }
-            .grid-3 {
-                grid-template-columns: 1fr 1fr;
-            }
         }
 
-        @media (max-width: 620px) {
+        @media (max-width: 600px) {
             .reg-shell {
-                padding: 16px 12px;
+                padding: 14px 12px;
             }
             .reg-form-panel {
                 padding: 22px 16px;
             }
-            .grid-2, .grid-3 {
+            .secretariat-box {
                 grid-template-columns: 1fr;
-                gap: 0;
             }
             .reg-header {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 8px;
-            }
-            .field-control {
-                height: 42px;
             }
         }
     </style>
@@ -499,21 +416,21 @@
 <body>
     <main class="reg-shell">
         <div class="reg-card">
-            {{-- Panel Kiri: Alur Aktivasi Akun --}}
+            {{-- Panel Kiri: Informasi Alur Layanan --}}
             <section class="reg-brand-panel" aria-hidden="true">
                 <div>
                     <div class="brand-badge">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
                         </svg>
-                        Aktivasi Mandiri Jemaat
+                        Informasi Akun Jemaat
                     </div>
 
                     <div class="brand-hero">
-                        <h2>Bergabung dalam Portal Jemaat Digital</h2>
+                        <h2>Portal Layanan Jemaat Digital</h2>
                         <p>
-                            Daftarkan akun pribadi Anda untuk mengakses riwayat keanggotaan, pengajuan sakramen,
-                            dan surat keterangan gereja secara online.
+                            Akses riwayat keanggotaan, pengajuan sakramen, surat keterangan gereja, serta pendaftaran
+                            kegiatan jemaat secara terpadu.
                         </p>
                     </div>
                 </div>
@@ -522,28 +439,28 @@
                     <div class="step-item">
                         <span class="step-num">1</span>
                         <div class="step-text">
-                            <strong>Verifikasi NIK &amp; Tanggal Lahir</strong>
-                            <span>Sistem mencocokkan identitas Anda dengan data induk jemaat GKI Betlehem.</span>
+                            <strong>Datang ke Sekretariat Gereja</strong>
+                            <span>Sampaikan permohonan pembuatan akun jemaat kepada petugas Sekretariat PHMJ.</span>
                         </div>
                     </div>
                     <div class="step-item">
                         <span class="step-num">2</span>
                         <div class="step-text">
-                            <strong>Konfirmasi Kode OTP Email</strong>
-                            <span>Kode verifikasi 6 digit dikirimkan ke alamat email aktif Anda.</span>
+                            <strong>Verifikasi Data Induk Jemaat</strong>
+                            <span>Petugas mencocokkan NIK dan data keanggotaan pada buku induk GKI Betlehem.</span>
                         </div>
                     </div>
                     <div class="step-item">
                         <span class="step-num">3</span>
                         <div class="step-text">
-                            <strong>Langsung Siap Digunakan</strong>
-                            <span>Akun otomatis terhubung dengan profil keanggotaan Anda setelah verifikasi OTP.</span>
+                            <strong>Terima Akun &amp; Mulai Masuk</strong>
+                            <span>Setelah akun diterbitkan oleh Sekretaris, Anda dapat langsung login ke portal.</span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {{-- Panel Kanan: Form Pendaftaran --}}
+            {{-- Panel Kanan: Pemberitahuan Datang ke Gereja --}}
             <section class="reg-form-panel">
                 <div class="reg-top-nav">
                     <a href="{{ url('/') }}" class="back-home-pill">
@@ -556,200 +473,73 @@
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                         </svg>
-                        Verifikasi OTP Aman
+                        Verifikasi Melalui Sekretariat
                     </span>
                 </div>
 
                 <div class="reg-header">
                     <img src="{{ asset('images/2.png') }}" alt="GKI Betlehem">
                     <div>
-                        <h1>Daftar Akun Jemaat</h1>
-                        <p>Aktivasi akun mandiri warga jemaat GKI Betlehem DOK II Jayapura</p>
+                        <h1>Informasi Pembuatan Akun Jemaat</h1>
+                        <p>GKI Betlehem DOK II Jayapura</p>
                     </div>
                 </div>
 
                 <div class="info-banner">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C5832" stroke-width="2.2" style="flex-shrink:0;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C5832" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;">
                         <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
                     </svg>
                     <div>
-                        <strong>Pencocokan Otomatis:</strong> Pastikan <strong>NIK (16 digit)</strong> dan <strong>Tanggal Lahir</strong> sesuai data induk jemaat agar akun langsung aktif setelah verifikasi OTP.
+                        <strong>Pendaftaran Akun Mandiri Ditiadakan:</strong> Untuk menjaga validitas dan keamanan data keanggotaan, pembuatan akun portal jemaat tidak dilakukan secara mandiri. Silakan <strong>datang langsung dan informasikan kepada Sekretariat Gereja (PHMJ)</strong> agar akun Anda dapat dibuatkan dan diaktifkan.
                     </div>
                 </div>
 
-                @if($errors->any())
-                    <div class="alert-danger">
-                        <ul>
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                <form action="{{ route('register.post') }}" method="POST" autocomplete="on">
-                    @csrf
-                    <input type="hidden" name="_auth_ts" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) time()) }}">
-                    <input type="hidden" name="_browser_fp" class="browser-fp-field" value="">
-
-                    {{-- Honeypot jebakan bot otomatis --}}
-                    <div style="position:absolute; left:-9999px; opacity:0; pointer-events:none;" aria-hidden="true">
-                        <label for="company_website">Company Website</label>
-                        <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
-                    </div>
-
-                    {{-- Bagian 1: Data Jemaat --}}
-                    <div class="form-section">
-                        <h2 class="form-section-title">
-                            <span class="section-badge">1</span>
-                            Data Jemaat (Verifikasi Keanggotaan)
-                        </h2>
-
-                        <div class="grid-2">
-                            <div class="field-group">
-                                <label for="nik">Nomor Induk Kependudukan (NIK) <span class="req">*</span></label>
-                                <input type="text" id="nik" name="nik" class="field-control"
-                                    value="{{ old('nik') }}" maxlength="16" inputmode="numeric"
-                                    oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,16)"
-                                    placeholder="16 digit NIK sesuai KTP" required autofocus>
-                                @error('nik') <span class="error-msg">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="field-group">
-                                <label for="tanggal_lahir">Tanggal Lahir <span class="req">*</span></label>
-                                <input type="date" id="tanggal_lahir" name="tanggal_lahir" class="field-control"
-                                    value="{{ old('tanggal_lahir') }}" required>
-                                @error('tanggal_lahir') <span class="error-msg">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-
-                        <div class="grid-2">
-                            <div class="field-group">
-                                <label for="nama">Nama Lengkap <span class="req">*</span></label>
-                                <input type="text" id="nama" name="nama" class="field-control"
-                                    value="{{ old('nama') }}" placeholder="Sesuai data jemaat / KTP" required>
-                                @error('nama') <span class="error-msg">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="field-group">
-                                <label for="id_sektor">Wilayah Sektor (Konfirmasi)</label>
-                                <select id="id_sektor" name="id_sektor" class="field-control">
-                                    <option value="">-- Pilih Sektor (Opsional) --</option>
-                                    @foreach($sektorList as $sektor)
-                                        <option value="{{ $sektor->id }}" {{ old('id_sektor') == $sektor->id ? 'selected' : '' }}>
-                                            {{ $sektor->nama_wilayah }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                @error('id_sektor') <span class="error-msg">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Bagian 2: Data Akun --}}
-                    <div class="form-section">
-                        <h2 class="form-section-title">
-                            <span class="section-badge">2</span>
-                            Data Akun &amp; Keamanan Login
-                        </h2>
-
-                        <div class="grid-3">
-                            <div class="field-group">
-                                <label for="email">Alamat Email Aktif <span class="req">*</span></label>
-                                <input type="email" id="email" name="email" class="field-control"
-                                    value="{{ old('email') }}" placeholder="nama@email.com" required>
-                                @error('email') <span class="error-msg">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="field-group">
-                                <label for="no_hp">No. Telepon / WA <span class="req">*</span></label>
-                                <input type="tel" id="no_hp" name="no_hp" class="field-control"
-                                    value="{{ old('no_hp') }}" inputmode="tel"
-                                    placeholder="08xxxxxxxxxx" required>
-                                @error('no_hp') <span class="error-msg">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="field-group">
-                                <label for="username">Username (Opsional)</label>
-                                <input type="text" id="username" name="username" class="field-control"
-                                    value="{{ old('username') }}" placeholder="Otomatis dari email">
-                                @error('username') <span class="error-msg">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-
-                        <div class="grid-2">
-                            <div class="field-group">
-                                <label for="password">Kata Sandi <span class="req">*</span></label>
-                                <div class="input-wrap">
-                                    <input type="password" id="password" name="password" class="field-control has-toggle"
-                                        placeholder="Min. 8 karakter (Huruf & Angka)" required>
-                                    <button type="button" class="toggle-pass-btn" onclick="toggleRegPassword('password', this)"
-                                        aria-label="Tampilkan atau sembunyikan kata sandi">
-                                        <svg class="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
-                                        </svg>
-                                        <svg class="eye-off" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                                @error('password') <span class="error-msg">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="field-group">
-                                <label for="password_confirmation">Konfirmasi Kata Sandi <span class="req">*</span></label>
-                                <div class="input-wrap">
-                                    <input type="password" id="password_confirmation" name="password_confirmation"
-                                        class="field-control has-toggle" placeholder="Ulangi kata sandi" required>
-                                    <button type="button" class="toggle-pass-btn" onclick="toggleRegPassword('password_confirmation', this)"
-                                        aria-label="Tampilkan atau sembunyikan konfirmasi kata sandi">
-                                        <svg class="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
-                                        </svg>
-                                        <svg class="eye-off" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn-register">
-                        <span>DAFTAR &amp; KIRIM KODE OTP</span>
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                <div class="info-section">
+                    <h2 class="info-section-title">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
                         </svg>
-                    </button>
-                </form>
+                        Hal yang Perlu Disiapkan Saat ke Gereja
+                    </h2>
+
+                    <ol class="guide-list">
+                        <li>
+                            <strong>Data Identitas Jemaat:</strong> Siapkan <strong>NIK (16 digit)</strong>, Nama Lengkap sesuai KTP/data jemaat, serta informasi Wilayah Sektor Anda.
+                        </li>
+                        <li>
+                            <strong>Kontak Aktif untuk Akun:</strong> Informasikan alamat <strong>Email aktif</strong> dan <strong>Nomor Telepon / WhatsApp</strong> yang akan ditautkan ke akun login Anda.
+                        </li>
+                        <li>
+                            <strong>Penerbitan Kredensial:</strong> Petugas Sekretariat PHMJ akan memverifikasi data keanggotaan Anda dan memberikan informasi akun untuk masuk ke sistem.
+                        </li>
+                    </ol>
+
+                    <div class="secretariat-box">
+                        <div class="sec-card">
+                            <strong>Lokasi Layanan</strong>
+                            <span>Kantor Sekretariat PHMJ GKI Betlehem DOK II Jayapura</span>
+                        </div>
+                        <div class="sec-card">
+                            <strong>Pendampingan Sektor</strong>
+                            <span>Dapat juga berkoordinasi melalui Koordinator Sektor masing-masing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ route('login') }}" class="btn-register">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    <span>MASUK KE HALAMAN LOGIN</span>
+                </a>
 
                 <div class="login-footer">
-                    <span>Sudah memiliki akun jemaat?</span>
+                    <span>Sudah dibuatkan akun oleh Sekretariat Gereja?</span>
                     <a href="{{ route('login') }}">Masuk di sini →</a>
                 </div>
             </section>
         </div>
     </main>
-
-    <script>
-        function toggleRegPassword(inputId, btn) {
-            const input = document.getElementById(inputId);
-            if (!input) return;
-            const eyeOpen = btn.querySelector('.eye-open');
-            const eyeOff = btn.querySelector('.eye-off');
-
-            if (input.type === 'password') {
-                input.type = 'text';
-                if (eyeOpen) eyeOpen.style.display = 'none';
-                if (eyeOff) eyeOff.style.display = 'inline';
-            } else {
-                input.type = 'password';
-                if (eyeOpen) eyeOpen.style.display = 'inline';
-                if (eyeOff) eyeOff.style.display = 'none';
-            }
-        }
-    </script>
-<script>document.querySelectorAll(".browser-fp-field").forEach(function(el){el.value=btoa(navigator.userAgent+"|"+screen.width+"x"+screen.height+"|"+Intl.DateTimeFormat().resolvedOptions().timeZone).slice(0,48);});</script>
 </body>
 
 </html>

@@ -83,7 +83,6 @@ class StorePengajuanSakramenRequest extends FormRequest
                 'nama_penanggung_jawab'   => 'required|string|max:120',
                 'kontak_penanggung_jawab' => 'required|string|max:30',
                 'doc_ktp_kk_almarhum'     => $fileRuleReq,
-                'doc_surat_kematian'      => $fileRuleReq,
             ]);
         }
 
@@ -166,7 +165,6 @@ class StorePengajuanSakramenRequest extends FormRequest
             'nama_penanggung_jawab.required'   => 'Nama keluarga penanggung jawab wajib diisi.',
             'kontak_penanggung_jawab.required' => 'Nomor kontak penanggung jawab wajib diisi.',
             'doc_ktp_kk_almarhum.required'     => 'KTP / KK Almarhum wajib diunggah.',
-            'doc_surat_kematian.required'      => 'Surat Keterangan Kematian dari RS/Kelurahan wajib diunggah.',
             '*.mimes'                          => 'Format berkas harus berupa PDF, JPG, JPEG, atau PNG.',
             '*.max'                            => 'Ukuran setiap berkas maksimal 5 MB.',
         ];

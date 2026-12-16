@@ -132,7 +132,6 @@ class SakramenController extends Controller
                 'Kontak Penanggung Jawab'=> $validated['kontak_penanggung_jawab'],
             ];
             $simpanFile('doc_ktp_kk_almarhum', 'KTP / KK Almarhum');
-            $simpanFile('doc_surat_kematian', 'Surat Keterangan Kematian (RS / Kelurahan)');
         }
 
         DB::transaction(function () use ($validated, $jemaat, $jenis, $detailData, $dokumenLampiran) {

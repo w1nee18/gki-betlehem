@@ -58,6 +58,19 @@ class PengajuanSakramenController extends Controller
         $validated = $request->validated();
 
         DB::transaction(function () use ($validated, $pengajuanSakramen) {
+            $dokumenLampiran = is_array($pengajuanSakramen->dokumen_lampiran) ? $pengajuanSakramen->dokumen_lampiran : [];
+            if ($pengajuanSakramen->jenis_sakramen === 'Pemakaman' && request()->hasFile('doc_surat_kematian')) {
+                $oldPath = $dokumenLampiran['doc_surat_kematian']['path'] ?? null;
+                if ($oldPath && Storage::disk('public')->exists($oldPath)) {
+                    Storage::disk('public')->delete($oldPath);
+                }
+                $suratKematianPath = request()->file('doc_surat_kematian')->store("sakramen/lampiran/{$pengajuanSakramen->id_jemaat}", 'public');
+                $dokumenLampiran['doc_surat_kematian'] = [
+                    'label' => 'Surat Keterangan Kematian (Bukti - Unggahan Sekretaris)',
+                    'path'  => $suratKematianPath,
+                ];
+            }
+
             $pengajuanSakramen->update([
                 'id_user'             => Auth::id(),
                 'status'              => $validated['status'],
@@ -65,6 +78,7 @@ class PengajuanSakramenController extends Controller
                 'tanggal_pelaksanaan' => $validated['tanggal_pelaksanaan'] ?? $pengajuanSakramen->tanggal_pelaksanaan,
                 'tempat'              => $validated['tempat'] ?? $pengajuanSakramen->tempat,
                 'nomor_sertifikat'    => $validated['nomor_sertifikat'] ?? null,
+                'dokumen_lampiran'    => $dokumenLampiran,
             ]);
 
             // Jika disetujui, perbarui status keanggotaan sakramen jemaat terkait

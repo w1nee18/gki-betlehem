@@ -444,6 +444,12 @@
                 </div>
             </div>
 
+            <div class="form-group" id="mdlSakSuratKematianWrap" style="display: none; margin-bottom: 12px; background: #fffbeb; border: 1px solid #fde68a; padding: 12px; border-radius: 8px;">
+                <label style="color: #92400e; font-weight: 700;">Unggah Bukti Surat Keterangan Kematian (RS / Kelurahan)</label>
+                <input type="file" name="doc_surat_kematian" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                <small style="display: block; color: #78350f; margin-top: 4px; font-size: 0.76rem;">Wajib/bukti lampiran pemakaman yang diunggah oleh Sekretaris (PDF/JPG/PNG, Maks. 5 MB).</small>
+            </div>
+
             <div class="form-group" style="margin-bottom: 12px;">
                 <label>Unggah Scan Sertifikat Resmi (Opsional, PDF/JPG/PNG)</label>
                 <input type="file" name="berkas_resmi" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
@@ -468,6 +474,8 @@
         document.getElementById('mdlSakNama').textContent = data.nama;
         document.getElementById('mdlSakSektor').textContent = data.sektor + ' • ' + data.no_hp;
         document.getElementById('mdlSakJenis').textContent = data.jenis_sakramen;
+        const skWrap = document.getElementById('mdlSakSuratKematianWrap');
+        if (skWrap) skWrap.style.display = data.jenis_sakramen === 'Pemakaman' ? 'block' : 'none';
         document.getElementById('mdlSakTgl').textContent = data.tanggal_pengajuan;
 
         document.getElementById('mdlSakStatus').value = data.status || 'Menunggu Verifikasi';

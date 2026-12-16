@@ -223,6 +223,14 @@
                     <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">Isi nomor sertifikat untuk otomatis generate PDF, atau unggah scan berkas resmi di bawah.</div>
                 </div>
 
+                @if($pengajuanSakramen->jenis_sakramen === 'Pemakaman')
+                <div style="margin-bottom: 16px; background: #fffbeb; border: 1px solid #fde68a; padding: 12px; border-radius: 8px;">
+                    <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #92400e; margin-bottom: 6px;">Upload Bukti Surat Keterangan Kematian (RS / Kelurahan)</label>
+                    <input type="file" name="doc_surat_kematian" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                    <div style="font-size: 0.75rem; color: #78350f; margin-top: 4px;">Diunggah oleh Sekretaris sebagai bukti pengajuan pemakaman (PDF/JPG/PNG, Maks. 5 MB).</div>
+                </div>
+                @endif
+
                 <div style="margin-bottom: 16px;">
                     <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #475569; margin-bottom: 6px;">Upload Sertifikat / Surat Resmi (Opsional)</label>
                     <input type="file" name="berkas_resmi" class="form-control" accept=".pdf,.jpg,.jpeg,.png">

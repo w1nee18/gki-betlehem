@@ -395,7 +395,7 @@
             'accent' => '#475569',
             'softBg' => '#f1f5f9',
             'desc'   => 'Pelayanan ibadah penghiburan, pelepasan jenazah, dan pemakaman warga jemaat.',
-            'syarat' => 'KTP / KK Almarhum, Surat Keterangan Kematian (RS / Kelurahan)',
+            'syarat' => 'KTP / KK Almarhum (Surat Kematian diunggah oleh Sekretaris Gereja)',
             'icon'   => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M7 7h10"/></svg>',
         ],
     ];

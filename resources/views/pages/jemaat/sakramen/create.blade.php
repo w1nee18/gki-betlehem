@@ -382,8 +382,10 @@
                         <input type="file" name="doc_ktp_kk_almarhum" class="form-control" data-req="Pemakaman" accept=".pdf,.jpg,.jpeg,.png">
                     </div>
                     <div class="form-group">
-                        <label>Surat Keterangan Kematian (RS / Kelurahan) <span class="required">*</span></label>
-                        <input type="file" name="doc_surat_kematian" class="form-control" data-req="Pemakaman" accept=".pdf,.jpg,.jpeg,.png">
+                        <label>Surat Keterangan Kematian (RS / Kelurahan)</label>
+                        <div style="background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 9px 12px; border-radius: 8px; font-size: 0.8rem; line-height: 1.45;">
+                            Bukti <strong>Surat Keterangan Kematian</strong> akan diunggah langsung oleh <strong>Sekretaris Gereja</strong> setelah berkas fisik diserahkan ke Sekretariat.
+                        </div>
                     </div>
                 </div>
             </div>
