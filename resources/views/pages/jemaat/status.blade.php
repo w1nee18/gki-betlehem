@@ -327,6 +327,10 @@
                         <span>Kegiatan &amp; Pelayanan Gereja</span>
                         <i data-lucide="arrow-right" style="width:16px; height:16px; color:#8C643E;"></i>
                     </a>
+                    <a href="{{ route('jemaat.profil.index') }}" wire:navigate class="quick-link-btn">
+                        <span>Profil &amp; Ubah Password Akun</span>
+                        <i data-lucide="arrow-right" style="width:16px; height:16px; color:#8C643E;"></i>
+                    </a>
                 </div>
             @endif
         </div>

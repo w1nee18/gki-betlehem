@@ -14,8 +14,8 @@ class VerifikasiJemaatRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status_akun'        => 'nullable|in:Aktif,Ditolak',
-            'status_keanggotaan' => 'nullable|in:Aktif,Ditolak',
+            'status_akun'        => 'nullable|in:Aktif,Non-Aktif,Ditolak',
+            'status_keanggotaan' => 'nullable|in:Aktif,Non-Aktif,Ditolak',
             'catatan'            => 'required_if:status_akun,Ditolak|nullable|string|max:500',
         ];
     }

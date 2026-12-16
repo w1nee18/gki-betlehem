@@ -29,6 +29,7 @@ use App\Http\Controllers\Admin\PengajuanSakramenController;
 use App\Http\Controllers\Admin\SuratKeteranganController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\VerifikasiJemaatController;
+use App\Http\Controllers\Jemaat\ProfilController as JemaatProfilController;
 use App\Http\Controllers\Admin\RekomendasiController;
 use App\Http\Controllers\Admin\DataMigrationController;
 
@@ -115,6 +116,11 @@ Route::prefix('jemaat')->name('jemaat.')->middleware(['auth', 'role:Jemaat', 'je
     Route::get('/kegiatan', [JemaatKegiatanController::class, 'index'])->name('kegiatan.index');
     Route::post('/kegiatan/{kegiatan}/daftar', [JemaatKegiatanController::class, 'daftar'])->name('kegiatan.daftar');
     Route::delete('/kegiatan/{kegiatan}/batal', [JemaatKegiatanController::class, 'batal'])->name('kegiatan.batal');
+
+    // Profil & Ubah Password Jemaat
+    Route::get('/profil', [JemaatProfilController::class, 'index'])->name('profil.index');
+    Route::patch('/profil', [JemaatProfilController::class, 'updateProfil'])->name('profil.update');
+    Route::patch('/profil/password', [JemaatProfilController::class, 'updatePassword'])->name('profil.password');
 });
 
 // Panel Pengelolaan (Dilindungi sistem login)
@@ -180,7 +186,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         // Verifikasi Keanggotaan Jemaat Baru
         Route::get('verifikasi-jemaat', [VerifikasiJemaatController::class, 'index'])->name('verifikasi-jemaat.index');
         Route::get('verifikasi-jemaat/{jemaat}', [VerifikasiJemaatController::class, 'show'])->name('verifikasi-jemaat.show');
+        Route::post('verifikasi-jemaat', [VerifikasiJemaatController::class, 'store'])->name('verifikasi-jemaat.store');
         Route::patch('verifikasi-jemaat/{jemaat}/verifikasi', [VerifikasiJemaatController::class, 'verifikasi'])->name('verifikasi-jemaat.verifikasi');
+        Route::patch('verifikasi-jemaat/{jemaat}/reset-password', [VerifikasiJemaatController::class, 'resetPassword'])->name('verifikasi-jemaat.reset-password');
 
         // Rekomendasi Sakramen (Baptis & Sidi)
         Route::get('rekomendasi', [RekomendasiController::class, 'index'])->name('rekomendasi.index');

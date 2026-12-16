@@ -319,8 +319,8 @@
                 <a href="{{ route('admin.verifikasi-jemaat.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('admin.verifikasi-jemaat.*') ? 'active' : '' }}">
                     <span class="admin-menu-link-main">
-                        <i data-lucide="user-check"></i>
-                        <span>Verifikasi Akun</span>
+                        <i data-lucide="user-plus"></i>
+                        <span>Pendaftaran Akun</span>
                     </span>
                     @if($countVerifikasi > 0)
                         <span class="nav-count-pill" title="{{ $countVerifikasi }} akun menunggu verifikasi">{{ $countVerifikasi }}</span>
@@ -498,6 +498,13 @@
                     @if($dotJemaatStatus)
                         <span class="sidebar-warning-dot" title="Ada informasi verifikasi belum dibaca"></span>
                     @endif
+                </a>
+                <a href="{{ route('jemaat.profil.index') }}" wire:navigate
+                    class="admin-menu-link {{ request()->routeIs('jemaat.profil.*') ? 'active' : '' }}">
+                    <span class="admin-menu-link-main">
+                        <i data-lucide="user-cog"></i>
+                        <span>Profil &amp; Password</span>
+                    </span>
                 </a>
                 <a href="{{ route('jemaat.sakramen.index') }}" wire:navigate
                     class="admin-menu-link {{ request()->routeIs('jemaat.sakramen.*') ? 'active' : '' }}">
