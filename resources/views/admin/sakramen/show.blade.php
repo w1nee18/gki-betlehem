@@ -227,7 +227,26 @@
                 <div style="margin-bottom: 16px; background: #fffbeb; border: 1px solid #fde68a; padding: 12px; border-radius: 8px;">
                     <label style="display: block; font-size: 0.82rem; font-weight: 700; color: #92400e; margin-bottom: 6px;">Upload Bukti Surat Keterangan Kematian (RS / Kelurahan)</label>
                     <input type="file" name="doc_surat_kematian" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
-                    <div style="font-size: 0.75rem; color: #78350f; margin-top: 4px;">Diunggah oleh Sekretaris sebagai bukti pengajuan pemakaman (PDF/JPG/PNG, Maks. 5 MB).</div>
+                    <div style="font-size: 0.75rem; color: #78350f; margin-top: 4px; margin-bottom: 10px;">Diunggah oleh Sekretaris sebagai bukti pengajuan pemakaman (PDF/JPG/PNG, Maks. 5 MB).</div>
+                    @php
+                        $nikAlm = $pengajuanSakramen->detail_data['NIK Almarhum/ah'] ?? null;
+                        $namaAlm = $pengajuanSakramen->detailPemakaman->nama_almarhum ?? null;
+                        $matchedJemaat = ($nikAlm && $nikAlm !== '-')
+                            ? $jemaatAktifList->firstWhere('nik', $nikAlm)
+                            : ($namaAlm ? $jemaatAktifList->firstWhere('nama', $namaAlm) : null);
+                    @endphp
+                    <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.81rem; color: #78350f; cursor: pointer; margin-bottom: 8px;">
+                        <input type="checkbox" name="ubah_status_meninggal" value="1" {{ $matchedJemaat ? 'checked' : '' }} style="margin-top: 2px;">
+                        <span>Ubah status keanggotaan jemaat almarhum/ah menjadi <strong>Meninggal</strong> saat pengajuan disetujui</span>
+                    </label>
+                    <select name="jemaat_almarhum_id" class="form-control" style="font-size: 0.82rem;">
+                        <option value="">-- Otomatis cocokkan NIK/Nama atau pilih jemaat --</option>
+                        @foreach($jemaatAktifList as $jm)
+                            <option value="{{ $jm->id }}" {{ $matchedJemaat?->id === $jm->id ? 'selected' : '' }}>
+                                {{ $jm->nama }} (NIK: {{ $jm->nik ?? '-' }})
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
                 @endif
 

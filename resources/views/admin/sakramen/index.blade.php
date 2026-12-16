@@ -447,7 +447,19 @@
             <div class="form-group" id="mdlSakSuratKematianWrap" style="display: none; margin-bottom: 12px; background: #fffbeb; border: 1px solid #fde68a; padding: 12px; border-radius: 8px;">
                 <label style="color: #92400e; font-weight: 700;">Unggah Bukti Surat Keterangan Kematian (RS / Kelurahan)</label>
                 <input type="file" name="doc_surat_kematian" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
-                <small style="display: block; color: #78350f; margin-top: 4px; font-size: 0.76rem;">Wajib/bukti lampiran pemakaman yang diunggah oleh Sekretaris (PDF/JPG/PNG, Maks. 5 MB).</small>
+                <small style="display: block; color: #78350f; margin-top: 4px; margin-bottom: 10px; font-size: 0.76rem;">Bukti lampiran pemakaman yang diunggah oleh Sekretaris (PDF/JPG/PNG, Maks. 5 MB).</small>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; color: #78350f; cursor: pointer; margin-bottom: 8px;">
+                    <input type="checkbox" name="ubah_status_meninggal" id="mdlSakUbahMeninggal" value="1" checked style="margin-top: 2px;">
+                    <span>Ubah status keanggotaan jemaat almarhum/ah menjadi <strong>Meninggal</strong> saat disetujui</span>
+                </label>
+                <select name="jemaat_almarhum_id" id="mdlSakJemaatAlmarhum" class="form-control" style="font-size: 0.82rem;">
+                    <option value="">-- Otomatis cocokkan NIK/Nama atau pilih jemaat --</option>
+                    @foreach($jemaatAktifList as $jm)
+                        <option value="{{ $jm->id }}" data-nik="{{ $jm->nik }}" data-nama="{{ strtolower($jm->nama) }}">
+                            {{ $jm->nama }} (NIK: {{ $jm->nik ?? '-' }})
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
             <div class="form-group" style="margin-bottom: 12px;">
@@ -475,7 +487,23 @@
         document.getElementById('mdlSakSektor').textContent = data.sektor + ' • ' + data.no_hp;
         document.getElementById('mdlSakJenis').textContent = data.jenis_sakramen;
         const skWrap = document.getElementById('mdlSakSuratKematianWrap');
-        if (skWrap) skWrap.style.display = data.jenis_sakramen === 'Pemakaman' ? 'block' : 'none';
+        if (skWrap) {
+            skWrap.style.display = data.jenis_sakramen === 'Pemakaman' ? 'block' : 'none';
+            const selAlm = document.getElementById('mdlSakJemaatAlmarhum');
+            const chkAlm = document.getElementById('mdlSakUbahMeninggal');
+            if (selAlm && data.jenis_sakramen === 'Pemakaman') {
+                selAlm.value = '';
+                const nikAlm = (data.detail_data && data.detail_data['NIK Almarhum/ah']) ? data.detail_data['NIK Almarhum/ah'] : '';
+                const namaAlm = (data.detail_data && data.detail_data['Nama Almarhum/ah']) ? data.detail_data['Nama Almarhum/ah'].toLowerCase() : '';
+                for (const opt of selAlm.options) {
+                    if ((nikAlm && nikAlm !== '-' && opt.dataset.nik === nikAlm) || (namaAlm && opt.dataset.nama === namaAlm)) {
+                        selAlm.value = opt.value;
+                        break;
+                    }
+                }
+                if (chkAlm) chkAlm.checked = selAlm.value !== '';
+            }
+        }
         document.getElementById('mdlSakTgl').textContent = data.tanggal_pengajuan;
 
         document.getElementById('mdlSakStatus').value = data.status || 'Menunggu Verifikasi';

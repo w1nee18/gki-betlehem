@@ -19,7 +19,9 @@ class VerifikasiSakramenRequest extends FormRequest
             'tanggal_pelaksanaan' => 'nullable|date',
             'tempat'              => 'nullable|string|max:150',
             'berkas_resmi'        => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
-            'doc_surat_kematian'  => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
+            'doc_surat_kematian'        => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
+            'ubah_status_meninggal'     => 'nullable|boolean',
+            'jemaat_almarhum_id'        => 'nullable|exists:jemaat,id',
             'nomor_sertifikat'    => 'nullable|string|max:100',
         ];
     }

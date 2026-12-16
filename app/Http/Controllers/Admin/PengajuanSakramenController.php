@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\VerifikasiSakramenRequest;
+use App\Models\Jemaat;
 use App\Models\PengajuanSakramen;
 use App\Notifications\JemaatNotification;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -35,6 +36,7 @@ class PengajuanSakramenController extends Controller
         $totalMenunggu  = PengajuanSakramen::where('status', 'Menunggu Verifikasi')->count();
         $totalDisetujui = PengajuanSakramen::where('status', 'Disetujui')->count();
         $totalDitolak   = PengajuanSakramen::where('status', 'Ditolak')->count();
+        $jemaatAktifList = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->get(['id', 'nama', 'nik']);
 
         return view('admin.sakramen.index', compact(
             'pengajuanList',
@@ -42,7 +44,8 @@ class PengajuanSakramenController extends Controller
             'status',
             'totalMenunggu',
             'totalDisetujui',
-            'totalDitolak'
+            'totalDitolak',
+            'jemaatAktifList'
         ));
     }
 
@@ -50,7 +53,8 @@ class PengajuanSakramenController extends Controller
     {
         $pengajuanSakramen->load(['jemaat.sektor', 'verifikator', 'detailPernikahan', 'detailPemakaman']);
 
-        return view('admin.sakramen.show', compact('pengajuanSakramen'));
+        $jemaatAktifList = Jemaat::where('status_keanggotaan', 'Aktif')->orderBy('nama')->get(['id', 'nama', 'nik']);
+        return view('admin.sakramen.show', compact('pengajuanSakramen', 'jemaatAktifList'));
     }
 
     public function verifikasi(VerifikasiSakramenRequest $request, PengajuanSakramen $pengajuanSakramen)
@@ -96,6 +100,27 @@ class PengajuanSakramenController extends Controller
                         'status_sidi'  => true,
                         'tanggal_sidi' => $tglPelaksanaan,
                     ]);
+                } elseif ($pengajuanSakramen->jenis_sakramen === 'Pemakaman' && !empty($validated['ubah_status_meninggal'])) {
+                    $targetJemaat = null;
+                    if (!empty($validated['jemaat_almarhum_id'])) {
+                        $targetJemaat = Jemaat::find($validated['jemaat_almarhum_id']);
+                    } else {
+                        $nikAlmarhum = $pengajuanSakramen->detail_data['NIK Almarhum/ah'] ?? null;
+                        if ($nikAlmarhum && $nikAlmarhum !== '-') {
+                            $targetJemaat = Jemaat::where('nik', $nikAlmarhum)->first();
+                        }
+                        if (!$targetJemaat && $pengajuanSakramen->detailPemakaman) {
+                            $targetJemaat = Jemaat::where('nama', $pengajuanSakramen->detailPemakaman->nama_almarhum)->first();
+                        }
+                    }
+
+                    if ($targetJemaat) {
+                        $updateData = ['status_keanggotaan' => 'Meninggal'];
+                        if (!empty($targetJemaat->status_akun)) {
+                            $updateData['status_akun'] = 'Non-Aktif';
+                        }
+                        $targetJemaat->update($updateData);
+                    }
                 }
 
                 $uploadedPath = null;
