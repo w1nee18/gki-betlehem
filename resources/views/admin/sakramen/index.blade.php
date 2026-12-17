@@ -439,7 +439,7 @@
                     <input type="text" name="tempat" id="mdlSakTempat" class="form-control" placeholder="Contoh: Gedung Gereja GKI Betlehem">
                 </div>
                 <div class="form-group" style="margin: 0;">
-                    <label>Nomor Sertifikat (Otomatis Cetak PDF jika diisi)</label>
+                    <label>Nomor Sertifikat (Otomatis dibuat jika dikosongkan)</label>
                     <input type="text" name="nomor_sertifikat" id="mdlSakNoSertifikat" class="form-control" placeholder="Contoh: 012/SB/GKI-BTL/2026">
                 </div>
             </div>
@@ -462,9 +462,8 @@
                 </select>
             </div>
 
-            <div class="form-group" style="margin-bottom: 12px;">
-                <label>Unggah Scan Sertifikat Resmi (Opsional, PDF/JPG/PNG)</label>
-                <input type="file" name="berkas_resmi" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.8rem; color: #166534; line-height: 1.45;">
+                <i class="fas fa-certificate"></i> <strong>Sertifikat Otomatis:</strong> Saat status diubah menjadi <strong>Disetujui</strong>, sistem akan langsung membuat nomor &amp; file PDF sertifikat resmi secara otomatis (sama seperti Rekomendasi Sakramen).
             </div>
 
             <div class="form-group" style="margin: 0;">
